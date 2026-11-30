@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://b6ffhjlawxl5f"]
+
+[ext_resource type="PackedScene" uid="uid://bdnkvgkc7qgn7" path="res://src/3d/Assets/General reuseable assets/Metal materials/metal roll box emptyglb.glb" id="1_wdrw4"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_wdrw4"]
+size = Vector3(2.0814362, 2.0885258, 2.6930087)
+
+[node name="MetalsheetBoxEmpty" type="Node3D" unique_id=499939796]
+
+[node name="metal roll box emptyglb" parent="." unique_id=1584256973 instance=ExtResource("1_wdrw4")]
+transform = Transform3D(0.535, 0, 0, 0, 0.535, 0, 0, 0, 0.535, 0, 0.55528677, 0)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=926518080]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=520482755]
+transform = Transform3D(0.535, 0, 0, 0, 0.535, 0, 0, 0, 0.535, -3.6544207e-05, 0.5789674, 0.31557608)
+shape = SubResource("BoxShape3D_wdrw4")
+
+[editable path="metal roll box emptyglb"]
