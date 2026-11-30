@@ -24,6 +24,7 @@
 [ext_resource type="PackedScene" uid="uid://twt4kfjqd704" path="res://src/3d/Scenes/objects/Engine Room/Fuel_Tank_3.scn" id="17_kqpy8"]
 [ext_resource type="PackedScene" uid="uid://b8k8yc6f86bqp" path="res://src/3d/Scenes/objects/Lab Room/Table bend.tscn" id="19_v0fyp"]
 [ext_resource type="PackedScene" uid="uid://cd5fwhr0twmdo" path="res://src/3d/Scenes/objects/Engine Room/Boiler.scn" id="19_xe0w0"]
+[ext_resource type="PackedScene" uid="uid://bc7c5x5egoq0x" path="res://src/3d/Scenes/objects/wire puzzles/PuzzleOverlay.tscn" id="22_2anel"]
 [ext_resource type="PackedScene" uid="uid://dwcrlaw60yms7" path="res://src/3d/Scenes/objects/FloorWithHole.tscn" id="22_md5ph"]
 [ext_resource type="PackedScene" uid="uid://c7tae2clxpo2i" path="res://src/3d/Scenes/objects/Cages/Cage combi 1.tscn" id="23_h3ctr"]
 [ext_resource type="PackedScene" uid="uid://c73cr32dy71f1" path="res://src/3d/Scenes/objects/Cages/Cage combi 2.tscn" id="24_1t15u"]
@@ -70,6 +71,7 @@
 [ext_resource type="PackedScene" uid="uid://bq3x3vv5npohc" path="res://src/3d/Scenes/objects/Lab Room/Dropper.tscn" id="67_k6dqa"]
 [ext_resource type="PackedScene" uid="uid://7ygeev1h461s" path="res://src/3d/Scenes/objects/Lab Room/Pear shaped flask.tscn" id="68_621n8"]
 [ext_resource type="PackedScene" uid="uid://d4bt1wb3nvq07" path="res://src/3d/Scenes/objects/Lore Puzzle/Puzzle_Box.tscn" id="69_c5b41"]
+[ext_resource type="PackedScene" uid="uid://c7a6oaf87hf2n" path="res://src/3d/Scenes/objects/wire puzzles/wire_puzzle_lab.tscn" id="71_pa264"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_f0p20"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -351,16 +353,16 @@ item/4/navigation_layers = 1
 item/4/preview = SubResource("ImageTexture_w8jno")
 metadata/_editor_source_scene = "res://src/3d/Scenes/objects/SharpDiagonalFloorRight.tscn"
 
-[sub_resource type="ViewportTexture" id="ViewportTexture_c3xgp"]
+[sub_resource type="ViewportTexture" id="ViewportTexture_2anel"]
 viewport_path = NodePath("Final_Screen on and off/SubViewport")
 
-[sub_resource type="ORMMaterial3D" id="ORMMaterial3D_pa264"]
+[sub_resource type="ORMMaterial3D" id="ORMMaterial3D_vwyaw"]
 resource_local_to_scene = true
-albedo_texture = SubResource("ViewportTexture_c3xgp")
+albedo_texture = SubResource("ViewportTexture_2anel")
 
-[sub_resource type="PlaneMesh" id="PlaneMesh_2anel"]
+[sub_resource type="PlaneMesh" id="PlaneMesh_o6v87"]
 resource_local_to_scene = true
-material = SubResource("ORMMaterial3D_pa264")
+material = SubResource("ORMMaterial3D_vwyaw")
 size = Vector2(12, 8.5)
 
 [node name="Room2" type="Node3D" unique_id=1728398301]
@@ -482,6 +484,42 @@ transform = Transform3D(0.9999997, 0, -3.5527137e-15, 0, 1, 0, 3.5527137e-15, 0,
 
 [node name="PuzzleBox" parent="Lab" unique_id=1592141933 instance=ExtResource("69_c5b41")]
 transform = Transform3D(-1.8695396e-09, -0.042770084, -0.025898267, 0.05, -2.1855695e-09, 0, -1.1320492e-09, -0.025898267, 0.042770084, 5.927267, 1.1948214, 4.7231336)
+
+[node name="WirePuzzleLab" parent="Lab" unique_id=1572411848 node_paths=PackedStringArray("power_off", "power_on", "wire_cover", "object_ref", "player", "player_camera", "transition_camera") instance=ExtResource("71_pa264")]
+transform = Transform3D(-3.4969108e-09, 0.07999999, 0, -0.07999999, -3.4969108e-09, 0, 0, 0, 0.08, -13.806774, 0.88384354, -13.41901)
+inspect_type = 2
+puzzle_overlay_scene = ExtResource("22_2anel")
+puzzle_scene = "uid://c7a6oaf87hf2n"
+puzzle_id = "lab"
+power_off = NodePath("LabPuzzle/WireCoverLarge/Red lightning bolt")
+power_on = NodePath("LabPuzzle/WireCoverLarge/Green lightning bolt")
+wire_cover = NodePath("LabPuzzle/WireCoverLarge")
+object_ref = NodePath("LabPuzzle")
+interaction_type = 1
+player = NodePath("../../ProtoController")
+player_camera = NodePath("../../ProtoController/Head/Camera3D")
+transition_camera = NodePath("../../TransitionCamera")
+
+[node name="DirectionalLight3D" parent="Lab/WirePuzzleLab" index="0" unique_id=945246277]
+visible = false
+
+[node name="PuzzleBridgeLong" parent="Lab/WirePuzzleLab/LabPuzzle/Connection Pieces" parent_id_path=PackedInt32Array(1572411848, 236093318) index="0" unique_id=198424580]
+transform = Transform3D(0.9999999, 0, 0, 3.5527137e-15, 0.9999999, 0, 0, 0, 0.9999999, -4.3176746, -0.1428833, 1.0440216)
+
+[node name="PuzzleBridgeMedium" parent="Lab/WirePuzzleLab/LabPuzzle/Connection Pieces" parent_id_path=PackedInt32Array(1572411848, 236093318) index="1" unique_id=495846276]
+transform = Transform3D(-4.371139e-08, 0, 0.99999994, 0, 0.99999994, 0, -1, 0, -4.371139e-08, 1.7155428, -0.15478516, -6.0282593)
+
+[node name="PuzzleBridgeBend" parent="Lab/WirePuzzleLab/LabPuzzle/Connection Pieces" parent_id_path=PackedInt32Array(1572411848, 236093318) index="2" unique_id=1091126329]
+transform = Transform3D(-4.371139e-08, 0, 0.99999994, 0, 0.99999994, 0, -1, 0, -4.371139e-08, 4.794364, -0.16981506, -2.4383392)
+
+[node name="PuzzleBridgeBend2" parent="Lab/WirePuzzleLab/LabPuzzle/Connection Pieces" parent_id_path=PackedInt32Array(1572411848, 236093318) index="3" unique_id=186552139]
+transform = Transform3D(-4.371139e-08, 0, 0.99999994, 0, 0.99999994, 0, -1, 0, -4.371139e-08, 4.816812, -0.1439209, -4.618408)
+
+[node name="WireCoverLarge" parent="Lab/WirePuzzleLab/LabPuzzle" parent_id_path=PackedInt32Array(1572411848, 876270410) index="7" unique_id=340153861]
+visible = true
+push_force = 3.5
+upward_force = 1.5
+directional = "-z"
 
 [node name="TableBend" parent="Lab" unique_id=172896715 instance=ExtResource("19_v0fyp")]
 transform = Transform3D(-6.119594e-09, 0, 0.14, 0, 0.14, 0, -0.14, 0, -6.119594e-09, 7.199376, 0, 7.104965)
@@ -636,7 +674,7 @@ player_camera = NodePath("../../../ProtoController/Head/Camera3D")
 transition_camera = NodePath("../../../TransitionCamera")
 
 [node name="Main Screen" parent="Engine Room/Boiler/BoilerPuzzleScreen/Final_Screen on and off" parent_id_path=PackedInt32Array(1148602733, 1234801884, 1985759081) index="8" unique_id=2042944516]
-mesh = SubResource("PlaneMesh_2anel")
+mesh = SubResource("PlaneMesh_o6v87")
 
 [node name="PuzzleBox2" parent="Engine Room" unique_id=2107176569 instance=ExtResource("69_c5b41")]
 transform = Transform3D(-2.1855697e-09, 0, -0.05000001, 0, 0.05000001, 0, 0.05000001, 0, -2.1855697e-09, 22.924423, 1.438683, -15.718804)
@@ -1034,6 +1072,22 @@ transform = Transform3D(1.51, 0, 0, 0, 1.800657e-08, 1.51, 0, -1.51, 1.800657e-0
 [editable path="UI_Manger/InventoryUI"]
 [editable path="UI_Manger/NotificationUI"]
 [editable path="Lab/Elevator"]
+[editable path="Lab/WirePuzzleLab"]
+[editable path="Lab/WirePuzzleLab/LabPuzzle/Connection 1/WirePuzzleStationary"]
+[editable path="Lab/WirePuzzleLab/LabPuzzle/Connection 1/MiddleWire"]
+[editable path="Lab/WirePuzzleLab/LabPuzzle/Connection 1/EndWire"]
+[editable path="Lab/WirePuzzleLab/LabPuzzle/Connection 1/WireSocket5"]
+[editable path="Lab/WirePuzzleLab/LabPuzzle/Connection 1/WireSocket5/wire connection part"]
+[editable path="Lab/WirePuzzleLab/LabPuzzle/Connection 1/SingleStationarySocket"]
+[editable path="Lab/WirePuzzleLab/LabPuzzle/Connection 2/Beginning Wire"]
+[editable path="Lab/WirePuzzleLab/LabPuzzle/Connection 2/End Wire"]
+[editable path="Lab/WirePuzzleLab/LabPuzzle/Connection 2/WireSocket6"]
+[editable path="Lab/WirePuzzleLab/LabPuzzle/Connection 2/WireSocket6/wire connection part"]
+[editable path="Lab/WirePuzzleLab/LabPuzzle/Connection 3/StartWire"]
+[editable path="Lab/WirePuzzleLab/LabPuzzle/Connection 3/EndWire"]
+[editable path="Lab/WirePuzzleLab/LabPuzzle/Connection 3/WireSocket4"]
+[editable path="Lab/WirePuzzleLab/LabPuzzle/Connection 3/WireSocket4/wire connection part"]
+[editable path="Lab/WirePuzzleLab/LabPuzzle/Wire space big"]
 [editable path="Engine Room/Door"]
 [editable path="Engine Room/Door/Final_Door frame"]
 [editable path="Engine Room/Door/Final_Door left"]

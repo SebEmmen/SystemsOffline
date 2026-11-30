@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://hptfdn2i1rn0"]
+
+[ext_resource type="PackedScene" uid="uid://l6kecpe78y2y" path="res://src/3d/Assets/Wires puzzle/Lid Wire space big.blend" id="1_7xydl"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_7xydl"]
+size = Vector3(11.957, 0.505, 13.629)
+
+[node name="WireCoverLarge" type="RigidBody3D" unique_id=340153861]
+freeze = true
+
+[node name="Lid Wire space big" parent="." unique_id=1734933943 instance=ExtResource("1_7xydl")]
+
+[node name="Cube_028" parent="Lid Wire space big" index="0" unique_id=1639849029]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=2001401637]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.019834518, 1.0259948, -0.028625488)
+shape = SubResource("BoxShape3D_7xydl")
+
+[editable path="Lid Wire space big"]
