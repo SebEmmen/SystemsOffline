@@ -97,7 +97,6 @@
 [ext_resource type="PackedScene" uid="uid://cyv48ih8koygp" path="res://src/3d/Scenes/objects/Pipes/Air vent.tscn" id="94_lba4c"]
 [ext_resource type="PackedScene" uid="uid://o6h8p374d6o1" path="res://src/3d/Scenes/objects/Pipes/Pipe 1 no end.tscn" id="95_8yc56"]
 [ext_resource type="PackedScene" uid="uid://hxy5djy2ubb5" path="res://src/3d/Scenes/objects/Pipes/Pipe 1.tscn" id="96_we7eg"]
-[ext_resource type="PackedScene" uid="uid://d3jlaenaenjv5" path="res://src/3d/Scenes/objects/Pipes/Pipe 2 no end.tscn" id="97_phtqk"]
 [ext_resource type="PackedScene" uid="uid://51cxg3lvhrxt" path="res://src/3d/Scenes/objects/Pipes/Pipe 2.tscn" id="98_eu8bf"]
 [ext_resource type="PackedScene" uid="uid://nwvqn11v5rsw" path="res://src/3d/Scenes/objects/Pipes/Pipe 3 no end.tscn" id="99_0mhof"]
 [ext_resource type="PackedScene" uid="uid://dep4rm2dxl5jd" path="res://src/3d/Scenes/objects/Pipes/Pipe 3.tscn" id="100_1vgtj"]
@@ -108,38 +107,41 @@
 [ext_resource type="PackedScene" uid="uid://du8bxsotps01e" path="res://src/3d/Scenes/objects/Pipes/Pipe curve 2 no end.tscn" id="105_px61n"]
 [ext_resource type="PackedScene" uid="uid://rwbj22vdgqfm" path="res://src/3d/Scenes/objects/Pipes/Pipe curve 2.tscn" id="106_3emgi"]
 [ext_resource type="PackedScene" uid="uid://162u8vpgyrxa" path="res://src/3d/Scenes/objects/Pipes/Pipe curve 3 no end.tscn" id="107_bm7ry"]
-[ext_resource type="PackedScene" uid="uid://dywfpose6jafp" path="res://src/3d/Scenes/objects/Pipes/Pipe curve 3.tscn" id="108_mukyr"]
 [ext_resource type="PackedScene" uid="uid://c38trfnsdg6bf" path="res://src/3d/Scenes/objects/Pipes/Turning wheel.tscn" id="109_kcri2"]
 [ext_resource type="PackedScene" uid="uid://d0jrpyhs5uu3u" path="res://src/3d/Scenes/objects/Overall objects/Roof detail.tscn" id="110_8yc56"]
 [ext_resource type="PackedScene" uid="uid://d4bt1wb3nvq07" path="res://src/3d/Scenes/objects/Lore Puzzle/Puzzle_Box.tscn" id="111_we7eg"]
 
-[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_eu8bf"]
-sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
-sky_cover = ExtResource("1_phtqk")
-ground_curve = 0.02732084
-energy_multiplier = 6.75
+[sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_rtr2j"]
+panorama = ExtResource("1_phtqk")
+energy_multiplier = 7.0
 
-[sub_resource type="Sky" id="Sky_0mhof"]
-sky_material = SubResource("ProceduralSkyMaterial_eu8bf")
+[sub_resource type="Sky" id="Sky_eu8bf"]
+sky_material = SubResource("PanoramaSkyMaterial_rtr2j")
 
-[sub_resource type="Environment" id="Environment_1vgtj"]
+[sub_resource type="Environment" id="Environment_phtqk"]
 background_mode = 2
-sky = SubResource("Sky_0mhof")
+background_color = Color(1, 1, 1, 1)
+sky = SubResource("Sky_eu8bf")
+ambient_light_source = 2
+ambient_light_color = Color(1, 1, 1, 1)
+ambient_light_energy = 16.0
 tonemap_mode = 4
-tonemap_exposure = 0.18
+tonemap_exposure = 0.71
 ssr_enabled = true
-ssr_fade_in = 0.10245312
-ssr_depth_tolerance = 19.01
+ssr_fade_in = 0.06529162
+ssr_fade_out = 1.4640843
 ssao_enabled = true
+ssao_intensity = 3.81
+sdfgi_enabled = true
+sdfgi_use_occlusion = true
 glow_enabled = true
 fog_enabled = true
 fog_mode = 1
-fog_light_energy = 8.42
 fog_density = 1.0
-fog_depth_begin = 50.0
+fog_depth_begin = 30.0
 fog_depth_end = 250.0
-volumetric_fog_enabled = true
-volumetric_fog_sky_affect = 0.75
+volumetric_fog_density = 0.1
+volumetric_fog_detail_spread = 6.0
 
 [sub_resource type="Curve3D" id="Curve3D_4qo6h"]
 _data = {
@@ -224,28 +226,28 @@ shadow_mesh = SubResource("ArrayMesh_d2e33")
 [sub_resource type="ORMMaterial3D" id="ORMMaterial3D_l645p"]
 albedo_texture = ExtResource("57_3kfck")
 
-[sub_resource type="ViewportTexture" id="ViewportTexture_we7eg"]
+[sub_resource type="ViewportTexture" id="ViewportTexture_phtqk"]
 viewport_path = NodePath("MainScreen")
 
-[sub_resource type="ORMMaterial3D" id="ORMMaterial3D_phtqk"]
+[sub_resource type="ORMMaterial3D" id="ORMMaterial3D_eu8bf"]
 resource_local_to_scene = true
-albedo_texture = SubResource("ViewportTexture_we7eg")
+albedo_texture = SubResource("ViewportTexture_phtqk")
 
-[sub_resource type="PlaneMesh" id="PlaneMesh_eu8bf"]
+[sub_resource type="PlaneMesh" id="PlaneMesh_0mhof"]
 resource_local_to_scene = true
-material = SubResource("ORMMaterial3D_phtqk")
+material = SubResource("ORMMaterial3D_eu8bf")
 size = Vector2(5.2, 4.1)
 
-[sub_resource type="ViewportTexture" id="ViewportTexture_0mhof"]
+[sub_resource type="ViewportTexture" id="ViewportTexture_1vgtj"]
 viewport_path = NodePath("SideScreen")
 
-[sub_resource type="ORMMaterial3D" id="ORMMaterial3D_1vgtj"]
+[sub_resource type="ORMMaterial3D" id="ORMMaterial3D_27ann"]
 resource_local_to_scene = true
-albedo_texture = SubResource("ViewportTexture_0mhof")
+albedo_texture = SubResource("ViewportTexture_1vgtj")
 
-[sub_resource type="PlaneMesh" id="PlaneMesh_27ann"]
+[sub_resource type="PlaneMesh" id="PlaneMesh_rtr2j"]
 resource_local_to_scene = true
-material = SubResource("ORMMaterial3D_1vgtj")
+material = SubResource("ORMMaterial3D_27ann")
 size = Vector2(2.7, 4.2)
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_fophp"]
@@ -320,7 +322,7 @@ shader_parameter/edge_darkness = 0.08
 [sub_resource type="ORMMaterial3D" id="ORMMaterial3D_3kfck"]
 albedo_texture = ExtResource("66_loyml")
 
-[sub_resource type="ORMMaterial3D" id="ORMMaterial3D_rtr2j"]
+[sub_resource type="ORMMaterial3D" id="ORMMaterial3D_10sme"]
 resource_local_to_scene = true
 albedo_texture = ExtResource("2_lghuq")
 
@@ -329,14 +331,40 @@ albedo_texture = ExtResource("2_lghuq")
 [node name="Enviroment" type="Node" parent="." unique_id=1147844106]
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="Enviroment" unique_id=2060335077]
-environment = SubResource("Environment_1vgtj")
+environment = SubResource("Environment_phtqk")
+
+[node name="ReflectionProbe" type="ReflectionProbe" parent="Enviroment" unique_id=2005346864]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.1318359, 2.3714714, 2.3355713)
+intensity = 0.65
+max_distance = 36.9
+size = Vector3(36.84961, 8.230736, 23.81128)
+origin_offset = Vector3(0, -2.3397772, 3.205)
+
+[node name="ReflectionProbe2" type="ReflectionProbe" parent="Enviroment" unique_id=1343924779]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.058838, 2.980885, -27.613132)
+intensity = 0.65
+max_distance = 39.4
+size = Vector3(38.768066, 9.02811, 39.36303)
+origin_offset = Vector3(0, 0, -2.67)
+
+[node name="ReflectionProbe3" type="ReflectionProbe" parent="Enviroment" unique_id=526259782]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.38354492, 2.980885, -64.062065)
+intensity = 0.65
+max_distance = 42.7
+size = Vector3(35.510742, 9.02811, 42.704803)
+origin_offset = Vector3(0, 0, -2.67)
 
 [node name="Lights" type="Node" parent="." unique_id=1402692710]
 
 [node name="SpotLight3D" type="SpotLight3D" parent="Lights" unique_id=1218091133]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.7886367, 2.4753315, -2.8433995)
-spot_range = 5.310949
-spot_angle = 22.12
+light_color = Color(1, 0, 1, 1)
+light_size = 0.505
+light_specular = 5.055
+spot_range = 5.784
+spot_attenuation = -4.35
+spot_angle = 24.02
+spot_angle_attenuation = 1398.8251
 
 [node name="FloorGridMap2" type="GridMap" parent="." unique_id=382107592]
 mesh_library = ExtResource("2_1ds61")
@@ -364,7 +392,7 @@ data = {
 metadata/_editor_floor_ = Vector3(0, 1, 0)
 
 [node name="ProtoController" parent="." unique_id=1779789665 node_paths=PackedStringArray("camera", "ray", "hand_marker", "my_crosshairs", "my_HUD_labels") groups=["player"] instance=ExtResource("1_alw4e")]
-transform = Transform3D(0.9998475, 1.3889337e-05, 0.017452251, 0, 0.99999964, -0.0007958476, -0.017452259, 0.0007957264, 0.9998473, -1.9735441, 0.005318284, -51.015404)
+transform = Transform3D(0.9949681, 0.009088249, -0.09977695, 0, 0.99587727, 0.090710126, 0.10019001, -0.0902537, 0.9908663, 1.9215682, 0.041283846, 4.227781)
 camera = NodePath("Head/Camera3D")
 ray = NodePath("Head/Camera3D/RayCast3D")
 can_gravity_invert = false
@@ -461,6 +489,15 @@ visible = false
 [node name="FloorWithHole" parent="Tutorial Room" unique_id=2103590163 instance=ExtResource("20_7jok6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 6, -6)
 
+[node name="SpotLight3D" parent="Tutorial Room/FloorWithHole" index="5" unique_id=2022551650]
+light_color = Color(0.8883135, 0.38654855, 1.540184e-06, 1)
+light_energy = 5.344
+light_indirect_energy = 1.37
+light_specular = 0.0
+spot_range = 6.3075237
+spot_attenuation = 2.98
+spot_angle = 21.83
+
 [node name="Tutorial Door" parent="Tutorial Room" unique_id=2000211477 instance=ExtResource("67_gav43")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.057, 2.479, -7.607)
 primary_se = ExtResource("16_i6svr")
@@ -545,11 +582,10 @@ primary_se = ExtResource("20_fs8bd")
 [node name="StaticBody3D" parent="Tutorial Room/KeypadTouchscreen/Key reset/Key reset" parent_id_path=PackedInt32Array(720174509, 59182839) index="0" unique_id=2099808757]
 primary_se = ExtResource("20_fs8bd")
 
-[node name="Cover" parent="Tutorial Room/KeypadTouchscreen" index="17" unique_id=1531809847 node_paths=PackedStringArray("keypad", "key", "pivot_left", "pivot_right", "cover_body", "key_start", "key_insert", "key_turn", "key_hanger_target", "object_ref", "player", "player_camera", "transition_camera")]
+[node name="Cover" parent="Tutorial Room/KeypadTouchscreen" index="17" unique_id=1531809847 node_paths=PackedStringArray("keypad", "pivot_left", "pivot_right", "cover_body", "key_start", "key_insert", "key_turn", "key_hanger_target", "object_ref", "player", "player_camera", "transition_camera")]
 script = ExtResource("50_u2kds")
 unlockable_type = 1
 keypad = NodePath("..")
-key = NodePath("")
 pivot_left = NodePath("PivotLeft")
 pivot_right = NodePath("PivotRight")
 cover_body = NodePath("StaticBody3D")
@@ -827,10 +863,10 @@ transition_camera = NodePath("../../../../TransitionCamera")
 transform = Transform3D(1.522376, -8.483976e-05, 0.012492627, -0.00012911856, 0.99992454, 0.011106938, -0.021036148, -0.012284011, 0.9040227, -3.9006805, 0.71328735, -6.031952)
 
 [node name="Main Screen" parent="CommsRoom/Platform/PowerUp Device/PowerUp device" index="12" unique_id=1813707322]
-mesh = SubResource("PlaneMesh_eu8bf")
+mesh = SubResource("PlaneMesh_0mhof")
 
 [node name="Side Screen" parent="CommsRoom/Platform/PowerUp Device/PowerUp device" index="13" unique_id=778415305]
-mesh = SubResource("PlaneMesh_27ann")
+mesh = SubResource("PlaneMesh_rtr2j")
 
 [node name="CommsPuzzle" parent="CommsRoom/Platform/PowerUp Device/PowerUp device/MainScreen" parent_id_path=PackedInt32Array(831807862, 1235112676, 1045470847) index="0" unique_id=252066882 node_paths=PackedStringArray("multitool_piece", "transition_camera")]
 multitool_piece = NodePath("../../multitool piece 1 lit ")
@@ -1135,19 +1171,28 @@ omni_attenuation = 2.0
 
 [node name="OmniLight3D" type="OmniLight3D" parent="CommsRoom/Light" unique_id=292227161]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.992824, 3.5685997, -72.60526)
+light_color = Color(1, 1, 0.7647059, 1)
 shadow_enabled = true
+omni_range = 3.0
+omni_attenuation = -0.98
 
 [node name="OmniLight3D2" type="OmniLight3D" parent="CommsRoom/Light" unique_id=978342115]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.992824, 3.5685997, -65.73144)
+light_color = Color(1, 1, 0.7647059, 1)
 shadow_enabled = true
+omni_range = 3.0
 
 [node name="OmniLight3D3" type="OmniLight3D" parent="CommsRoom/Light" unique_id=403363601]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.992824, 3.5685997, -58.792896)
+light_color = Color(1, 1, 0.7647059, 1)
 shadow_enabled = true
+omni_range = 3.0
 
 [node name="OmniLight3D4" type="OmniLight3D" parent="CommsRoom/Light" unique_id=155894199]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.992824, 3.5685997, -51.19979)
+light_color = Color(1, 1, 0.7647059, 1)
 shadow_enabled = true
+omni_range = 3.0
 
 [node name="Final_Multitoolcase body" parent="CommsRoom" unique_id=754739194 node_paths=PackedStringArray("player") instance=ExtResource("71_s5xlb")]
 transform = Transform3D(-0.099874265, 0, 0.0050130957, 0, 0.1, 0, -0.0050130957, 0, -0.099874265, 3.644038, 2.1588106, -65.17566)
@@ -1175,10 +1220,10 @@ player_camera = NodePath("../../../ProtoController/Head/Camera3D")
 transition_camera = NodePath("../../../TransitionCamera")
 
 [node name="Screen Alien Language" parent="CommsRoom/ScreenLayout1/MonitorScreen" index="9" unique_id=1030977213]
-surface_material_override/0 = SubResource("ORMMaterial3D_rtr2j")
+surface_material_override/0 = SubResource("ORMMaterial3D_10sme")
 
 [node name="Screen Human Language" parent="CommsRoom/ScreenLayout1/MonitorScreen" index="10" unique_id=1357154903]
-surface_material_override/0 = SubResource("ORMMaterial3D_rtr2j")
+surface_material_override/0 = SubResource("ORMMaterial3D_10sme")
 
 [node name="Props" type="Node" parent="CommsRoom" unique_id=248422852]
 
@@ -1358,54 +1403,6 @@ transform = Transform3D(-0.4730152, 0, -0.9430171, 0, 1.055, 0, 0.9430171, 0, -0
 transform = Transform3D(0.051124547, 0, 0.21294901, 0, 0.261, 0, -0.21294901, 0, 0.051124547, 9.291954, 2.657467, 1.0948639)
 
 [node name="Pipes" type="Node" parent="." unique_id=1715746100]
-
-[node name="AirVent" parent="Pipes" unique_id=1521901267 instance=ExtResource("94_lba4c")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -50.267605, 0, -5.4499044)
-
-[node name="Pipe1NoEnd" parent="Pipes" unique_id=373715627 instance=ExtResource("95_8yc56")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -49.897144, 0, -3.8052177)
-
-[node name="Pipe1" parent="Pipes" unique_id=106948769 instance=ExtResource("96_we7eg")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -49.677643, 0, -3.067351)
-
-[node name="Pipe2NoEnd" parent="Pipes" unique_id=930291669 instance=ExtResource("97_phtqk")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -47.697872, 0, -4.205606)
-
-[node name="Pipe2" parent="Pipes" unique_id=981287841 instance=ExtResource("98_eu8bf")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -47.578854, 0, -3.3759048)
-
-[node name="Pipe3NoEnd" parent="Pipes" unique_id=467276354 instance=ExtResource("99_0mhof")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -44.464592, 0, -4.1808023)
-
-[node name="Pipe3" parent="Pipes" unique_id=1990357380 instance=ExtResource("100_1vgtj")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -44.571007, 0, -3.4200683)
-
-[node name="Pipe4NoEnd" parent="Pipes" unique_id=223675202 instance=ExtResource("101_27ann")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -40.146175, 0, -4.1577377)
-
-[node name="Pipe4" parent="Pipes" unique_id=580561538 instance=ExtResource("102_rtr2j")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -39.420177, 0, -3.4078708)
-
-[node name="PipeCurve1NoEnd" parent="Pipes" unique_id=712474866 instance=ExtResource("103_10sme")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -49.820328, 0, -0.99839616)
-
-[node name="PipeCurve1" parent="Pipes" unique_id=618118822 instance=ExtResource("104_dwbo7")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -49.391106, 0, 1.153938)
-
-[node name="PipeCurve2NoEnd" parent="Pipes" unique_id=839003126 instance=ExtResource("105_px61n")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -46.495365, 0, -0.8045124)
-
-[node name="PipeCurve2" parent="Pipes" unique_id=14758820 instance=ExtResource("106_3emgi")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -46.178223, 0, 0.95477617)
-
-[node name="PipeCurve3NoEnd" parent="Pipes" unique_id=78733823 instance=ExtResource("107_bm7ry")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -43.177155, 0, -0.6703208)
-
-[node name="PipeCurve3" parent="Pipes" unique_id=710485608 instance=ExtResource("108_mukyr")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -43.32782, 0, 1.0399415)
-
-[node name="TurningWheel" parent="Pipes" unique_id=322243039 instance=ExtResource("109_kcri2")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -48.94529, -4.7683716e-07, -5.396853)
 
 [node name="Pipe5" parent="Pipes" unique_id=585914380 instance=ExtResource("102_rtr2j")]
 transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, -8.18594, 2.2112541, -7.6655564)
