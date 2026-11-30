@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://18xy531agutc" path="res://src/3d/Sky/story_studio_05_1k.hdr" id="1_phtqk"]
 [ext_resource type="MeshLibrary" uid="uid://d2es736ms1v62" path="res://src/3d/Mesh/FloorMeshLibrary.meshlib" id="2_1ds61"]
 [ext_resource type="Texture2D" uid="uid://c06w3hoy7742p" path="res://src/3d/Scenes/objects/Screens/Layout_1.png" id="2_lghuq"]
+[ext_resource type="Texture2D" uid="uid://cm33wn28mivar" path="res://icon.svg" id="2_we7eg"]
 [ext_resource type="MeshLibrary" uid="uid://decvpluk7ag4r" path="res://src/3d/Mesh/WallMeshLibraryDiag.meshlib" id="3_nvpkd"]
 [ext_resource type="MeshLibrary" uid="uid://ci4v8oty26w6d" path="res://src/3d/Mesh/WallLibrary.meshlib" id="4_6lvv6"]
 [ext_resource type="PackedScene" uid="uid://cd8d230r2wpe4" path="res://src/2d/Scenes/Inventory/InventoryUI.tscn" id="5_7flw8"]
@@ -127,12 +128,11 @@ ambient_light_color = Color(1, 1, 1, 1)
 ambient_light_energy = 16.0
 tonemap_mode = 4
 tonemap_exposure = 0.71
-ssr_enabled = true
 ssr_fade_in = 0.06529162
 ssr_fade_out = 1.4640843
 ssao_enabled = true
 ssao_intensity = 3.81
-sdfgi_enabled = true
+ssil_enabled = true
 sdfgi_use_occlusion = true
 glow_enabled = true
 fog_enabled = true
@@ -334,9 +334,9 @@ albedo_texture = ExtResource("2_lghuq")
 environment = SubResource("Environment_phtqk")
 
 [node name="ReflectionProbe" type="ReflectionProbe" parent="Enviroment" unique_id=2005346864]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.1318359, 2.3714714, 2.3355713)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.1318359, 2.4291341, 2.3355713)
 intensity = 0.65
-max_distance = 36.9
+max_distance = 36.0
 size = Vector3(36.84961, 8.230736, 23.81128)
 origin_offset = Vector3(0, -2.3397772, 3.205)
 
@@ -357,14 +357,14 @@ origin_offset = Vector3(0, 0, -2.67)
 [node name="Lights" type="Node" parent="." unique_id=1402692710]
 
 [node name="SpotLight3D" type="SpotLight3D" parent="Lights" unique_id=1218091133]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.7886367, 2.4753315, -2.8433995)
-light_color = Color(1, 0, 1, 1)
-light_size = 0.505
-light_specular = 5.055
-spot_range = 5.784
-spot_attenuation = -4.35
-spot_angle = 24.02
-spot_angle_attenuation = 1398.8251
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.51602, 2.4753315, -7.459918)
+light_energy = 0.208
+light_projector = ExtResource("2_we7eg")
+light_specular = 16.0
+shadow_enabled = true
+spot_range = 4.711
+spot_attenuation = -0.53
+spot_angle = 26.217869
 
 [node name="FloorGridMap2" type="GridMap" parent="." unique_id=382107592]
 mesh_library = ExtResource("2_1ds61")
@@ -491,11 +491,10 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 6, -6)
 
 [node name="SpotLight3D" parent="Tutorial Room/FloorWithHole" index="5" unique_id=2022551650]
 light_color = Color(0.8883135, 0.38654855, 1.540184e-06, 1)
-light_energy = 5.344
-light_indirect_energy = 1.37
+light_energy = 16.0
 light_specular = 0.0
 spot_range = 6.3075237
-spot_attenuation = 2.98
+spot_attenuation = 0.0
 spot_angle = 21.83
 
 [node name="Tutorial Door" parent="Tutorial Room" unique_id=2000211477 instance=ExtResource("67_gav43")]
