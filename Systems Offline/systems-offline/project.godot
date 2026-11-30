@@ -142,3 +142,4 @@ gravity_upgrade={
 [rendering]
 
 rendering_device/driver.windows="d3d12"
+global_illumination/gi/use_half_resolution=true
