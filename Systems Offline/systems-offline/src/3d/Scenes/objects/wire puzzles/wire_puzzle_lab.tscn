@@ -38,6 +38,7 @@ shape = SubResource("ConcavePolygonShape3D_witxg")
 [node name="PuzzleBridgeLong" parent="Connection Pieces" unique_id=198424580 node_paths=PackedStringArray("puzzle_camera") instance=ExtResource("3_mmq57")]
 transform = Transform3D(0.99999994, 0, 0, 0, 1, 0, 0, 0, 0.99999994, -4.317674, 0.006911531, 1.044018)
 puzzle_camera = NodePath("../../Camera3D")
+snap_distance = 0.5
 required_id_1 = 2
 required_id_2 = 2
 
