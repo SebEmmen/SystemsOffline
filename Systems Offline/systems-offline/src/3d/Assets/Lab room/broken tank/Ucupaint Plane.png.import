@@ -2,8 +2,8 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bay85kwwcixt0"
-path.bptc="res://.godot/imported/kloppenheim_06_puresky_4k.hdr-7c7f3db58d350ecbb76ba35f58b2b9fb.bptc.ctex"
+uid="uid://ddkyodvfwms6k"
+path.s3tc="res://.godot/imported/Ucupaint Plane.png-b751fd1b22a4bc21d84975957bab93ce.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://src/3d/Sky/kloppenheim_06_puresky_4k.hdr"
-dest_files=["res://.godot/imported/kloppenheim_06_puresky_4k.hdr-7c7f3db58d350ecbb76ba35f58b2b9fb.bptc.ctex"]
+source_file="res://src/3d/Assets/Lab room/broken tank/Ucupaint Plane.png"
+dest_files=["res://.godot/imported/Ucupaint Plane.png-b751fd1b22a4bc21d84975957bab93ce.s3tc.ctex"]
 
 [params]
 
