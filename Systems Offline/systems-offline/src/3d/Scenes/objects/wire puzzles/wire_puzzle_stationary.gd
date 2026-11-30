@@ -37,6 +37,7 @@ var is_lit: bool = false
 
 
 func _ready() -> void:
+	add_to_group("stationary_wires")
 	curve = curve.duplicate(true) if curve != null else Curve3D.new()
 	_setup_curve()
 
@@ -47,6 +48,7 @@ func _ready() -> void:
 		# Draw the core before the transparent glass
 		core_material.render_priority = -1
 
+	
 	_rebuild_mesh()
 
 	if core_on_by_default:
@@ -59,7 +61,16 @@ func _ready() -> void:
 		wire_core_mesh.visible = false
 		if core_material != null:
 			core_material.set_shader_parameter("progress", 0.0)
+			
+	if socket_light_mesh != null:
+		socket_light_mesh.visible = core_on_by_default
 
+
+func set_powered(powered: bool) -> void:
+	if powered:
+		light_up()
+	else:
+		turn_off()
 
 func _setup_curve() -> void:
 	curve.clear_points()
@@ -113,25 +124,37 @@ func _update_curve_shape() -> void:
 func light_up() -> void:
 	if is_lit:
 		return
+
 	is_lit = true
 
 	if animation_tween and animation_tween.is_running():
 		animation_tween.kill()
 
 	wire_core_mesh.visible = true
+
 	if core_material == null:
+		_show_socket_light()
 		return
 
-	var current: float = float(core_material.get_shader_parameter("progress"))
-	animation_tween = create_tween()
-	animation_tween.tween_method(_set_wire_progress, current, 1.0, animation_duration)
-	
-	# Turn on the socket/cap light ONLY when the wire progress finishes filling
-	animation_tween.tween_callback(func():
-		if socket_light_mesh != null:
-			socket_light_mesh.visible = true
+	var current: float = float(
+		core_material.get_shader_parameter("progress")
 	)
 
+	animation_tween = create_tween()
+
+	animation_tween.tween_method(
+		_set_wire_progress,
+		current,
+		1.0,
+		animation_duration
+	)
+
+	# Only illuminate the socket once the wire is filled
+	animation_tween.tween_callback(_show_socket_light)
+
+func _show_socket_light() -> void:
+	if is_lit and socket_light_mesh != null:
+		socket_light_mesh.visible = true
 
 func turn_off() -> void:
 	if not is_lit:

@@ -24,20 +24,18 @@ var tertiary_audio_player: AudioStreamPlayer3D
 @onready var snap_point: Marker3D = get_node_or_null("SnapPoint")
 
 var occupied: bool = false
+var is_powered: bool = false
 
 
 func _ready() -> void:
 	_setup_audio_players()
-	
-	if light_socket != null && !light_on:
-		light_socket.visible = false
-	if connector != null && !has_connector:
-		connector.visible = false
-	
-	# Match initial light state if core is on by default
-	if core_on_by_default_check() and connected_wire_segment != null:
-		connected_wire_segment.light_up()
-		
+
+	if light_socket != null:
+		light_socket.visible = light_on
+
+	if connector != null:
+		connector.visible = has_connector
+
 	add_to_group("wire_sockets")
 
 
@@ -89,13 +87,23 @@ func can_connect(wire_id: int) -> bool:
 
 func connect_wire() -> void:
 	occupied = true
-	if connected_wire_segment != null:
-		connected_wire_segment.light_up()
 
 
 func disconnect_wire() -> void:
 	occupied = false
+
+func has_power() -> bool:
+	if connected_wire_segment == null:
+		return false
+
+	return connected_wire_segment.is_lit
+
+
+func set_powered(powered: bool) -> void:
+	is_powered = powered
+
 	if light_socket != null:
-		light_socket.visible = false
-	if connected_wire_segment != null:
-		connected_wire_segment.turn_off()
+		if light_on:
+			light_socket.visible = true
+		elif not powered:
+			light_socket.visible = false
