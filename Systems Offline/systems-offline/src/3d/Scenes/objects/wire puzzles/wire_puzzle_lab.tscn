@@ -88,9 +88,10 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.017891884, 0, 1.8886285)
 [node name="EndPoint" parent="Connection 1/MiddleWire" index="1" unique_id=1643245871]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.18702686, -1.8729725)
 
-[node name="EndWire" parent="Connection 1" unique_id=466924316 instance=ExtResource("3_7wumm")]
+[node name="EndWire" parent="Connection 1" unique_id=466924316 node_paths=PackedStringArray("socket_light_mesh") instance=ExtResource("3_7wumm")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.036, -0.363, -5.237)
 sag_amount = 0.0
+socket_light_mesh = NodePath("../WireSocket5/Beginning Off/light")
 
 [node name="StartPoint" parent="Connection 1/EndWire" index="0" unique_id=1458936218]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.54194593)
@@ -188,9 +189,10 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.92484164)
 [node name="EndPoint" parent="Connection 3/StartWire" index="1" unique_id=1643245871]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1.4134138)
 
-[node name="EndWire" parent="Connection 3" unique_id=1107248286 instance=ExtResource("3_7wumm")]
+[node name="EndWire" parent="Connection 3" unique_id=1107248286 node_paths=PackedStringArray("socket_light_mesh") instance=ExtResource("3_7wumm")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.278, -0.2, -0.592)
 sag_amount = 0.0
+socket_light_mesh = NodePath("../WireSocket4/Beginning Off/light")
 
 [node name="StartPoint" parent="Connection 3/EndWire" index="0" unique_id=1458936218]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2894349, 0, 0)
@@ -253,6 +255,8 @@ transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -2.7
 [editable path="Connection 1/WirePuzzleStationary"]
 [editable path="Connection 1/MiddleWire"]
 [editable path="Connection 1/EndWire"]
+[editable path="Connection 1/WireSocket5"]
+[editable path="Connection 1/WireSocket5/wire connection part"]
 [editable path="Connection 1/SingleStationarySocket"]
 [editable path="Connection 2/Beginning Wire"]
 [editable path="Connection 2/End Wire"]
@@ -260,3 +264,5 @@ transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -2.7
 [editable path="Connection 2/WireSocket6/wire connection part"]
 [editable path="Connection 3/StartWire"]
 [editable path="Connection 3/EndWire"]
+[editable path="Connection 3/WireSocket4"]
+[editable path="Connection 3/WireSocket4/wire connection part"]
