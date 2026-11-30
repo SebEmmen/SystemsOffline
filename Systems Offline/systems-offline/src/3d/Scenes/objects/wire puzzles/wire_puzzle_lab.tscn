@@ -8,6 +8,7 @@
 [ext_resource type="PackedScene" uid="uid://dwj74bp66brsq" path="res://src/3d/Scenes/objects/wire puzzles/BentStationarySocket.scn" id="5_lpy10"]
 [ext_resource type="PackedScene" uid="uid://cafo57wpjwvra" path="res://src/3d/Scenes/objects/wire puzzles/puzzle_bridge_medium.scn" id="7_ag3tj"]
 [ext_resource type="PackedScene" uid="uid://cemauv8qebn8a" path="res://src/3d/Scenes/objects/wire puzzles/puzzle_bridge_bend.scn" id="7_ncs86"]
+[ext_resource type="PackedScene" uid="uid://d0iwy8mims2t" path="res://src/3d/Scenes/objects/wire puzzles/BrokenWirePart.scn" id="9_7w4ps"]
 
 [sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_witxg"]
 data = PackedVector3Array(-2.2968, -0.52279997, 5.46, -3.6764, 0.52279997, 4.0804, -2.2968, 0.52279997, 5.46, -2.2968, -0.52279997, 5.46, -3.6764, -0.52279997, 4.0804, -3.6764, 0.52279997, 4.0804, -2.2968, 0.52279997, -5.46, -3.6764, -0.52279997, -4.0805, -2.2968, -0.52279997, -5.46, -2.2968, 0.52279997, -5.46, -3.6764, 0.52279997, -4.0805, -3.6764, -0.52279997, -4.0805, 3.6764, 0.52279997, -4.0805, 2.2967, -0.52279997, -5.46, 3.6764, -0.52279997, -4.0805, 3.6764, 0.52279997, -4.0805, 2.2967, 0.52279997, -5.46, 2.2967, -0.52279997, -5.46, 2.2967, 0.52279997, 5.46, 3.6764, -0.52279997, 4.0804, 2.2967, -0.52279997, 5.46, 2.2967, 0.52279997, 5.46, 3.6764, 0.52279997, 4.0804, 3.6764, -0.52279997, 4.0804, -3.6764, -0.52279997, 4.0804, -2.2968, -0.52279997, -5.46, -3.6764, -0.52279997, -4.0805, -3.6764, -0.52279997, 4.0804, 3.6764, -0.52279997, -4.0805, -2.2968, -0.52279997, -5.46, -2.2968, -0.52279997, -5.46, 3.6764, -0.52279997, -4.0805, 2.2967, -0.52279997, -5.46, 3.6764, -0.52279997, -4.0805, -3.6764, -0.52279997, 4.0804, 2.2967, -0.52279997, 5.46, 2.2967, -0.52279997, 5.46, -3.6764, -0.52279997, 4.0804, -2.2968, -0.52279997, 5.46, 3.6764, -0.52279997, -4.0805, 2.2967, -0.52279997, 5.46, 3.6764, -0.52279997, 4.0804, -3.6764, -0.52279997, 4.0804, -3.6764, 0.52279997, -4.0805, -3.6764, 0.52279997, 4.0804, -3.6764, -0.52279997, 4.0804, -3.6764, -0.52279997, -4.0805, -3.6764, 0.52279997, -4.0805, 2.2967, -0.52279997, 5.46, -2.2968, 0.52279997, 5.46, 2.2967, 0.52279997, 5.46, 2.2967, -0.52279997, 5.46, -2.2968, -0.52279997, 5.46, -2.2968, 0.52279997, 5.46, 2.1659, 0.52279997, -5.1440997, -2.166, -0.3633, -5.1440997, -2.166, 0.52279997, -5.1440997, 2.1659, 0.52279997, -5.1440997, 2.1659, -0.3633, -5.1440997, -2.166, -0.3633, -5.1440997, -2.2968, -0.52279997, -5.46, 2.2967, 0.52279997, -5.46, -2.2968, 0.52279997, -5.46, -2.2968, -0.52279997, -5.46, 2.2967, -0.52279997, -5.46, 2.2967, 0.52279997, -5.46, 3.6764, -0.52279997, -4.0805, 3.6764, 0.52279997, 4.0804, 3.6764, 0.52279997, -4.0805, 3.6764, -0.52279997, -4.0805, 3.6764, -0.52279997, 4.0804, 3.6764, 0.52279997, 4.0804, -2.166, 0.52279997, 5.144, -3.6764, 0.52279997, 4.0804, -3.3604999, 0.52279997, 3.9494998, -3.3604999, 0.52279997, 3.9494998, -3.6764, 0.52279997, 4.0804, -3.6764, 0.52279997, -4.0805, -2.166, 0.52279997, 5.144, -2.2968, 0.52279997, 5.46, -3.6764, 0.52279997, 4.0804, -3.3604999, 0.52279997, 3.9494998, -3.6764, 0.52279997, -4.0805, -3.3604999, 0.52279997, -3.9496999, 2.1659, 0.52279997, 5.144, -2.2968, 0.52279997, 5.46, -2.166, 0.52279997, 5.144, -3.3604999, 0.52279997, -3.9496999, -3.6764, 0.52279997, -4.0805, -2.2968, 0.52279997, -5.46, 2.1659, 0.52279997, 5.144, 2.2967, 0.52279997, 5.46, -2.2968, 0.52279997, 5.46, -3.3604999, 0.52279997, -3.9496999, -2.2968, 0.52279997, -5.46, -2.166, 0.52279997, -5.1440997, 3.3604, 0.52279997, 3.9494998, 2.2967, 0.52279997, 5.46, 2.1659, 0.52279997, 5.144, -2.166, 0.52279997, -5.1440997, -2.2968, 0.52279997, -5.46, 2.2967, 0.52279997, -5.46, 3.3604, 0.52279997, 3.9494998, 3.6764, 0.52279997, 4.0804, 2.2967, 0.52279997, 5.46, -2.166, 0.52279997, -5.1440997, 2.2967, 0.52279997, -5.46, 2.1659, 0.52279997, -5.1440997, 3.3604, 0.52279997, -3.9496999, 3.6764, 0.52279997, 4.0804, 3.3604, 0.52279997, 3.9494998, 2.1659, 0.52279997, -5.1440997, 2.2967, 0.52279997, -5.46, 3.6764, 0.52279997, -4.0805, 3.3604, 0.52279997, -3.9496999, 3.6764, 0.52279997, -4.0805, 3.6764, 0.52279997, 4.0804, 2.1659, 0.52279997, -5.1440997, 3.6764, 0.52279997, -4.0805, 3.3604, 0.52279997, -3.9496999, 3.3604, -0.3633, 3.9494998, 2.1659, -0.3633, -5.1440997, 3.3604, -0.3633, -3.9496999, 3.3604, -0.3633, 3.9494998, -3.3604999, -0.3633, -3.9496999, 2.1659, -0.3633, -5.1440997, 2.1659, -0.3633, -5.1440997, -3.3604999, -0.3633, -3.9496999, -2.166, -0.3633, -5.1440997, -3.3604999, -0.3633, -3.9496999, 3.3604, -0.3633, 3.9494998, -2.166, -0.3633, 5.144, -2.166, -0.3633, 5.144, 3.3604, -0.3633, 3.9494998, 2.1659, -0.3633, 5.144, -3.3604999, -0.3633, -3.9496999, -2.166, -0.3633, 5.144, -3.3604999, -0.3633, 3.9494998, -2.166, 0.52279997, 5.144, 2.1659, -0.3633, 5.144, 2.1659, 0.52279997, 5.144, -2.166, 0.52279997, 5.144, -2.166, -0.3633, 5.144, 2.1659, -0.3633, 5.144, 2.1659, 0.52279997, 5.144, 3.3604, -0.3633, 3.9494998, 3.3604, 0.52279997, 3.9494998, 2.1659, 0.52279997, 5.144, 2.1659, -0.3633, 5.144, 3.3604, -0.3633, 3.9494998, -2.166, 0.52279997, -5.1440997, -3.3604999, -0.3633, -3.9496999, -3.3604999, 0.52279997, -3.9496999, -2.166, 0.52279997, -5.1440997, -2.166, -0.3633, -5.1440997, -3.3604999, -0.3633, -3.9496999, 3.3604, 0.52279997, 3.9494998, 3.3604, -0.3633, -3.9496999, 3.3604, 0.52279997, -3.9496999, 3.3604, 0.52279997, 3.9494998, 3.3604, -0.3633, 3.9494998, 3.3604, -0.3633, -3.9496999, -3.3604999, 0.52279997, -3.9496999, -3.3604999, -0.3633, 3.9494998, -3.3604999, 0.52279997, 3.9494998, -3.3604999, 0.52279997, -3.9496999, -3.3604999, -0.3633, -3.9496999, -3.3604999, -0.3633, 3.9494998, 3.3604, 0.52279997, -3.9496999, 2.1659, -0.3633, -5.1440997, 2.1659, 0.52279997, -5.1440997, 3.3604, 0.52279997, -3.9496999, 3.3604, -0.3633, -3.9496999, 2.1659, -0.3633, -5.1440997, -3.3604999, 0.52279997, 3.9494998, -2.166, -0.3633, 5.144, -2.166, 0.52279997, 5.144, -3.3604999, 0.52279997, 3.9494998, -3.3604999, -0.3633, 3.9494998, -2.166, -0.3633, 5.144)
@@ -35,20 +36,26 @@ shape = SubResource("ConcavePolygonShape3D_witxg")
 [node name="Connection Pieces" type="Node3D" parent="." unique_id=236093318]
 
 [node name="PuzzleBridgeLong" parent="Connection Pieces" unique_id=198424580 node_paths=PackedStringArray("puzzle_camera") instance=ExtResource("3_mmq57")]
-transform = Transform3D(-4.3711385e-08, 0, 0.99999994, 0, 1, 0, -0.99999994, 0, -4.3711385e-08, -1.0708973, 0.006911531, 3.3131895)
+transform = Transform3D(0.99999994, 0, 0, 0, 1, 0, 0, 0, 0.99999994, -4.429287, 0.006911531, 1.3746216)
 puzzle_camera = NodePath("../../Camera3D")
-snap_distance = 1.0
 required_id_1 = 2
 required_id_2 = 2
 
 [node name="PuzzleBridgeMedium" parent="Connection Pieces" unique_id=495846276 instance=ExtResource("7_ag3tj")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.1471546, 0.10407829, 0.8148563)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.949585, 0.10407829, 1.9987445)
 snap_distance = 1.5
 required_id_1 = 1
 required_id_2 = 1
 
 [node name="PuzzleBridgeBend" parent="Connection Pieces" unique_id=1091126329 node_paths=PackedStringArray("puzzle_camera") instance=ExtResource("7_ncs86")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -1.5259378, 0.1353122, -2.1604512)
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -3.5544186, 0.1353122, -5.4258327)
+puzzle_camera = NodePath("../../Camera3D")
+snap_distance = 1.0
+required_id_1 = 2
+required_id_2 = 2
+
+[node name="PuzzleBridgeBend2" parent="Connection Pieces" unique_id=186552139 node_paths=PackedStringArray("puzzle_camera") instance=ExtResource("7_ncs86")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 4.816812, 0.1353122, -4.618405)
 puzzle_camera = NodePath("../../Camera3D")
 snap_distance = 1.0
 required_id_1 = 2
@@ -73,7 +80,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.35237226, 0)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.31658882, 0)
 
 [node name="MiddleWire" parent="Connection 1" unique_id=1425911962 instance=ExtResource("3_7wumm")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.002808, -0.36330032, -0.10271162)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.86, -0.363, -0.103)
 
 [node name="StartPoint" parent="Connection 1/MiddleWire" index="0" unique_id=1458936218]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.017891884, 0, 1.8886285)
@@ -82,7 +89,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.017891884, 0, 1.8886285)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.18702686, -1.8729725)
 
 [node name="EndWire" parent="Connection 1" unique_id=466924316 instance=ExtResource("3_7wumm")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.329704, -0.36329985, -5.2373657)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.036, -0.363, -5.237)
+sag_amount = 0.0
 
 [node name="StartPoint" parent="Connection 1/EndWire" index="0" unique_id=1458936218]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.54194593)
@@ -97,12 +105,12 @@ light_on = true
 has_connector = true
 
 [node name="WireSocket5" parent="Connection 1" unique_id=416623380 instance=ExtResource("2_4m8aw")]
-transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0.3227811, 0.006, -6.86065)
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -1.036, 0.006, -6.861)
 socket_id = 1
 has_connector = true
 
 [node name="SingleStationarySocket3" parent="Connection 1" unique_id=2009246135 node_paths=PackedStringArray("connected_wire_segment") instance=ExtResource("4_6nsb4")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.977, -0.032, 2.163)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.86, -0.032, 2.163)
 connected_wire_segment = NodePath("../MiddleWire")
 socket_id = 2
 
@@ -111,12 +119,16 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.678, -0.032, 2.163)
 socket_id = 2
 
 [node name="BentStationarySocket" parent="Connection 1" unique_id=630831367 instance=ExtResource("5_lpy10")]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 1.977, 0.013, -2.7890422)
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 1.8603475, 0.013, -2.7890422)
 socket_id = 2
 
 [node name="SingleStationarySocket2" parent="Connection 1" unique_id=592158528 node_paths=PackedStringArray("connected_wire_segment") instance=ExtResource("4_6nsb4")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.34226155, -0.03229463, -4.406856)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.036, -0.032, -4.407)
 connected_wire_segment = NodePath("../EndWire")
+socket_id = 2
+
+[node name="SingleStationarySocket4" parent="Connection 1" unique_id=910306513 instance=ExtResource("4_6nsb4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.596892, -0.032294393, -2.7985547)
 socket_id = 2
 
 [node name="Connection 2" type="Node3D" parent="." unique_id=1201317533]
@@ -207,7 +219,36 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.145, -0.032, 2.2709932)
 socket_id = 1
 
 [node name="Outcast Single Socket" parent="." unique_id=1699281467 instance=ExtResource("4_6nsb4")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.0287, -0.032295108, 5.483418)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.86, -0.032, 5.483)
+
+[node name="Broken Wire Parts" type="Node3D" parent="." unique_id=507048780]
+
+[node name="BrokenWirePart" parent="Broken Wire Parts" unique_id=1513699893 instance=ExtResource("9_7w4ps")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8381573, 0, 2.7258985)
+
+[node name="BrokenWirePart2" parent="Broken Wire Parts" unique_id=650430995 instance=ExtResource("9_7w4ps")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 1.8916947, 0, 4.904841)
+
+[node name="BrokenWirePart3" parent="Broken Wire Parts" unique_id=162914129 instance=ExtResource("9_7w4ps")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.0955935, 0, 0.39663666)
+
+[node name="BrokenWirePart4" parent="Broken Wire Parts" unique_id=1680438479 instance=ExtResource("9_7w4ps")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 3.1657135, 0, 1.719866)
+
+[node name="BrokenWirePart5" parent="Broken Wire Parts" unique_id=678636886 instance=ExtResource("9_7w4ps")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.0504897, -0.04126787, -3.8556263)
+
+[node name="BrokenWirePart7" parent="Broken Wire Parts" unique_id=1104712922 instance=ExtResource("9_7w4ps")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0.05514857, -0.04126787, -2.8218794)
+
+[node name="BrokenWirePart8" parent="Broken Wire Parts" unique_id=230300586 instance=ExtResource("9_7w4ps")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -1.0176655, -0.04126787, -1.6948237)
+
+[node name="BrokenWirePart9" parent="Broken Wire Parts" unique_id=1197767262 instance=ExtResource("9_7w4ps")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.7083519, -0.03763914, -1.7654259)
+
+[node name="BrokenWirePart10" parent="Broken Wire Parts" unique_id=1655328297 instance=ExtResource("9_7w4ps")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -2.6627924, -0.03763914, 1.5974815)
 
 [editable path="Wire space big"]
 [editable path="Connection 1/WirePuzzleStationary"]
