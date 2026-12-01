@@ -31,14 +31,33 @@ extends Path3D
 @onready var wire_glass_mesh: MeshInstance3D = $WireGlassMesh
 @onready var wire_core_mesh: MeshInstance3D = $WireCoreMesh
 
+@export_group("Dynamic Endpoints")
+@export var follow_endpoints: bool = false
+@export var start_socket: WireSocket
+@export var end_socket: WireSocket
+
+var _last_start_position: Vector3
+var _last_end_position: Vector3
 var core_material: ShaderMaterial
 var animation_tween: Tween
 var is_lit: bool = false
+var _start_offset: Vector3 = Vector3.ZERO
+var _end_offset: Vector3 = Vector3.ZERO
 
 
 func _ready() -> void:
 	add_to_group("stationary_wires")
 	curve = curve.duplicate(true) if curve != null else Curve3D.new()
+	if follow_endpoints:
+		if is_instance_valid(start_socket):
+			_start_offset = start_socket.to_local(
+				start_point.global_position
+			)
+
+		if is_instance_valid(end_socket):
+			_end_offset = end_socket.to_local(
+				end_point.global_position
+			)
 	_setup_curve()
 
 	if core_shader != null:
@@ -65,6 +84,34 @@ func _ready() -> void:
 	if socket_light_mesh != null:
 		socket_light_mesh.visible = core_on_by_default
 
+func _process(_delta: float) -> void:
+	if not follow_endpoints:
+		return
+
+	update_wire_endpoints()
+
+func update_wire_endpoints() -> void:
+	var new_start := start_point.global_position
+	var new_end := end_point.global_position
+
+	if is_instance_valid(start_socket):
+		new_start = start_socket.to_global(_start_offset)
+
+	if is_instance_valid(end_socket):
+		new_end = end_socket.to_global(_end_offset)
+
+	if new_start.is_equal_approx(_last_start_position) \
+	and new_end.is_equal_approx(_last_end_position):
+		return
+
+	_last_start_position = new_start
+	_last_end_position = new_end
+
+	start_point.global_position = new_start
+	end_point.global_position = new_end
+
+	_setup_curve()
+	_rebuild_mesh()
 
 func set_powered(powered: bool) -> void:
 	if powered:

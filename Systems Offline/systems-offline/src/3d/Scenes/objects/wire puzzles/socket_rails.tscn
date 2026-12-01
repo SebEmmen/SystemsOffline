@@ -19,3 +19,9 @@ mesh = SubResource("BoxMesh_r5iys")
 [node name="MeshInstance3D2" type="MeshInstance3D" parent="." unique_id=1138367395]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2, 0, 0)
 mesh = SubResource("BoxMesh_r5iys")
+
+[node name="Beginning" type="Marker3D" parent="." unique_id=1510693299]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.45867673)
+
+[node name="Ending" type="Marker3D" parent="." unique_id=279352878]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.469151)

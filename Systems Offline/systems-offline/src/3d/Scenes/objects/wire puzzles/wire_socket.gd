@@ -91,6 +91,7 @@ func connect_wire() -> void:
 
 func disconnect_wire() -> void:
 	occupied = false
+	set_powered(false)
 
 func has_power() -> bool:
 	if connected_wire_segment == null:
@@ -103,7 +104,4 @@ func set_powered(powered: bool) -> void:
 	is_powered = powered
 
 	if light_socket != null:
-		if light_on:
-			light_socket.visible = true
-		elif not powered:
-			light_socket.visible = false
+		light_socket.visible = light_on or powered

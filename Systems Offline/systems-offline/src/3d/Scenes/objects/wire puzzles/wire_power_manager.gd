@@ -1,14 +1,13 @@
-
 class_name WirePowerManager
 extends Node
 
 var stationary_wires: Array[WirePuzzleStationary] = []
 var bridges: Array[PuzzleBridge] = []
 var sockets: Array[WireSocket] = []
+var puzzle_wires: Array[PuzzleWire] = []
 
 
 func _ready() -> void:
-	# Wait until all puzzle nodes have finished their _ready().
 	call_deferred("_initialize")
 
 
@@ -28,6 +27,14 @@ func _initialize() -> void:
 			node.bridge_connected.connect(_on_bridge_connected)
 			node.bridge_disconnected.connect(_on_bridge_disconnected)
 
+	# NEW: Register draggable wires.
+	for node in get_tree().get_nodes_in_group("puzzle_wires"):
+		if node is PuzzleWire and node.get_viewport() == get_viewport():
+			puzzle_wires.append(node)
+
+			node.wire_connected.connect(_on_wire_connected)
+			node.wire_disconnected.connect(_on_wire_disconnected)
+
 	recalculate_power()
 
 
@@ -42,17 +49,43 @@ func _on_bridge_disconnected() -> void:
 	recalculate_power()
 
 
+func _on_wire_connected(_socket: WireSocket) -> void:
+	recalculate_power()
+
+
+func _on_wire_disconnected() -> void:
+	recalculate_power()
+
+
 func recalculate_power() -> void:
 	var powered_wires: Dictionary = {}
 	var powered_bridges: Dictionary = {}
+	var powered_sockets: Dictionary = {}
 
 	# STEP 1:
-	# Find all original power sources.
+	# Find all original stationary power sources.
 	for wire in stationary_wires:
 		if wire.core_on_by_default:
 			powered_wires[wire] = true
 
 	# STEP 2:
+	# Find power supplied by connected draggable wires.
+	for wire in puzzle_wires:
+		if not wire.is_plugged:
+			continue
+
+		var socket := wire.connected_socket
+
+		if socket == null:
+			continue
+
+		powered_sockets[socket] = true
+
+		# A draggable wire can also supply a stationary wire.
+		if socket.connected_wire_segment != null:
+			powered_wires[socket.connected_wire_segment] = true
+
+	# STEP 3:
 	# Propagate electricity through connected bridges.
 	var changed := true
 
@@ -72,42 +105,57 @@ func recalculate_power() -> void:
 			var wire_a := socket_a.connected_wire_segment
 			var wire_b := socket_b.connected_wire_segment
 
-			if wire_a == null or wire_b == null:
-				continue
+			var a_powered := (
+				powered_sockets.has(socket_a)
+				or (wire_a != null and powered_wires.has(wire_a))
+			)
 
-			var a_powered := powered_wires.has(wire_a)
-			var b_powered := powered_wires.has(wire_b)
+			var b_powered := (
+				powered_sockets.has(socket_b)
+				or (wire_b != null and powered_wires.has(wire_b))
+			)
 
 			# Neither side has electricity.
 			if not a_powered and not b_powered:
 				continue
 
-			# At least one side has electricity.
+			# The bridge receives electricity.
 			powered_bridges[bridge] = true
 
-			if not a_powered:
+			if not powered_sockets.has(socket_a):
+				powered_sockets[socket_a] = true
+				changed = true
+
+			if not powered_sockets.has(socket_b):
+				powered_sockets[socket_b] = true
+				changed = true
+
+			if wire_a != null and not powered_wires.has(wire_a):
 				powered_wires[wire_a] = true
 				changed = true
 
-			if not b_powered:
+			if wire_b != null and not powered_wires.has(wire_b):
 				powered_wires[wire_b] = true
 				changed = true
 
-	# STEP 3:
-	# Apply the calculated power states to the wires.
+	# STEP 4:
+	# Apply power states to stationary wires.
 	for wire in stationary_wires:
 		wire.set_powered(powered_wires.has(wire))
 
-	# STEP 4:
-	# Apply the calculated power states to the bridges.
+	# STEP 5:
+	# Apply power states to bridges.
 	for bridge in bridges:
 		bridge.set_powered(powered_bridges.has(bridge))
 
-	# STEP 5:
-	# Update the socket lights.
+	# STEP 6:
+	# Update all socket lights.
 	for socket in sockets:
 		var wire := socket.connected_wire_segment
 
-		socket.set_powered(
-			wire != null and powered_wires.has(wire)
+		var powered := (
+			powered_sockets.has(socket)
+			or (wire != null and powered_wires.has(wire))
 		)
+
+		socket.set_powered(powered)
