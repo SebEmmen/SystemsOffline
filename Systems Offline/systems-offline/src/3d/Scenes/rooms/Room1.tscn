@@ -125,18 +125,19 @@ background_mode = 2
 background_color = Color(1, 1, 1, 1)
 sky = SubResource("Sky_27ann")
 ambient_light_source = 2
-ambient_light_color = Color(1, 1, 1, 1)
+ambient_light_color = Color(0.8352941, 0.8627451, 0.9098039, 1)
 ambient_light_sky_contribution = 0.0
-ambient_light_energy = 16.0
+ambient_light_energy = 4.0
 tonemap_mode = 4
-tonemap_exposure = 0.71
 ssr_fade_in = 0.06529162
 ssr_fade_out = 1.4640843
-ssao_intensity = 1.5
+ssao_enabled = true
 ssil_enabled = true
 sdfgi_use_occlusion = true
 sdfgi_min_cell_size = 51.66
 glow_enabled = true
+glow_intensity = 0.5
+glow_blend_mode = 0
 fog_enabled = true
 fog_mode = 1
 fog_density = 1.0
@@ -231,28 +232,28 @@ shadow_mesh = SubResource("ArrayMesh_d2e33")
 [sub_resource type="ORMMaterial3D" id="ORMMaterial3D_l645p"]
 albedo_texture = ExtResource("57_3kfck")
 
-[sub_resource type="ViewportTexture" id="ViewportTexture_10sme"]
+[sub_resource type="ViewportTexture" id="ViewportTexture_8yc56"]
 viewport_path = NodePath("MainScreen")
 
-[sub_resource type="ORMMaterial3D" id="ORMMaterial3D_dwbo7"]
+[sub_resource type="ORMMaterial3D" id="ORMMaterial3D_we7eg"]
 resource_local_to_scene = true
-albedo_texture = SubResource("ViewportTexture_10sme")
+albedo_texture = SubResource("ViewportTexture_8yc56")
 
-[sub_resource type="PlaneMesh" id="PlaneMesh_px61n"]
+[sub_resource type="PlaneMesh" id="PlaneMesh_phtqk"]
 resource_local_to_scene = true
-material = SubResource("ORMMaterial3D_dwbo7")
+material = SubResource("ORMMaterial3D_we7eg")
 size = Vector2(5.2, 4.1)
 
-[sub_resource type="ViewportTexture" id="ViewportTexture_3emgi"]
+[sub_resource type="ViewportTexture" id="ViewportTexture_eu8bf"]
 viewport_path = NodePath("SideScreen")
 
-[sub_resource type="ORMMaterial3D" id="ORMMaterial3D_bm7ry"]
+[sub_resource type="ORMMaterial3D" id="ORMMaterial3D_0mhof"]
 resource_local_to_scene = true
-albedo_texture = SubResource("ViewportTexture_3emgi")
+albedo_texture = SubResource("ViewportTexture_eu8bf")
 
-[sub_resource type="PlaneMesh" id="PlaneMesh_mukyr"]
+[sub_resource type="PlaneMesh" id="PlaneMesh_1vgtj"]
 resource_local_to_scene = true
-material = SubResource("ORMMaterial3D_bm7ry")
+material = SubResource("ORMMaterial3D_0mhof")
 size = Vector2(2.7, 4.2)
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_fophp"]
@@ -327,7 +328,7 @@ shader_parameter/edge_darkness = 0.08
 [sub_resource type="ORMMaterial3D" id="ORMMaterial3D_3kfck"]
 albedo_texture = ExtResource("66_loyml")
 
-[sub_resource type="ORMMaterial3D" id="ORMMaterial3D_kcri2"]
+[sub_resource type="ORMMaterial3D" id="ORMMaterial3D_27ann"]
 resource_local_to_scene = true
 albedo_texture = ExtResource("2_lghuq")
 
@@ -379,18 +380,19 @@ spot_attenuation = -0.53
 spot_angle = 26.217869
 
 [node name="OmniLightTut" type="OmniLight3D" parent="Lights" unique_id=297523692]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4672194, 2.8749557, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.3278704, 2.8749557, 0)
+light_energy = 0.03
+light_indirect_energy = 6.333
 light_volumetric_fog_energy = 0.0
-light_specular = 0.05
-omni_range = 21.474
+light_specular = 10.0
+omni_range = 25.0
 omni_attenuation = 0.0
 
 [node name="OmniLightTut2" type="OmniLight3D" parent="Lights" unique_id=2036974695]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4672194, 2.8749557, -36.29557)
-light_energy = 0.3
-light_specular = 0.1
-omni_range = 21.474
-omni_attenuation = -0.769
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4672194, 2.8749557, -30.025637)
+light_volumetric_fog_energy = 0.001
+omni_range = 25.0
+omni_attenuation = 0.01
 
 [node name="OmniLightTut3" type="OmniLight3D" parent="Lights" unique_id=30962855]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4672194, 3.6251793, -71.19288)
@@ -425,7 +427,7 @@ data = {
 metadata/_editor_floor_ = Vector3(0, 1, 0)
 
 [node name="ProtoController" parent="." unique_id=1779789665 node_paths=PackedStringArray("camera", "ray", "hand_marker", "my_crosshairs", "my_HUD_labels") groups=["player"] instance=ExtResource("1_alw4e")]
-transform = Transform3D(0.9949681, 0.009088249, -0.09977695, 0, 0.99587727, 0.090710126, 0.10019001, -0.0902537, 0.9908663, 1.9215682, 0.041283846, 4.227781)
+transform = Transform3D(0.3624385, 0.040653646, 0.9311205, -4.6024162e-10, 0.9990481, -0.043619428, -0.93200743, 0.015809365, 0.36209363, -0.7714026, 1.0261619, -64.10778)
 camera = NodePath("Head/Camera3D")
 ray = NodePath("Head/Camera3D/RayCast3D")
 can_gravity_invert = false
@@ -529,7 +531,8 @@ light_energy = 16.0
 light_volumetric_fog_energy = 5.0
 light_specular = 0.0
 spot_range = 8.788968
-spot_angle = 38.559555
+spot_attenuation = 0.0
+spot_angle = 32.81
 
 [node name="Tutorial Door" parent="Tutorial Room" unique_id=2000211477 instance=ExtResource("67_gav43")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.057, 2.479, -7.607)
@@ -905,10 +908,10 @@ transition_camera = NodePath("../../../../TransitionCamera")
 transform = Transform3D(1.522376, -8.483976e-05, 0.012492627, -0.00012911856, 0.99992454, 0.011106938, -0.021036148, -0.012284011, 0.9040227, -3.9006805, 0.71328735, -6.031952)
 
 [node name="Main Screen" parent="CommsRoom/Platform/PowerUp Device/PowerUp device" index="12" unique_id=1813707322]
-mesh = SubResource("PlaneMesh_px61n")
+mesh = SubResource("PlaneMesh_phtqk")
 
 [node name="Side Screen" parent="CommsRoom/Platform/PowerUp Device/PowerUp device" index="13" unique_id=778415305]
-mesh = SubResource("PlaneMesh_mukyr")
+mesh = SubResource("PlaneMesh_1vgtj")
 
 [node name="CommsPuzzle" parent="CommsRoom/Platform/PowerUp Device/PowerUp device/MainScreen" parent_id_path=PackedInt32Array(831807862, 1235112676, 1045470847) index="0" unique_id=252066882 node_paths=PackedStringArray("multitool_piece", "transition_camera")]
 multitool_piece = NodePath("../../multitool piece 1 lit ")
@@ -1262,10 +1265,10 @@ player_camera = NodePath("../../../ProtoController/Head/Camera3D")
 transition_camera = NodePath("../../../TransitionCamera")
 
 [node name="Screen Alien Language" parent="CommsRoom/ScreenLayout1/MonitorScreen" index="9" unique_id=1030977213]
-surface_material_override/0 = SubResource("ORMMaterial3D_kcri2")
+surface_material_override/0 = SubResource("ORMMaterial3D_27ann")
 
 [node name="Screen Human Language" parent="CommsRoom/ScreenLayout1/MonitorScreen" index="10" unique_id=1357154903]
-surface_material_override/0 = SubResource("ORMMaterial3D_kcri2")
+surface_material_override/0 = SubResource("ORMMaterial3D_27ann")
 
 [node name="Props" type="Node" parent="CommsRoom" unique_id=248422852]
 
@@ -1401,6 +1404,9 @@ transition_camera = NodePath("../../../../TransitionCamera")
 
 [node name="AirVent" parent="Elevator Room/Elevator 1st floor/Moving Part/Final_door alien elevator" parent_id_path=PackedInt32Array(1746680253, 270871749) index="3" unique_id=1384219243 instance=ExtResource("94_lba4c")]
 transform = Transform3D(-2.6226832e-08, -0.6, 2.6226834e-08, 0, -2.6226834e-08, -0.6, 0.6, -2.6226832e-08, 1.1464116e-15, -1.2670956, 1.2546262, 0.3145169)
+
+[node name="Glass chamber" parent="Elevator Room/Elevator 1st floor/Final_1st floor elevator" parent_id_path=PackedInt32Array(1746680253, 688931372) index="9" unique_id=1480646265]
+surface_material_override/0 = null
 
 [node name="WirePuzzleElevator" parent="Elevator Room" unique_id=1690951740 node_paths=PackedStringArray("power_off", "power_on", "elevator_on", "elevator_off", "wire_cover", "object_ref", "player", "player_camera", "transition_camera") instance=ExtResource("44_f1ysu")]
 transform = Transform3D(1.9106853e-16, -4.371139e-09, -0.1, -0.1, -4.371139e-09, 2.9778502e-23, -4.371139e-09, 0.1, -4.371139e-09, 1.2266942, 0.7600651, -34.50005)
