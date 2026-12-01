@@ -53,6 +53,7 @@
 [ext_resource type="PackedScene" uid="uid://162u8vpgyrxa" path="res://src/3d/Scenes/objects/Pipes/Pipe curve 3 no end.tscn" id="47_31wvv"]
 [ext_resource type="PackedScene" uid="uid://b556ih5fr7tk0" path="res://src/3d/Scenes/objects/Pipes/Pipe 4 no end.tscn" id="48_qipb6"]
 [ext_resource type="PackedScene" uid="uid://bwqiop8qhnj21" path="res://src/3d/Scenes/objects/Pipes/Pipe curve 1 no end.tscn" id="49_31wvv"]
+[ext_resource type="PackedScene" uid="uid://dubhhkoigk130" path="res://src/3d/Scenes/objects/wire puzzles/wires_puzzle_engine.tscn" id="49_lwffk"]
 [ext_resource type="PackedScene" uid="uid://dnr33wiuqttu7" path="res://src/3d/Scenes/objects/Comms Puzzle/final_power_up_device.tscn" id="49_o6v87"]
 [ext_resource type="PackedScene" uid="uid://d3jlaenaenjv5" path="res://src/3d/Scenes/objects/Pipes/Pipe 2 no end.tscn" id="50_wsyno"]
 [ext_resource type="PackedScene" uid="uid://cyv48ih8koygp" path="res://src/3d/Scenes/objects/Pipes/Air vent.tscn" id="51_lbt65"]
@@ -355,74 +356,74 @@ item/4/navigation_layers = 1
 item/4/preview = SubResource("ImageTexture_w8jno")
 metadata/_editor_source_scene = "res://src/3d/Scenes/objects/SharpDiagonalFloorRight.tscn"
 
-[sub_resource type="ViewportTexture" id="ViewportTexture_o6v87"]
+[sub_resource type="ViewportTexture" id="ViewportTexture_lwffk"]
 viewport_path = NodePath("Lore puzzle model box/SubViewport")
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_lwffk"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_k6dqa"]
 resource_local_to_scene = true
 render_priority = 0
 shader = ExtResource("21_vwyaw")
-shader_parameter/screen_tex = SubResource("ViewportTexture_o6v87")
+shader_parameter/screen_tex = SubResource("ViewportTexture_lwffk")
 shader_parameter/rotation_steps = 3
 
-[sub_resource type="ViewportTexture" id="ViewportTexture_k6dqa"]
+[sub_resource type="ViewportTexture" id="ViewportTexture_621n8"]
 viewport_path = NodePath("MainScreen")
 
-[sub_resource type="ORMMaterial3D" id="ORMMaterial3D_621n8"]
+[sub_resource type="ORMMaterial3D" id="ORMMaterial3D_wqgcb"]
 resource_local_to_scene = true
-albedo_texture = SubResource("ViewportTexture_k6dqa")
+albedo_texture = SubResource("ViewportTexture_621n8")
 
-[sub_resource type="PlaneMesh" id="PlaneMesh_wqgcb"]
+[sub_resource type="PlaneMesh" id="PlaneMesh_iwsfh"]
 resource_local_to_scene = true
-material = SubResource("ORMMaterial3D_621n8")
+material = SubResource("ORMMaterial3D_wqgcb")
 size = Vector2(5.1, 4.3)
 
-[sub_resource type="ViewportTexture" id="ViewportTexture_iwsfh"]
+[sub_resource type="ViewportTexture" id="ViewportTexture_x07oc"]
 viewport_path = NodePath("SideScreen")
 
-[sub_resource type="ORMMaterial3D" id="ORMMaterial3D_x07oc"]
+[sub_resource type="ORMMaterial3D" id="ORMMaterial3D_pkbwk"]
 resource_local_to_scene = true
-albedo_texture = SubResource("ViewportTexture_iwsfh")
+albedo_texture = SubResource("ViewportTexture_x07oc")
 
-[sub_resource type="PlaneMesh" id="PlaneMesh_pkbwk"]
+[sub_resource type="PlaneMesh" id="PlaneMesh_51bfv"]
 resource_local_to_scene = true
-material = SubResource("ORMMaterial3D_x07oc")
+material = SubResource("ORMMaterial3D_pkbwk")
 size = Vector2(2.7, 4.2)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_v750r"]
 albedo_color = Color(0, 1, 0, 1)
 
-[sub_resource type="ViewportTexture" id="ViewportTexture_51bfv"]
+[sub_resource type="ViewportTexture" id="ViewportTexture_rream"]
 viewport_path = NodePath("SubViewport")
 
-[sub_resource type="ViewportTexture" id="ViewportTexture_rream"]
+[sub_resource type="ViewportTexture" id="ViewportTexture_65l0n"]
 viewport_path = NodePath("Final_Screen on and off/SubViewport")
 
-[sub_resource type="ORMMaterial3D" id="ORMMaterial3D_65l0n"]
+[sub_resource type="ORMMaterial3D" id="ORMMaterial3D_0lqc1"]
 resource_local_to_scene = true
-albedo_texture = SubResource("ViewportTexture_51bfv")
-orm_texture = SubResource("ViewportTexture_rream")
+albedo_texture = SubResource("ViewportTexture_rream")
+orm_texture = SubResource("ViewportTexture_65l0n")
 
-[sub_resource type="ViewportTexture" id="ViewportTexture_0lqc1"]
+[sub_resource type="ViewportTexture" id="ViewportTexture_lv8ja"]
 viewport_path = NodePath("Final_Screen on and off/SubViewport")
 
-[sub_resource type="ORMMaterial3D" id="ORMMaterial3D_lv8ja"]
+[sub_resource type="ORMMaterial3D" id="ORMMaterial3D_5dthn"]
 resource_local_to_scene = true
-albedo_texture = SubResource("ViewportTexture_0lqc1")
+albedo_texture = SubResource("ViewportTexture_lv8ja")
 
-[sub_resource type="PlaneMesh" id="PlaneMesh_5dthn"]
+[sub_resource type="PlaneMesh" id="PlaneMesh_f0s3k"]
 resource_local_to_scene = true
-material = SubResource("ORMMaterial3D_lv8ja")
+material = SubResource("ORMMaterial3D_5dthn")
 size = Vector2(12, 8.5)
 
-[sub_resource type="ViewportTexture" id="ViewportTexture_f0s3k"]
+[sub_resource type="ViewportTexture" id="ViewportTexture_b5rbv"]
 viewport_path = NodePath("Lore puzzle model box/SubViewport")
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_b5rbv"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_puwjo"]
 resource_local_to_scene = true
 render_priority = 0
 shader = ExtResource("21_vwyaw")
-shader_parameter/screen_tex = SubResource("ViewportTexture_f0s3k")
+shader_parameter/screen_tex = SubResource("ViewportTexture_b5rbv")
 shader_parameter/rotation_steps = 3
 
 [node name="Room2" type="Node3D" unique_id=1728398301]
@@ -552,7 +553,7 @@ player_camera = NodePath("../../../ProtoController/Head/Camera3D")
 transition_camera = NodePath("../../../TransitionCamera")
 
 [node name="Screen" parent="Lab/PuzzleBox/Lore puzzle model box" index="10" unique_id=1255419613]
-surface_material_override/0 = SubResource("ShaderMaterial_lwffk")
+surface_material_override/0 = SubResource("ShaderMaterial_k6dqa")
 
 [node name="Final_Power up device" parent="Lab" unique_id=1412531148 node_paths=PackedStringArray("player", "player_camera", "transition_camera") instance=ExtResource("49_o6v87")]
 transform = Transform3D(-3.3454075e-05, -8.554344e-09, -0.15, -0.085397094, 0.12331803, 1.9038838e-05, 0.12331803, 0.085397094, -2.7508142e-05, -11.823721, 1.2527643, -16.888128)
@@ -562,10 +563,10 @@ player_camera = NodePath("../../ProtoController/Head/Camera3D")
 transition_camera = NodePath("../../TransitionCamera")
 
 [node name="Main Screen" parent="Lab/Final_Power up device" index="13" unique_id=1813707322]
-mesh = SubResource("PlaneMesh_wqgcb")
+mesh = SubResource("PlaneMesh_iwsfh")
 
 [node name="Side Screen" parent="Lab/Final_Power up device" index="14" unique_id=778415305]
-mesh = SubResource("PlaneMesh_pkbwk")
+mesh = SubResource("PlaneMesh_51bfv")
 
 [node name="StaticBody3D" parent="Lab/Final_Power up device" index="18" unique_id=1071024214 node_paths=PackedStringArray("sub_viewport", "screen_mesh", "inspect", "puzzle")]
 sub_viewport = NodePath("../MainScreen")
@@ -738,6 +739,30 @@ transform = Transform3D(0.38426414, 0.33400366, 0.07750863, 0.09822906, 0.004301
 [node name="FloorWithHole" parent="Engine Room" unique_id=2103590163 instance=ExtResource("22_md5ph")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18, 0, 6)
 
+[node name="WiresEnginePuzzle" parent="Engine Room" unique_id=85002442 node_paths=PackedStringArray("player", "player_camera", "transition_camera") instance=ExtResource("49_lwffk")]
+transform = Transform3D(-4.371139e-09, 0.10000001, 0, -0.10000001, -4.371139e-09, 0, 0, 0, 0.1, 16.196766, 1.5196533, -12.779255)
+player = NodePath("../../ProtoController")
+player_camera = NodePath("../../ProtoController/Head/Camera3D")
+transition_camera = NodePath("../../TransitionCamera")
+
+[node name="DirectionalLight3D" parent="Engine Room/WiresEnginePuzzle" index="0" unique_id=650734527]
+visible = false
+
+[node name="PuzzleBridgeBend" parent="Engine Room/WiresEnginePuzzle/Engine Puzzle/Wire space big/Bridge Pieces" parent_id_path=PackedInt32Array(85002442, 570149675) index="0" unique_id=1091126329]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.2848425, -0.4052124, 4.644699)
+
+[node name="PuzzleBridgeLong" parent="Engine Room/WiresEnginePuzzle/Engine Puzzle/Wire space big/Bridge Pieces" parent_id_path=PackedInt32Array(85002442, 570149675) index="1" unique_id=198424580]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.609002, -0.62501526, 1.8710022)
+
+[node name="PuzzleBridgeMedium" parent="Engine Room/WiresEnginePuzzle/Engine Puzzle/Wire space big/Bridge Pieces" parent_id_path=PackedInt32Array(85002442, 570149675) index="2" unique_id=495846276]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.6724977, -0.38156128, -2.8123703)
+
+[node name="PuzzleBridgeMedium2" parent="Engine Room/WiresEnginePuzzle/Engine Puzzle/Wire space big/Bridge Pieces" parent_id_path=PackedInt32Array(85002442, 570149675) index="3" unique_id=1525505815]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.0212564, -0.39234924, -2.8086624)
+
+[node name="WireCoverLarge" parent="Engine Room/WiresEnginePuzzle" index="4" unique_id=340153861]
+visible = true
+
 [node name="Door" parent="Engine Room" unique_id=2000211477 node_paths=PackedStringArray("player", "player_camera", "transition_camera") instance=ExtResource("16_q0p46")]
 transform = Transform3D(-4.3711385e-08, 0, 0.99999994, 0, 1, 0, -0.99999994, 0, -4.3711385e-08, 16.345129, 2.4789515, -7.0013423)
 locked = false
@@ -762,10 +787,10 @@ player_camera = NodePath("../../../ProtoController/Head/Camera3D")
 transition_camera = NodePath("../../../TransitionCamera")
 
 [node name="Cube_003" parent="Engine Room/Boiler/BoilerPuzzleScreen/Final_Screen on and off" parent_id_path=PackedInt32Array(1148602733, 1234801884, 1985759081) index="3" unique_id=1040262453]
-surface_material_override/0 = SubResource("ORMMaterial3D_65l0n")
+surface_material_override/0 = SubResource("ORMMaterial3D_0lqc1")
 
 [node name="Main Screen" parent="Engine Room/Boiler/BoilerPuzzleScreen/Final_Screen on and off" parent_id_path=PackedInt32Array(1148602733, 1234801884, 1985759081) index="8" unique_id=2042944516]
-mesh = SubResource("PlaneMesh_5dthn")
+mesh = SubResource("PlaneMesh_f0s3k")
 
 [node name="FuelTank2" parent="Engine Room" unique_id=126686054 instance=ExtResource("15_bipn2")]
 transform = Transform3D(-1.0000001, 0, -8.7422784e-08, 0, 1, 0, 8.7422784e-08, 0, -1.0000001, 27.523663, 3.0584803, 0.21245193)
@@ -862,7 +887,7 @@ player_camera = NodePath("../../../ProtoController/Head/Camera3D")
 transition_camera = NodePath("../../../TransitionCamera")
 
 [node name="Screen" parent="Astronomy/PuzzleBox3/Lore puzzle model box" index="10" unique_id=1255419613]
-surface_material_override/0 = SubResource("ShaderMaterial_b5rbv")
+surface_material_override/0 = SubResource("ShaderMaterial_puwjo")
 
 [node name="Pipes around the rooms" type="Node" parent="." unique_id=517175589]
 
@@ -1193,6 +1218,24 @@ transform = Transform3D(1.51, 0, 0, 0, 1.800657e-08, 1.51, 0, -1.51, 1.800657e-0
 [editable path="Lab/WirePuzzleLab/LabPuzzle/Connection 3/WireSocket4"]
 [editable path="Lab/WirePuzzleLab/LabPuzzle/Connection 3/WireSocket4/wire connection part"]
 [editable path="Lab/WirePuzzleLab/LabPuzzle/Wire space big"]
+[editable path="Engine Room/WiresEnginePuzzle"]
+[editable path="Engine Room/WiresEnginePuzzle/Engine Puzzle/Wire space big"]
+[editable path="Engine Room/WiresEnginePuzzle/Engine Puzzle/Wire space big/Connection 1/Beginning Wire"]
+[editable path="Engine Room/WiresEnginePuzzle/Engine Puzzle/Wire space big/Connection 1/End Wire"]
+[editable path="Engine Room/WiresEnginePuzzle/Engine Puzzle/Wire space big/Connection 1/SocketRails"]
+[editable path="Engine Room/WiresEnginePuzzle/Engine Puzzle/Wire space big/Connection 1/WireSocket2"]
+[editable path="Engine Room/WiresEnginePuzzle/Engine Puzzle/Wire space big/Connection 1/WireSocket2/wire connection part"]
+[editable path="Engine Room/WiresEnginePuzzle/Engine Puzzle/Wire space big/Connection 2/WireSocket"]
+[editable path="Engine Room/WiresEnginePuzzle/Engine Puzzle/Wire space big/Connection 2/WireSocket/wire connection part"]
+[editable path="Engine Room/WiresEnginePuzzle/Engine Puzzle/Wire space big/Connection 2/WirePuzzleStationary"]
+[editable path="Engine Room/WiresEnginePuzzle/Engine Puzzle/Wire space big/Connection 2/WirePuzzleStationary2"]
+[editable path="Engine Room/WiresEnginePuzzle/Engine Puzzle/Wire space big/Connection 2/SocketRails"]
+[editable path="Engine Room/WiresEnginePuzzle/Engine Puzzle/Wire space big/Connection 3/WirePuzzleStationary"]
+[editable path="Engine Room/WiresEnginePuzzle/Engine Puzzle/Wire space big/Connection 3/WirePuzzleStationary2"]
+[editable path="Engine Room/WiresEnginePuzzle/Engine Puzzle/Wire space big/Connection 3/WireSocket2"]
+[editable path="Engine Room/WiresEnginePuzzle/Engine Puzzle/Wire space big/Connection 3/WireSocket2/wire connection part"]
+[editable path="Engine Room/WiresEnginePuzzle/Engine Puzzle/Wire space big/Connection 3/WirePuzzleStationary3"]
+[editable path="Engine Room/WiresEnginePuzzle/Engine Puzzle/Wire space big/Connection 4/Wire"]
 [editable path="Engine Room/Door"]
 [editable path="Engine Room/Door/Final_Door frame"]
 [editable path="Engine Room/Door/Final_Door left"]
