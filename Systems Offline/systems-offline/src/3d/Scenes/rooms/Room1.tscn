@@ -111,6 +111,7 @@
 [ext_resource type="PackedScene" uid="uid://c38trfnsdg6bf" path="res://src/3d/Scenes/objects/Pipes/Turning wheel.tscn" id="109_kcri2"]
 [ext_resource type="PackedScene" uid="uid://d0jrpyhs5uu3u" path="res://src/3d/Scenes/objects/Overall objects/Roof detail.tscn" id="110_8yc56"]
 [ext_resource type="PackedScene" uid="uid://d4bt1wb3nvq07" path="res://src/3d/Scenes/objects/Lore Puzzle/Puzzle_Box.tscn" id="111_we7eg"]
+[ext_resource type="Shader" uid="uid://cfm4qwo6s8kq1" path="res://src/3d/Scenes/objects/Lore Puzzle/Puzzle_Box.gdshader" id="112_10sme"]
 [ext_resource type="PackedScene" uid="uid://b1peaqc1t0v8j" path="res://src/3d/Scenes/objects/Metalsheet items/Metalsheetbox full.scn" id="112_rtr2j"]
 [ext_resource type="PackedScene" uid="uid://b6ffhjlawxl5f" path="res://src/3d/Scenes/objects/Metalsheet items/Metalsheet box empty.tscn" id="113_10sme"]
 [ext_resource type="PackedScene" uid="uid://drk4tagasqt8f" path="res://src/3d/Scenes/objects/Metalsheet items/Medium metalsheetroll.scn" id="114_dwbo7"]
@@ -390,28 +391,28 @@ shadow_mesh = SubResource("ArrayMesh_d2e33")
 [sub_resource type="ORMMaterial3D" id="ORMMaterial3D_l645p"]
 albedo_texture = ExtResource("57_3kfck")
 
-[sub_resource type="ViewportTexture" id="ViewportTexture_rtr2j"]
+[sub_resource type="ViewportTexture" id="ViewportTexture_10sme"]
 viewport_path = NodePath("MainScreen")
 
-[sub_resource type="ORMMaterial3D" id="ORMMaterial3D_10sme"]
+[sub_resource type="ORMMaterial3D" id="ORMMaterial3D_dwbo7"]
 resource_local_to_scene = true
-albedo_texture = SubResource("ViewportTexture_rtr2j")
+albedo_texture = SubResource("ViewportTexture_10sme")
 
-[sub_resource type="PlaneMesh" id="PlaneMesh_dwbo7"]
+[sub_resource type="PlaneMesh" id="PlaneMesh_px61n"]
 resource_local_to_scene = true
-material = SubResource("ORMMaterial3D_10sme")
+material = SubResource("ORMMaterial3D_dwbo7")
 size = Vector2(5.2, 4.1)
 
-[sub_resource type="ViewportTexture" id="ViewportTexture_px61n"]
+[sub_resource type="ViewportTexture" id="ViewportTexture_3emgi"]
 viewport_path = NodePath("SideScreen")
 
-[sub_resource type="ORMMaterial3D" id="ORMMaterial3D_3emgi"]
+[sub_resource type="ORMMaterial3D" id="ORMMaterial3D_bm7ry"]
 resource_local_to_scene = true
-albedo_texture = SubResource("ViewportTexture_px61n")
+albedo_texture = SubResource("ViewportTexture_3emgi")
 
-[sub_resource type="PlaneMesh" id="PlaneMesh_bm7ry"]
+[sub_resource type="PlaneMesh" id="PlaneMesh_mukyr"]
 resource_local_to_scene = true
-material = SubResource("ORMMaterial3D_3emgi")
+material = SubResource("ORMMaterial3D_bm7ry")
 size = Vector2(2.7, 4.2)
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_fophp"]
@@ -486,9 +487,29 @@ shader_parameter/edge_darkness = 0.08
 [sub_resource type="ORMMaterial3D" id="ORMMaterial3D_3kfck"]
 albedo_texture = ExtResource("66_loyml")
 
-[sub_resource type="ORMMaterial3D" id="ORMMaterial3D_mukyr"]
+[sub_resource type="ORMMaterial3D" id="ORMMaterial3D_kcri2"]
 resource_local_to_scene = true
 albedo_texture = ExtResource("2_lghuq")
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_jf5bm"]
+viewport_path = NodePath("Lore puzzle model box/SubViewport")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_a350p"]
+resource_local_to_scene = true
+render_priority = 0
+shader = ExtResource("112_10sme")
+shader_parameter/screen_tex = SubResource("ViewportTexture_jf5bm")
+shader_parameter/rotation_steps = 3
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_i1hkq"]
+viewport_path = NodePath("Lore puzzle model box/SubViewport")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_tuyuf"]
+resource_local_to_scene = true
+render_priority = 0
+shader = ExtResource("112_10sme")
+shader_parameter/screen_tex = SubResource("ViewportTexture_i1hkq")
+shader_parameter/rotation_steps = 3
 
 [node name="Room1" type="Node3D" unique_id=1585455230]
 
@@ -997,10 +1018,10 @@ player = NodePath("../../../../ProtoController")
 player_camera = NodePath("../../../../ProtoController/Head/Camera3D")
 transition_camera = NodePath("../../../../TransitionCamera")
 
-[node name="Cube_002" parent="CommsRoom/Platform/Monitor/MonitorScreen" index="2" unique_id=372334949]
+[node name="Cube_002" parent="CommsRoom/Platform/Monitor/MonitorScreen" index="2" unique_id=2112869525]
 transform = Transform3D(1.01264, -1.4901161e-08, 4.4703484e-08, -8.195639e-08, 0.55411214, -2.9802322e-08, 2.9802322e-08, 4.4703484e-08, 0.99609697, 0.020454407, 0.5412674, -0.0005187988)
 
-[node name="Cube_003" parent="CommsRoom/Platform/Monitor/MonitorScreen" index="3" unique_id=1335169314]
+[node name="Cube_003" parent="CommsRoom/Platform/Monitor/MonitorScreen" index="3" unique_id=2121613414]
 mesh = SubResource("ArrayMesh_vb4hk")
 
 [node name="Screen" parent="CommsRoom/Platform/Monitor/MonitorScreen" index="9" unique_id=785997455]
@@ -1022,10 +1043,10 @@ transition_camera = NodePath("../../../../TransitionCamera")
 transform = Transform3D(1.522376, -8.483976e-05, 0.012492627, -0.00012911856, 0.99992454, 0.011106938, -0.021036148, -0.012284011, 0.9040227, -3.9006805, 0.71328735, -6.031952)
 
 [node name="Main Screen" parent="CommsRoom/Platform/PowerUp Device/PowerUp device" index="12" unique_id=1813707322]
-mesh = SubResource("PlaneMesh_dwbo7")
+mesh = SubResource("PlaneMesh_px61n")
 
 [node name="Side Screen" parent="CommsRoom/Platform/PowerUp Device/PowerUp device" index="13" unique_id=778415305]
-mesh = SubResource("PlaneMesh_bm7ry")
+mesh = SubResource("PlaneMesh_mukyr")
 
 [node name="CommsPuzzle" parent="CommsRoom/Platform/PowerUp Device/PowerUp device/MainScreen" parent_id_path=PackedInt32Array(831807862, 1235112676, 1045470847) index="0" unique_id=252066882 node_paths=PackedStringArray("multitool_piece", "transition_camera")]
 multitool_piece = NodePath("../../multitool piece 1 lit ")
@@ -1048,7 +1069,7 @@ transform = Transform3D(0.3394029, 0.28334936, 1.6069527, 0, 1.9696155, -0.34729
 [node name="Cubicle Sphere" parent="CommsRoom" unique_id=1899239903 instance=ExtResource("50_eueio")]
 transform = Transform3D(-0.2, 0, -3.019916e-08, 0, 0.2, 0, 3.019916e-08, 0, -0.2, 14.154125, 0.9567821, -52.770706)
 
-[node name="Circle_010" parent="CommsRoom/Cubicle Sphere/Final_Cubicle roof" parent_id_path=PackedInt32Array(1899239903, 1977459474) index="10" unique_id=1305323279]
+[node name="Circle_010" parent="CommsRoom/Cubicle Sphere/Final_Cubicle roof" parent_id_path=PackedInt32Array(1899239903, 1977459474) index="10" unique_id=12013554]
 surface_material_override/0 = SubResource("ShaderMaterial_fophp")
 
 [node name="Sphere" parent="CommsRoom/Cubicle Sphere" index="3" unique_id=1328355168]
@@ -1077,7 +1098,7 @@ surface_material_override/0 = SubResource("ORMMaterial3D_cok2s")
 [node name="Cubicle Prism" parent="CommsRoom" unique_id=2084082719 instance=ExtResource("50_eueio")]
 transform = Transform3D(-0.2, 0, -3.019916e-08, 0, 0.2, 0, 3.019916e-08, 0, -0.2, 14.154, 0.957, -60.288067)
 
-[node name="Circle_010" parent="CommsRoom/Cubicle Prism/Final_Cubicle roof" parent_id_path=PackedInt32Array(2084082719, 1977459474) index="10" unique_id=1305323279]
+[node name="Circle_010" parent="CommsRoom/Cubicle Prism/Final_Cubicle roof" parent_id_path=PackedInt32Array(2084082719, 1977459474) index="10" unique_id=12013554]
 surface_material_override/0 = SubResource("ShaderMaterial_nvwfr")
 
 [node name="Prism" parent="CommsRoom/Cubicle Prism" index="2" unique_id=233811967]
@@ -1103,7 +1124,7 @@ surface_material_override/0 = SubResource("ORMMaterial3D_hd0mg")
 [node name="Cubicle Donut" parent="CommsRoom" unique_id=1709922761 instance=ExtResource("50_eueio")]
 transform = Transform3D(-0.2, 0, -3.019916e-08, 0, 0.2, 0, 3.019916e-08, 0, -0.2, 14.154, 0.957, -74.158)
 
-[node name="Circle_010" parent="CommsRoom/Cubicle Donut/Final_Cubicle roof" parent_id_path=PackedInt32Array(1709922761, 1977459474) index="10" unique_id=1305323279]
+[node name="Circle_010" parent="CommsRoom/Cubicle Donut/Final_Cubicle roof" parent_id_path=PackedInt32Array(1709922761, 1977459474) index="10" unique_id=12013554]
 surface_material_override/0 = SubResource("ShaderMaterial_nbs5u")
 
 [node name="Donut" parent="CommsRoom/Cubicle Donut" index="4" unique_id=626885502]
@@ -1132,7 +1153,7 @@ transform = Transform3D(-0.91569835, 0, -0.40186635, 0, 1, 0, 0.40186635, 0, -0.
 [node name="Cubicle Hexagon" parent="CommsRoom" unique_id=841048580 instance=ExtResource("50_eueio")]
 transform = Transform3D(-0.2, 0, -3.019916e-08, 0, 0.2, 0, 3.019916e-08, 0, -0.2, 14.154, 0.957, -67.396)
 
-[node name="Circle_010" parent="CommsRoom/Cubicle Hexagon/Final_Cubicle roof" parent_id_path=PackedInt32Array(841048580, 1977459474) index="10" unique_id=1305323279]
+[node name="Circle_010" parent="CommsRoom/Cubicle Hexagon/Final_Cubicle roof" parent_id_path=PackedInt32Array(841048580, 1977459474) index="10" unique_id=12013554]
 surface_material_override/0 = SubResource("ShaderMaterial_2pegl")
 
 [node name="Hexagon" parent="CommsRoom/Cubicle Hexagon" index="5" unique_id=1147772406]
@@ -1370,10 +1391,10 @@ player_camera = NodePath("../../../ProtoController/Head/Camera3D")
 transition_camera = NodePath("../../../TransitionCamera")
 
 [node name="Screen Alien Language" parent="CommsRoom/ScreenLayout1/MonitorScreen" index="9" unique_id=1030977213]
-surface_material_override/0 = SubResource("ORMMaterial3D_mukyr")
+surface_material_override/0 = SubResource("ORMMaterial3D_kcri2")
 
 [node name="Screen Human Language" parent="CommsRoom/ScreenLayout1/MonitorScreen" index="10" unique_id=1357154903]
-surface_material_override/0 = SubResource("ORMMaterial3D_mukyr")
+surface_material_override/0 = SubResource("ORMMaterial3D_kcri2")
 
 [node name="Props" type="Node" parent="CommsRoom" unique_id=248422852]
 
@@ -2051,11 +2072,25 @@ transform = Transform3D(0.76, 0, 0, 0, 0.76, 0, 0, 0, 0.76, 3.2303631, 0.0049996
 [node name="PuzzleBox" parent="." unique_id=1592141933 instance=ExtResource("111_we7eg")]
 transform = Transform3D(-1.8156361e-09, -0.041536905, -0.027833167, 0.05, -2.1855697e-09, 1.4512716e-16, -1.2166267e-09, -0.027833167, 0.041536905, 7.745135, 0.13483247, -44.44093)
 
-[node name="Screen" parent="PuzzleBox/Lore puzzle model box" parent_id_path=PackedInt32Array(1592141933, 823798465) index="10" unique_id=1255419613]
-surface_material_override/0 = null
+[node name="Lore puzzle model box" parent="PuzzleBox" index="1" unique_id=823798465 node_paths=PackedStringArray("player", "player_camera", "transition_camera")]
+player = NodePath("../../ProtoController")
+player_camera = NodePath("../../ProtoController/Head/Camera3D")
+transition_camera = NodePath("../../TransitionCamera")
+
+[node name="Screen" parent="PuzzleBox/Lore puzzle model box" index="10" unique_id=1255419613]
+surface_material_override/0 = SubResource("ShaderMaterial_a350p")
 
 [node name="PuzzleBox2" parent="." unique_id=849263199 instance=ExtResource("111_we7eg")]
 transform = Transform3D(-2.1855695e-09, 0, 0.05, 0, 0.05, 0, -0.05, 0, -2.1855695e-09, 14.6457, 1.6912704, -74.39977)
+
+[node name="Lore puzzle model box" parent="PuzzleBox2" index="1" unique_id=823798465 node_paths=PackedStringArray("player", "player_camera", "transition_camera")]
+lore_puzzle_id = "lore_puzzle_comms"
+player = NodePath("../../ProtoController")
+player_camera = NodePath("../../ProtoController/Head/Camera3D")
+transition_camera = NodePath("../../TransitionCamera")
+
+[node name="Screen" parent="PuzzleBox2/Lore puzzle model box" index="10" unique_id=1255419613]
+surface_material_override/0 = SubResource("ShaderMaterial_tuyuf")
 
 [node name="MetalsheetboxFull" parent="." unique_id=852572151 instance=ExtResource("112_rtr2j")]
 transform = Transform3D(0.694633, 0, 0.3548026, 0, 0.78, 0, -0.3548026, 0, 0.694633, 14.511674, 0.0050001144, -77.97132)
@@ -2178,3 +2213,4 @@ transform = Transform3D(-0.38751543, -0.08034567, -0.9183552, 0, 0.9961947, -0.0
 [editable path="Elevator Room/WirePuzzleElevator/ElevatorPuzzle/Draggable part/WireSocketBeginning/wire connection part"]
 [editable path="Elevator Room/WirePuzzleElevator/ElevatorPuzzle/Lid Wire space small"]
 [editable path="PuzzleBox"]
+[editable path="PuzzleBox2"]
