@@ -2,20 +2,20 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b1vaau5fcv3bq"
-path.s3tc="res://.godot/imported/Final_Typewriter on platform_Ucupaint Cube_5.png-38c38a02e9b4c9706e58e2e60f312ef0.s3tc.ctex"
+uid="uid://cevg7ps5jbbot"
+path.s3tc="res://.godot/imported/Final_Typewriter on platform_Cube.png-741c09bf2876319da2941c70e6db1f65.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
-"md5": "ad48874e104411d3f27fc20ae46eb46d"
+"md5": "8d907a703a14792b5a1bc2b1814c9c10"
 }
 
 [deps]
 
-source_file="res://src/3d/Assets/Comm room/NEW MODELS GLB COMMS/Final_Typewriter on platform_Ucupaint Cube_5.png"
-dest_files=["res://.godot/imported/Final_Typewriter on platform_Ucupaint Cube_5.png-38c38a02e9b4c9706e58e2e60f312ef0.s3tc.ctex"]
+source_file="res://src/3d/Assets/Comm room/NEW MODELS GLB COMMS/Final_Typewriter on platform_Cube.png"
+dest_files=["res://.godot/imported/Final_Typewriter on platform_Cube.png-741c09bf2876319da2941c70e6db1f65.s3tc.ctex"]
 
 [params]
 
