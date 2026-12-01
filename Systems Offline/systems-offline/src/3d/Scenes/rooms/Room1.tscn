@@ -579,9 +579,6 @@ multitool_part = 5
 multitool_id = "multitool"
 object_ref = NodePath(".")
 
-[node name="Circle Piece" parent="ProtoController/Head/Camera3D/MultitoolHolder/Multitool/Circle Piece 1" parent_id_path=PackedInt32Array(1779789665, 51961434, 961166787) index="0" unique_id=412834913]
-surface_material_override/0 = null
-
 [node name="eye left" parent="ProtoController/Head/Camera3D/MultitoolHolder/Multitool/Eye piece 2" parent_id_path=PackedInt32Array(1779789665, 51961434, 1195316989) index="0" unique_id=782421204]
 surface_material_override/0 = null
 
@@ -1375,10 +1372,6 @@ object_ref = NodePath(".")
 player = NodePath("../../../ProtoController")
 item_data = ExtResource("65_8iy1x")
 
-[node name="Circle Piece" parent="CommsRoom/Final_Multitoolcase body/Multitool/Circle Piece 1" parent_id_path=PackedInt32Array(754739194, 51961434, 961166787) index="0" unique_id=412834913]
-visible = false
-surface_material_override/0 = null
-
 [node name="eye left" parent="CommsRoom/Final_Multitoolcase body/Multitool/Eye piece 2" parent_id_path=PackedInt32Array(754739194, 51961434, 1195316989) index="0" unique_id=782421204]
 surface_material_override/0 = null
 
@@ -2115,7 +2108,6 @@ transform = Transform3D(-0.38751543, -0.08034567, -0.9183552, 0, 0.9961947, -0.0
 
 [editable path="ProtoController"]
 [editable path="ProtoController/Head/Camera3D/MultitoolHolder/Multitool"]
-[editable path="ProtoController/Head/Camera3D/MultitoolHolder/Multitool/Eye piece 2"]
 [editable path="ProtoController/Head/Camera3D/MultitoolHolder/Multitool/MULTITOOL MAIN BODY2"]
 [editable path="HUD"]
 [editable path="UI_Manger/PauseMenu"]
@@ -2192,7 +2184,6 @@ transform = Transform3D(-0.38751543, -0.08034567, -0.9183552, 0, 0.9961947, -0.0
 [editable path="CommsRoom/Comms Door/Hint/shape_1_pedestal"]
 [editable path="CommsRoom/Final_Multitoolcase body"]
 [editable path="CommsRoom/Final_Multitoolcase body/Multitool"]
-[editable path="CommsRoom/Final_Multitoolcase body/Multitool/Eye piece 2"]
 [editable path="CommsRoom/Final_Multitoolcase body/Multitool/MULTITOOL MAIN BODY2"]
 [editable path="CommsRoom/Final_Multitoolcase body/GlassLidPivot/Glass Lid"]
 [editable path="CommsRoom/ScreenLayout1"]
