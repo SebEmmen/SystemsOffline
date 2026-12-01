@@ -69,6 +69,7 @@ var puzzle_instance: Node
 @export var lightning_off: Node3D
 @export var main_screen: MeshInstance3D
 @export var side_screen: MeshInstance3D
+@export var puzzle_dependent: String
 
 
 signal monitor_entered
@@ -495,7 +496,7 @@ func enter_monitor() -> void:
 	monitor_entered.emit()
 
 func update_monitor() -> void:
-	if SaveManager.is_puzzle_completed("comms"):
+	if SaveManager.is_puzzle_completed(puzzle_dependent):
 		main_screen.visible = true
 		if side_screen:
 			side_screen.visible = true

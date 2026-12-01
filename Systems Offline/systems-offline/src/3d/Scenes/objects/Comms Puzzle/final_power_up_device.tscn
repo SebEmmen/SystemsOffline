@@ -1,6 +1,7 @@
 [gd_scene format=4 uid="uid://dnr33wiuqttu7"]
 
 [ext_resource type="Texture2D" uid="uid://fas0pv1yk64g" path="res://src/3d/Assets/Comm room/NEW MODELS GLB COMMS/Final_Power up device_Ucupaint Cube Color.png" id="1_3xq0v"]
+[ext_resource type="Script" uid="uid://bxnaijtt63euh" path="res://src/3d/Scripts/inspect_component.gd" id="1_s6n03"]
 [ext_resource type="PackedScene" uid="uid://b1e7uqxjadi1j" path="res://src/3d/Scenes/objects/Comms Puzzle/Comms_Puzzle.tscn" id="2_mqd40"]
 [ext_resource type="Texture2D" uid="uid://cjaq306ugkisq" path="res://src/3d/Assets/Comm room/NEW MODELS GLB COMMS/Final_Power up device_Ucupaint Cube Roughness.png" id="2_sesgm"]
 [ext_resource type="Texture2D" uid="uid://clr8nxxgf365q" path="res://src/3d/Assets/Comm room/NEW MODELS GLB COMMS/Final_Power up device_Ucupaint Cube.png" id="3_ymfnx"]
@@ -566,7 +567,18 @@ size = Vector2(2.7, 4.2)
 [sub_resource type="BoxShape3D" id="BoxShape3D_kj6u6"]
 size = Vector3(6.112157, 0.5682341, 9.183012)
 
-[node name="Final_Power up device" type="Node3D" unique_id=1412531148]
+[node name="Final_Power up device" type="Node3D" unique_id=1412531148 node_paths=PackedStringArray("inspect_camera", "lightning_off", "main_screen", "side_screen", "object_ref")]
+script = ExtResource("1_s6n03")
+inspect_type = 3
+inspect_camera = NodePath("Camera3D")
+lightning_off = NodePath("Red lightning bolt")
+main_screen = NodePath("Main Screen")
+side_screen = NodePath("Side Screen")
+object_ref = NodePath(".")
+interaction_type = 1
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1849935877]
+transform = Transform3D(-4.371139e-08, -1, -4.371139e-08, 0, -4.371139e-08, 1, -1, 4.371139e-08, 1.9106855e-15, -0.42236722, 4.769969, -0.11735405)
 
 [node name="Cube" type="MeshInstance3D" parent="." unique_id=1777852999]
 transform = Transform3D(1.5225213, 0, 0, 0, 1, 0, 0, 0, 0.90417725, -3.900673, 0.7132775, -6.031943)

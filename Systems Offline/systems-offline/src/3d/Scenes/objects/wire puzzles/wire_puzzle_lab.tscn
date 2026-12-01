@@ -143,7 +143,7 @@ connected_wire_segment = NodePath("../End Wire")
 socket_id = 2
 has_connector = true
 
-[node name="Cylinder" parent="LabPuzzle/Connection 2/WireSocket6/wire connection part" parent_id_path=PackedInt32Array(2006913149, 1403742951) index="0" unique_id=508094560]
+[node name="Cylinder" parent="LabPuzzle/Connection 2/WireSocket6/wire connection part" parent_id_path=PackedInt32Array(2006913149, 1403742951) index="0" unique_id=327832130]
 transform = Transform3D(0.27047127, 0, 0, 0, 0, -0.27047127, 0, 0.27047127, 0, 0, -0.05170715, 0)
 
 [node name="SingleStationarySocket2" parent="LabPuzzle/Connection 2" unique_id=85638656 node_paths=PackedStringArray("connected_wire_segment") instance=ExtResource("4_6nsb4")]
@@ -279,7 +279,7 @@ visible = false
 [node name="Wire space big" parent="LabPuzzle" unique_id=230880919 instance=ExtResource("1_witxg")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.24953485, 0, -0.52334285)
 
-[node name="Cube_018" parent="LabPuzzle/Wire space big" index="0" unique_id=641889518]
+[node name="Cube_018" parent="LabPuzzle/Wire space big" index="0" unique_id=1363082597]
 transform = Transform3D(1.6266118, 0, 0, 0, 1, 0, 0, 0, 1.2482903, 0, 0, 0)
 
 [node name="StaticBody3D" type="StaticBody3D" parent="LabPuzzle/Wire space big" unique_id=183750685]

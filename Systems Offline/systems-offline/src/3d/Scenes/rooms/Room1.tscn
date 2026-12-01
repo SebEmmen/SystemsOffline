@@ -816,6 +816,7 @@ lid_target = NodePath("LidTarget")
 puzzle_overlay_scene = null
 puzzle_scene = "res://src/3d/Scenes/objects/wire puzzles/WirePuzzleComms.scn"
 puzzle_id = ""
+puzzle_dependent = ""
 object_ref = NodePath(".")
 interaction_type = 1
 player = NodePath("../../../ProtoController")
@@ -835,6 +836,7 @@ lid_target = NodePath("LidTarget")
 puzzle_overlay_scene = null
 puzzle_scene = "res://src/3d/Scenes/objects/wire puzzles/WirePuzzleComms.scn"
 puzzle_id = ""
+puzzle_dependent = ""
 object_ref = NodePath(".")
 interaction_type = 1
 player = NodePath("../../../ProtoController")
@@ -854,6 +856,7 @@ lid_target = NodePath("LidTarget")
 puzzle_overlay_scene = null
 puzzle_scene = "res://src/3d/Scenes/objects/wire puzzles/WirePuzzleComms.scn"
 puzzle_id = ""
+puzzle_dependent = ""
 object_ref = NodePath(".")
 interaction_type = 1
 player = NodePath("../../../ProtoController")
@@ -873,6 +876,7 @@ lid_target = NodePath("LidTarget")
 puzzle_overlay_scene = null
 puzzle_scene = "res://src/3d/Scenes/objects/wire puzzles/WirePuzzleComms.scn"
 puzzle_id = ""
+puzzle_dependent = ""
 object_ref = NodePath(".")
 interaction_type = 1
 player = NodePath("../../../ProtoController")
@@ -1027,29 +1031,27 @@ surface_material_override/0 = SubResource("ORMMaterial3D_l645p")
 [node name="Camera3D" parent="CommsRoom/Platform/PowerUp Device" parent_id_path=PackedInt32Array(831807862, 1147756009) index="2" unique_id=78234944]
 transform = Transform3D(-0.64451575, -1.0896553, 1.0839876, 0, 1.4105213, 1.4178963, -1.5370028, 0.45692816, -0.4545516, 1.5009689, 2.6826806, 2.0238419)
 
-[node name="PowerUp device" parent="CommsRoom/Platform/PowerUp Device" parent_id_path=PackedInt32Array(831807862, 1147756009) index="3" unique_id=1235112676 node_paths=PackedStringArray("inspect_camera", "lightning_off", "main_screen", "side_screen", "player", "player_camera", "transition_camera")]
+[node name="PowerUp device" parent="CommsRoom/Platform/PowerUp Device" parent_id_path=PackedInt32Array(831807862, 1147756009) index="3" unique_id=1235112676 node_paths=PackedStringArray("inspect_camera", "player", "player_camera", "transition_camera")]
 inspect_camera = NodePath("../Camera3D")
-lightning_off = NodePath("Red lightning bolt")
-main_screen = NodePath("Main Screen")
-side_screen = NodePath("Side Screen")
+puzzle_dependent = "comms"
 player = NodePath("../../../../ProtoController")
 player_camera = NodePath("../../../../ProtoController/Head/Camera3D")
 transition_camera = NodePath("../../../../TransitionCamera")
 
-[node name="Cube_003" parent="CommsRoom/Platform/PowerUp Device/PowerUp device" index="3" unique_id=1376057407]
+[node name="Cube_003" parent="CommsRoom/Platform/PowerUp Device/PowerUp device" index="4" unique_id=1376057407]
 transform = Transform3D(1.522376, -8.483976e-05, 0.012492627, -0.00012911856, 0.99992454, 0.011106938, -0.021036148, -0.012284011, 0.9040227, -3.9006805, 0.71328735, -6.031952)
 
-[node name="Main Screen" parent="CommsRoom/Platform/PowerUp Device/PowerUp device" index="12" unique_id=1813707322]
+[node name="Main Screen" parent="CommsRoom/Platform/PowerUp Device/PowerUp device" index="13" unique_id=1813707322]
 mesh = SubResource("PlaneMesh_px61n")
 
-[node name="Side Screen" parent="CommsRoom/Platform/PowerUp Device/PowerUp device" index="13" unique_id=778415305]
+[node name="Side Screen" parent="CommsRoom/Platform/PowerUp Device/PowerUp device" index="14" unique_id=778415305]
 mesh = SubResource("PlaneMesh_mukyr")
 
 [node name="CommsPuzzle" parent="CommsRoom/Platform/PowerUp Device/PowerUp device/MainScreen" parent_id_path=PackedInt32Array(831807862, 1235112676, 1045470847) index="0" unique_id=252066882 node_paths=PackedStringArray("multitool_piece", "transition_camera")]
 multitool_piece = NodePath("../../multitool piece 1 lit ")
 transition_camera = NodePath("../../../TransitionCameraAfterGame")
 
-[node name="StaticBody3D" parent="CommsRoom/Platform/PowerUp Device/PowerUp device" index="17" unique_id=1071024214 node_paths=PackedStringArray("sub_viewport", "screen_mesh", "inspect", "puzzle")]
+[node name="StaticBody3D" parent="CommsRoom/Platform/PowerUp Device/PowerUp device" index="18" unique_id=1071024214 node_paths=PackedStringArray("sub_viewport", "screen_mesh", "inspect", "puzzle")]
 sub_viewport = NodePath("../MainScreen")
 screen_mesh = NodePath("../Main Screen")
 inspect = NodePath("..")
