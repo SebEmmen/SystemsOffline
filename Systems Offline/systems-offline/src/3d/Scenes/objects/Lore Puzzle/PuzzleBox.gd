@@ -11,6 +11,9 @@ extends InspectComponent
 @export var available_color: Color = Color.YELLOW
 @export var completed_color: Color = Color.GREEN
 
+@export_group("Viewport")
+@export var screen_viewport: SubViewport
+@export var screen_mesh: MeshInstance3D
 var _completed: bool = false
 
 
@@ -27,6 +30,53 @@ func _ready() -> void:
 
 	update_availability()
 
+	_setup_viewport_texture.call_deferred()
+
+func _setup_viewport_texture() -> void:
+	if not screen_viewport or not screen_mesh:
+		push_warning("PuzzleBox: Missing screen or viewport!")
+		return
+
+	var material := screen_mesh.get_active_material(0)
+
+	if material == null:
+		push_warning("PuzzleBox: Missing screen material!")
+		return
+
+	# Make the material unique to this PuzzleBox.
+	material = material.duplicate() as Material
+
+	# Get the Next Pass shader.
+	var screen_shader := material.next_pass as ShaderMaterial
+
+	if screen_shader == null:
+		push_warning("PuzzleBox: Missing Next Pass shader!")
+		return
+
+	screen_shader = screen_shader.duplicate() as ShaderMaterial
+	material.next_pass = screen_shader
+
+	# Assign the unique material.
+	screen_mesh.set_surface_override_material(0, material)
+
+	# Force the viewport to render.
+	screen_viewport.render_target_update_mode = SubViewport.UPDATE_ALWAYS
+
+	# Assign the actual viewport texture.
+	screen_shader.set_shader_parameter(
+		"screen_tex",
+		screen_viewport.get_texture()
+	)
+
+	print("[PuzzleBox] Viewport texture assigned: ", name)
+
+func _debug_viewport() -> void:
+	var material := StandardMaterial3D.new()
+
+	material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	material.albedo_texture = screen_viewport.get_texture()
+
+	screen_mesh.material_override = material
 
 func update_availability() -> void:
 	var unlocked := SaveManager.can_translate()
@@ -73,6 +123,15 @@ func interact() -> void:
 
 
 func mark_solved() -> void:
+	if _completed:
+		return
+
+	if not SaveManager.can_translate():
+		push_warning(
+			"Attempted to solve locked PuzzleBox: " + lore_puzzle_id
+		)
+		return
+
 	_completed = true
 	can_interact = false
 
@@ -80,7 +139,6 @@ func mark_solved() -> void:
 
 	if lore_puzzle_id != "":
 		SaveManager.complete_puzzle(lore_puzzle_id)
-
 
 func _set_lighting(color: Color) -> void:
 	for mesh in light_up_components:
