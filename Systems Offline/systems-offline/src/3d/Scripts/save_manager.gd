@@ -36,6 +36,7 @@ var is_changing_room: bool = false
 #endregion
 
 signal puzzle_completed(id: String)
+signal multitool_part_completed(id: String)
 var return_scene: String = ""
 
 #region Multitool Progress
@@ -499,6 +500,14 @@ func complete_multitool_part(id: String) -> void:
 	var m := _multitool(id)
 	m["completed"] = true
 	print("[PROGRESS] Multitool part marked complete -> ID: ", id)
+	
+	multitool_part_completed.emit(id)
+	
+func can_translate() -> bool:
+	return (
+		is_multitool_part_complete("pickup_multitool")
+		and is_multitool_part_complete("comms_upgrade")
+	)
 #endregion
 
 

@@ -80,17 +80,25 @@ var monitor_active := false
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	_setup_audio_players()
+
 	match inspect_type:
 		InspectType.POSTER:
-			pass
+			SaveManager.multitool_part_completed.connect(
+				_on_multitool_part_completed
+			)
+			translate()
+
 		InspectType.CRATE:
 			ready_crate()
+
 		InspectType.PUZZLE:
 			ready_puzzle()
+
 		InspectType.MONITOR:
 			update_monitor()
-			SaveManager.puzzle_completed.connect(func(_id): update_monitor())
-			pass
+			SaveManager.puzzle_completed.connect(
+				func(_id): update_monitor()
+			)
 
 func interact() -> void:
 	if not can_interact:
@@ -295,8 +303,6 @@ func inspect_poster() -> void:
 		return
 
 	is_interacting = true
-	if SaveManager.is_multitool_part_complete("comms_upgrade"):
-		translate()
 	player.disable_controls()
 	player.visible = false
 
@@ -315,8 +321,6 @@ func exit_poster() -> void:
 	player.visible = true
 
 	is_interacting = false
-	if SaveManager.is_multitool_part_complete("comms_upgrade"):
-		translate()
 		
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	await get_tree().process_frame
@@ -324,22 +328,25 @@ func exit_poster() -> void:
 	
 
 func translate() -> void:
-	if is_interacting:
-		alien_language_screen.visible = false
-		human_language_screen.visible = true
-	else:
-		human_language_screen.visible = false
-		alien_language_screen.visible = true
+	var has_body := SaveManager.is_multitool_part_complete(
+		"pickup_multitool"
+	)
 
-func _on_area_3d_body_entered(body: Node3D) -> void:
-	if body.is_in_group("player") and poster_text and default_font:
-		poster_text.font = default_font
+	var has_comms := SaveManager.is_multitool_part_complete(
+		"comms_upgrade"
+	)
 
+	var can_translate := has_body and has_comms
 
-func _on_area_3d_body_exited(body: Node3D) -> void:
-	if body.is_in_group("player"):
-		pass
-#endregion
+	if alien_language_screen:
+		alien_language_screen.visible = not can_translate
+
+	if human_language_screen:
+		human_language_screen.visible = can_translate
+
+func _on_multitool_part_completed(part_id: String) -> void:
+	if part_id == "pickup_multitool" or part_id == "comms_upgrade":
+		translate()
 #endregion
 
 #region Puzzle Functions
