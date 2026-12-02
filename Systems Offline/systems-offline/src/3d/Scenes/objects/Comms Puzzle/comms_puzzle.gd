@@ -9,11 +9,14 @@ signal wrong_attempt
 @export var dials: Array[Dial2D] = []
 @export var check_button: Button
 @export var feedback: Label
-@export var valid: Label3D
-@export var invalid: Label3D
+@export var valid: Node3D
+@export var invalid: Node3D
 
 @export_group("Multitool")
 @export var multitool_piece: Node3D
+@export_group("Translation")
+@export var alien_font: Font
+@export var human_font: Font
 
 @export_group("Camera Transition")
 @export var transition_camera: Camera3D
@@ -27,8 +30,30 @@ var _pan_cancelled: bool = false
 func _ready() -> void:
 	check_button.pressed.connect(_on_check_pressed)
 	_set_feedback("")
+
+	SaveManager.multitool_part_completed.connect(
+		_on_multitool_part_completed
+	)
+
+	update_language()
 	activate()
 
+
+func update_language() -> void:
+	var translated := SaveManager.can_translate()
+	var target_font: Font = alien_font
+
+	if translated:
+		target_font = human_font
+
+	if target_font:
+		check_button.add_theme_font_override("font", target_font)
+
+	check_button.text = "✓ enter"
+
+
+func _on_multitool_part_completed(_id: String) -> void:
+	update_language()
 
 func activate() -> void:
 	_set_active(true)

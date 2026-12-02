@@ -3,8 +3,8 @@
 [ext_resource type="Material" uid="uid://b6x0nwdbf1cuu" path="res://src/3d/Materials/new_standard_material_3d.tres" id="1_l645p"]
 [ext_resource type="PackedScene" uid="uid://dypfubayp0rr7" path="res://src/3d/Assets/Comm room/Final_Screen on and off.blend" id="2_nms6j"]
 [ext_resource type="Script" uid="uid://bxnaijtt63euh" path="res://src/3d/Scripts/inspect_component.gd" id="3_yid04"]
-[ext_resource type="Texture2D" uid="uid://tq47qfeylqjm" path="res://src/3d/Assets/Comm room/textures/Ucupaint Sphere.002 Color.png" id="4_vimwc"]
-[ext_resource type="PackedScene" uid="uid://da15hxqco428a" path="res://src/3d/Assets/Wires puzzle/Red lightning bolt.blend" id="5_l645p"]
+[ext_resource type="Texture2D" uid="uid://bsdkw2gpfkfmg" path="res://src/3d/Assets/Comm room/textures/Ucupaint Sphere.002 Color.png" id="4_vimwc"]
+[ext_resource type="PackedScene" uid="uid://do2v08m4rk0es" path="res://src/3d/Assets/Wires puzzle/Red lightning bolt.blend" id="5_l645p"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_uvdby"]
 resource_name = "Material.003"
@@ -100,10 +100,10 @@ main_screen = NodePath("Screen")
 object_ref = NodePath(".")
 interaction_type = 1
 
-[node name="Cube_001" parent="MonitorScreen" index="1" unique_id=1601771833]
+[node name="Cube_001" parent="MonitorScreen" index="1" unique_id=281793858]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.011656, 0.31008077, 0)
 
-[node name="Cube_003" parent="MonitorScreen" index="3" unique_id=1335169314]
+[node name="Cube_003" parent="MonitorScreen" index="3" unique_id=2121613414]
 visible = false
 mesh = SubResource("ArrayMesh_vb4hk")
 
