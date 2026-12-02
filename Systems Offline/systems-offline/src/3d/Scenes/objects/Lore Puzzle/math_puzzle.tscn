@@ -66,6 +66,8 @@ offset_bottom = -136.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_lo16k")
+wrong_message = "Incorrect"
+locked_message = ""
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=874971183]
 layout_mode = 1

@@ -962,10 +962,12 @@ size = Vector3(6, 20, 14)
 [node name="Camera3D" type="Camera3D" parent="." unique_id=228418649]
 transform = Transform3D(-4.371139e-08, -0.08715574, 0.9961947, 0, 0.9961947, 0.08715574, -1, 3.8096983e-09, -4.3545054e-08, 10.280655, 11.531959, 0.5191999)
 
-[node name="Lore puzzle model box" type="Node3D" parent="." unique_id=823798465 node_paths=PackedStringArray("light_up_components", "inspect_camera", "main_screen", "object_ref")]
+[node name="Lore puzzle model box" type="Node3D" parent="." unique_id=823798465 node_paths=PackedStringArray("light_up_components", "puzzle_box_root", "collision_shapes", "inspect_camera", "main_screen", "object_ref")]
 script = ExtResource("1_wgy3r")
 light_up_components = [NodePath("Circle_001"), NodePath("Cylinder"), NodePath("Cylinder_009")]
 lore_puzzle_id = "lore_puzzle_elevator"
+puzzle_box_root = NodePath(".")
+collision_shapes = [NodePath("StaticBody3D/CollisionShape3D")]
 inspect_type = 3
 inspect_camera = NodePath("../Camera3D")
 main_screen = NodePath("Screen")
