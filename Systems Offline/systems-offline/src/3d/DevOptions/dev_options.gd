@@ -112,12 +112,40 @@ func _refresh() -> void:
 		{"label": "Get Multitool", "action": _give_multitool},
 	]
 	_add_dropdown(_utils, "Items", items)
+	
+	var strength_enabled: bool = (
+		player != null and player.get("has_strength") == true
+	)
+
+	_add_command(
+		_utils,
+		"Player Strength: " + ("ON" if strength_enabled else "OFF"),
+		_toggle_player_strength
+	)
 
 	_add_command(_utils, "Unlock All Quests", _unlock_all_quests)
 	_add_command(_utils, "Copy Player Position", _copy_position)
 	_add_command(_utils, "Restart Scene", _restart_scene)
 
+func _toggle_player_strength() -> void:
+	var player := _get_player()
 
+	if not is_instance_valid(player):
+		_status.text = "No player found."
+		return
+
+	if not "has_strength" in player:
+		_status.text = "Player is missing has_strength."
+		return
+
+	var enabled: bool = not player.get("has_strength")
+	player.set("has_strength", enabled)
+
+	_refresh()
+
+	_status.text = "Player strength " + (
+		"enabled." if enabled else "disabled."
+	)
 
 
 func _get_solver_label(puzzle: Node) -> String:

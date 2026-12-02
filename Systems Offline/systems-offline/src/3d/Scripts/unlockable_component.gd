@@ -18,11 +18,35 @@ enum UnlockableType{
 
 #region Door Specific Variables
 @export_group("Door Panels")
+@export var requires_strength: bool = false
 @export var left_door: Node3D
 @export var right_door: Node3D
 @export var slide_distance: float = 5
 @export var slide_duration: float = 2
 @export var trigger_area: Area3D
+
+@export_group("Jammed Door")
+@export var jammed_door: bool = false
+@export_range(0.0, 1.0, 0.001) var jammed_open_amount: float = 0.5:
+	set(value):
+		jammed_open_amount = value
+
+		if is_node_ready():
+			_update_jammed_position()
+@export var force_open_duration: float = 2
+@export var jammed_crate: Node3D
+@export var crate_target: Marker3D
+@export var crate_x_duration: float = 1
+@export var crate_z_duration: float = 2
+
+var permanently_open: bool = false
+
+@export_group("Jammed Door Effects")
+@export var jammed_sparks: Array[GPUParticles3D] = []
+@export var spark_interval_min: float = 0.3
+@export var spark_interval_max: float = 0.8
+
+var sparks_active: bool = false
 
 @export_group("Door Handles")
 @export var left_handle: Node3D
@@ -144,15 +168,52 @@ func random_sound_selector() -> void:
 func ready_door() -> void:
 	left_closed_position = left_door.position
 	right_closed_position = right_door.position
+
 	left_handle_original_position = left_handle.position
 	right_handle_original_position = right_handle.position
+
 	toggle_handle_light(!locked, locked)
-# Interact Function for Door
+
+	if jammed_door:
+		is_open = false
+		requires_strength = true
+		_update_jammed_position()
 
 func interact_door() -> void:
+	if permanently_open or is_moving:
+		return
+
+	if jammed_door:
+		if not player.has_strength:
+			play_spark_burst()
+
+			Notification.say(
+				"It's jammed. I need more strength to force it open.",
+				"PLAYER",
+				3.0
+			)
+
+			random_sound_selector()
+			can_interact = true
+			return
+
+		await force_open_door()
+		return
+
 	if locked:
 		Notification.locked_notification()
 		random_sound_selector()
+		return
+
+	if requires_strength and not player.has_strength:
+		Notification.say(
+			"This door is too heavy.",
+			"PLAYER",
+			3.0
+		)
+
+		random_sound_selector()
+		can_interact = true
 		return
 
 	if first_time:
@@ -165,8 +226,114 @@ func interact_door() -> void:
 	await get_tree().create_timer(1.0).timeout
 	can_interact = true
 
+func force_open_door() -> void:
+	if is_moving or permanently_open:
+		return
+
+	if not player.has_strength:
+		return
+
+	is_moving = true
+	can_interact = false
+
+	#player.disable_controls()
+
+	left_handle.show()
+	right_handle.show()
+
+	play_primary_se()
+	await animate_handles(true)
+
+	play_secondary_se()
+
+	var tween := create_tween()
+	tween.set_parallel(true)
+	tween.set_trans(Tween.TRANS_SINE)
+	tween.set_ease(Tween.EASE_IN_OUT)
+
+	tween.tween_property(
+		left_door,
+		"position",
+		left_closed_position + Vector3.LEFT * slide_distance,
+		force_open_duration
+	)
+
+	tween.tween_property(
+		right_door,
+		"position",
+		right_closed_position + Vector3.RIGHT * slide_distance,
+		force_open_duration
+	)
+
+	if is_instance_valid(jammed_crate) and is_instance_valid(crate_target):
+		tween.tween_property(
+			jammed_crate,
+			"global_position:x",
+			crate_target.global_position.x,
+			crate_x_duration
+		).set_delay(.5)
+
+		tween.tween_property(
+			jammed_crate,
+			"global_position:z",
+			crate_target.global_position.z,
+			crate_z_duration
+		).set_delay(.5 + crate_x_duration)
+
+	await tween.finished
+	stop_jammed_sparks()
+
+	permanently_open = true
+	jammed_door = false
+	locked = false
+	is_open = true
+	open = true
+	is_moving = false
+	first_time = false
+	want_open = true
+
+	toggle_handle_light(true, false)
+	hide_handles_after_delay()
+
+	#player.enable_controls()
+
+func play_spark_burst() -> void:
+	for sparks in jammed_sparks:
+		if is_instance_valid(sparks):
+			sparks.restart()
+			sparks.emitting = true
+			
+func start_jammed_sparks() -> void:
+	if sparks_active:
+		return
+
+	sparks_active = true
+
+	while sparks_active:
+		play_spark_burst()
+
+		await get_tree().create_timer(
+			randf_range(
+				spark_interval_min,
+				spark_interval_max
+			)
+		).timeout
+		
+func stop_jammed_sparks() -> void:
+	sparks_active = false
+
+	for sparks in jammed_sparks:
+		if is_instance_valid(sparks):
+			sparks.emitting = false
+
 func open_door() -> void:
+	if jammed_door or permanently_open:
+		return
+	
 	if is_open or is_moving or locked:
+		return
+
+	if requires_strength and not player.has_strength:
 		return
 
 	is_moving = true
@@ -176,16 +343,20 @@ func open_door() -> void:
 	play_primary_se()
 	await animate_handles(true)
 	play_secondary_se()
+	start_jammed_sparks()
 	await animate_doors(true)
 
 	is_open = true
 	is_moving = false
 
 	hide_handles_after_delay()
-	_update_door() # player left mid-open? close now
+	_update_door()
 
 
 func close_door() -> void:
+	if jammed_door or permanently_open:
+		return
+		
 	if not is_open or is_moving:
 		return
 
@@ -284,6 +455,19 @@ func unlock_door() -> void:
 	left_handle.get_node("Cylinder").set_instance_shader_parameter("activated", 1.0)
 	right_handle.get_node("Cylinder").set_instance_shader_parameter("activated", 1.0)
 
+func _update_jammed_position() -> void:
+	if not jammed_door or permanently_open or is_moving:
+		return
+
+	left_door.position = (
+		left_closed_position
+		+ Vector3.LEFT * slide_distance * jammed_open_amount
+	)
+
+	right_door.position = (
+		right_closed_position
+		+ Vector3.RIGHT * slide_distance * jammed_open_amount
+	)
 
 func toggle_handle_light(on: bool, off: bool) -> void:
 	for light in handle_light_on:
@@ -304,14 +488,18 @@ func _on_area_3d_body_exited(body: Node3D) -> void:
 	_update_door()
 
 func _update_door() -> void:
+	if jammed_door or permanently_open:
+		return
+
 	if locked or is_moving or first_time:
 		return
+
 	want_open = _player_in_area()
+
 	if want_open and not is_open:
 		open_door()
 	elif not want_open and is_open:
 		close_door()
-
 func _player_in_area() -> bool:
 	if trigger_area == null:
 		return want_open  # fallback to old behaviour
