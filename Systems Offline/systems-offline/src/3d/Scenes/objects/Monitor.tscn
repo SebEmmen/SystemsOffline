@@ -3,6 +3,7 @@
 [ext_resource type="Material" uid="uid://b6x0nwdbf1cuu" path="res://src/3d/Materials/new_standard_material_3d.tres" id="1_l645p"]
 [ext_resource type="PackedScene" uid="uid://cossgg28qbjrp" path="res://src/3d/Scenes/objects/Screens/Screen_Layout_1.tscn" id="2_yid04"]
 [ext_resource type="Texture2D" uid="uid://c06w3hoy7742p" path="res://src/3d/Scenes/objects/Screens/Layout_1.png" id="3_vimwc"]
+[ext_resource type="Texture2D" uid="uid://dhxli48uaxpap" path="res://src/3d/Scenes/objects/Screens/appel png.png" id="4_l645p"]
 [ext_resource type="PackedScene" uid="uid://do2v08m4rk0es" path="res://src/3d/Assets/Wires puzzle/Red lightning bolt.blend" id="5_l645p"]
 
 [sub_resource type="ORMMaterial3D" id="ORMMaterial3D_qjpfc"]
@@ -46,12 +47,13 @@ transform = Transform3D(-0.45398825, -0.5816147, 0.6749956, 0, 0.7575643, 0.6527
 [node name="ScreenLayout1" parent="." unique_id=616831271 instance=ExtResource("2_yid04")]
 transform = Transform3D(0.5737932, 0.67677957, 0.4612276, -0.7656033, 0.64325583, 0.008575978, -0.29088327, -0.3580382, 0.88724047, 0.576, 1.646, 2.614)
 
-[node name="MonitorScreen" parent="ScreenLayout1" index="1" unique_id=1106340316 node_paths=PackedStringArray("inspect_camera", "lightning_off", "main_screen", "monitor_alien_screen", "monitor_human_screen", "monitor_power_off_screen")]
+[node name="MonitorScreen" parent="ScreenLayout1" index="1" unique_id=1106340316 node_paths=PackedStringArray("inspect_camera", "lightning_off", "main_screen", "monitor_icon", "monitor_alien_screen", "monitor_human_screen", "monitor_power_off_screen")]
 inspect_type = 3
 inspect_camera = NodePath("../../Camera3D")
 lightning_off = NodePath("../Red lightning bolt")
 main_screen = NodePath("")
 puzzle_dependent = "comms"
+monitor_icon = NodePath("Sprite3D")
 monitor_alien_screen = NodePath("Screen Alien Language")
 monitor_human_screen = NodePath("Screen Human Language")
 monitor_power_off_screen = NodePath("Power Off Screen")
@@ -75,6 +77,11 @@ text = "Reasons why we want apples
 •	We can eat them
 •	Birds love apples
 •	Humans love apples"
+
+[node name="Sprite3D" type="Sprite3D" parent="ScreenLayout1/MonitorScreen" index="13" unique_id=829572649]
+transform = Transform3D(-6.5567085e-09, -0.15, -6.5567085e-09, 0, -6.5567085e-09, 0.15, -0.15, 6.5567085e-09, 2.8660284e-16, -2.251844, 0.91897917, -1.8831205)
+visible = false
+texture = ExtResource("4_l645p")
 
 [node name="Power Off Screen" type="MeshInstance3D" parent="ScreenLayout1" unique_id=1111375779]
 transform = Transform3D(-7.450581e-09, 2.9802322e-08, 0.25000006, 7.450581e-09, 0.25000003, -2.4214387e-08, -0.25, 0, -7.450581e-09, -0.00064992905, 0.1323824, 0)

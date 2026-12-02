@@ -66,6 +66,7 @@
 [ext_resource type="PackedScene" uid="uid://cayonv0y01ra5" path="res://src/3d/Scenes/cinematics/OpeningCinematic.tscn" id="54_58ftc"]
 [ext_resource type="PackedScene" uid="uid://drasxyj2nmf0a" path="res://src/3d/Scenes/objects/Chair.tscn" id="57_nvpkd"]
 [ext_resource type="Resource" uid="uid://dh1di115fpr3x" path="res://src/3d/Resources/Multitool_Piece_1.tres" id="62_i6svr"]
+[ext_resource type="Texture2D" uid="uid://cevbfy6gikdpn" path="res://src/3d/Scenes/objects/Screens/human png.png" id="64_27ann"]
 [ext_resource type="Resource" uid="uid://brb71d7y77g0x" path="res://src/3d/Resources/Multitool.tres" id="65_8iy1x"]
 [ext_resource type="PackedScene" uid="uid://c72sbmldtcaei" path="res://src/3d/Scenes/objects/Multitool/multitool_piece_1.tscn" id="65_i6svr"]
 [ext_resource type="PackedScene" uid="uid://duifu2far73vl" path="res://src/3d/Scenes/objects/Monitor.tscn" id="65_rwc1x"]
@@ -74,6 +75,9 @@
 [ext_resource type="PackedScene" uid="uid://1njvtejaktv4" path="res://src/3d/Scenes/objects/Door/Door.tscn" id="67_gav43"]
 [ext_resource type="PackedScene" uid="uid://c7ghe4578584d" path="res://src/3d/Scenes/objects/Multitool/Multitool Key.tscn" id="67_nvpkd"]
 [ext_resource type="PackedScene" uid="uid://b57ass78xstv1" path="res://src/3d/Scenes/objects/Hints/shape_1_pedestal.glb" id="70_04e8d"]
+[ext_resource type="Texture2D" uid="uid://cscpqw1rxsdk4" path="res://src/3d/Scenes/objects/Screens/worm png.png" id="70_eu8bf"]
+[ext_resource type="Texture2D" uid="uid://bgyhfnbfxreig" path="res://src/3d/Scenes/objects/Screens/coin png.png" id="71_0mhof"]
+[ext_resource type="Texture2D" uid="uid://bd7oh7rvwl8tt" path="res://src/3d/Scenes/objects/Screens/flute png.png" id="71_1vgtj"]
 [ext_resource type="PackedScene" uid="uid://crpj3tdupmp7d" path="res://src/3d/Scenes/objects/Hints/shape_2_donut.glb" id="71_3kfck"]
 [ext_resource type="PackedScene" uid="uid://ceqfmd4emlkgo" path="res://src/3d/Scenes/objects/Multitool/Multitool_case.tscn" id="71_s5xlb"]
 [ext_resource type="PackedScene" uid="uid://h1npmkim3ghs" path="res://src/3d/Scenes/objects/Hints/shape_3_triangle.glb" id="72_a016q"]
@@ -934,7 +938,7 @@ transition_camera = NodePath("../../../TransitionCamera")
 surface_material_override/0 = SubResource("ShaderMaterial_eu8bf")
 
 [node name="Multitool key" parent="CommsRoom" unique_id=551226247 node_paths=PackedStringArray("object_ref", "player") instance=ExtResource("67_nvpkd")]
-transform = Transform3D(-0.06757629, 0, -0.07371189, -0.009402253, 0.09918315, 0.008619632, 0.073109776, 0.01275541, -0.0670243, 13.833286, 1.4535382, -64.80668)
+transform = Transform3D(-0.06757629, 0, -0.07371189, -0.009402253, 0.09918315, 0.008619632, 0.073109776, 0.01275541, -0.0670243, 13.833286, 1.3810412, -64.80668)
 script = ExtResource("47_lghuq")
 object_ref = NodePath(".")
 player = NodePath("../../ProtoController")
@@ -977,11 +981,57 @@ transform = Transform3D(0.6, 0, 0, 0, 0.5, 0, 0, 0, 0.6, -8.25, -0.03, -72.3)
 [node name="Camera3D" parent="CommsRoom/Platform/Monitor" parent_id_path=PackedInt32Array(831807862, 607349523) index="2" unique_id=1798643876]
 transform = Transform3D(-0.6378046, -1.0393207, 1.136132, 0, 1.475688, 1.3499428, -1.5397997, 0.43049985, -0.47060028, 2.248128, 3.3041801, 1.9894943)
 
-[node name="Screen Alien Language" parent="CommsRoom/Platform/Monitor/ScreenLayout1/MonitorScreen" parent_id_path=PackedInt32Array(831807862, 607349523, 616831271, 1106340316) index="9" unique_id=1030977213]
+[node name="MonitorScreen" parent="CommsRoom/Platform/Monitor/ScreenLayout1" parent_id_path=PackedInt32Array(831807862, 607349523, 616831271) index="1" unique_id=1106340316 node_paths=PackedStringArray("player", "player_camera", "transition_camera")]
+player = NodePath("../../../../../ProtoController")
+player_camera = NodePath("../../../../../ProtoController/Head/Camera3D")
+transition_camera = NodePath("../../../../../TransitionCamera")
+
+[node name="Screen Alien Language" parent="CommsRoom/Platform/Monitor/ScreenLayout1/MonitorScreen" index="9" unique_id=1030977213]
 surface_material_override/0 = SubResource("ORMMaterial3D_0mhof")
 
-[node name="Screen Human Language" parent="CommsRoom/Platform/Monitor/ScreenLayout1/MonitorScreen" parent_id_path=PackedInt32Array(831807862, 607349523, 616831271, 1106340316) index="10" unique_id=1357154903]
+[node name="Title" parent="CommsRoom/Platform/Monitor/ScreenLayout1/MonitorScreen/Screen Alien Language" index="0" unique_id=813992008]
+text = "h□□□□ "
+
+[node name="Text" parent="CommsRoom/Platform/Monitor/ScreenLayout1/MonitorScreen/Screen Alien Language" index="1" unique_id=883142222]
+text = "humansliveonearththey
+liveinhousesineither
+citiesorvillagesthey
+aresmartwethinkso
+wewanttolearnfromthem"
+
+[node name="Text2" parent="CommsRoom/Platform/Monitor/ScreenLayout1/MonitorScreen/Screen Alien Language" index="2" unique_id=840369248]
+transform = Transform3D(0.05, 0, 0, 0, -2.1855695e-09, 0.05, 1.110223e-15, -0.05, -2.1855695e-09, -1.8862716, 0.004638201, -0.97959626)
+text = "reasonswhywewant
+human
+•	ourplanetisboringwe
+wanthumanstuff
+•	theylookweirdbut
+funny
+"
+
+[node name="Screen Human Language" parent="CommsRoom/Platform/Monitor/ScreenLayout1/MonitorScreen" index="10" unique_id=1357154903]
 surface_material_override/0 = SubResource("ORMMaterial3D_0mhof")
+
+[node name="Title" parent="CommsRoom/Platform/Monitor/ScreenLayout1/MonitorScreen/Screen Human Language" index="0" unique_id=675065266]
+text = "Human"
+
+[node name="Text" parent="CommsRoom/Platform/Monitor/ScreenLayout1/MonitorScreen/Screen Human Language" index="1" unique_id=1960515975]
+text = "Humans live on earth 
+they live in houses in either 
+cities or villages they 
+are smart we think so 
+we want to learn from them"
+
+[node name="Text2" parent="CommsRoom/Platform/Monitor/ScreenLayout1/MonitorScreen/Screen Human Language" index="2" unique_id=2037611275]
+text = "Reasons why we want human
+•	Our planet is boring we 
+want human stuff
+•	They look weird but funny
+"
+
+[node name="Sprite3D" parent="CommsRoom/Platform/Monitor/ScreenLayout1/MonitorScreen" index="13" unique_id=829572649]
+transform = Transform3D(-6.5567085e-09, -0.15, -6.5567085e-09, 0, -6.5567085e-09, 0.15, -0.15, 6.5567085e-09, 2.8660284e-16, -2.251844, 0.91897917, -1.6868156)
+texture = ExtResource("64_27ann")
 
 [node name="Camera3D" parent="CommsRoom/Platform/PowerUp Device" parent_id_path=PackedInt32Array(831807862, 1147756009) index="2" unique_id=78234944]
 transform = Transform3D(-0.64451575, -1.0896553, 1.0839876, 0, 1.4105213, 1.4178963, -1.5370028, 0.45692816, -0.4545516, 1.5009689, 2.6826806, 2.0238419)
@@ -1070,11 +1120,56 @@ transform = Transform3D(-0.25863707, 0.96590406, -0.011672142, 0.051696237, 0.00
 [node name="Monitor" parent="CommsRoom/Cubicle Prism" unique_id=1701793208 instance=ExtResource("65_rwc1x")]
 transform = Transform3D(1.859553, 0, -0.7362491, 0, 2, 0, 0.7362491, 0, 1.859553, 0.801, 1.672, -12.304)
 
-[node name="Screen Alien Language" parent="CommsRoom/Cubicle Prism/Monitor/ScreenLayout1/MonitorScreen" parent_id_path=PackedInt32Array(1701793208, 616831271, 1106340316) index="9" unique_id=1030977213]
+[node name="MonitorScreen" parent="CommsRoom/Cubicle Prism/Monitor/ScreenLayout1" parent_id_path=PackedInt32Array(1701793208, 616831271) index="1" unique_id=1106340316 node_paths=PackedStringArray("player", "player_camera", "transition_camera")]
+player = NodePath("../../../../../ProtoController")
+player_camera = NodePath("../../../../../ProtoController/Head/Camera3D")
+transition_camera = NodePath("../../../../../TransitionCamera")
+
+[node name="Screen Alien Language" parent="CommsRoom/Cubicle Prism/Monitor/ScreenLayout1/MonitorScreen" index="9" unique_id=1030977213]
 surface_material_override/0 = SubResource("ORMMaterial3D_bm7ry")
 
-[node name="Screen Human Language" parent="CommsRoom/Cubicle Prism/Monitor/ScreenLayout1/MonitorScreen" parent_id_path=PackedInt32Array(1701793208, 616831271, 1106340316) index="10" unique_id=1357154903]
+[node name="Title" parent="CommsRoom/Cubicle Prism/Monitor/ScreenLayout1/MonitorScreen/Screen Alien Language" index="0" unique_id=813992008]
+text = "worm"
+
+[node name="Text" parent="CommsRoom/Cubicle Prism/Monitor/ScreenLayout1/MonitorScreen/Screen Alien Language" index="1" unique_id=883142222]
+text = "thisisawormtheylive
+undergroundbutthey
+sometimescomeup
+whenitrainsthebirds
+loveworms"
+
+[node name="Text2" parent="CommsRoom/Cubicle Prism/Monitor/ScreenLayout1/MonitorScreen/Screen Alien Language" index="2" unique_id=840369248]
+text = "reasonshywehave
+togetworms
+•	itsthebirds
+favouritesnack
+•	idontknowwhat
+tarewormsgoodfor
+"
+
+[node name="Screen Human Language" parent="CommsRoom/Cubicle Prism/Monitor/ScreenLayout1/MonitorScreen" index="10" unique_id=1357154903]
 surface_material_override/0 = SubResource("ORMMaterial3D_bm7ry")
+
+[node name="Title" parent="CommsRoom/Cubicle Prism/Monitor/ScreenLayout1/MonitorScreen/Screen Human Language" index="0" unique_id=675065266]
+text = "Worm"
+
+[node name="Text" parent="CommsRoom/Cubicle Prism/Monitor/ScreenLayout1/MonitorScreen/Screen Human Language" index="1" unique_id=1960515975]
+text = "This is a worm they live
+ underground but they
+ sometimes come up 
+when it rains the birds 
+love worms"
+
+[node name="Text2" parent="CommsRoom/Cubicle Prism/Monitor/ScreenLayout1/MonitorScreen/Screen Human Language" index="2" unique_id=2037611275]
+text = "Reasons why we have 
+to get worms
+•	Its the birds favourite snack
+•	I dont know what are worms 
+good for
+"
+
+[node name="Sprite3D" parent="CommsRoom/Cubicle Prism/Monitor/ScreenLayout1/MonitorScreen" index="13" unique_id=829572649]
+texture = ExtResource("70_eu8bf")
 
 [node name="Cubicle Donut" parent="CommsRoom" unique_id=1709922761 instance=ExtResource("50_eueio")]
 transform = Transform3D(-0.2, 0, -3.019916e-08, 0, 0.2, 0, 3.019916e-08, 0, -0.2, 14.154, 0.957, -74.158)
@@ -1088,11 +1183,58 @@ visible = true
 [node name="Monitor" parent="CommsRoom/Cubicle Donut" unique_id=1084550683 instance=ExtResource("65_rwc1x")]
 transform = Transform3D(1.859553, 0, -0.7362491, 0, 2, 0, 0.7362491, 0, 1.859553, 0.8009949, 1.6720004, -12.479553)
 
-[node name="Screen Alien Language" parent="CommsRoom/Cubicle Donut/Monitor/ScreenLayout1/MonitorScreen" parent_id_path=PackedInt32Array(1084550683, 616831271, 1106340316) index="9" unique_id=1030977213]
+[node name="MonitorScreen" parent="CommsRoom/Cubicle Donut/Monitor/ScreenLayout1" parent_id_path=PackedInt32Array(1084550683, 616831271) index="1" unique_id=1106340316 node_paths=PackedStringArray("player", "player_camera", "transition_camera")]
+player = NodePath("../../../../../ProtoController")
+player_camera = NodePath("../../../../../ProtoController/Head/Camera3D")
+transition_camera = NodePath("../../../../../TransitionCamera")
+
+[node name="Screen Alien Language" parent="CommsRoom/Cubicle Donut/Monitor/ScreenLayout1/MonitorScreen" index="9" unique_id=1030977213]
 surface_material_override/0 = SubResource("ORMMaterial3D_mukyr")
 
-[node name="Screen Human Language" parent="CommsRoom/Cubicle Donut/Monitor/ScreenLayout1/MonitorScreen" parent_id_path=PackedInt32Array(1084550683, 616831271, 1106340316) index="10" unique_id=1357154903]
+[node name="Title" parent="CommsRoom/Cubicle Donut/Monitor/ScreenLayout1/MonitorScreen/Screen Alien Language" index="0" unique_id=813992008]
+text = "flute"
+
+[node name="Text" parent="CommsRoom/Cubicle Donut/Monitor/ScreenLayout1/MonitorScreen/Screen Alien Language" index="1" unique_id=883142222]
+text = "thisisafluteitmakesmusic
+whenyoublowthroughit
+withyourmouthyouuse
+yourfingersonthehole
+stomakedifferentnotes"
+font_size = 1050
+
+[node name="Text2" parent="CommsRoom/Cubicle Donut/Monitor/ScreenLayout1/MonitorScreen/Screen Alien Language" index="2" unique_id=840369248]
+text = "reasonswhywewant
+flute
+•	wecanmakemusic
+andentertain
+•	wecanteachthe
+birdshowtoflute
+"
+
+[node name="Screen Human Language" parent="CommsRoom/Cubicle Donut/Monitor/ScreenLayout1/MonitorScreen" index="10" unique_id=1357154903]
 surface_material_override/0 = SubResource("ORMMaterial3D_mukyr")
+
+[node name="Title" parent="CommsRoom/Cubicle Donut/Monitor/ScreenLayout1/MonitorScreen/Screen Human Language" index="0" unique_id=675065266]
+text = "Flute"
+
+[node name="Text" parent="CommsRoom/Cubicle Donut/Monitor/ScreenLayout1/MonitorScreen/Screen Human Language" index="1" unique_id=1960515975]
+text = "This is a flute it makes music
+ when you blow through it
+ with your mouth you use
+ fingers on the holes to make
+ different notes"
+
+[node name="Text2" parent="CommsRoom/Cubicle Donut/Monitor/ScreenLayout1/MonitorScreen/Screen Human Language" index="2" unique_id=2037611275]
+text = "Reasons why we 
+want flute
+•	We can make music 
+and entertain
+•	We can teach the birds
+ how to flute
+"
+
+[node name="Sprite3D" parent="CommsRoom/Cubicle Donut/Monitor/ScreenLayout1/MonitorScreen" index="13" unique_id=829572649]
+texture = ExtResource("71_1vgtj")
 
 [node name="Final_Chair3" parent="CommsRoom/Cubicle Donut" unique_id=257722808 instance=ExtResource("57_nvpkd")]
 transform = Transform3D(-0.9988239, 0, -0.04848525, 0, 1, 0, 0.04848525, 0, -0.9988239, 19.128803, -4.723777, -6.2727966)
@@ -1121,11 +1263,62 @@ transform = Transform3D(0.6288409, -0.7769088, 0.031171784, 0.051696237, 0.00177
 [node name="Monitor" parent="CommsRoom/Cubicle Hexagon" unique_id=1360259474 instance=ExtResource("65_rwc1x")]
 transform = Transform3D(1.859553, 0, -0.7362491, 0, 2, 0, 0.7362491, 0, 1.859553, 0.801, 1.672, -12.304)
 
-[node name="Screen Alien Language" parent="CommsRoom/Cubicle Hexagon/Monitor/ScreenLayout1/MonitorScreen" parent_id_path=PackedInt32Array(1360259474, 616831271, 1106340316) index="9" unique_id=1030977213]
+[node name="MonitorScreen" parent="CommsRoom/Cubicle Hexagon/Monitor/ScreenLayout1" parent_id_path=PackedInt32Array(1360259474, 616831271) index="1" unique_id=1106340316 node_paths=PackedStringArray("monitor_power_off_screen", "player", "player_camera", "transition_camera")]
+monitor_power_off_screen = NodePath("../Red lightning bolt")
+player = NodePath("../../../../../ProtoController")
+player_camera = NodePath("../../../../../ProtoController/Head/Camera3D")
+transition_camera = NodePath("../../../../../TransitionCamera")
+
+[node name="Screen Alien Language" parent="CommsRoom/Cubicle Hexagon/Monitor/ScreenLayout1/MonitorScreen" index="9" unique_id=1030977213]
 surface_material_override/0 = SubResource("ORMMaterial3D_kcri2")
 
-[node name="Screen Human Language" parent="CommsRoom/Cubicle Hexagon/Monitor/ScreenLayout1/MonitorScreen" parent_id_path=PackedInt32Array(1360259474, 616831271, 1106340316) index="10" unique_id=1357154903]
+[node name="Title" parent="CommsRoom/Cubicle Hexagon/Monitor/ScreenLayout1/MonitorScreen/Screen Alien Language" index="0" unique_id=813992008]
+text = "coin"
+
+[node name="Text" parent="CommsRoom/Cubicle Hexagon/Monitor/ScreenLayout1/MonitorScreen/Screen Alien Language" index="1" unique_id=883142222]
+text = "thisisacoinhuman
+susethesetopaystuff
+theyaremadeof
+metalsomepeoplesteal
+coinseverycountryone
+arthhasadifferentcoin"
+
+[node name="Text2" parent="CommsRoom/Cubicle Hexagon/Monitor/ScreenLayout1/MonitorScreen/Screen Alien Language" index="2" unique_id=840369248]
+text = "reasonswhywe
+wantcoin
+•	itsapparently
+somethingworth
+onearth
+•	coollooking
+metal
+"
+
+[node name="Screen Human Language" parent="CommsRoom/Cubicle Hexagon/Monitor/ScreenLayout1/MonitorScreen" index="10" unique_id=1357154903]
 surface_material_override/0 = SubResource("ORMMaterial3D_kcri2")
+
+[node name="Title" parent="CommsRoom/Cubicle Hexagon/Monitor/ScreenLayout1/MonitorScreen/Screen Human Language" index="0" unique_id=675065266]
+text = "Coin"
+
+[node name="Text" parent="CommsRoom/Cubicle Hexagon/Monitor/ScreenLayout1/MonitorScreen/Screen Human Language" index="1" unique_id=1960515975]
+text = "This is a coin humans use
+ these to pay stuff they are
+ made of metal some people 
+steal coins every country on 
+earth has a different coin"
+
+[node name="Text2" parent="CommsRoom/Cubicle Hexagon/Monitor/ScreenLayout1/MonitorScreen/Screen Human Language" index="2" unique_id=2037611275]
+text = "Reasons why we 
+want coin
+•	Its apparently worth 
+something on earth
+•	Cool looking metal
+"
+
+[node name="Power Off Screen" parent="CommsRoom/Cubicle Hexagon/Monitor/ScreenLayout1/MonitorScreen" index="11" unique_id=675658206]
+visible = true
+
+[node name="Sprite3D" parent="CommsRoom/Cubicle Hexagon/Monitor/ScreenLayout1/MonitorScreen" index="13" unique_id=829572649]
+texture = ExtResource("71_0mhof")
 
 [node name="Racks" type="Node" parent="CommsRoom" unique_id=1630714578]
 

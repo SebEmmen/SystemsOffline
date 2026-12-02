@@ -69,6 +69,7 @@ var puzzle_instance: Node
 @export var main_screen: MeshInstance3D
 @export var side_screen: MeshInstance3D
 @export var puzzle_dependent: String
+@export var monitor_icon: Sprite3D
 
 @export_subgroup("Monitor Translation")
 @export var monitor_alien_screen: Node3D
@@ -547,6 +548,9 @@ func update_monitor() -> void:
 	# Power off warning
 	if lightning_off:
 		lightning_off.visible = not powered
+		
+	if monitor_icon:
+		monitor_icon.visible = powered
 
 func exit_monitor() -> void:
 	if not monitor_active or is_transitioning:
