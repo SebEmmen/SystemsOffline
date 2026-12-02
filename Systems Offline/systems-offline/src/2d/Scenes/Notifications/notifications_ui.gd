@@ -27,6 +27,7 @@ func _ready() -> void:
 	subtitle_timer.timeout.connect(_hide_subtitle)
 
 	Notification.notification.connect(show_pickup_notification)
+	Notification.drop_notification.connect(show_drop_notification)
 	Notification.locked.connect(locked_message)
 	Notification.message.connect(show_message_top_center)
 	# Removed Notification.hide.connect(hide_message) -> Replaced by hide_requested below
