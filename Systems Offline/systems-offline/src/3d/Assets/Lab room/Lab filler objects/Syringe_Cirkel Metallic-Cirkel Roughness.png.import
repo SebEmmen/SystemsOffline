@@ -2,14 +2,11 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://p4hfknkkr4hl"
+uid="uid://dunyrw7iths43"
 path.s3tc="res://.godot/imported/Syringe_Cirkel Metallic-Cirkel Roughness.png-16871a6940357511a6eb3d769f574de5.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
-}
-generator_parameters={
-"md5": "875ba4bf5c749ae26dc0d77fe3ad6c43"
 }
 
 [deps]

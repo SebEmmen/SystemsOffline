@@ -2,20 +2,17 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dlm6coejrobs8"
-path.s3tc="res://.godot/imported/Final_Typewriter on platform_Ucupaint Cube_4.png-341f2fa8914cdb85d646749e38a69961.s3tc.ctex"
+uid="uid://dhxli48uaxpap"
+path.s3tc="res://.godot/imported/appel png.png-12b8eecd903e2b4cd24c2d3f4ce33584.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
-generator_parameters={
-"md5": "c28bfe0dda54e29c68dec2d64a59656b"
-}
 
 [deps]
 
-source_file="res://src/3d/Assets/Comm room/NEW MODELS GLB COMMS/Final_Typewriter on platform_Ucupaint Cube_4.png"
-dest_files=["res://.godot/imported/Final_Typewriter on platform_Ucupaint Cube_4.png-341f2fa8914cdb85d646749e38a69961.s3tc.ctex"]
+source_file="res://src/3d/Scenes/objects/Screens/appel png.png"
+dest_files=["res://.godot/imported/appel png.png-12b8eecd903e2b4cd24c2d3f4ce33584.s3tc.ctex"]
 
 [params]
 

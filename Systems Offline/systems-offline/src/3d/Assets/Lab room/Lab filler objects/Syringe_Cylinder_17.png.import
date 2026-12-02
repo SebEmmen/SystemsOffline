@@ -2,14 +2,11 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bnpxnv4b5af02"
+uid="uid://02ya2dsw6mbt"
 path.s3tc="res://.godot/imported/Syringe_Cylinder_17.png-f8bf856173a2f692af799091a09efdea.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
-}
-generator_parameters={
-"md5": "8c94978dd9002f138dc7107dfdf141e3"
 }
 
 [deps]

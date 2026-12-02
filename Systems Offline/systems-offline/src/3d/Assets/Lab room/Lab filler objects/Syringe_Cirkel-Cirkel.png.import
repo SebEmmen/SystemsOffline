@@ -2,14 +2,11 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bur6tywch0yht"
+uid="uid://cxtd7qwa1pk3f"
 path.s3tc="res://.godot/imported/Syringe_Cirkel-Cirkel.png-0cb129642f3b33cbdb805ae3a1870cd0.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
-}
-generator_parameters={
-"md5": "8c190086a4fd95ea1a6a2a3d2777dbb2"
 }
 
 [deps]
