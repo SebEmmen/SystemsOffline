@@ -84,11 +84,11 @@ func _refresh() -> void:
 	var scene_label := String(scene.name) if scene != null else "No scene"
 	_status.text = "%s  |  Player: %s" % [scene_label, location]
 
-	_add_command(_teleport, "Tutorial", _jump_to_spawn.bind("ROOM1_TUT"))
-	_add_command(_teleport, "Room 1 Elevator", _jump_to_spawn.bind("ROOM1_ELEVATOR"))
-	_add_command(_teleport, "Room 2 Elevator", _jump_to_spawn.bind("ROOM2_ELEVATOR"))
-	_add_command(_teleport, "Engine Room", _jump_to_spawn.bind("ROOM2_ENGINE"))
-	_add_command(_teleport, "Sector 3", _load_scene.bind(SECTOR_3))
+	_add_command(_teleport, "Tutorial", _jump_to_spawn.bind(SaveManager.Spawn.ROOM1_TUT))
+	_add_command(_teleport, "Room 1 Elevator", _jump_to_spawn.bind(SaveManager.Spawn.ROOM1_ELEVATOR))
+	_add_command(_teleport, "Communication Room", _jump_to_spawn.bind(SaveManager.Spawn.ROOM1_COMMS))
+	_add_command(_teleport, "Room 2 Elevator", _jump_to_spawn.bind(SaveManager.Spawn.ROOM2_ELEVATOR))
+	_add_command(_teleport, "Engine Room", _jump_to_spawn.bind(SaveManager.Spawn.ROOM2_ENGINE))
 
 	for node in get_tree().get_nodes_in_group("dev_teleport"):
 		var marker := node as Marker3D
@@ -112,12 +112,40 @@ func _refresh() -> void:
 		{"label": "Get Multitool", "action": _give_multitool},
 	]
 	_add_dropdown(_utils, "Items", items)
+	
+	var strength_enabled: bool = (
+		player != null and player.get("has_strength") == true
+	)
+
+	_add_command(
+		_utils,
+		"Player Strength: " + ("ON" if strength_enabled else "OFF"),
+		_toggle_player_strength
+	)
 
 	_add_command(_utils, "Unlock All Quests", _unlock_all_quests)
-	_add_command(_utils, "Copy Player Position", _copy_position)
+	_add_command(_utils, "Copy Player Spawn Data", _copy_position)
 	_add_command(_utils, "Restart Scene", _restart_scene)
 
+func _toggle_player_strength() -> void:
+	var player := _get_player()
 
+	if not is_instance_valid(player):
+		_status.text = "No player found."
+		return
+
+	if not "has_strength" in player:
+		_status.text = "Player is missing has_strength."
+		return
+
+	var enabled: bool = not player.get("has_strength")
+	player.set("has_strength", enabled)
+
+	_refresh()
+
+	_status.text = "Player strength " + (
+		"enabled." if enabled else "disabled."
+	)
 
 
 func _get_solver_label(puzzle: Node) -> String:
@@ -262,27 +290,28 @@ func _unlock_all_quests() -> void:
 	_status.text = "All quests and objectives are visible in the journal."
 
 
-func _jump_to_spawn(spawn_name: String) -> void:
-	var script := SaveManager.get_script() as Script
-	var constants := script.get_script_constant_map()
-	var spawn_ids: Dictionary = constants.get("Spawn", {})
-	var spawns: Dictionary = constants.get("SPAWNS", {})
-	var spawn_id: int = spawn_ids.get(spawn_name, -1)
-	if not spawns.has(spawn_id):
-		_status.text = "Spawn unavailable: " + spawn_name
+func _jump_to_spawn(spawn_id: int) -> void:
+	if not SaveManager.SPAWNS.has(spawn_id):
+		_status.text = "Spawn unavailable: " + str(spawn_id)
 		return
 
-	var spawn: Dictionary = spawns[spawn_id]
+	var spawn: Dictionary = SaveManager.SPAWNS[spawn_id]
 	var current := get_tree().current_scene
 	var player := _get_player()
+
 	_close_menu()
 
 	if current != null and current.scene_file_path == spawn["scene"] and player != null:
+		var yaw: float = float(spawn.get("yaw", 0.0))
+		var pitch: float = float(spawn.get("pitch", 0.0))
+
 		var target := Transform3D(
-			Basis(Vector3.UP, deg_to_rad(float(spawn["yaw"]))),
+			Basis(Vector3.UP, deg_to_rad(yaw)),
 			spawn["position"]
 		)
+
 		_move_player(player, target)
+		player.set_spawn_rotation(yaw, pitch)
 	else:
 		SaveManager.call_deferred("change_room", spawn_id)
 
@@ -330,9 +359,32 @@ func _play_animation(animator: AnimationPlayer, animation: StringName) -> void:
 
 func _copy_position() -> void:
 	var player := _get_player()
-	if player != null:
-		DisplayServer.clipboard_set(str(player.global_position))
-		_status.text = "Copied: %s" % str(player.global_position)
+
+	if player == null:
+		_status.text = "No player found."
+		return
+
+	var scene_path: String = get_tree().current_scene.scene_file_path
+	var pos: Vector3 = player.global_position
+	var yaw: float = rad_to_deg(player.look_rotation.y)
+	var pitch: float = rad_to_deg(player.look_rotation.x)
+
+	var output := (
+		'\t\t"scene": "%s",\n'
+		+ '\t\t"position": Vector3(%.6f, %.6f, %.6f),\n'
+		+ '\t\t"yaw": %.2f,\n'
+		+ '\t\t"pitch": %.2f,'
+	) % [
+		scene_path,
+		pos.x,
+		pos.y,
+		pos.z,
+		yaw,
+		pitch
+	]
+
+	DisplayServer.clipboard_set(output)
+	_status.text = "Copied player spawn data."
 
 
 func _get_player() -> CharacterBody3D:
