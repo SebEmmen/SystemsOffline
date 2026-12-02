@@ -65,12 +65,15 @@ var puzzle_instance: Node
 
 #region Monitor Variables
 @export_group("Monitor")
-## The dial(s) on this monitor
 @export var lightning_off: Node3D
 @export var main_screen: MeshInstance3D
 @export var side_screen: MeshInstance3D
 @export var puzzle_dependent: String
 
+@export_subgroup("Monitor Translation")
+@export var monitor_alien_screen: Node3D
+@export var monitor_human_screen: Node3D
+@export var monitor_power_off_screen: Node3D
 
 signal monitor_entered
 signal monitor_exited
@@ -95,10 +98,15 @@ func _ready() -> void:
 			ready_puzzle()
 
 		InspectType.MONITOR:
-			update_monitor()
 			SaveManager.puzzle_completed.connect(
 				func(_id): update_monitor()
 			)
+
+			SaveManager.multitool_part_completed.connect(
+				_on_multitool_part_completed
+			)
+
+			update_monitor()
 
 func interact() -> void:
 	if not can_interact:
@@ -127,7 +135,16 @@ func interact() -> void:
 		InspectType.MONITOR:
 			enter_monitor()
 
+func _on_multitool_part_completed(part_id: String) -> void:
+	if part_id != "pickup_multitool" and part_id != "comms_upgrade":
+		return
 
+	match inspect_type:
+		InspectType.POSTER:
+			translate()
+
+		InspectType.MONITOR:
+			update_monitor()
 #region Inspect Functions
 
 #func interact_inspect() -> void:
@@ -344,9 +361,7 @@ func translate() -> void:
 	if human_language_screen:
 		human_language_screen.visible = can_translate
 
-func _on_multitool_part_completed(part_id: String) -> void:
-	if part_id == "pickup_multitool" or part_id == "comms_upgrade":
-		translate()
+
 #endregion
 
 #region Puzzle Functions
@@ -503,18 +518,35 @@ func enter_monitor() -> void:
 	monitor_entered.emit()
 
 func update_monitor() -> void:
-	if SaveManager.is_puzzle_completed(puzzle_dependent):
-		main_screen.visible = true
-		if side_screen:
-			side_screen.visible = true
-		if lightning_off:
-			lightning_off.visible = false
-	else:
-		main_screen.visible = false
-		if side_screen:
-			side_screen.visible = false
-		
-			lightning_off.visible = true
+	var powered := (
+		puzzle_dependent.is_empty()
+		or SaveManager.is_puzzle_completed(puzzle_dependent)
+	)
+
+	var translated := SaveManager.can_translate()
+
+	# Existing monitor screens
+	if main_screen:
+		main_screen.visible = powered
+
+	if side_screen:
+		side_screen.visible = powered
+
+	# Alien language screen
+	if monitor_alien_screen:
+		monitor_alien_screen.visible = powered and not translated
+
+	# Human language screen
+	if monitor_human_screen:
+		monitor_human_screen.visible = powered and translated
+
+	# Power off screen
+	if monitor_power_off_screen:
+		monitor_power_off_screen.visible = not powered
+
+	# Power off warning
+	if lightning_off:
+		lightning_off.visible = not powered
 
 func exit_monitor() -> void:
 	if not monitor_active or is_transitioning:
