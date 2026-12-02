@@ -7,10 +7,10 @@
 render_priority = 0
 shader = ExtResource("2_bv444")
 shader_parameter/glow_color = Color(1, 0.9137255, 0, 1)
-shader_parameter/glow_strength = 0.8
-shader_parameter/fresnel_power = 3.0
-shader_parameter/pulse_speed = 1.5000000712500001
-shader_parameter/pulse_amount = 0.2
+shader_parameter/glow_strength = 0.400000019
+shader_parameter/fresnel_power = 6.00000026125
+shader_parameter/pulse_speed = 2.000000095
+shader_parameter/pulse_amount = 1.0
 shader_parameter/glow_enabled = true
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rfi73"]
