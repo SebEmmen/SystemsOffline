@@ -95,9 +95,4 @@ mesh = SubResource("ArrayMesh_80wxn")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=652298337]
 shape = SubResource("CylinderShape3D_r5iys")
 
-[node name="SpotLight3D" type="SpotLight3D" parent="." unique_id=2022551650]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, -0.28469467, 0)
-light_color = Color(0.7137255, 0.5019608, 0.40784314, 1)
-light_energy = 1.225
-
 [connection signal="body_entered" from="Area3D" to="." method="_on_area_3d_body_entered"]
