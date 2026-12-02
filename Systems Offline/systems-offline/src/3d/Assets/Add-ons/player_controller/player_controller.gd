@@ -16,6 +16,7 @@ var arm_show := false
 @export var is_shrunk: bool = false
 @export var can_gravity_invert: bool = true
 @export var gravity_invert: bool = false
+@export var has_strength: bool = false
 var base_fov: float = 75.0
 const SHRUNK_FOV_OFFSET := 35.0  # was 110 - 75
 
