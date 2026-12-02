@@ -2,15 +2,15 @@
 
 [sub_resource type="Shader" id="Shader_lc4ku"]
 resource_local_to_scene = true
-code = "
-shader_type spatial;
+code = "shader_type spatial;
 render_mode blend_mix, depth_prepass_alpha, cull_disabled;
 
 uniform vec4 glass_color : source_color = vec4(0.5, 0.8, 1.0, 0.15);
 uniform vec4 edge_color : source_color = vec4(0.0, 0.8, 1.0, 0.15);
 
 uniform float edge_width : hint_range(0.001, 0.2) = 0.01;
-uniform float glow_strength : hint_range(0.0, 10.0) = 1.0;
+uniform float glow_strength : hint_range(0.0, 100.0) = 1.0;
+uniform float glass_glow_strength : hint_range(0.0, 100.0) = 0.5;
 
 void fragment() {
     vec2 edge_distance = min(UV, vec2(1.0) - UV);
@@ -23,14 +23,16 @@ void fragment() {
 
     ALBEDO = glass_color.rgb;
     ALPHA = mix(glass_color.a, 0.9, edge);
-    EMISSION = edge_color.rgb * edge * glow_strength;
-}
-"
+
+    EMISSION = glass_color.rgb * glass_glow_strength
+             + edge_color.rgb * edge * glow_strength;
+}"
 
 [resource]
 render_priority = 0
 shader = SubResource("Shader_lc4ku")
 shader_parameter/glass_color = Color(0.28235295, 0.47843137, 0.92156863, 0.5019608)
 shader_parameter/edge_color = Color(0, 0.8, 1, 0.15)
-shader_parameter/edge_width = 0.0010000000475
-shader_parameter/glow_strength = 10.0
+shader_parameter/edge_width = 0.01
+shader_parameter/glow_strength = 10.000000475
+shader_parameter/glass_glow_strength = 4.00000019
