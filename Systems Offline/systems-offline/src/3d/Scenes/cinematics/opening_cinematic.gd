@@ -43,16 +43,24 @@ func start_forcefield_hum() -> void:
 
 func _ready() -> void:
 	var should_play_intro: bool = SaveManager.play_opening_cinematic
+	SaveManager.initialize_new_game()
 
-	# Initialize the material.
 	setup_forcefield()
-
-	# Always start with the forcefield invisible.
 	set_forcefield_parameters(0.0, 0.0)
 
 	await get_tree().process_frame
 
 	if should_play_intro:
+		var spawn: Dictionary = SaveManager.SPAWNS[SaveManager.Spawn.ROOM1_TUT]
+
+		player.global_position = spawn["position"]
+		player.velocity = Vector3.ZERO
+
+		player.set_spawn_rotation(
+			float(spawn["yaw"]),
+			float(spawn["pitch"])
+		)
+
 		SaveManager.play_opening_cinematic = false
 		start_cinematic()
 
@@ -167,13 +175,16 @@ func finish_cinematic() -> void:
 	if camera_tween and camera_tween.is_running():
 		camera_tween.kill()
 
-	player.rotation.y = starting_rotation
-
-	# Synchronize the player's internal mouse-look rotation.
 	var head: Node3D = player.get_node("Head")
-	player.set("look_rotation", Vector2(head.rotation.x, player.rotation.y))
+
+	player.set_spawn_rotation(
+		rad_to_deg(starting_rotation),
+		head.rotation_degrees.x
+	)
 
 	cinematic_active = false
+	SaveManager.play_opening_cinematic = false
+
 	player.enable_controls()
 	SaveManager.save_game()
 	

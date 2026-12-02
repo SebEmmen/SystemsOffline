@@ -173,6 +173,18 @@ func _ready() -> void:
 	look_rotation.y = rotation.y
 	look_rotation.x = head.rotation.x
 	
+	if owner != null and owner.scene_file_path == SaveManager.START_SCENE:
+		var spawn: Dictionary = SaveManager.SPAWNS[SaveManager.Spawn.ROOM1_TUT]
+
+		global_position = spawn["position"]
+
+		set_spawn_rotation(
+			float(spawn["yaw"]),
+			float(spawn["pitch"])
+		)
+		
+
+	
 	camera_base_position = camera.position
 	camera_base_rotation_z = camera.rotation.z
 
@@ -374,7 +386,14 @@ func toggle_mouse() -> void:
 	else:
 		Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
 
+func set_spawn_rotation(yaw: float, pitch: float = 0.0) -> void:
+	look_rotation.y = deg_to_rad(yaw)
+	look_rotation.x = deg_to_rad(clampf(pitch, -85.0, 85.0))
 
+	rotation = Vector3(0.0, look_rotation.y, 0.0)
+	head.rotation = Vector3(look_rotation.x, 0.0, 0.0)
+
+	reset_physics_interpolation()
 
 func disable_controls() -> void:
 	controls_enabled = false
