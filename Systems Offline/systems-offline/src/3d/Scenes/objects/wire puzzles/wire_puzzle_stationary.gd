@@ -14,6 +14,12 @@ extends Path3D
 @export_group("Animation")
 @export var animation_duration := 0.5
 
+@export_group("Collision")
+@export var collision_enabled: bool = true
+@export var collision_radius_multiplier: float = 1.0
+
+@onready var wire_collision: StaticBody3D = $WireCollision
+
 @export_group("Layered Wire")
 @export_range(0.001, 1.0, 0.001) var glass_radius: float = 0.25
 @export_range(0.001, 1.0, 0.001) var core_radius: float = 0.22
@@ -167,6 +173,51 @@ func _update_curve_shape() -> void:
 			curve.set_point_in(1, -handle)
 
 
+func _rebuild_collision(points: PackedVector3Array) -> void:
+	if wire_collision == null:
+		return
+
+	# Remove previously generated collision shapes.
+	for child in wire_collision.get_children():
+		if child is CollisionShape3D:
+			wire_collision.remove_child(child)
+			child.queue_free()
+
+	if not collision_enabled or points.size() < 2:
+		return
+
+	var radius := glass_radius * collision_radius_multiplier
+
+	for i in range(points.size() - 1):
+		var start := points[i]
+		var end := points[i + 1]
+
+		var direction := end - start
+		var length := direction.length()
+
+		if length < 0.0001:
+			continue
+
+		var capsule := CapsuleShape3D.new()
+		capsule.radius = radius
+		capsule.height = length + radius * 2.0
+
+		var collision := CollisionShape3D.new()
+		collision.shape = capsule
+
+		wire_collision.add_child(collision)
+
+		# Position the capsule between the curve points.
+		collision.position = (start + end) * 0.5
+
+		# Capsules are aligned along their local Y-axis.
+		collision.basis = Basis(
+			Quaternion(
+				Vector3.UP,
+				direction.normalized()
+			)
+		)
+
 ## Lights up the wire core with the same tween animation as PuzzleWire.
 func light_up() -> void:
 	if is_lit:
@@ -298,7 +349,21 @@ func _rebuild_mesh() -> void:
 	if points.size() < 2:
 		wire_glass_mesh.mesh = null
 		wire_core_mesh.mesh = null
+
+		_rebuild_collision(points)
 		return
 
-	wire_glass_mesh.mesh = _build_wire_mesh(points, glass_radius, glass_material)
-	wire_core_mesh.mesh = _build_wire_mesh(points, core_radius, core_material)
+	wire_glass_mesh.mesh = _build_wire_mesh(
+		points,
+		glass_radius,
+		glass_material
+	)
+
+	wire_core_mesh.mesh = _build_wire_mesh(
+		points,
+		core_radius,
+		core_material
+	)
+
+	# Generate matching physics collisions.
+	_rebuild_collision(points)
