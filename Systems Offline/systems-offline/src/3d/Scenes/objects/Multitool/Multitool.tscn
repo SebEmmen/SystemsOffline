@@ -224,7 +224,6 @@ script = ExtResource("1_7h4rb")
 
 [node name="Circle Piece" type="MeshInstance3D" parent="Circle Piece 1" unique_id=412834913]
 transform = Transform3D(-0.24749838, 0.09559672, -0.031474143, -0.024859875, 0.01596599, 0.28649497, 0.10128914, 0.23750767, -0.0065907394, 0.23461348, 0.15750107, 0.58014834)
-visible = false
 mesh = SubResource("ArrayMesh_7qy2n")
 metadata/extras = {
 "yp_decal": {}
@@ -234,6 +233,7 @@ metadata/extras = {
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Circle Piece 1/StaticBody3D" unique_id=892709726]
 transform = Transform3D(-0.24749838, 0.09559672, -0.031474143, -0.024859875, 0.01596599, 0.28649497, 0.10128914, 0.23750767, -0.0065907394, 0.23461348, 0.15750107, 0.58014834)
+visible = false
 shape = SubResource("ConcavePolygonShape3D_0v6yx")
 
 [node name="Eye piece 2" type="Node3D" parent="." unique_id=1195316989 node_paths=PackedStringArray("object_ref")]
@@ -245,7 +245,6 @@ item_data = ExtResource("4_blrre")
 
 [node name="eye left" type="MeshInstance3D" parent="Eye piece 2" unique_id=782421204]
 transform = Transform3D(-0.056360934, 0.024304073, 0.021493299, 0.012105716, 0.0049650753, 0.12910941, 0.019894352, 0.06583247, -0.01767232, 0.282875, 0.0075600594, 0.5829963)
-visible = false
 mesh = SubResource("ArrayMesh_81bhc")
 surface_material_override/0 = SubResource("ShaderMaterial_hg1j0")
 metadata/extras = {
@@ -256,13 +255,13 @@ metadata/extras = {
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Eye piece 2/StaticBody3D" unique_id=689566069]
 transform = Transform3D(-0.056360934, 0.024304073, 0.021493299, 0.012105716, 0.0049650753, 0.12910941, 0.019894352, 0.06583247, -0.01767232, 0.282875, 0.0075600594, 0.5829963)
+visible = false
 shape = SubResource("ConcavePolygonShape3D_7h4rb")
 
 [node name="Eye piece 3" type="Node3D" parent="." unique_id=1442694302]
 
 [node name="eye middle" type="MeshInstance3D" parent="Eye piece 3" unique_id=1103352389]
 transform = Transform3D(0.13175948, -0.06772377, -0.05299886, 0.05244598, -0.0034647374, 0.16062067, -0.0657691, -0.13843827, 0.02190705, 0.15503865, 0.16596292, 0.58586466)
-visible = false
 mesh = SubResource("ArrayMesh_7ww40")
 metadata/extras = {
 "yp_decal": {}
@@ -278,7 +277,6 @@ shape = SubResource("ConcavePolygonShape3D_e5ekl")
 
 [node name="eye right" type="MeshInstance3D" parent="Eye piece 4" unique_id=1669369717]
 transform = Transform3D(-0.052926496, -0.025655555, 0.013775376, -0.0050015827, -0.005089858, -0.12506616, 0.022492198, -0.061502032, 0.004603979, 0.28115153, 0.30373704, 0.5268806)
-visible = false
 mesh = SubResource("ArrayMesh_mpkyl")
 metadata/extras = {
 "yp_decal": {}
@@ -288,6 +286,7 @@ metadata/extras = {
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Eye piece 4/StaticBody3D" unique_id=360403796]
 transform = Transform3D(-0.052926496, -0.025655555, 0.013775376, -0.0050015827, -0.005089858, -0.12506616, 0.022492198, -0.061502032, 0.004603979, 0.28115153, 0.30373704, 0.5268806)
+visible = false
 shape = SubResource("ConcavePolygonShape3D_py04d")
 
 [node name="MULTITOOL MAIN BODY2" parent="." unique_id=1763944548 instance=ExtResource("1_n3ln2")]
@@ -296,6 +295,7 @@ shape = SubResource("ConcavePolygonShape3D_py04d")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="MULTITOOL MAIN BODY2/StaticBody3D" unique_id=1656539809]
 transform = Transform3D(0.6624403, 0, 0, 0, 1.7281156, 0, 0, 0, 0.6624403, 0, 0, 0)
+visible = false
 shape = SubResource("ConcavePolygonShape3D_4tnwd")
 
 [editable path="MULTITOOL MAIN BODY2"]
