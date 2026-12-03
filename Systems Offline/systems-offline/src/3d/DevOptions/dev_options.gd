@@ -89,6 +89,7 @@ func _refresh() -> void:
 	_add_command(_teleport, "Communication Room", _jump_to_spawn.bind(SaveManager.Spawn.ROOM1_COMMS))
 	_add_command(_teleport, "Room 2 Elevator", _jump_to_spawn.bind(SaveManager.Spawn.ROOM2_ELEVATOR))
 	_add_command(_teleport, "Engine Room", _jump_to_spawn.bind(SaveManager.Spawn.ROOM2_ENGINE))
+	
 
 	for node in get_tree().get_nodes_in_group("dev_teleport"):
 		var marker := node as Marker3D
@@ -126,7 +127,45 @@ func _refresh() -> void:
 	_add_command(_utils, "Unlock All Quests", _unlock_all_quests)
 	_add_command(_utils, "Copy Player Spawn Data", _copy_position)
 	_add_command(_utils, "Restart Scene", _restart_scene)
+	
+	if scene != null and scene.scene_file_path == SaveManager.SPAWNS[SaveManager.Spawn.ROOM2_ELEVATOR]["scene"]:
+		var elevator := get_tree().get_first_node_in_group(
+			"room2_elevator"
+		)
 
+		if is_instance_valid(elevator):
+			_add_command(
+				_animations,
+				"Move Elevator Up",
+				_move_room2_elevator.bind(true)
+			)
+
+			_add_command(
+				_animations,
+				"Move Elevator Down",
+				_move_room2_elevator.bind(false)
+			)
+func _move_room2_elevator(up: bool) -> void:
+	var elevator := get_tree().get_first_node_in_group(
+		"room2_elevator"
+	)
+
+	if not is_instance_valid(elevator):
+		_status.text = "Room 2 elevator not found."
+		return
+
+	if elevator.get("is_moving"):
+		_status.text = "Elevator is already moving."
+		return
+
+	_close_menu()
+
+	if up:
+		elevator.call_deferred("move_elevator_up")
+	else:
+		elevator.call_deferred("move_elevator_down")
+		
+		
 func _toggle_player_strength() -> void:
 	var player := _get_player()
 
@@ -313,7 +352,7 @@ func _jump_to_spawn(spawn_id: int) -> void:
 		_move_player(player, target)
 		player.set_spawn_rotation(yaw, pitch)
 	else:
-		SavedManager.call_deferred("change_room", spawn_id)
+		SaveManager.call_deferred("change_room", spawn_id)
 
 
 func _jump_to_marker(marker: Marker3D) -> void:
