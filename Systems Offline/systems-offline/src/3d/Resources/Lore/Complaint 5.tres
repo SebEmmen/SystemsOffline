@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="LoreData" format=3 uid="uid://b7mwg5bq8jjch"]
+
+[ext_resource type="Script" uid="uid://dv2k514wa2e5i" path="res://src/2d/Scripts/lore_data.gd" id="1_ebyqm"]
+
+[resource]
+script = ExtResource("1_ebyqm")
+title = "The coffee machine is fine"
+subtitle = "TO: Mosa"
+body = "Please inform Luwak that, no, there is not a problem with my tube management, and the coffee machine is working as intended.
+
+Regards: Blatt"
+metadata/_custom_type_script = "uid://dv2k514wa2e5i"

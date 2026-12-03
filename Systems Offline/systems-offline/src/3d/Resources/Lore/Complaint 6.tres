@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="LoreData" format=3 uid="uid://d2ece6rcnnbhu"]
+
+[ext_resource type="Script" uid="uid://dv2k514wa2e5i" path="res://src/2d/Scripts/lore_data.gd" id="1_nlkhf"]
+
+[resource]
+script = ExtResource("1_nlkhf")
+title = "Move the elevator."
+subtitle = "TO: Mosa"
+body = "I won’t stand for this anymore, move the entrance to the elevator out of my laboratory! 
+The other day I was continuing work on the mutation experiments when Galaco walked in unannounced. Said they were “just heading to the observatory”, but that didn’t stop them from getting involved with my work and reading my notes. After which they proceeded to lecture me for hours about how my experiments are “bad for the ecosystem” and “unethical”. 
+Oh please! If you all have such a problem with how I do my work why don’t you hire someone else! I’ve shown results, what has Galaco done? ‘Discovering’ a new planet with life? A newborn could have spotted that green and blue planet.
+Better yet, if Galaco likes interrupting my works so much, why don’t you move the elevator to their place! See how much they like it when Luwak walks in to mess up their star charts.
+Regards: Carmon
+"
+metadata/_custom_type_script = "uid://dv2k514wa2e5i"

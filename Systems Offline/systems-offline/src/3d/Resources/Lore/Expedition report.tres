@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="LoreData" format=3 uid="uid://cipsiku5a51ph"]
+
+[ext_resource type="Script" uid="uid://dv2k514wa2e5i" path="res://src/2d/Scripts/lore_data.gd" id="1_mlne8"]
+
+[resource]
+script = ExtResource("1_mlne8")
+title = "Earth expedition report"
+subtitle = "Location – Nevada"
+body = "The 7th expedition of earth is to be classified as a failure; we landed on earth in an area called Nevada. The local human cluster has made an illogical colony in the middle of the desert we were unable to determine why they have done this. Further reports show that there are no natural resources nearby, the area is of no use to us. When we returned to our ship it was stolen by members of the human population on the orders of the human named President.
+
+classification - Failure"
+metadata/_custom_type_script = "uid://dv2k514wa2e5i"

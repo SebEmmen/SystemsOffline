@@ -1,0 +1,147 @@
+[gd_scene format=3 uid="uid://c8npdcakqqsun"]
+
+[ext_resource type="Script" uid="uid://b2mrb6lfrjppc" path="res://src/2d/Scripts/lore_viewer.gd" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://chpb1qoldr2mc" path="res://src/2d/Assets/Lore_box_layout_4.png" id="2_bg"]
+[ext_resource type="FontFile" uid="uid://bu7d0fwnhl5n4" path="res://src/2d/Fonts/MatixType/MatrixType-Bold.ttf" id="3_bold_font"]
+[ext_resource type="FontFile" uid="uid://bgplak0qonsrb" path="res://src/2d/Fonts/MatixType/MatrixType-Regular.ttf" id="4_reg_font"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_norm"]
+content_margin_left = 12.0
+content_margin_top = 6.0
+content_margin_right = 12.0
+content_margin_bottom = 6.0
+bg_color = Color(0.03, 0.06, 0.11, 0.85)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.35, 0.88, 1, 0.65)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_hover"]
+content_margin_left = 12.0
+content_margin_top = 6.0
+content_margin_right = 12.0
+content_margin_bottom = 6.0
+bg_color = Color(0.06, 0.16, 0.25, 0.95)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.55, 0.95, 1, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[node name="LoreViewer" type="CanvasLayer" unique_id=110869432 groups=["lore_viewer"]]
+process_mode = 3
+layer = 20
+visible = false
+script = ExtResource("1_script")
+
+[node name="Backdrop" type="ColorRect" parent="." unique_id=1439710868]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.72)
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=903481823]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 24
+
+[node name="AspectRatioContainer" type="AspectRatioContainer" parent="MarginContainer" unique_id=1764981101]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+ratio = 0.7072
+
+[node name="Background" type="TextureRect" parent="MarginContainer/AspectRatioContainer" unique_id=374414833]
+layout_mode = 2
+texture = ExtResource("2_bg")
+expand_mode = 1
+
+[node name="TitleLabel" type="Label" parent="MarginContainer/AspectRatioContainer/Background" unique_id=584898205]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.175
+anchor_top = 0.082
+anchor_right = 0.515
+anchor_bottom = 0.14
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.05, 0.03, 0.01, 1)
+theme_override_fonts/font = ExtResource("3_bold_font")
+theme_override_font_sizes/font_size = 20
+text = "LORE TITLE"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="SubtitleLabel" type="Label" parent="MarginContainer/AspectRatioContainer/Background" unique_id=643193008]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.485
+anchor_top = 0.192
+anchor_right = 0.825
+anchor_bottom = 0.25
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.05, 0.03, 0.01, 1)
+theme_override_fonts/font = ExtResource("3_bold_font")
+theme_override_font_sizes/font_size = 18
+text = "SUBTITLE"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="BodyText" type="RichTextLabel" parent="MarginContainer/AspectRatioContainer/Background" unique_id=1352517614]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.085
+anchor_top = 0.35
+anchor_right = 0.915
+anchor_bottom = 0.91
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/default_color = Color(0.86, 0.96, 1, 1)
+theme_override_fonts/normal_font = ExtResource("4_reg_font")
+theme_override_fonts/bold_font = ExtResource("3_bold_font")
+theme_override_font_sizes/normal_font_size = 19
+theme_override_font_sizes/bold_font_size = 19
+bbcode_enabled = true
+text = "Lore body text..."
+
+[node name="CloseButton" type="Button" parent="MarginContainer/AspectRatioContainer/Background" unique_id=168755875]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.34
+anchor_top = 0.928
+anchor_right = 0.66
+anchor_bottom = 0.974
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.65, 0.95, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("3_bold_font")
+theme_override_font_sizes/font_size = 15
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_norm")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_hover")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_hover")
+text = "[ESC] CLOSE"

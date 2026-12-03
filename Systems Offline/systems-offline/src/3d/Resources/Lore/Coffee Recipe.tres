@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="LoreData" format=3 uid="uid://81qonsmd386l"]
+
+[ext_resource type="Script" uid="uid://dv2k514wa2e5i" path="res://src/2d/Scripts/lore_data.gd" id="1_e0b4f"]
+
+[resource]
+script = ExtResource("1_e0b4f")
+title = "Coffee Recipe"
+body = "Trimethylxanthine 
+Chlorogenic Acid 
+Dihydrogen Monoxide 
+"
+is_recipe = true
+metadata/_custom_type_script = "uid://dv2k514wa2e5i"

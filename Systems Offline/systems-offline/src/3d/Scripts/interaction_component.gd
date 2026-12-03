@@ -26,6 +26,7 @@ var is_transitioning := false
 @export var is_part_of_tutorial: bool = false
 @export var is_holdable: bool = false
 @export var item_data: ItemData
+@export var lore_data: LoreData
 @export var pickup_message: String
 #endregion
 
@@ -123,12 +124,16 @@ func interact() -> void:
 				SaveManager.complete_multitool_part(
 					"pickup_multitool_key"
 				)
-
-			object_ref.visible = false
+				if not lore_data:#i added this line temporarily so that lore items dont dissapear grt Daan
+					object_ref.visible = false
 			play_primary_se()
 
-			Notification.show_pickup_notification(item_data)
-			Inventory.add_item(item_data)
+			if lore_data:
+				_open_lore_viewer()
+				return #this is also temp to stop lore items vanishing
+			if item_data:
+				Notification.show_pickup_notification(item_data)
+				Inventory.add_item(item_data)
 
 			if not quest_event_id.is_empty():
 				print("Sending quest event: ", quest_event_id)
@@ -156,6 +161,14 @@ func interact() -> void:
 
 		InteractionType.UNLOCKABLE:
 			pass
+
+
+func _open_lore_viewer() -> void:
+	var viewer := get_tree().get_first_node_in_group("lore_viewer")
+	if viewer == null:
+		viewer = load("res://src/2d/Scenes/Lore/LoreViewer.tscn").instantiate()
+		get_tree().current_scene.add_child(viewer)
+	viewer.open_lore(lore_data)
 
 
 func transition(from: Camera3D, target: Camera3D) -> void:

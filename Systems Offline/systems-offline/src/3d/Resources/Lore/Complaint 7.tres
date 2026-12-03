@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="LoreData" format=3 uid="uid://bpc333ne5xit5"]
+
+[ext_resource type="Script" uid="uid://dv2k514wa2e5i" path="res://src/2d/Scripts/lore_data.gd" id="1_60wyq"]
+
+[resource]
+script = ExtResource("1_60wyq")
+title = "Keep the kids away"
+subtitle = "TO: Mosa"
+body = "Look, I appreciate Amero's curiosity, but they're far too young to be walking around this ship! If you're not careful one of these days they'll fly off with it. 
+Please make sure they stay away, thank you.
+Regards: Galaco"
+metadata/_custom_type_script = "uid://dv2k514wa2e5i"
