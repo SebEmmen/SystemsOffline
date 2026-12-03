@@ -75,11 +75,10 @@ albedo_color = Color(0, 0, 0, 1)
 [node name="Camera3D" type="Camera3D" parent="." unique_id=300137406]
 transform = Transform3D(-4.371139e-08, -1, -4.371139e-08, 0, -4.371139e-08, 1, -1, 4.371139e-08, 1.9106855e-15, 0, 2.1318243, 0)
 
-[node name="MonitorScreen" parent="." unique_id=1106340316 node_paths=PackedStringArray("inspect_camera", "lightning_off", "main_screen", "object_ref") instance=ExtResource("1_nj40n")]
+[node name="MonitorScreen" parent="." unique_id=1106340316 node_paths=PackedStringArray("lightning_off", "main_screen", "object_ref") instance=ExtResource("1_nj40n")]
 transform = Transform3D(0.25000006, 0, 0, 0, 0.25000006, 0, 0, 0, 0.25000003, 0, 0, 0)
 script = ExtResource("2_jvrl3")
 inspect_type = 3
-inspect_camera = NodePath("")
 lightning_off = NodePath("Red lightning bolt")
 main_screen = NodePath("Screen Alien Language")
 object_ref = NodePath(".")
@@ -105,12 +104,13 @@ surface_material_override/0 = SubResource("ORMMaterial3D_o4q8n")
 
 [node name="Text" type="Label3D" parent="MonitorScreen/Screen Alien Language" unique_id=1781229630]
 transform = Transform3D(0.1, 4.440892e-16, 1.323489e-23, 0, -4.371139e-09, 0.1, 2.220446e-15, -0.1, -4.371139e-09, 0.009454727, 0.004638195, 3.2183337)
-text = "this=is=a=temperary=text. 
-just=fill=in=the=important
-information=here. you=can=alter
-=the=size=of=the=fonts
-or=any=other=important
- positioning"
+text = "stayinsidetheelevatorat
+alltimeswhileitismoving
+wedontwanttohavetocleanup
+yourlimbs
+
+thankyouforkeepingthe
+shipclean"
 font = ExtResource("5_ej43j")
 font_size = 1000
 outline_size = 5
@@ -122,11 +122,15 @@ mesh = SubResource("PlaneMesh_uasl4")
 surface_material_override/0 = SubResource("ORMMaterial3D_acnlh")
 
 [node name="Text" type="Label3D" parent="MonitorScreen/Screen Human Language" unique_id=1251831312]
-transform = Transform3D(0.05, 6.661338e-16, 2.9117635e-23, 0, -2.1855695e-09, 0.05, 6.661338e-16, -0.05, -2.1855695e-09, 0.009454727, 0.004638195, 3.0695367)
-text = "This is a temperary text. Just fill in the important
-information here. You can alter the size of the fonts
-or any other important positioning!"
-font_size = 1000
+transform = Transform3D(0.05, 6.661338e-16, 2.646978e-23, 0, -2.1855695e-09, 0.05, 8.881784e-16, -0.05, -2.1855695e-09, 0.009454718, 0.004638195, 3.2743416)
+text = "Stay inside the elevator at
+all times while it is moving
+We dont want to have to cleanup
+your limbs
+
+Thank you for keeping the
+ship clean"
+font_size = 1500
 outline_size = 5
 
 [node name="Power Off Screen" type="MeshInstance3D" parent="MonitorScreen" unique_id=1930526963]

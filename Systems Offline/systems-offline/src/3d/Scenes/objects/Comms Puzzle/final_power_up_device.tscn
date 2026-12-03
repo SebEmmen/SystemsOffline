@@ -1,6 +1,7 @@
 [gd_scene format=4 uid="uid://dnr33wiuqttu7"]
 
 [ext_resource type="Texture2D" uid="uid://fas0pv1yk64g" path="res://src/3d/Assets/Comm room/NEW MODELS GLB COMMS/Final_Power up device_Ucupaint Cube Color.png" id="1_3xq0v"]
+[ext_resource type="Script" uid="uid://bxnaijtt63euh" path="res://src/3d/Scripts/inspect_component.gd" id="1_s6n03"]
 [ext_resource type="PackedScene" uid="uid://b1e7uqxjadi1j" path="res://src/3d/Scenes/objects/Comms Puzzle/Comms_Puzzle.tscn" id="2_mqd40"]
 [ext_resource type="Texture2D" uid="uid://cjaq306ugkisq" path="res://src/3d/Assets/Comm room/NEW MODELS GLB COMMS/Final_Power up device_Ucupaint Cube Roughness.png" id="2_sesgm"]
 [ext_resource type="Texture2D" uid="uid://clr8nxxgf365q" path="res://src/3d/Assets/Comm room/NEW MODELS GLB COMMS/Final_Power up device_Ucupaint Cube.png" id="3_ymfnx"]
@@ -18,6 +19,7 @@
 [ext_resource type="Texture2D" uid="uid://c468gv7g6ms2a" path="res://src/3d/Assets/Comm room/NEW MODELS GLB COMMS/Final_Power up device_Ucupaint Plane_14.png" id="15_4pldq"]
 [ext_resource type="Script" uid="uid://csmxkn2jg1ogs" path="res://src/3d/Scenes/objects/Comms Puzzle/comms_puzzle_subviewport.gd" id="17_kxhxv"]
 [ext_resource type="PackedScene" uid="uid://336jk7iyijl8" path="res://src/3d/Scenes/objects/Comms Puzzle/Comms_Puzzle_Side_Screen.tscn" id="19_pelnl"]
+[ext_resource type="FontFile" uid="uid://cnm87crgc7luc" path="res://src/2d/Assets/Journal/Font/Caveat-Medium.ttf" id="19_s5oym"]
 [ext_resource type="FontFile" uid="uid://bb2octp1dlvtc" path="res://src/2d/Fonts/Systems-Offline (2).ttf" id="20_7x3ct"]
 [ext_resource type="PackedScene" uid="uid://do2v08m4rk0es" path="res://src/3d/Assets/Wires puzzle/Red lightning bolt.blend" id="21_s6n03"]
 
@@ -566,7 +568,38 @@ size = Vector2(2.7, 4.2)
 [sub_resource type="BoxShape3D" id="BoxShape3D_kj6u6"]
 size = Vector3(6.112157, 0.5682341, 9.183012)
 
-[node name="Final_Power up device" type="Node3D" unique_id=1412531148]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_s6n03"]
+albedo_color = Color(7.219613e-08, 0.6722755, 9.62615e-07, 1)
+emission_enabled = true
+emission = Color(0, 0.7155085, 3.85046e-07, 1)
+emission_energy_multiplier = 2.0
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_ojbw0"]
+material = SubResource("StandardMaterial3D_s6n03")
+size = Vector2(1, 3.5)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7x3ct"]
+albedo_color = Color(0.7194535, 2.5509298e-06, 5.7756904e-07, 1)
+emission_enabled = true
+emission = Color(0.98274976, 6.08854e-06, 1.540184e-06, 1)
+emission_energy_multiplier = 2.0
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_l42ft"]
+material = SubResource("StandardMaterial3D_7x3ct")
+size = Vector2(1, 3.5)
+
+[node name="Final_Power up device" type="Node3D" unique_id=1412531148 node_paths=PackedStringArray("inspect_camera", "lightning_off", "main_screen", "side_screen", "object_ref")]
+script = ExtResource("1_s6n03")
+inspect_type = 3
+inspect_camera = NodePath("Camera3D")
+lightning_off = NodePath("Red lightning bolt")
+main_screen = NodePath("Main Screen")
+side_screen = NodePath("Side Screen")
+object_ref = NodePath(".")
+interaction_type = 1
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1849935877]
+transform = Transform3D(-4.371139e-08, -1, -4.371139e-08, 0, -4.371139e-08, 1, -1, 4.371139e-08, 1.9106855e-15, -0.42236722, 4.769969, -0.11735405)
 
 [node name="Cube" type="MeshInstance3D" parent="." unique_id=1777852999]
 transform = Transform3D(1.5225213, 0, 0, 0, 1, 0, 0, 0, 0.90417725, -3.900673, 0.7132775, -6.031943)
@@ -631,6 +664,8 @@ render_target_update_mode = 4
 dials = [NodePath("Dial1/BottomDial"), NodePath("Dial2/BottomDial"), NodePath("Dial3/BottomDial"), NodePath("Dial4/BottomDial"), NodePath("Dial5/BottomDial")]
 valid = NodePath("../../Valid")
 invalid = NodePath("../../Invalid")
+alien_font = ExtResource("20_7x3ct")
+human_font = ExtResource("19_s5oym")
 
 [node name="SideScreen" type="SubViewport" parent="." unique_id=1290398842]
 size = Vector2i(700, 900)
@@ -648,23 +683,19 @@ script = ExtResource("17_kxhxv")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.58220553, 0.045977592, 0)
 shape = SubResource("BoxShape3D_kj6u6")
 
-[node name="Invalid" type="Label3D" parent="." unique_id=1653940139]
-transform = Transform3D(-4.3711392e-08, -1, 4.371139e-08, 3.8213714e-15, 4.371139e-08, 1, -1.0000001, 4.371139e-08, 1.9106855e-15, -3.0332792, 0.29761338, -1.6681726)
+[node name="Valid" type="Node3D" parent="." unique_id=421096118]
 visible = false
-modulate = Color(0.7738555, 2.23808e-06, 9.62615e-07, 1)
-text = "invalid"
-font = ExtResource("20_7x3ct")
-font_size = 150
-outline_size = 10
 
-[node name="Valid" type="Label3D" parent="." unique_id=961633458]
-transform = Transform3D(-4.3711392e-08, -1, 4.371139e-08, 3.8213714e-15, 4.371139e-08, 1, -1.0000001, 4.371139e-08, 1.9106855e-15, -3.0329225, 0.29761338, -1.6681726)
+[node name="Valid" type="MeshInstance3D" parent="Valid" unique_id=384935065]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.0211906, 0.30141318, -1.6544567)
+mesh = SubResource("PlaneMesh_ojbw0")
+
+[node name="Invalid" type="Node3D" parent="." unique_id=1593692234]
 visible = false
-modulate = Color(0, 1, 0, 1)
-text = "valid"
-font = ExtResource("20_7x3ct")
-font_size = 150
-outline_size = 10
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Invalid" unique_id=1560371675]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.0211906, 0.30141318, -1.6544567)
+mesh = SubResource("PlaneMesh_l42ft")
 
 [editable path="MainScreen/CommsPuzzle"]
 [editable path="MainScreen/CommsPuzzle/Dial1"]

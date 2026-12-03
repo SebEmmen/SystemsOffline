@@ -4,13 +4,14 @@ extends InspectComponent
 ## for the fuel level screen without extra wiring.
 
 @export var fuel_puzzle: Node
-
+@onready var red_face: MeshInstance3D = $"../Final_Boiler/Face"
+@onready var green_face: MeshInstance3D = $"../Final_Boiler/Face Green"
 
 func _ready() -> void:
 	_setup_audio_players()
 	# Base _input() only handles exiting for the MONITOR type.
 	inspect_type = InspectType.MONITOR
-
+	set_face(false)
 	if main_screen:
 		main_screen.visible = true
 	if lightning_off:
@@ -37,9 +38,15 @@ func interact() -> void:
 func _on_fuel_puzzle_solved() -> void:
 	mark_solved()
 
+func set_face(is_on: bool) -> void:
+	if red_face:
+		red_face.visible = !is_on
+	if green_face:
+		green_face.visible = is_on
 
 ## Called by the screen script or puzzle node after the puzzle is solved.
 func mark_solved() -> void:
 	can_interact = false
+	set_face(true)
 	if puzzle_id != "":
 		SaveManager.complete_puzzle(puzzle_id)

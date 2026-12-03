@@ -84,7 +84,8 @@ func move_elevator() -> void:
 func _go_to_lab() -> void:
 	if not is_inside_tree():
 		return
-	get_tree().change_scene_to_file("res://src/3d/Scenes/rooms/Room2.tscn")
+
+	SaveManager.change_room(SaveManager.Spawn.ROOM2_ELEVATOR)
 	
 #endregion
 

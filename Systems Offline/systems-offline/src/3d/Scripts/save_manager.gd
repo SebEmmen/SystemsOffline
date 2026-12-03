@@ -7,35 +7,51 @@ const SETTINGS_FILE = "user://settings.json"
 const INTRO_CUTSCENE = "res://src/2d/Assets/Cutscenes/Intro_Cutscene.tscn"
 const DEFAULT_FOV := 75.0
 #region Spawn points
-enum Spawn { ROOM1_NEW_GAME, ROOM1_TUT, ROOM1_ELEVATOR, ROOM2_ENGINE, ROOM2_ELEVATOR }
+enum Spawn {
+	ROOM1_TUT,
+	ROOM1_ELEVATOR,
+	ROOM2_ELEVATOR,
+	ROOM2_ENGINE,
+	ROOM1_COMMS,
+}
 
 const SPAWNS := {
 	Spawn.ROOM1_TUT: {
 		"scene": "res://src/3d/Scenes/rooms/Room1.tscn",
-		"position": Vector3(-9.85, 0.005, -5.95),
-		"yaw": 0.0,  # degrees
+		"position": Vector3(-1.764964, 0.005407, 5.785537),
+		"yaw": 0.00,
+		"pitch": 5,
 	},
 	Spawn.ROOM1_ELEVATOR: {
 		"scene": "res://src/3d/Scenes/rooms/Room1.tscn",
-		"position": Vector3(-1.97, 0.005, -32.6),
-		"yaw": 0.0,  # degrees
+		"position": Vector3(-2.089805, 0.005000, -28.601564),
+		"yaw": -0.41,
+		"pitch": 0,
+	},
+	Spawn.ROOM1_COMMS: {
+		"scene": "res://src/3d/Scenes/rooms/Room1.tscn",
+		"position": Vector3(-1.625242, 0.005000, -50.200500),
+		"yaw": 0.40,
+		"pitch": -0.92,
 	},
 	Spawn.ROOM2_ELEVATOR: {
 		"scene": "res://src/3d/Scenes/rooms/Room2.tscn",
-		"position": Vector3(-10.268, 0.005, 3.941),
-		"yaw": 180.0,
+		"position": Vector3(-10.069670, 0.660472, 8.354153),
+		"yaw": -0.23,
+		"pitch": 19.48,
 	},
 	Spawn.ROOM2_ENGINE: {
 		"scene": "res://src/3d/Scenes/rooms/Room2.tscn",
-		"position": Vector3(18.01, 0.005, 5.958),
-		"yaw": 180.0,
-	}
-}
+		"position": Vector3(17.947350, 0.005000, 6.134831),
+		"yaw": -1.83,
+		"pitch": 21.20,
+	}}
 
 var is_changing_room: bool = false
 #endregion
 
 signal puzzle_completed(id: String)
+signal multitool_part_completed(id: String)
 var return_scene: String = ""
 
 #region Multitool Progress
@@ -404,8 +420,12 @@ func change_room(spawn: Spawn) -> void:
 		return
 
 	player.global_position = data["position"]
-	player.rotation.y = deg_to_rad(data["yaw"])
 	player.velocity = Vector3.ZERO
+
+	player.set_spawn_rotation(
+		float(data.get("yaw", 0.0)),
+		float(data.get("pitch", 0.0))
+	)
 
 	is_changing_room = false
 
@@ -445,9 +465,13 @@ func _reset_fov_setting() -> void:
 # NEW GAME
 # --------------------------------------------------
 
-func new_game() -> void:
+func initialize_new_game() -> void:
 	reset_progress()
 	_reset_fov_setting()
+
+
+func new_game() -> void:
+	initialize_new_game()
 
 	play_opening_cinematic = true
 	print("SaveManager: Opening cinematic enabled!")
@@ -456,26 +480,17 @@ func new_game() -> void:
 
 
 func finish_cutscene() -> void:
-	var error = get_tree().change_scene_to_file(
-		START_SCENE
-	)
+	play_opening_cinematic = true
+
+	var error = get_tree().change_scene_to_file(START_SCENE)
 
 	if error != OK:
-		push_error(
-			"SaveManager: Could not load start scene after cutscene!"
-		)
+		push_error("SaveManager: Could not load start scene after cutscene!")
+		play_opening_cinematic = false
 		return
 
 	await get_tree().scene_changed
-
-	# Allow the new scene to finish initializing.
 	await get_tree().process_frame
-
-	save_game()
-
-	print(
-		"New game started, cutscene finished, and game saved!"
-	)
 
 
 # --------------------------------------------------
@@ -499,6 +514,14 @@ func complete_multitool_part(id: String) -> void:
 	var m := _multitool(id)
 	m["completed"] = true
 	print("[PROGRESS] Multitool part marked complete -> ID: ", id)
+	
+	multitool_part_completed.emit(id)
+	
+func can_translate() -> bool:
+	return (
+		is_multitool_part_complete("pickup_multitool")
+		and is_multitool_part_complete("comms_upgrade")
+	)
 #endregion
 
 

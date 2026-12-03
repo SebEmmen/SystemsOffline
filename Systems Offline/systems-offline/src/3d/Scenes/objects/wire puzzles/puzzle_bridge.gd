@@ -11,6 +11,7 @@ signal bridge_disconnected
 @export var snap_distance := 0.3
 @export var allow_unplug := true
 
+
 @export_group("Socket Settings")
 @export var required_id_1 := 0
 @export var required_id_2 := 0
@@ -40,6 +41,7 @@ var original_transform: Transform3D
 var drag_plane: Plane
 var anim_tween: Tween
 var _grab_offset := Vector3.ZERO
+var is_powered: bool = false
 
 
 func _ready() -> void:
@@ -113,6 +115,11 @@ func _on_end_input_event(
 func _input(event: InputEvent) -> void:
 	if not is_dragging:
 		return
+
+	if event is InputEventKey and event.pressed and not event.echo:
+		if event.keycode == KEY_R:
+			rotate_y(deg_to_rad(90))
+
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and not event.pressed:
 		is_dragging = false
 		if not _try_connect_both():
@@ -203,9 +210,13 @@ func _try_connect_both() -> bool:
 		return false
 
 
-func connect_bridge(socket_a: WireSocket, socket_b: WireSocket) -> void:
+func connect_bridge(
+	socket_a: WireSocket,
+	socket_b: WireSocket
+) -> void:
 	connected_socket_1 = socket_a
 	connected_socket_2 = socket_b
+
 	is_bridged = true
 	is_dragging = false
 	is_returning = false
@@ -213,30 +224,42 @@ func connect_bridge(socket_a: WireSocket, socket_b: WireSocket) -> void:
 	socket_a.connect_wire()
 	socket_b.connect_wire()
 
-	# Align bridge so End 1 lands precisely on socket_a
+	# Align bridge with the first socket
 	var offset = socket_a.get_snap_position() - end_1.global_position
 	global_position += offset
 
-	animate_core_light(true)
 	socket_a.play_primary_se()
 	socket_a.play_secondary_se()
+
 	bridge_connected.emit(socket_a, socket_b)
 
 
 func unplug() -> void:
 	if not is_bridged:
 		return
+
 	if connected_socket_1 != null:
 		connected_socket_1.disconnect_wire()
-		connected_socket_1 = null
+
 	if connected_socket_2 != null:
 		connected_socket_2.disconnect_wire()
-		connected_socket_2 = null
+
+	connected_socket_1 = null
+	connected_socket_2 = null
 
 	is_bridged = false
-	animate_core_light(false)
+
+	set_powered(false)
+
 	bridge_disconnected.emit()
 
+
+func set_powered(powered: bool) -> void:
+	if is_powered == powered:
+		return
+
+	is_powered = powered
+	animate_core_light(powered)
 
 func reset_bridge() -> void:
 	unplug()

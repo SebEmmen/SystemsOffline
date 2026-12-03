@@ -574,8 +574,8 @@ func set_unlocked() -> void:
 
 
 func _on_unlock_finished() -> void:
-	if connected_socket != null and connected_socket.light_socket != null:
-		connected_socket.light_socket.visible = true
+	if connected_socket != null:
+		connected_socket.set_powered(true)
 
 
 func _set_wire_progress(value: float) -> void:

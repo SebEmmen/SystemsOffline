@@ -311,7 +311,3 @@ fuel_puzzle = NodePath("../SubViewport/FuelLevelScreen")
 [node name="CollisionShape3D2" type="CollisionShape3D" parent="Final_Screen on and off/StaticBody3D" unique_id=134472973]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.011656, 0.34646386, 0)
 shape = SubResource("BoxShape3D_deghr")
-
-[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1030735819]
-transform = Transform3D(0.99969566, 0.024669617, 3.6760597e-10, 0.0036827815, -0.14923868, 0.9887943, 0.024393179, -0.98849344, -0.14928411, 0, 0.55861855, -0.18517475)
-light_energy = 6.481

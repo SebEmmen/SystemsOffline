@@ -11,6 +11,7 @@
 [ext_resource type="Texture2D" uid="uid://b3egusddibcfm" path="res://src/3d/Assets/General reuseable assets/Lore puzzle model box_Cube.png" id="7_c7c5s"]
 [ext_resource type="Texture2D" uid="uid://chhrwfbbmmuo4" path="res://src/3d/Assets/General reuseable assets/Lore puzzle model box_Cylinder.png" id="8_3q2q2"]
 [ext_resource type="Shader" uid="uid://cfm4qwo6s8kq1" path="res://src/3d/Scenes/objects/Lore Puzzle/Puzzle_Box.gdshader" id="8_la8vx"]
+[ext_resource type="Texture2D" uid="uid://fc8w4hnkuwhl" path="res://src/3d/Assets/Multitool/Futuristic Rotated Multitool HUD Emblem.png" id="10_8gup0"]
 [ext_resource type="PackedScene" uid="uid://ye12hn63pwuw" path="res://src/3d/Scenes/objects/Lore Puzzle/math_puzzle.tscn" id="10_la8vx"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_omtde"]
@@ -64,6 +65,7 @@ cull_mode = 2
 albedo_texture = ExtResource("3_ve8pr")
 emission_enabled = true
 emission = Color(0.90588254, 0.7764708, 0.45098048, 1)
+emission_energy_multiplier = 5.0
 metadata/_gltf_primary_texture_coord = 0
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_xgm1v"]
@@ -279,14 +281,26 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_yau08")
 
+[sub_resource type="ViewportTexture" id="ViewportTexture_c7c5s"]
+viewport_path = NodePath("Lore puzzle model box/SubViewport")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_8gup0"]
+resource_local_to_scene = true
+render_priority = 1
+shader = ExtResource("8_la8vx")
+shader_parameter/screen_tex = SubResource("ViewportTexture_c7c5s")
+shader_parameter/rotation_steps = 3
+
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_xq7d3"]
 resource_name = "Cube.005"
+next_pass = SubResource("ShaderMaterial_8gup0")
 cull_mode = 2
 shading_mode = 0
 albedo_texture = ExtResource("7_c7c5s")
 metadata/_gltf_primary_texture_coord = 0
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_i8f2h"]
+resource_local_to_scene = true
 _surfaces = [{
 "aabb": AABB(1, -0.9615378, -0.9615378, 0.6852896, 1.9230756, 1.9230756),
 "format": 34896613377,
@@ -302,6 +316,7 @@ _surfaces = [{
 blend_shape_mode = 0
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_odhss"]
+resource_local_to_scene = true
 resource_name = "Lore puzzle model box_Cube_008"
 _surfaces = [{
 "aabb": AABB(1, -0.9615378, -0.9615378, 0.6852896, 1.9230756, 1.9230756),
@@ -319,16 +334,6 @@ _surfaces = [{
 }]
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_i8f2h")
-
-[sub_resource type="ViewportTexture" id="ViewportTexture_c7c5s"]
-viewport_path = NodePath("Lore puzzle model box/SubViewport")
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_8gup0"]
-resource_local_to_scene = true
-render_priority = 0
-shader = ExtResource("8_la8vx")
-shader_parameter/screen_tex = SubResource("ViewportTexture_c7c5s")
-shader_parameter/rotation_steps = 3
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_0vl1y"]
 _surfaces = [{
@@ -961,8 +966,13 @@ size = Vector3(6, 20, 14)
 [node name="Camera3D" type="Camera3D" parent="." unique_id=228418649]
 transform = Transform3D(-4.371139e-08, -0.08715574, 0.9961947, 0, 0.9961947, 0.08715574, -1, 3.8096983e-09, -4.3545054e-08, 10.280655, 11.531959, 0.5191999)
 
-[node name="Lore puzzle model box" type="Node3D" parent="." unique_id=823798465 node_paths=PackedStringArray("inspect_camera", "main_screen", "object_ref")]
+[node name="Lore puzzle model box" type="Node3D" parent="." unique_id=823798465 node_paths=PackedStringArray("light_up_components", "locked_screen", "screen_viewport", "screen_mesh", "inspect_camera", "main_screen", "object_ref")]
 script = ExtResource("1_wgy3r")
+light_up_components = [NodePath("Circle_001"), NodePath("Cylinder"), NodePath("Cylinder_009")]
+lore_puzzle_id = "lore_puzzle_elevator"
+locked_screen = NodePath("LockedScreen")
+screen_viewport = NodePath("SubViewport")
+screen_mesh = NodePath("Screen")
 inspect_type = 3
 inspect_camera = NodePath("../Camera3D")
 main_screen = NodePath("Screen")
@@ -1009,10 +1019,13 @@ mesh = SubResource("ArrayMesh_uaw1a")
 transform = Transform3D(0.054220513, 0, 0, 0, 5.3023415, 0, 0, 0, 3.574853, 2.56785, 10.4338045, 0)
 mesh = SubResource("ArrayMesh_j0u7y")
 
+[node name="LockedScreen" type="Sprite3D" parent="Lore puzzle model box" unique_id=1080390113]
+transform = Transform3D(-2.928663e-08, 0, -0.67, 0, 0.67, 0, 0.67, 0, -2.928663e-08, 2.6287928, 10.612604, 0)
+texture = ExtResource("10_8gup0")
+
 [node name="Screen" type="MeshInstance3D" parent="Lore puzzle model box" unique_id=1255419613]
-transform = Transform3D(0.054220513, 0, 0, 0, 5.3023415, 0, 0, 0, 3.574853, 2.5631692, 10.4338045, 0)
+transform = Transform3D(0.054220513, 0, 0, 0, 5.3023415, 0, 0, 0, 3.574853, 2.6296833, 10.4338045, 0)
 mesh = SubResource("ArrayMesh_odhss")
-surface_material_override/0 = SubResource("ShaderMaterial_8gup0")
 
 [node name="Cube_006" type="MeshInstance3D" parent="Lore puzzle model box" unique_id=620321617]
 transform = Transform3D(0.039861143, -0.19483273, 0, 0.007968413, 0.9746302, 0, 0, 0, 4.402147, 2.7218623, 1.9013853, 0)

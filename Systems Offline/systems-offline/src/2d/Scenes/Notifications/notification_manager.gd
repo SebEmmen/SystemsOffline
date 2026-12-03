@@ -2,6 +2,7 @@ extends Node
 
 # Existing signals
 signal notification(item_data: Variant)
+signal drop_notification(item_data: Variant)
 signal locked
 signal message(text: String, top: bool)
 signal hide_requested  # Renamed from 'hide' to avoid engine conflict
@@ -21,7 +22,8 @@ func locked_notification() -> void:
 func show_pickup_notification(item_data: Variant) -> void:
 	notification.emit(item_data)
 
-
+func show_drop_notification(item_data: Variant) -> void:
+	drop_notification.emit(item_data)
 
 func show_message(text: String, top: bool) -> void:
 	message.emit(text, top)

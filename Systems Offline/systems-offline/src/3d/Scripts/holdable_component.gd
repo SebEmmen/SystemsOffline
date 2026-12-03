@@ -149,7 +149,7 @@ func drop_item() -> void:
 	active_player = null
 	active_hand_marker = null
 
-	Notification.show_pickup_notification(object_ref.item_data)
+	Notification.show_drop_notification(object_ref.item_data)
 	print("Item dropped with forward momentum and arc!")
 
 

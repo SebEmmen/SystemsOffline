@@ -112,7 +112,6 @@ script = ExtResource("1_d6aoc")
 snap_distance = 0.5
 
 [node name="stationary part" type="Node3D" parent="." unique_id=371930946]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.007373512, 0, -0.27409106)
 
 [node name="Cube_001" type="MeshInstance3D" parent="stationary part" unique_id=2143144073]
 transform = Transform3D(0.40030628, 0, 0, 0, 0.33100474, 0, 0, 0, 0.40030628, 0, 0, 0)
@@ -136,8 +135,8 @@ metadata/extras = {
 }
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1317469740]
-transform = Transform3D(-0.3910228, -2.6609818e-08, 0, 0, 0, -0.30438083, 3.41843e-08, -0.30438083, 0, -2.339354e-08, -0.03, -0.2675909)
+transform = Transform3D(-0.3910228, -2.6609818e-08, 0, 0, 0, -0.30438083, 3.41843e-08, -0.30438083, 0, 0, 0.029189944, 0)
 shape = SubResource("BoxShape3D_qgagd")
 
 [node name="SnapPoint" type="Marker3D" parent="." unique_id=1788623267]
-transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -0.11332503, 0.13592117, -0.30175203)
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0.136, 0)

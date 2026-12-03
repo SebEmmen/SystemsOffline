@@ -19,6 +19,11 @@ signal dial_snapped(index: int)
 @export var debug_always_active := false
 @export var debug_print := false
 
+@export_group("Translation")
+@export var letter_labels: Array[Label] = []
+@export var alien_font: Font
+@export var human_font: Font
+
 var can_turn := false
 var current_index := 0
 
@@ -34,8 +39,15 @@ func _ready() -> void:
 	pivot_offset = size / 2.0
 	resized.connect(func(): pivot_offset = size / 2.0)
 	can_turn = debug_always_active
-	current_index = _closest_index()   # editor rotation decides the start letter
+	current_index = _closest_index()
 	rotation_degrees = letter_rotations[current_index]
+
+	# Translation
+	SaveManager.multitool_part_completed.connect(
+		_on_multitool_part_completed
+	)
+
+	update_language()
 
 
 func _input(event: InputEvent) -> void:
@@ -67,6 +79,24 @@ func _center() -> Vector2:
 func _angle_to(p: Vector2) -> float:
 	return (p - _center()).angle()
 
+
+func update_language() -> void:
+	var translated := SaveManager.can_translate()
+	var target_font: Font = alien_font
+
+	if translated:
+		target_font = human_font
+
+	if target_font == null:
+		return
+
+	for label in letter_labels:
+		if is_instance_valid(label):
+			label.add_theme_font_override("font", target_font)
+
+
+func _on_multitool_part_completed(_id: String) -> void:
+	update_language()
 
 func _on_dial(p: Vector2) -> bool:
 	var r := grab_radius_px

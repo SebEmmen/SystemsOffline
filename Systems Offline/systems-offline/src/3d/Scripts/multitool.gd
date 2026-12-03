@@ -22,7 +22,11 @@ func _ready() -> void:
 				queue_free()
 			pass
 		MultitoolPart.COMMS:
-			if !SaveManager.dial_puzzle_completed:
+			if SaveManager.is_multitool_part_complete(item_data.item_id):
+				queue_free()
+				return
+
+			if not SaveManager.dial_puzzle_completed:
 				can_interact = false
 				object_ref.visible = false
 		MultitoolPart.GRAVITY:
@@ -71,6 +75,7 @@ func body_interact() -> void:
 	
 	Inventory.add_item(item_data)
 	SaveManager.complete_multitool_part("pickup_multitool")
+	
 	# Remove the world model.
 	queue_free()
 #endregion
