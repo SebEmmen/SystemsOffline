@@ -71,10 +71,12 @@ var puzzle_instance: Node
 @export var puzzle_dependent: String
 @export var monitor_icon: Sprite3D
 
+
 @export_subgroup("Monitor Translation")
 @export var monitor_alien_screen: Node3D
 @export var monitor_human_screen: Node3D
 @export var monitor_power_off_screen: Node3D
+
 
 signal monitor_entered
 signal monitor_exited
@@ -127,11 +129,6 @@ func interact() -> void:
 				enter_crate()
 		
 		InspectType.PUZZLE:
-			if puzzle_id == "elevator" and not SaveManager.dial_puzzle_completed:
-				Notification.show_message("You cannot open it yet...", true)
-				await get_tree().create_timer(1.0).timeout
-				Notification.hide_message()
-				return
 			enter_puzzle()
 		InspectType.MONITOR:
 			enter_monitor()
