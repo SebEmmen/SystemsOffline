@@ -313,7 +313,7 @@ func _jump_to_spawn(spawn_id: int) -> void:
 		_move_player(player, target)
 		player.set_spawn_rotation(yaw, pitch)
 	else:
-		SavedManager.call_deferred("change_room", spawn_id)
+		SaveManager.call_deferred("change_room", spawn_id)
 
 
 func _jump_to_marker(marker: Marker3D) -> void:
