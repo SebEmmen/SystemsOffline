@@ -71,7 +71,7 @@ var puzzle_instance: Node
 @export var side_screen: MeshInstance3D
 @export var puzzle_dependent: String
 @export var monitor_icon: Sprite3D
-@export var engine_puzzle: EnginePuzzle
+@export var engine_puzzle: Node
 
 
 @export_subgroup("Monitor Translation")
@@ -568,28 +568,31 @@ func update_monitor() -> void:
 func exit_monitor() -> void:
 	if not monitor_active or is_transitioning:
 		return
-
-	# Prevent exiting during the upgrade reveal.
-	if engine_puzzle:
-		if engine_puzzle.is_completion_sequence_running():
-			return
+	if is_instance_valid(engine_puzzle) and engine_puzzle.call("is_completion_sequence_running"):
+		return
 
 	monitor_active = false
 	monitor_exited.emit()
 
 	await transition(inspect_camera, player_camera)
-
 	player.visible = true
 	is_interacting = false
 
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
-
 	await get_tree().process_frame
 	player.enable_controls()
+	if is_instance_valid(engine_puzzle) and engine_puzzle.get("completed"):
+		SaveManager.save_game()
 #endregion
 func _input(event: InputEvent) -> void:
 	if not is_interacting or is_transitioning:
 		return
+
+	if OS.is_debug_build() and monitor_active and is_instance_valid(engine_puzzle):
+		if event is InputEventKey and event.keycode == KEY_F10 and event.pressed and not event.echo:
+			engine_puzzle.call("debug_complete")
+			get_viewport().set_input_as_handled()
+			return
 
 	if inspect_type == InspectType.PUZZLE:
 		if event.is_action_pressed("ui_cancel"):
@@ -609,7 +612,6 @@ func _input(event: InputEvent) -> void:
 				exit_monitor()
 				get_viewport().set_input_as_handled()
 		
-
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:
 	pass

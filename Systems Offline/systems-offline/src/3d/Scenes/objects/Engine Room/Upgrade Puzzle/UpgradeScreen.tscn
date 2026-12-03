@@ -672,10 +672,10 @@ disable_3d = true
 size = Vector2i(325, 215)
 render_target_update_mode = 4
 
-[node name="EngineUpgradePuzzle" parent="Final_Power up device/MainScreen" unique_id=621427899 node_paths=PackedStringArray("valid", "inspect_component", "transition_camera") instance=ExtResource("18_e3owv")]
+[node name="EngineUpgradePuzzle" parent="Final_Power up device/MainScreen" unique_id=621427899 node_paths=PackedStringArray("valid", "transition_camera", "inspect_component") instance=ExtResource("18_e3owv")]
 valid = NodePath("../../Valid/Valid")
-inspect_component = NodePath("../..")
 transition_camera = NodePath("../../../Camera3D")
+inspect_component = NodePath("../..")
 
 [node name="SideScreen" type="SubViewport" parent="Final_Power up device" unique_id=670429585]
 size = Vector2i(280, 420)

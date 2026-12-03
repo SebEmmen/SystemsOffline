@@ -1,11 +1,16 @@
 [gd_scene format=3 uid="uid://cu7p0n88dqm8k"]
 
 [ext_resource type="PackedScene" uid="uid://dced447ypwtda" path="res://src/3d/Assets/Multitool/eye middle lit.blend" id="1_kp5qe"]
+[ext_resource type="Script" uid="uid://4r25cp88aqau" path="res://src/3d/Scripts/interaction_component.gd" id="2_o8dvm"]
+[ext_resource type="Resource" uid="uid://dvqtjw1wbey8x" path="res://src/3d/Resources/Multitool_Piece_3.tres" id="3_d5wvf"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_kp5qe"]
 size = Vector3(1.8664749, 0.34311983, 1.7510085)
 
-[node name="eye middle lit" unique_id=665818096 instance=ExtResource("1_kp5qe")]
+[node name="eye middle lit" unique_id=665818096 node_paths=PackedStringArray("object_ref") instance=ExtResource("1_kp5qe")]
+script = ExtResource("2_o8dvm")
+object_ref = NodePath(".")
+item_data = ExtResource("3_d5wvf")
 
 [node name="eye middle" parent="." index="0" unique_id=1103352389]
 transform = Transform3D(0.13175948, -0.06772377, -0.05299886, 0.05244598, -0.0034647374, 0.16062067, -0.0657691, -0.13843827, 0.02190705, 0, 0, 0)
