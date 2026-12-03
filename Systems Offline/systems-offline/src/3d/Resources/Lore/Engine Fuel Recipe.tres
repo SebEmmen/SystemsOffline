@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="LoreData" format=3 uid="uid://b4h1ygx1614bo"]
+
+[ext_resource type="Script" uid="uid://dv2k514wa2e5i" path="res://src/2d/Scripts/lore_data.gd" id="1_r7lcx"]
+
+[resource]
+script = ExtResource("1_r7lcx")
+title = "Engine Fuel"
+body = "Ammonium Nitrate
+Sodium Bicarbonate
+Glucopyranoside 
+"
+is_recipe = true
+metadata/_custom_type_script = "uid://dv2k514wa2e5i"

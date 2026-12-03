@@ -1,0 +1,288 @@
+[gd_scene format=3 uid="uid://xpc2a670rll0"]
+
+[ext_resource type="Script" uid="uid://b25t7ym7whkdy" path="res://src/3d/Scenes/objects/elevator/reboot_screen.gd" id="1_jayo1"]
+[ext_resource type="FontFile" uid="uid://66xkphcm714" path="res://src/2d/Fonts/MatixType/MatrixTypeDisplay-Bold.ttf" id="1_jd54y"]
+[ext_resource type="FontFile" uid="uid://bu7d0fwnhl5n4" path="res://src/2d/Fonts/MatixType/MatrixType-Bold.ttf" id="1_n3san"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_r5iys"]
+font = ExtResource("1_jd54y")
+font_size = 40
+font_color = Color(1, 0.70980394, 0.2784314, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_jayo1"]
+font = ExtResource("1_jd54y")
+font_color = Color(0.5372549, 0.5882353, 0.6156863, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ho1m7"]
+bg_color = Color(0.09019608, 0.12941177, 0.16078432, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0.70980394, 0.2784314, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+expand_margin_left = 10.0
+expand_margin_right = 10.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_r5iys"]
+bg_color = Color(0.1882353, 0.16078432, 0.11372549, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_n3san"]
+bg_color = Color(0.019607844, 0.03529412, 0.047058824, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.7882353, 0.6313726, 0.2901961, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="LabelSettings" id="LabelSettings_jd54y"]
+font_size = 64
+font_color = Color(1, 0.81960785, 0.5411765, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jd54y"]
+bg_color = Color(0.1882353, 0.16078432, 0.11372549, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0.70980394, 0.2784314, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[node name="RebootScreen" type="Control" unique_id=675432412 node_paths=PackedStringArray("reboot_button", "title_label", "subtitle_label")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_jayo1")
+correct_code = "3582"
+feedback_duration = 1.0
+reboot_button = NodePath("VBoxContainer/Button")
+title_label = NodePath("VBoxContainer/Titel")
+subtitle_label = NodePath("VBoxContainer/Subtitle")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1767866347]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.03137255, 0.05882353, 0.08235294, 1)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1311260767]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -430.0
+offset_top = -110.0
+offset_right = 430.0
+offset_bottom = 110.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 50
+
+[node name="Titel" type="Label" parent="VBoxContainer" unique_id=905057065]
+layout_mode = 2
+size_flags_horizontal = 4
+text = "REBOOT REQUIRED"
+label_settings = SubResource("LabelSettings_r5iys")
+
+[node name="Subtitle" type="Label" parent="VBoxContainer" unique_id=917125837]
+layout_mode = 2
+size_flags_horizontal = 4
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, -30)
+text = "ENTER 4-DIGIT AUTHORIZATION CODE"
+label_settings = SubResource("LabelSettings_jayo1")
+
+[node name="DialRow" type="HBoxContainer" parent="VBoxContainer" unique_id=1218748838]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 100
+alignment = 1
+
+[node name="PanelContainer" type="PanelContainer" parent="VBoxContainer/DialRow" unique_id=49780727]
+custom_minimum_size = Vector2(140, 220)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_styles/panel = SubResource("StyleBoxFlat_ho1m7")
+
+[node name="Dial1" type="VBoxContainer" parent="VBoxContainer/DialRow/PanelContainer" unique_id=809746013]
+layout_mode = 2
+alignment = 1
+
+[node name="UpButton" type="Button" parent="VBoxContainer/DialRow/PanelContainer/Dial1" unique_id=1323582715]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.85490197, 0.64705884, 0.1254902, 1)
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxFlat_r5iys")
+text = "▲"
+
+[node name="PanelContainer" type="PanelContainer" parent="VBoxContainer/DialRow/PanelContainer/Dial1" unique_id=584983401]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_n3san")
+
+[node name="Label" type="Label" parent="VBoxContainer/DialRow/PanelContainer/Dial1/PanelContainer" unique_id=430061934]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_n3san")
+text = "0"
+label_settings = SubResource("LabelSettings_jd54y")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="DownButton" type="Button" parent="VBoxContainer/DialRow/PanelContainer/Dial1" unique_id=1370451458]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.85490197, 0.64705884, 0.1254902, 1)
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxFlat_r5iys")
+text = "▼
+"
+
+[node name="PanelContainer2" type="PanelContainer" parent="VBoxContainer/DialRow" unique_id=1261029363]
+custom_minimum_size = Vector2(140, 220)
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_styles/panel = SubResource("StyleBoxFlat_ho1m7")
+
+[node name="Dial2" type="VBoxContainer" parent="VBoxContainer/DialRow/PanelContainer2" unique_id=245853188]
+layout_mode = 2
+alignment = 1
+
+[node name="UpButton" type="Button" parent="VBoxContainer/DialRow/PanelContainer2/Dial2" unique_id=2123076615]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.85490197, 0.64705884, 0.1254902, 1)
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxFlat_r5iys")
+text = "▲"
+
+[node name="PanelContainer" type="PanelContainer" parent="VBoxContainer/DialRow/PanelContainer2/Dial2" unique_id=517637815]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_n3san")
+
+[node name="Label" type="Label" parent="VBoxContainer/DialRow/PanelContainer2/Dial2/PanelContainer" unique_id=1694138697]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_n3san")
+text = "0"
+label_settings = SubResource("LabelSettings_jd54y")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="DownButton" type="Button" parent="VBoxContainer/DialRow/PanelContainer2/Dial2" unique_id=1225700850]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.85490197, 0.64705884, 0.1254902, 1)
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxFlat_r5iys")
+text = "▼
+"
+
+[node name="PanelContainer3" type="PanelContainer" parent="VBoxContainer/DialRow" unique_id=1985943785]
+custom_minimum_size = Vector2(140, 220)
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_styles/panel = SubResource("StyleBoxFlat_ho1m7")
+
+[node name="Dial3" type="VBoxContainer" parent="VBoxContainer/DialRow/PanelContainer3" unique_id=1745430434]
+layout_mode = 2
+alignment = 1
+
+[node name="UpButton" type="Button" parent="VBoxContainer/DialRow/PanelContainer3/Dial3" unique_id=592854952]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.85490197, 0.64705884, 0.1254902, 1)
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxFlat_r5iys")
+text = "▲"
+
+[node name="PanelContainer" type="PanelContainer" parent="VBoxContainer/DialRow/PanelContainer3/Dial3" unique_id=2022438294]
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_styles/panel = SubResource("StyleBoxFlat_n3san")
+
+[node name="Label" type="Label" parent="VBoxContainer/DialRow/PanelContainer3/Dial3/PanelContainer" unique_id=1997434580]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_n3san")
+text = "0"
+label_settings = SubResource("LabelSettings_jd54y")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="DownButton" type="Button" parent="VBoxContainer/DialRow/PanelContainer3/Dial3" unique_id=1185405539]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.85490197, 0.64705884, 0.1254902, 1)
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxFlat_r5iys")
+text = "▼
+"
+
+[node name="PanelContainer4" type="PanelContainer" parent="VBoxContainer/DialRow" unique_id=1616513769]
+custom_minimum_size = Vector2(140, 220)
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_styles/panel = SubResource("StyleBoxFlat_ho1m7")
+
+[node name="Dial4" type="VBoxContainer" parent="VBoxContainer/DialRow/PanelContainer4" unique_id=1769080875]
+layout_mode = 2
+alignment = 1
+
+[node name="UpButton" type="Button" parent="VBoxContainer/DialRow/PanelContainer4/Dial4" unique_id=410897392]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.85490197, 0.64705884, 0.1254902, 1)
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxFlat_r5iys")
+text = "▲"
+
+[node name="PanelContainer" type="PanelContainer" parent="VBoxContainer/DialRow/PanelContainer4/Dial4" unique_id=1971471679]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_n3san")
+
+[node name="Label" type="Label" parent="VBoxContainer/DialRow/PanelContainer4/Dial4/PanelContainer" unique_id=899434092]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_n3san")
+text = "0"
+label_settings = SubResource("LabelSettings_jd54y")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="DownButton" type="Button" parent="VBoxContainer/DialRow/PanelContainer4/Dial4" unique_id=169322295]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.85490197, 0.64705884, 0.1254902, 1)
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxFlat_r5iys")
+text = "▼
+"
+
+[node name="Button" type="Button" parent="VBoxContainer" unique_id=1687146140]
+custom_minimum_size = Vector2(450, 60)
+custom_maximum_size = Vector2(500, -1)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_colors/font_color = Color(1, 0.70980394, 0.2784314, 1)
+theme_override_fonts/font = ExtResource("1_jd54y")
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxFlat_jd54y")
+text = "INITIATE REBOOT"

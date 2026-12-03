@@ -114,6 +114,8 @@
 [ext_resource type="PackedScene" uid="uid://7ygeev1h461s" path="res://src/3d/Scenes/objects/Lab Room/Pear shaped flask.tscn" id="68_621n8"]
 [ext_resource type="PackedScene" uid="uid://d4bt1wb3nvq07" path="res://src/3d/Scenes/objects/Lore Puzzle/Puzzle_Box.tscn" id="69_c5b41"]
 [ext_resource type="PackedScene" uid="uid://c7a6oaf87hf2n" path="res://src/3d/Scenes/objects/wire puzzles/wire_puzzle_lab.tscn" id="71_pa264"]
+[ext_resource type="PackedScene" uid="uid://b4c7wlu4yddvh" path="res://src/3d/Scenes/objects/Kitchen/Coffeemachine.scn" id="85_5dthn"]
+[ext_resource type="PackedScene" uid="uid://dgg1x81cgpt0i" path="res://src/3d/Scenes/objects/Kitchen/Conveyer and storage.scn" id="86_f0s3k"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_f0p20"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -2432,7 +2434,7 @@ transform = Transform3D(3, 0, 0, 0, -1.3113416e-07, -3, 0, 3, -1.3113416e-07, 0,
 [node name="Final_Door handle2" parent="Engine Room/Door/Final_Door left" unique_id=2041671739 instance=ExtResource("54_5dthn")]
 transform = Transform3D(-1, 8.742278e-08, 0, -8.742278e-08, -1, 0, -3.3881318e-21, 0, 1, 0, -0.21, 0)
 
-[node name="Cylinder" parent="Engine Room/Door/Final_Door left/Final_Door handle2" index="0" unique_id=1556639234]
+[node name="Cylinder" parent="Engine Room/Door/Final_Door left/Final_Door handle2" index="0" unique_id=1135706331]
 transform = Transform3D(0.08450177, -4.440892e-16, -3.1763736e-22, 0, 0.03360359, 0, -2.1175824e-22, -2.220446e-16, 0.08450177, 0.5418905, -0.026178345, -0.0194149)
 
 [node name="MeshInstance3D" type="StaticBody3D" parent="Engine Room/Door/Final_Door left/Final_Door handle2" unique_id=1725699534 node_paths=PackedStringArray("sliding_door")]
@@ -2832,7 +2834,7 @@ transform = Transform3D(7.146812e-08, -6.2479416e-15, -1.635, -1.4293624e-07, -1
 transform = Transform3D(7.146812e-08, -6.2479416e-15, -1.635, -1.4293624e-07, -1.635, 0, -1.635, 1.4293624e-07, -7.146812e-08, -0.39297628, 7.3024797, 3.7970579)
 
 [node name="Pipe4NoEnd17" parent="Pipes around the rooms" unique_id=1549767581 instance=ExtResource("48_qipb6")]
-transform = Transform3D(7.146812e-08, -6.2479416e-15, -1.635, -1.4293624e-07, -1.635, 0, -1.635, 1.4293624e-07, -7.146812e-08, -0.39297628, 7.3024797, 9.647814)
+transform = Transform3D(7.146812e-08, -6.2479416e-15, -1.635, -1.4293624e-07, -1.635, 0, -1.635, 1.4293624e-07, -7.146812e-08, -0.39297628, 7.3024797, 7.6179247)
 
 [node name="Pipe4NoEnd7" parent="Pipes around the rooms" unique_id=509230604 instance=ExtResource("48_qipb6")]
 transform = Transform3D(1.9497179e-08, 0, -1.635, 0, 1.635, 0, 1.635, 0, 1.9497179e-08, 3.0502496, 7.9947596, -9.108416)
@@ -2941,6 +2943,12 @@ transform = Transform3D(-1.87, 1.6348059e-07, 0, -1.6348059e-07, -1.87, 0, 0, 0,
 
 [node name="AirVent" parent="Pipes around the rooms" unique_id=1384219243 instance=ExtResource("51_lbt65")]
 transform = Transform3D(1.51, 0, 0, 0, 1.800657e-08, 1.51, 0, -1.51, 1.800657e-08, 9.323976, 7.739295, 7.870928)
+
+[node name="Coffeemachine" parent="." unique_id=826112637 instance=ExtResource("85_5dthn")]
+transform = Transform3D(4.371139e-08, -3.821371e-15, -1, -8.742278e-08, -1, 0, -1, 8.742278e-08, -4.371139e-08, 12.411581, 7.9939528, 14.775285)
+
+[node name="ConveyerAndStorage" parent="." unique_id=1469825853 instance=ExtResource("86_f0s3k")]
+transform = Transform3D(-1, -8.742278e-08, 0, 8.742278e-08, -1, 0, 0, 0, 1, 3.97192, 7.9943285, 10.35871)
 
 [connection signal="body_entered" from="Lab/Elevator/Moving Part/Area3D" to="Lab/Elevator/Final_monitor alien elevator/Elevator button" method="_on_area_3d_body_entered"]
 [connection signal="body_exited" from="Lab/Elevator/Moving Part/Area3D" to="Lab/Elevator/Final_monitor alien elevator/Elevator button" method="_on_area_3d_body_exited"]

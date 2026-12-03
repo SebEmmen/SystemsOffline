@@ -123,6 +123,7 @@
 [ext_resource type="Texture2D" uid="uid://bh61tkhm7o1e2" path="res://src/3d/Scenes/objects/Screens/Layout_3.png" id="105_bm7ry"]
 [ext_resource type="PackedScene" uid="uid://du8bxsotps01e" path="res://src/3d/Scenes/objects/Pipes/Pipe curve 2 no end.tscn" id="105_px61n"]
 [ext_resource type="PackedScene" uid="uid://rwbj22vdgqfm" path="res://src/3d/Scenes/objects/Pipes/Pipe curve 2.tscn" id="106_3emgi"]
+[ext_resource type="PackedScene" uid="uid://bq2u65hl7rbw7" path="res://src/3d/Scenes/objects/elevator/Reboot.tscn" id="106_bm7ry"]
 [ext_resource type="Texture2D" uid="uid://bvbwwjvpbrwau" path="res://src/3d/Assets/Elevator/textures/Ucupaint Material.010 1 Color.png" id="106_rr6aj"]
 [ext_resource type="Texture2D" uid="uid://cwocy2gfrcbys" path="res://src/3d/Assets/Elevator/textures/Ucupaint Material.010 1 Roughness.png" id="107_bhvvr"]
 [ext_resource type="PackedScene" uid="uid://162u8vpgyrxa" path="res://src/3d/Scenes/objects/Pipes/Pipe curve 3 no end.tscn" id="107_bm7ry"]
@@ -1700,6 +1701,18 @@ albedo_texture = ExtResource("103_3emgi")
 resource_local_to_scene = true
 albedo_texture = ExtResource("105_bm7ry")
 
+[sub_resource type="ViewportTexture" id="ViewportTexture_lab7y"]
+viewport_path = NodePath("MonitorScreen/SubViewport")
+
+[sub_resource type="ORMMaterial3D" id="ORMMaterial3D_2f6cm"]
+resource_local_to_scene = true
+albedo_texture = SubResource("ViewportTexture_lab7y")
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_tmkd5"]
+resource_local_to_scene = true
+material = SubResource("ORMMaterial3D_2f6cm")
+size = Vector2(12, 9)
+
 [node name="Room1" type="Node3D" unique_id=1585455230]
 
 [node name="Enviroment" type="Node" parent="." unique_id=1147844106]
@@ -2890,7 +2903,7 @@ item_data = ExtResource("65_8iy1x")
 [node name="eye left" parent="CommsRoom/Final_Multitoolcase body/Multitool/Eye piece 2" parent_id_path=PackedInt32Array(754739194, 51961434, 1195316989) index="0" unique_id=782421204]
 surface_material_override/0 = null
 
-[node name="Cylinder_006" parent="CommsRoom/Final_Multitoolcase body/GlassLidPivot/Glass Lid" parent_id_path=PackedInt32Array(754739194, 717662518) index="1" unique_id=1105598102]
+[node name="Cylinder_006" parent="CommsRoom/Final_Multitoolcase body/GlassLidPivot/Glass Lid" parent_id_path=PackedInt32Array(754739194, 717662518) index="1" unique_id=48913070]
 glow_color = Color(1, 0.5798276, 0.6813042, 1)
 min_glow = 4.525
 max_glow = 10.03
@@ -3069,7 +3082,7 @@ metadata/extras = {
 "yp_decal": {}
 }
 
-[node name="Elevator button" type="MeshInstance3D" parent="Elevator Room/Elevator 1st floor/Final_monitor alien elevator" unique_id=992554857 node_paths=PackedStringArray("elevator_chamber", "elevator_door", "player_target", "object_ref", "player", "player_camera", "transition_camera")]
+[node name="Elevator button" type="MeshInstance3D" parent="Elevator Room/Elevator 1st floor/Final_monitor alien elevator" unique_id=992554857 node_paths=PackedStringArray("elevator_chamber", "elevator_door", "player_target", "red_light_on", "red_light_off", "green_light_on", "green_light_off", "animated_button", "object_ref", "player", "player_camera", "transition_camera")]
 transform = Transform3D(0.0710714, 0.025867864, 0, -0.025867864, 0.0710714, 0, 0, 0, 0.0756326, 1.6024362, -0.47689575, 2.317539)
 mesh = SubResource("ArrayMesh_b22l7")
 script = ExtResource("98_gxs5k")
@@ -3078,6 +3091,12 @@ elevator_chamber = NodePath("../../Moving Part")
 elevator_door = NodePath("../../Moving Part/Final_door alien elevator")
 player_target = NodePath("../../PlayerTarget")
 player_target_yaw = 180.0
+red_light_on = NodePath("../Signal light red_001")
+red_light_off = NodePath("../Signal light red off_002")
+green_light_on = NodePath("../Signal light green")
+green_light_off = NodePath("../Signal light green off_002")
+animated_button = NodePath(".")
+press_direction = Vector3(0, -1, 0)
 object_ref = NodePath(".")
 interaction_type = 4
 player = NodePath("../../../../ProtoController")
@@ -3330,8 +3349,6 @@ puzzle_scene = "uid://0u4neuukgjki"
 puzzle_id = "elevator"
 power_off = NodePath("ElevatorPuzzle/WireCover/Red lightning bolt")
 power_on = NodePath("ElevatorPuzzle/WireCover/Green lightning bolt")
-elevator_on = NodePath("../Elevator 1st floor/Final_monitor alien elevator/Signal light green")
-elevator_off = NodePath("../Elevator 1st floor/Final_monitor alien elevator/Signal light red_001")
 wire_cover = NodePath("ElevatorPuzzle/WireCover")
 object_ref = NodePath("ElevatorPuzzle")
 interaction_type = 1
@@ -3425,6 +3442,21 @@ transition_camera = NodePath("../../../TransitionCamera")
 
 [node name="Screen Alien Language" parent="Elevator Room/ScreenLayout3/MonitorScreen" index="9" unique_id=603933829]
 surface_material_override/0 = SubResource("ORMMaterial3D_n20q0")
+
+[node name="Reboot" parent="Elevator Room" unique_id=1193194818 instance=ExtResource("106_bm7ry")]
+transform = Transform3D(0.2, 0, 0, 0, -8.742278e-09, -0.2, 0, 0.2, -8.742278e-09, 1.2097352, 1.3989519, -34.56787)
+
+[node name="MonitorScreen" parent="Elevator Room/Reboot" index="1" unique_id=1106340316 node_paths=PackedStringArray("object_ref", "player", "player_camera", "transition_camera")]
+object_ref = NodePath("..")
+player = NodePath("../../../ProtoController")
+player_camera = NodePath("../../../ProtoController/Head/Camera3D")
+transition_camera = NodePath("../../../TransitionCamera")
+
+[node name="RebootScreen" parent="Elevator Room/Reboot/MonitorScreen" index="9" unique_id=1604464448]
+mesh = SubResource("PlaneMesh_tmkd5")
+
+[node name="StaticBody3D" parent="Elevator Room/Reboot/MonitorScreen" index="13" unique_id=1725811874]
+rotation_steps = 0
 
 [node name="Pipes" type="Node" parent="." unique_id=1715746100]
 
@@ -3975,3 +4007,4 @@ transform = Transform3D(0.76, 0, 0, 0, 0.76, 0, 0, 0, 0.76, 3.2303631, 0.0049996
 [editable path="Elevator Room/ScreenLayout2/MonitorScreen"]
 [editable path="Elevator Room/ScreenLayout3"]
 [editable path="Elevator Room/ScreenLayout3/MonitorScreen"]
+[editable path="Elevator Room/Reboot"]
