@@ -98,32 +98,55 @@ func update_elevator_availability() -> void:
 		wires_puzzle_id
 	)
 
-	var unlocked := is_elevator_unlocked()
+	var rebooted := SaveManager.is_puzzle_completed(
+		required_puzzle_id
+	)
 
-	var show_red := powered and not unlocked
-	var show_green := unlocked
+	# STATE 1: No power
+	if not powered:
+		set_elevator_lights(false, false)
+		can_interact = false
 
-	# Red lights
+		print("[Elevator] STATE: NO POWER")
+
+	# STATE 2: Powered, but reboot required
+	elif not rebooted:
+		set_elevator_lights(true, false)
+		can_interact = false
+
+		print("[Elevator] STATE: REBOOT REQUIRED")
+
+	# STATE 3: Fully operational
+	else:
+		set_elevator_lights(false, true)
+		can_interact = not active
+
+		print("[Elevator] STATE: OPERATIONAL")
+
+	print("[Elevator] Wires ID: ", wires_puzzle_id)
+	print("[Elevator] Wires completed: ", powered)
+	print("[Elevator] Reboot ID: ", required_puzzle_id)
+	print("[Elevator] Reboot completed: ", rebooted)
+
+func set_elevator_lights(
+	red_on: bool,
+	green_on: bool
+) -> void:
+
 	if red_light_on:
-		red_light_on.visible = show_red
+		red_light_on.visible = red_on
 
 	if red_light_off:
-		red_light_off.visible = not show_red
+		red_light_off.visible = not red_on
 
-	# Green lights
 	if green_light_on:
-		green_light_on.visible = show_green
+		green_light_on.visible = green_on
 
 	if green_light_off:
-		green_light_off.visible = not show_green
+		green_light_off.visible = not green_on
 
-	# Only allow pressing after the reboot.
-	can_interact = unlocked and not active
-
-	print("[Elevator] Powered: ", powered)
-	print("[Elevator] Unlocked: ", unlocked)
-
-
+	print("[Elevator] Red light on: ", red_on)
+	print("[Elevator] Green light on: ", green_on)
 # --------------------------------------------------
 # BUTTON PRESS ANIMATION
 # --------------------------------------------------
