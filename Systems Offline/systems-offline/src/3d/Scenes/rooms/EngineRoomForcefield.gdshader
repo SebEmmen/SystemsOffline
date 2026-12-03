@@ -1,6 +1,6 @@
 
 shader_type spatial;
-render_mode unshaded, blend_mix, cull_disabled, depth_draw_never;
+render_mode blend_mix, cull_disabled, depth_draw_never;
 
 uniform vec4 hologram_color : source_color = vec4(0.0, 1.0, 0.45, 1.0);
 

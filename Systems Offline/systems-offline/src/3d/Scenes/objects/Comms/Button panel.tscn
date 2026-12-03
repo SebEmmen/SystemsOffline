@@ -8,6 +8,7 @@
 [ext_resource type="Texture2D" uid="uid://by0e257gri64q" path="res://src/3d/Assets/Comm room/NEW MODELS GLB COMMS/Button panel textured_Button panel - Left above - Outside-1 3 Roughness.png" id="6_du70v"]
 [ext_resource type="Texture2D" uid="uid://dqchnymd5n8vg" path="res://src/3d/Assets/Comm room/NEW MODELS GLB COMMS/Button panel textured_Button panel - Left above - Round button right under-7 1 Color.png" id="7_jlkml"]
 [ext_resource type="Texture2D" uid="uid://efb06agm4xpo" path="res://src/3d/Assets/Comm room/NEW MODELS GLB COMMS/Button panel textured_Button panel - Left above - Slider-1 1 Color.png" id="8_ge4rs"]
+[ext_resource type="Script" uid="uid://cifuilkajk60v" path="res://src/3d/Scenes/objects/Comms/button_panel___left_above___slider_1.gd" id="9_4l5o1"]
 [ext_resource type="Texture2D" uid="uid://ulps62tv27hv" path="res://src/3d/Assets/Comm room/NEW MODELS GLB COMMS/Button panel textured_Button panel - Left above - Sliding button-1 Color.png" id="9_quyr5"]
 [ext_resource type="Texture2D" uid="uid://j7vjwsg537u4" path="res://src/3d/Assets/Comm room/NEW MODELS GLB COMMS/Button panel textured_Button panel - Left above - Outside-1 5 Color.png" id="10_pcuh4"]
 [ext_resource type="Texture2D" uid="uid://cka3jyvkiffdu" path="res://src/3d/Assets/Comm room/NEW MODELS GLB COMMS/Button panel textured_Button panel - Left above - Outside-1 5 Roughness.png" id="11_hkbvq"]
@@ -15,13 +16,13 @@
 [ext_resource type="Texture2D" uid="uid://db0rehf35rdr7" path="res://src/3d/Assets/Comm room/NEW MODELS GLB COMMS/Button panel textured_Button panel - Left above - Outside-1 Roughness.png" id="13_xjvpb"]
 [ext_resource type="Texture2D" uid="uid://wxcc85axkha2" path="res://src/3d/Assets/Comm room/NEW MODELS GLB COMMS/Button panel textured_Button panel - Outside-1 Color.png" id="14_7m5hj"]
 [ext_resource type="Texture2D" uid="uid://cnoh8kn4plc20" path="res://src/3d/Assets/Comm room/NEW MODELS GLB COMMS/Button panel textured_Button panel - Outside-1 Roughness.png" id="15_c4wqt"]
+[ext_resource type="Script" uid="uid://ris5gq6iqda6" path="res://src/3d/Scenes/objects/Comms/ButtonPanelArrowPivot.gd" id="16_4l5o1"]
 [ext_resource type="Texture2D" uid="uid://bstfjq6a1541p" path="res://src/3d/Assets/Comm room/NEW MODELS GLB COMMS/Button panel textured_Button panel - Pressure gauge - Arrow-1 Color.png" id="16_6ayyf"]
 [ext_resource type="Texture2D" uid="uid://dqekmgss8nlkt" path="res://src/3d/Assets/Comm room/NEW MODELS GLB COMMS/Button panel textured_Button panel - Pressure gauge - Glass-1.png" id="17_rfj7s"]
 [ext_resource type="Texture2D" uid="uid://bv70ikav7vjm2" path="res://src/3d/Assets/Comm room/NEW MODELS GLB COMMS/Button panel textured_Button panel - Left above - Outside-1 4 Color.png" id="18_sq8sk"]
 [ext_resource type="Texture2D" uid="uid://dy1x08n06bpqr" path="res://src/3d/Assets/Comm room/NEW MODELS GLB COMMS/Button panel textured_Button panel - Left above - Outside-1 4 Roughness.png" id="19_csab5"]
 [ext_resource type="Texture2D" uid="uid://vkgohtgpdlt3" path="res://src/3d/Assets/Comm room/NEW MODELS GLB COMMS/Button panel textured_Button panel - Pressure gauge - Underside-1.png" id="20_rkmi2"]
 [ext_resource type="Texture2D" uid="uid://ck0ypjadn5mj4" path="res://src/3d/Assets/Comm room/NEW MODELS GLB COMMS/Button panel textured_Button panel - Right under Button-1 Color.png" id="21_4qllu"]
-[ext_resource type="Texture2D" uid="uid://c3qqw8nn6fa51" path="res://src/3d/Assets/Comm room/NEW MODELS GLB COMMS/Button panel textured_Button panel - Right under Button-16 Color.png" id="22_uu5c0"]
 [ext_resource type="Texture2D" uid="uid://b4al8e5lwq6lq" path="res://src/3d/Assets/Comm room/NEW MODELS GLB COMMS/Button panel textured_Button panel - Left above - Outside-1 1 Color.png" id="23_7j5jn"]
 [ext_resource type="Texture2D" uid="uid://xwlg4sfrre73" path="res://src/3d/Assets/Comm room/NEW MODELS GLB COMMS/Button panel textured_Button panel - Left above - Outside-1 1 Roughness.png" id="24_gvf23"]
 [ext_resource type="Texture2D" uid="uid://xthrnqmawhid" path="res://src/3d/Assets/Comm room/NEW MODELS GLB COMMS/Button panel textured_Button panel - Left above - Slider-1 2 Color.png" id="25_7okcl"]
@@ -751,13 +752,7 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_vkr3t")
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_64tu3"]
-resource_name = "Button panel - Right under Button-16"
-cull_mode = 2
-albedo_texture = ExtResource("22_uu5c0")
-emission_enabled = true
-emission = Color(1, 0.49153137, 0, 1)
-metadata/_gltf_primary_texture_coord = 0
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_1cg0m"]
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_b7xv7"]
 _surfaces = [{
@@ -781,7 +776,7 @@ _surfaces = [{
 "format": 34896613399,
 "index_count": 36,
 "index_data": PackedByteArray("AAABAAIAAQADAAIABAAFAAYABQAHAAYACAAJAAoACQALAAoADAANAA4ADQAPAA4AEAARABIAEQATABIAFAAVABYAFQAXABYA"),
-"material": SubResource("StandardMaterial3D_64tu3"),
+"material": SubResource("ShaderMaterial_1cg0m"),
 "name": "Button panel - Right under Button-16",
 "primitive": 3,
 "uv_scale": Vector4(1.9500002, 2, 0, 0),
@@ -1068,28 +1063,37 @@ transform = Transform3D(5.213346, 0, 0, 0, 5.213346, 0, 0, 0, 5.213346, -3.17112
 mesh = SubResource("ArrayMesh_1h5l4")
 
 [node name="Button panel - Left above - Slider-1" type="MeshInstance3D" parent="Button panel textured" unique_id=1065215955]
-transform = Transform3D(5.213346, 0, 0, 0, 5.213346, 0, 0, 0, 5.213346, -5.725648, 9.238415, 0.967927)
+transform = Transform3D(5.213346, 0, 0, 0, 5.213346, 0, 0, 0, 5.213346, -5.725648, 9.189825, 0.967927)
 mesh = SubResource("ArrayMesh_tqqxp")
+script = ExtResource("9_4l5o1")
+min_duration = 1.0
+max_duration = 2.0
+max_pause = 0.5
 
 [node name="Button panel - Left above - Slider-2" type="MeshInstance3D" parent="Button panel textured" unique_id=645003459]
 transform = Transform3D(5.213346, 0, 0, 0, 5.213346, 0, 0, 0, 5.213346, -5.213002, 9.05492, 0.967927)
 mesh = SubResource("ArrayMesh_tqqxp")
+script = ExtResource("9_4l5o1")
 
 [node name="Button panel - Left above - Slider-3" type="MeshInstance3D" parent="Button panel textured" unique_id=2116207923]
 transform = Transform3D(5.213346, 0, 0, 0, 5.213346, 0, 0, 0, 5.213346, -4.7003565, 8.819567, 0.967927)
 mesh = SubResource("ArrayMesh_tqqxp")
+script = ExtResource("9_4l5o1")
 
 [node name="Button panel - Left above - Slider-4" type="MeshInstance3D" parent="Button panel textured" unique_id=2028067781]
 transform = Transform3D(5.213346, 0, 0, 0, 5.213346, 0, 0, 0, 5.213346, -4.1877112, 8.665302, 0.967927)
 mesh = SubResource("ArrayMesh_tqqxp")
+script = ExtResource("9_4l5o1")
 
 [node name="Button panel - Left above - Slider-5" type="MeshInstance3D" parent="Button panel textured" unique_id=858133556]
 transform = Transform3D(5.213346, 0, 0, 0, 5.213346, 0, 0, 0, 5.213346, -3.6750655, 8.59506, 0.967927)
 mesh = SubResource("ArrayMesh_tqqxp")
+script = ExtResource("9_4l5o1")
 
 [node name="Button panel - Left above - Slider-6" type="MeshInstance3D" parent="Button panel textured" unique_id=1741616983]
 transform = Transform3D(5.213346, 0, 0, 0, 5.213346, 0, 0, 0, 5.213346, -3.1624198, 8.321026, 0.967927)
 mesh = SubResource("ArrayMesh_tqqxp")
+script = ExtResource("9_4l5o1")
 
 [node name="Button panel - Left above - Sliding button-1" type="MeshInstance3D" parent="Button panel textured" unique_id=1403359692]
 transform = Transform3D(5.213346, 0, 0, 0, 5.213346, 0, 0, 0, 5.213346, -5.282531, 7.423076, 0.967927)
@@ -1119,12 +1123,25 @@ mesh = SubResource("ArrayMesh_rg2i3")
 transform = Transform3D(5.213346, 0, 0, 0, 5.213346, 0, 0, 0, 5.213346, -6.299134, 0.124391675, 0.36839294)
 mesh = SubResource("ArrayMesh_0b3qb")
 
-[node name="Button panel - Pressure gauge - Arrow-1" type="MeshInstance3D" parent="Button panel textured" unique_id=8269504]
-transform = Transform3D(-4.2790813, 2.9779963, 0, -2.9779963, -4.2790813, 0, 0, 0, 5.213346, 0.49122643, 6.4008446, 1.1503944)
+[node name="Pivot" type="Marker3D" parent="Button panel textured" unique_id=1363367610]
+transform = Transform3D(4.9429855, -1.6570722, 0, 1.6570722, 4.9429855, 0, 0, 0, 5.2133455, 0.44594008, 6.37027, 1.1503944)
+script = ExtResource("16_4l5o1")
+min_rotation = -90.0
+max_rotation = 90.0
+min_duration = 0.2
+max_duration = 1.5
+max_pause = 0.1
+
+[node name="Button panel - Pressure gauge - Arrow-1" type="MeshInstance3D" parent="Button panel textured/Pivot" unique_id=8269504]
+transform = Transform3D(0.9999999, 2.9802322e-08, 0, -2.9802322e-08, 0.9999999, 0, 0, 0, 0.9999998, -0.010479987, 0.00014823675, 0)
 mesh = SubResource("ArrayMesh_godqs")
 
-[node name="Button panel - Pressure gauge - Arrow-1_001" type="MeshInstance3D" parent="Button panel textured" unique_id=214865737]
-transform = Transform3D(4.6534247, 2.35045, 0, -2.35045, 4.6534247, 0, 0, 0, 5.213346, -1.2600932, 6.3052435, 1.1503944)
+[node name="Pivot2" type="Marker3D" parent="Button panel textured" unique_id=679068806]
+transform = Transform3D(4.740996, 2.168395, 0, -2.168395, 4.740996, 0, 0, 0, 5.213346, -1.2087566, 6.303245, 1.1503944)
+script = ExtResource("16_4l5o1")
+
+[node name="Button panel - Pressure gauge - Arrow-1_001" type="MeshInstance3D" parent="Button panel textured/Pivot2" unique_id=214865737]
+transform = Transform3D(0.98932064, 0.14575547, 0, -0.14575547, 0.98932064, 0, 0, 0, 1.0000001, -0.009752065, 0.0014179945, 0)
 mesh = SubResource("ArrayMesh_godqs")
 
 [node name="Button panel - Pressure gauge - Glass-1" type="MeshInstance3D" parent="Button panel textured" unique_id=1756680035]

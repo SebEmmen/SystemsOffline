@@ -17,6 +17,9 @@ radius = 0.08300781
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wf7d1"]
 albedo_color = Color(0.36396736, 0.8439394, 0.1897483, 1)
+emission_enabled = true
+emission = Color(0.3647059, 0.84313726, 0.1882353, 1)
+emission_energy_multiplier = 16.0
 
 [sub_resource type="PrismMesh" id="PrismMesh_r5iys"]
 material = SubResource("StandardMaterial3D_wf7d1")
@@ -24,6 +27,9 @@ size = Vector3(0.09, 0.085, 0.01)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vy52n"]
 albedo_color = Color(0.96862745, 0.18039216, 0, 1)
+emission_enabled = true
+emission = Color(0.96862745, 0.18039216, 0, 1)
+emission_energy_multiplier = 16.0
 
 [sub_resource type="PrismMesh" id="PrismMesh_ojbw0"]
 material = SubResource("StandardMaterial3D_vy52n")
@@ -67,7 +73,7 @@ transform = Transform3D(3, 0, 0, 0, -1.3113416e-07, -3, 0, 3, -1.3113416e-07, 0,
 [node name="Final_Door handle2" parent="Final_Door left" unique_id=2041671739 instance=ExtResource("4_8k0rg")]
 transform = Transform3D(-1, 8.742278e-08, 0, -8.742278e-08, -1, 0, -3.3881318e-21, 0, 1, 0, -0.21, 0)
 
-[node name="Cylinder" parent="Final_Door left/Final_Door handle2" index="0" unique_id=454088971]
+[node name="Cylinder" parent="Final_Door left/Final_Door handle2" index="0" unique_id=1556639234]
 transform = Transform3D(0.08450177, -4.440892e-16, -3.1763736e-22, 0, 0.03360359, 0, -2.1175824e-22, -2.220446e-16, 0.08450177, 0.5418905, -0.026178345, -0.0194149)
 
 [node name="MeshInstance3D" type="StaticBody3D" parent="Final_Door left/Final_Door handle2" unique_id=1725699534 node_paths=PackedStringArray("sliding_door")]
@@ -83,7 +89,6 @@ shape = SubResource("CylinderShape3D_1cg0m")
 
 [node name="Handle Light On" type="MeshInstance3D" parent="Final_Door left/Final_Door handle2" unique_id=301859891]
 transform = Transform3D(0.9999999, 0, 0, 0, -4.371139e-08, 0.9999999, 0, -1, -4.3711385e-08, 0.54080504, -0.00028371997, -0.028253576)
-visible = false
 mesh = SubResource("PrismMesh_r5iys")
 
 [node name="Handle Light Off" type="MeshInstance3D" parent="Final_Door left/Final_Door handle2" unique_id=1410735673]
