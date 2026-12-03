@@ -35,6 +35,7 @@ puzzle_id = "engine"
 power_off = NodePath("WireCoverLarge/Red lightning bolt")
 power_on = NodePath("WireCoverLarge/Green lightning bolt")
 wire_cover = NodePath("WireCoverLarge")
+bridge_controls_scene = ExtResource("21_ll7jk")
 object_ref = NodePath(".")
 interaction_type = 1
 
@@ -321,14 +322,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.4229107, 0, -3.66755)
 [node name="BrokenWirePart6" parent="Broken Pieces" unique_id=317898087 instance=ExtResource("20_10u2d")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 1.3867743, 0, -2.5785222)
 
-[node name="BridgeControls" parent="." unique_id=63326113 instance=ExtResource("21_ll7jk")]
-
-[node name="Panel" parent="BridgeControls" index="0" unique_id=1269004538]
-offset_left = 919.0
-offset_top = -321.0
-offset_right = 1177.0
-offset_bottom = -104.0
-
 [editable path="Engine Puzzle/Wire space big"]
 [editable path="Engine Puzzle/Wire space big/Connection 1/Beginning Wire"]
 [editable path="Engine Puzzle/Wire space big/Connection 1/End Wire"]
@@ -346,4 +339,3 @@ offset_bottom = -104.0
 [editable path="Engine Puzzle/Wire space big/Connection 3/WireSocket2/wire connection part"]
 [editable path="Engine Puzzle/Wire space big/Connection 3/WirePuzzleStationary3"]
 [editable path="Engine Puzzle/Wire space big/Connection 4/Wire"]
-[editable path="BridgeControls"]

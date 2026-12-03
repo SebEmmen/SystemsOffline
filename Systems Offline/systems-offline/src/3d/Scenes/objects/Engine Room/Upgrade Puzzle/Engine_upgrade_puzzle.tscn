@@ -1,9 +1,163 @@
 [gd_scene format=3 uid="uid://d0uqghl6phya1"]
 
-[node name="EngineUpgradePuzzle" type="Control" unique_id=621427899]
+[ext_resource type="Script" uid="uid://d3hjpcw3lkscf" path="res://src/3d/Scenes/objects/Engine Room/Upgrade Puzzle/engine_upgrade_puzzle.gd" id="1_2dpbs"]
+[ext_resource type="Texture2D" uid="uid://6tu0bg2h5epd" path="res://src/3d/Scenes/objects/Engine Room/Upgrade Puzzle/Backgroud_connect_the_dot.svg" id="1_my668"]
+[ext_resource type="Script" uid="uid://dw2yh2q50uajp" path="res://src/3d/Scenes/objects/Engine Room/Upgrade Puzzle/Gears.gd" id="2_ddj6g"]
+[ext_resource type="Texture2D" uid="uid://clb6kjjpvfmic" path="res://src/3d/Scenes/objects/Engine Room/Upgrade Puzzle/Dot_aka_connect_points.svg" id="2_rjtse"]
+[ext_resource type="PackedScene" uid="uid://bvqakt5d1oujp" path="res://src/3d/Scenes/objects/Engine Room/Upgrade Puzzle/OneMedOneLongAngle.tscn" id="3_hp31i"]
+[ext_resource type="PackedScene" uid="uid://bn54t5k60ftbs" path="res://src/3d/Scenes/objects/Engine Room/Upgrade Puzzle/OneShortOneMedAngle.tscn" id="4_0brpf"]
+[ext_resource type="Script" uid="uid://821qg2o1vdqq" path="res://src/3d/Scenes/objects/Engine Room/Upgrade Puzzle/Dots.gd" id="4_ypg51"]
+[ext_resource type="PackedScene" uid="uid://dlroxs5axsp1i" path="res://src/3d/Scenes/objects/Engine Room/Upgrade Puzzle/OneShortOneMedStraight.tscn" id="5_ddj6g"]
+[ext_resource type="PackedScene" uid="uid://q5y3xfrpdjx8" path="res://src/3d/Scenes/objects/Engine Room/Upgrade Puzzle/TwoMedAngle.tscn" id="6_ypg51"]
+[ext_resource type="PackedScene" uid="uid://bwqo77g27hpt" path="res://src/3d/Scenes/objects/Engine Room/Upgrade Puzzle/TwoMedStraight.tscn" id="7_2dpbs"]
+[ext_resource type="PackedScene" uid="uid://dncwxrtu7o3y3" path="res://src/3d/Scenes/objects/Engine Room/Upgrade Puzzle/TwoShortArm.tscn" id="8_e5fag"]
+[ext_resource type="Texture2D" uid="uid://demgl56fp50ju" path="res://src/3d/Scenes/objects/Engine Room/Upgrade Puzzle/Base_to_put_the_gears.svg" id="9_0brpf"]
+
+[node name="EngineUpgradePuzzle" type="Control" unique_id=621427899 node_paths=PackedStringArray("completion_panel", "completion_label", "rings", "slots", "dots")]
 layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
+anchors_preset = 0
+script = ExtResource("1_2dpbs")
+starting_rotations = Array[float]([100.0, 87.0, 100.0, 80.0, 212.0, 315.0])
+completion_panel = NodePath("PanelContainer")
+completion_label = NodePath("PanelContainer/MarginContainer/Label")
+rings = [NodePath("Pieces/OneMedOneLongAngle"), NodePath("Pieces/OneShortOneMedAngle"), NodePath("Pieces/OneShortOneMedStraight"), NodePath("Pieces/TwoMedAngle"), NodePath("Pieces/TwoMedStraight"), NodePath("Pieces/TwoShortArm")]
+slots = [NodePath("Bases/BaseToPutTheGears"), NodePath("Bases/BaseToPutTheGears2"), NodePath("Bases/BaseToPutTheGears3"), NodePath("Bases/Extra"), NodePath("Bases/BaseToPutTheGears5"), NodePath("Bases/BaseToPutTheGears6")]
+dots = [NodePath("Dots/Beginning Node"), NodePath("Dots/DotAkaConnectPoints3"), NodePath("Dots/Ending Node"), NodePath("Dots/DotAkaConnectPoints"), NodePath("Dots/DotAkaConnectPoints2"), NodePath("Dots/DotAkaConnectPoints5")]
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=415168652]
+layout_mode = 0
+offset_right = 400.0
+offset_bottom = 250.0
+color = Color(0.123602204, 0.045302227, 1.2032688e-08, 1)
+
+[node name="Background" type="Sprite2D" parent="." unique_id=221311325]
+position = Vector2(161.5, 106.5)
+texture = ExtResource("1_my668")
+script = ExtResource("4_ypg51")
+
+[node name="Bases" type="Node" parent="." unique_id=2035396167]
+
+[node name="BaseToPutTheGears" type="Sprite2D" parent="Bases" unique_id=1045400935]
+position = Vector2(35.499992, 94.5)
+rotation = 0.4487409
+texture = ExtResource("9_0brpf")
+script = ExtResource("2_ddj6g")
+
+[node name="BaseToPutTheGears2" type="Sprite2D" parent="Bases" unique_id=190058615]
+position = Vector2(107.5, 88.5)
+rotation = 2.3805687
+texture = ExtResource("9_0brpf")
+script = ExtResource("2_ddj6g")
+
+[node name="BaseToPutTheGears3" type="Sprite2D" parent="Bases" unique_id=410553204]
+position = Vector2(211.5, 58.500004)
+rotation = 0.6766952
+texture = ExtResource("9_0brpf")
+script = ExtResource("2_ddj6g")
+
+[node name="Extra" type="Sprite2D" parent="Bases" unique_id=1122713560]
+position = Vector2(130.5, 149.5)
+rotation = 0.38011786
+texture = ExtResource("9_0brpf")
+script = ExtResource("2_ddj6g")
+is_extra_slot = true
+
+[node name="BaseToPutTheGears5" type="Sprite2D" parent="Bases" unique_id=1527770841]
+position = Vector2(189.5, 117.5)
+rotation = 1.1225636
+texture = ExtResource("9_0brpf")
+script = ExtResource("2_ddj6g")
+
+[node name="BaseToPutTheGears6" type="Sprite2D" parent="Bases" unique_id=846409593]
+position = Vector2(236.5, 169.5)
+rotation = 0.26922393
+texture = ExtResource("9_0brpf")
+script = ExtResource("2_ddj6g")
+
+[node name="Dots" type="Node" parent="." unique_id=513770449]
+
+[node name="Beginning Node" type="Sprite2D" parent="Dots" unique_id=1787621240]
+position = Vector2(55.5, 51.5)
+texture = ExtResource("2_rjtse")
+script = ExtResource("4_ypg51")
+is_start = true
+
+[node name="DotAkaConnectPoints3" type="Sprite2D" parent="Dots" unique_id=1875918597]
+position = Vector2(73.5, 121.5)
+texture = ExtResource("2_rjtse")
+script = ExtResource("4_ypg51")
+
+[node name="Ending Node" type="Sprite2D" parent="Dots" unique_id=2139835834]
+position = Vector2(261.5, 177.5)
+texture = ExtResource("2_rjtse")
+script = ExtResource("4_ypg51")
+is_end = true
+
+[node name="DotAkaConnectPoints" type="Sprite2D" parent="Dots" unique_id=1441839093]
+position = Vector2(142.5, 54.5)
+texture = ExtResource("2_rjtse")
+script = ExtResource("4_ypg51")
+
+[node name="DotAkaConnectPoints2" type="Sprite2D" parent="Dots" unique_id=6524329]
+position = Vector2(178.5, 92.5)
+texture = ExtResource("2_rjtse")
+script = ExtResource("4_ypg51")
+
+[node name="DotAkaConnectPoints5" type="Sprite2D" parent="Dots" unique_id=1578521317]
+position = Vector2(209.5, 161.5)
+texture = ExtResource("2_rjtse")
+script = ExtResource("4_ypg51")
+
+[node name="Pieces" type="Node" parent="." unique_id=881395734]
+
+[node name="OneMedOneLongAngle" parent="Pieces" unique_id=74747752 instance=ExtResource("3_hp31i")]
+position = Vector2(211.5, 58.5)
+rotation = 2.341008
+
+[node name="OneShortOneMedAngle" parent="Pieces" unique_id=1920339828 instance=ExtResource("4_0brpf")]
+position = Vector2(130.50006, 149.5)
+rotation = -1.1966546
+scale = Vector2(0.99999994, 0.99999994)
+
+[node name="OneShortOneMedStraight" parent="Pieces" unique_id=1598328174 instance=ExtResource("5_ddj6g")]
+position = Vector2(189.5, 117.5)
+rotation = -2.0054085
+
+[node name="TwoMedAngle" parent="Pieces" unique_id=1028818967 instance=ExtResource("6_ypg51")]
+position = Vector2(35.499985, 94.499985)
+rotation = -1.1280138
+
+[node name="TwoMedStraight" parent="Pieces" unique_id=409956409 instance=ExtResource("7_2dpbs")]
+position = Vector2(107.5, 88.5)
+rotation = -0.7710898
+scale = Vector2(0.99999994, 0.99999994)
+
+[node name="TwoShortArm" parent="Pieces" unique_id=1507809358 instance=ExtResource("8_e5fag")]
+position = Vector2(236.5, 169.5)
+rotation = 0.29866815
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=838022944]
+visible = false
+z_index = 100
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -35.0
+offset_top = -36.0
+offset_right = 5.0
+offset_bottom = 4.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="PanelContainer" unique_id=429896949]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="PanelContainer/MarginContainer" unique_id=60381822]
+layout_mode = 2
+mouse_filter = 0
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="PanelContainer" unique_id=866846989]
