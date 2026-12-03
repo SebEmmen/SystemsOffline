@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="LoreData" format=3 uid="uid://q1b5t4gwnuyx"]
+
+[ext_resource type="Script" uid="uid://dv2k514wa2e5i" path="res://src/2d/Scripts/lore_data.gd" id="1_bqvdj"]
+
+[resource]
+script = ExtResource("1_bqvdj")
+title = "COFFEE MACHINE MALFUNCTION"
+subtitle = "TO: Mosa"
+body = "I would like to formally complain about the coffee machine in the break room.
+For the third time this week it has produced a substance that I can only describe as industrial lubricant.
+I have already informed maintenance, but apparently Blatt considers this to be a \"minor issue\".
+I would like to remind everyone that I NEED COFFEE TO FUNCTION.
+Regards: Luwak
+"
+metadata/_custom_type_script = "uid://dv2k514wa2e5i"

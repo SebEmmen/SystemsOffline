@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="LoreData" format=3 uid="uid://btqynmv2m32j1"]
+
+[ext_resource type="Script" uid="uid://dv2k514wa2e5i" path="res://src/2d/Scripts/lore_data.gd" id="1_tih8o"]
+
+[resource]
+script = ExtResource("1_tih8o")
+title = "Low Quality WIRES!"
+subtitle = "TO: Mosa"
+body = "I would like to formally express my concerns regarding the persistent failure of electrical panels throughout this vessel.
+After conducting several inspections, I have discovered that the majority of these failures can be traced back to the rather questionable quality of the wiring currently being supplied to our department.
+I would therefore like to request that future electrical components be purchased from reputable suppliers, rather than whatever intergalactic discount marketplace the procurement department appears to be using.
+Perhaps we could consider purchasing from an actual manufacturer next time, instead of AliGalaxy or whatever it is called.
+I would appreciate it if this matter could be addressed before another maintenance worker has to spend 5 HOURS FIXING A WIRE PANEL!
+Regards: Luwak
+"

@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://db1xjg0oxsqld"]
+
+[ext_resource type="Script" uid="uid://4r25cp88aqau" path="res://src/3d/Scripts/interaction_component.gd" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://chpb1qoldr2mc" path="res://src/2d/Assets/Lore_box_layout_4.png" id="3_page_tex"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lorepage"]
+cull_mode = 2
+albedo_texture = ExtResource("3_page_tex")
+roughness = 0.4
+emission_enabled = true
+emission_energy_multiplier = 0.65
+emission_texture = ExtResource("3_page_tex")
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_lorepage"]
+material = SubResource("StandardMaterial3D_lorepage")
+size = Vector2(0.5, 0.707)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_lorepage"]
+size = Vector3(0.5, 0.04, 0.707)
+
+[node name="LorePage" type="StaticBody3D" unique_id=1842980881 node_paths=PackedStringArray("object_ref")]
+script = ExtResource("1_script")
+object_ref = NodePath(".")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1467722977]
+mesh = SubResource("PlaneMesh_lorepage")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=595842058]
+shape = SubResource("BoxShape3D_lorepage")
