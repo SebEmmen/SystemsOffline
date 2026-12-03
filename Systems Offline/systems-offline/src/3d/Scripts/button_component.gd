@@ -12,12 +12,12 @@ var active := false
 var inside := false
 @export var elevator_chamber: Node3D
 @export var elevator_door: Node3D
-@export var travel_distance: float = 5.0  # Height to travel up in meters
-@export var travel_time: float = 5.0     # Time in seconds to reach top
+@export var travel_distance: float = 25.0
+@export var travel_speed: float = 2.0
 var is_moving: bool = false
-
 @export var destination_spawn: SaveManager.Spawn = SaveManager.Spawn.ROOM2_ELEVATOR
-@export var transition_delay: float = 1.0
+var loading_start_time: int = 0
+var movement_start_time: int = 0
 
 var elevator_tween: Tween
 var original_elevator_y: float
@@ -56,9 +56,12 @@ func elevator_button_interact() -> void:
 
 	active = true
 
-	var path: String = SaveManager.SPAWNS[
-		destination_spawn
-	]["scene"]
+	var path: String = SaveManager.SPAWNS[destination_spawn]["scene"]
+
+	loading_start_time = Time.get_ticks_msec()
+
+	print("[Elevator] Button pressed.")
+	print("[Elevator] Requesting scene: ", path)
 
 	SceneLoader.preload_scene(path)
 
@@ -68,7 +71,6 @@ func elevator_button_interact() -> void:
 	)
 
 	move_elevator()
-
 
 func _on_area_3d_body_entered(body: Node3D) -> void:
 	if not body.is_in_group("player"):
@@ -144,6 +146,7 @@ enum TravelDirection {
 @export var travel_direction: TravelDirection = TravelDirection.UP
 
 
+
 func move_elevator() -> void:
 	if not elevator_chamber or is_moving:
 		return
@@ -165,17 +168,24 @@ func move_elevator() -> void:
 	player.disable_controls()
 	player.velocity = Vector3.ZERO
 
-	# Move the player to the center of the elevator.
+	var alignment_start := Time.get_ticks_msec()
+
+	print("[Elevator] Aligning player...")
+
 	await align_player_to_elevator()
 
 	if not is_inside_tree():
 		return
 
+	print(
+		"[Elevator] Player aligned in %.3f seconds."
+		% ((Time.get_ticks_msec() - alignment_start) / 1000.0)
+	)
+
 	play_primary_se()
 
 	original_elevator_y = elevator_chamber.position.y
 
-	# Determine the travel direction.
 	var direction: float = (
 		1.0 if travel_direction == TravelDirection.UP else -1.0
 	)
@@ -184,29 +194,42 @@ func move_elevator() -> void:
 		original_elevator_y + travel_distance * direction
 	)
 
+	var distance: float = absf(
+		target_y - original_elevator_y
+	)
+
+	var duration: float = distance / maxf(travel_speed, 0.01)
+
+	movement_start_time = Time.get_ticks_msec()
+
+	print("[Elevator] Movement started.")
+	print("[Elevator] Start Y: ", original_elevator_y)
+	print("[Elevator] Target Y: ", target_y)
+	print("[Elevator] Travel speed: ", travel_speed, " m/s")
+	print("[Elevator] Maximum travel duration: ", duration, " s")
+
 	elevator_tween = create_tween()
 
 	elevator_tween.set_process_mode(
 		Tween.TWEEN_PROCESS_PHYSICS
 	)
 
-	elevator_tween.set_trans(Tween.TRANS_SINE)
-	elevator_tween.set_ease(Tween.EASE_IN_OUT)
+	elevator_tween.set_trans(Tween.TRANS_LINEAR)
 
 	elevator_tween.tween_property(
 		elevator_chamber,
 		"position:y",
 		target_y,
-		travel_time
+		duration
 	)
 
-	await get_tree().create_timer(
-		transition_delay
-	).timeout
+	elevator_tween.finished.connect(
+		func():
+			print("[Elevator] Reached movement endpoint.")
+	)
 
-	if not is_inside_tree():
-		return
-
+	# No fixed transition delay.
+	# Switch as soon as the destination is loaded.
 	await _go_to_lab()
 
 
@@ -216,28 +239,79 @@ func _go_to_lab() -> void:
 	if not is_inside_tree():
 		return
 
-	var path: String = SaveManager.SPAWNS[
-		destination_spawn
-	]["scene"]
+	var path: String = SaveManager.SPAWNS[destination_spawn]["scene"]
+
+	var wait_start := Time.get_ticks_msec()
+	var last_debug_print := wait_start
+
+	print("[Elevator] Checking destination loading status...")
 
 	while not SceneLoader.is_scene_loaded(path):
 		if not is_inside_tree():
 			return
 
 		if SceneLoader.has_failed(path):
+			print("[Elevator] ERROR: Scene loading failed.")
 			_cancel_elevator_travel()
 			return
+
+		var now := Time.get_ticks_msec()
+
+		# Print loading progress once per second.
+		if now - last_debug_print >= 1000:
+			var progress: float = (
+				SceneLoader.get_loading_progress(path) * 100.0
+			)
+
+			print(
+				"[Elevator] Loading: %.1f%% | Elapsed: %.3f s"
+				% [
+					progress,
+					(now - loading_start_time) / 1000.0
+				]
+			)
+
+			last_debug_print = now
 
 		await get_tree().process_frame
 
 	if not is_inside_tree():
 		return
 
+	var now := Time.get_ticks_msec()
+
+	print("----------------------------------------")
+	print("[Elevator] Destination scene ready.")
+
+	print(
+		"[Elevator] Time since button press: %.3f s"
+		% ((now - loading_start_time) / 1000.0)
+	)
+
+	print(
+		"[Elevator] Time spent waiting: %.3f s"
+		% ((now - wait_start) / 1000.0)
+	)
+
+	print(
+		"[Elevator] Movement elapsed: %.3f s"
+		% ((now - movement_start_time) / 1000.0)
+	)
+
+	print(
+		"[Elevator] Current Y: ",
+		elevator_chamber.position.y
+	)
+
+	print("[Elevator] Switching scenes now.")
+	print("----------------------------------------")
+
 	SaveManager.call_deferred(
 		"change_room",
 		destination_spawn,
 		true
 	)
+
 
 func _cancel_elevator_travel() -> void:
 	if elevator_tween and elevator_tween.is_valid():

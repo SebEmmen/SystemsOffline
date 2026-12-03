@@ -1656,7 +1656,7 @@ uv2_triplanar = true
 uv2_triplanar_sharpness = 5.4641557
 metadata/_gltf_primary_texture_coord = 0
 
-[sub_resource type="ArrayMesh" id="ArrayMesh_0a7v6"]
+[sub_resource type="ArrayMesh" id="ArrayMesh_1ee5a"]
 resource_local_to_scene = true
 _surfaces = [{
 "aabb": AABB(1, -0.9615378, -0.9615378, 0.6852896, 1.9230756, 1.9230756),
@@ -1672,7 +1672,7 @@ _surfaces = [{
 }]
 blend_shape_mode = 0
 
-[sub_resource type="ArrayMesh" id="ArrayMesh_nokos"]
+[sub_resource type="ArrayMesh" id="ArrayMesh_0a7v6"]
 resource_local_to_scene = true
 resource_name = "Lore puzzle model box_Cube_008"
 _surfaces = [{
@@ -1690,13 +1690,13 @@ _surfaces = [{
 "vertex_data": PackedByteArray("AAAAAAAAqioAAP//AACqKgAA/////6oqAAAAAP//qir/////AABU1f//qqr//1TV////////VNX//wAAAABU1f//AAD//1TVAAAAAAAA////////AAD//wAA//8AAP////8AAAAA//8AAP/////+f/////////5///+qqv///n///wAA///+fwAAAAD///5/AAD//wAA/7//////////vwAA//////+//////wAA/78AAAAA////v///AAAAAP+/AAAAAAAA/7///wAA////vwAAqqoAAKoqAACqqv//qioAAFVVAACqKgAAVVX//6oq//+qqgAAVNX//1VVAABU1f//VVX//1TVAACqqgAA/////6qqAAD//wAAVVUAAP////9VVQAA//8AAKqq///+f///VVX///5/AABVVf///n9U1VTVVNVU1VTVVNVU1VTVqqpUVaqqVVWqqlRVqqpUVaqqVFX///9/////f////3////9//3////9/////f////3////9///////9/////f////3////9/AAD/fwAA/38AAP9/AAD/f1TVVNVU1VTVVNVU1VTVVNWqqlVVqqpVVaqqVVX///9/////f////3////9//3////9/////f///")
 }]
 blend_shape_mode = 0
-shadow_mesh = SubResource("ArrayMesh_0a7v6")
+shadow_mesh = SubResource("ArrayMesh_1ee5a")
 
-[sub_resource type="ORMMaterial3D" id="ORMMaterial3D_n20q0"]
+[sub_resource type="ORMMaterial3D" id="ORMMaterial3D_nokos"]
 resource_local_to_scene = true
 albedo_texture = ExtResource("103_3emgi")
 
-[sub_resource type="ORMMaterial3D" id="ORMMaterial3D_lab7y"]
+[sub_resource type="ORMMaterial3D" id="ORMMaterial3D_n20q0"]
 resource_local_to_scene = true
 albedo_texture = ExtResource("105_bm7ry")
 
@@ -1785,7 +1785,7 @@ data = {
 metadata/_editor_floor_ = Vector3(0, 1, 0)
 
 [node name="ProtoController" parent="." unique_id=1779789665 node_paths=PackedStringArray("camera", "ray", "hand_marker", "my_crosshairs", "my_HUD_labels") groups=["player"] instance=ExtResource("1_alw4e")]
-transform = Transform3D(-0.99999976, 1.5151405e-06, -2.6683747e-05, 0, 0.99839175, 0.056690082, 2.672673e-05, 0.056690086, -0.9983918, -1.5851126, 0.027676105, -53.243587)
+transform = Transform3D(0.99999976, 0, 0, 0, 0.9999999, 0, 0, 0, 0.99999994, -1.7957416, 0.016897082, -30.467205)
 camera = NodePath("Head/Camera3D")
 ray = NodePath("Head/Camera3D/RayCast3D")
 can_gravity_invert = false
@@ -3076,7 +3076,6 @@ script = ExtResource("98_gxs5k")
 button_type = 1
 elevator_chamber = NodePath("../../Moving Part")
 elevator_door = NodePath("../../Moving Part/Final_door alien elevator")
-transition_delay = 5.0
 player_target = NodePath("../../PlayerTarget")
 player_target_yaw = 180.0
 object_ref = NodePath(".")
@@ -3395,7 +3394,7 @@ player_camera = NodePath("../../../ProtoController/Head/Camera3D")
 transition_camera = NodePath("../../../TransitionCamera")
 
 [node name="Screen" parent="Elevator Room/PuzzleBox/Lore puzzle model box" index="11" unique_id=1255419613]
-mesh = SubResource("ArrayMesh_nokos")
+mesh = SubResource("ArrayMesh_0a7v6")
 
 [node name="ScreenLayout2" parent="Elevator Room" unique_id=1694533578 instance=ExtResource("118_10sme")]
 transform = Transform3D(3.0746357e-08, -0.7033948, 0.7107993, -0.9999998, -4.371139e-08, 0, 3.1070023e-08, -0.7107994, -0.70339465, 3.8706, 3.1017485, -30.071686)
@@ -3410,7 +3409,7 @@ player_camera = NodePath("../../../ProtoController/Head/Camera3D")
 transition_camera = NodePath("../../../TransitionCamera")
 
 [node name="Screen Alien Language" parent="Elevator Room/ScreenLayout2/MonitorScreen" index="9" unique_id=990645296]
-surface_material_override/0 = SubResource("ORMMaterial3D_n20q0")
+surface_material_override/0 = SubResource("ORMMaterial3D_nokos")
 
 [node name="ScreenLayout3" parent="Elevator Room" unique_id=922118994 instance=ExtResource("103_dwbo7")]
 transform = Transform3D(3.0746357e-08, -0.7033948, 0.7107993, -0.9999998, -4.371139e-08, 0, 3.1070023e-08, -0.7107994, -0.70339465, 6.713797, 3.1017485, -32.885265)
@@ -3425,7 +3424,7 @@ player_camera = NodePath("../../../ProtoController/Head/Camera3D")
 transition_camera = NodePath("../../../TransitionCamera")
 
 [node name="Screen Alien Language" parent="Elevator Room/ScreenLayout3/MonitorScreen" index="9" unique_id=603933829]
-surface_material_override/0 = SubResource("ORMMaterial3D_lab7y")
+surface_material_override/0 = SubResource("ORMMaterial3D_n20q0")
 
 [node name="Pipes" type="Node" parent="." unique_id=1715746100]
 

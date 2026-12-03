@@ -419,6 +419,9 @@ func change_room(
 	var error: Error
 
 	var start_time := Time.get_ticks_msec()
+	
+	if elevator_arrival:
+		await SceneTransition.capture_frame()
 
 	if packed_scene != null:
 		print("[SaveManager] Using preloaded scene: ", path)
@@ -476,6 +479,9 @@ func change_room(
 	)
 
 	player.reset_physics_interpolation()
+	
+	if elevator_arrival:
+		await SceneTransition.release_frame()
 
 	print(
 		"[SaveManager] Scene transition completed in ",

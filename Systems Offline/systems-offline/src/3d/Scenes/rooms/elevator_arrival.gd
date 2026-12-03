@@ -4,8 +4,7 @@ extends Node3D
 @export_group("Elevator Arrival")
 @export var arrival_from_above: bool = false
 @export var target_y: float = 0.61
-@export var travel_time: float = 5.0
-@export var start_delay: float = 0.5
+@export var travel_speed: float = 2.0
 
 var is_moving: bool = false
 var has_arrived: bool = false
@@ -51,15 +50,23 @@ func prepare_arrival() -> void:
 
 
 func play_arrival() -> void:
-	await get_tree().create_timer(start_delay).timeout
+	var start_time := Time.get_ticks_msec()
 
-	if not is_inside_tree():
-		return
+	print("[Elevator Arrival] Animation started.")
+	print("[Elevator Arrival] Start Y: ", position.y)
+	print("[Elevator Arrival] Target Y: ", target_y)
 
 	if arrival_from_above:
 		await move_elevator_down()
 	else:
 		await move_elevator_up()
+
+	print(
+		"[Elevator Arrival] Completed in %.3f s"
+		% ((Time.get_ticks_msec() - start_time) / 1000.0)
+	)
+
+	print("[Elevator Arrival] Final Y: ", position.y)
 
 
 func move_elevator_up() -> void:
@@ -68,6 +75,7 @@ func move_elevator_up() -> void:
 
 func move_elevator_down() -> void:
 	await _move_elevator(bottom_y)
+
 
 
 func _move_elevator(destination_y: float) -> void:
@@ -79,20 +87,31 @@ func _move_elevator(destination_y: float) -> void:
 
 	is_moving = true
 
+	var distance: float = absf(
+		destination_y - position.y
+	)
+
+	var duration: float = distance / maxf(travel_speed, 0.01)
+
+	var movement_start := Time.get_ticks_msec()
+
+	print("[Elevator Arrival] Travel distance: ", distance)
+	print("[Elevator Arrival] Travel speed: ", travel_speed, " m/s")
+	print("[Elevator Arrival] Expected duration: %.3f s" % duration)
+
 	elevator_tween = create_tween()
 
 	elevator_tween.set_process_mode(
 		Tween.TWEEN_PROCESS_PHYSICS
 	)
 
-	elevator_tween.set_trans(Tween.TRANS_SINE)
-	elevator_tween.set_ease(Tween.EASE_IN_OUT)
+	elevator_tween.set_trans(Tween.TRANS_LINEAR)
 
 	elevator_tween.tween_property(
 		self,
 		"position:y",
 		destination_y,
-		travel_time
+		duration
 	)
 
 	await elevator_tween.finished
@@ -103,3 +122,12 @@ func _move_elevator(destination_y: float) -> void:
 		position.y,
 		target_y
 	)
+
+	var elapsed: float = (
+		(Time.get_ticks_msec() - movement_start) / 1000.0
+	)
+
+	print("[Elevator Arrival] Actual duration: %.3f s" % elapsed)
+	print("[Elevator Arrival] Average speed: %.3f m/s" % (
+		distance / maxf(elapsed, 0.001)
+	))
