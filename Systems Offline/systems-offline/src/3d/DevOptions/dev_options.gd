@@ -284,7 +284,7 @@ func _jump_to_spawn(spawn_name: String) -> void:
 		)
 		_move_player(player, target)
 	else:
-		SaveManager.call_deferred("change_room", spawn_id)
+		SavedManager.call_deferred("change_room", spawn_id)
 
 
 func _jump_to_marker(marker: Marker3D) -> void:

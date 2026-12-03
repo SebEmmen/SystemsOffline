@@ -90,6 +90,7 @@
 [ext_resource type="PackedScene" uid="uid://cag0b4pjhrnku" path="res://src/3d/Scenes/objects/Comms/Small metalsheet.tscn" id="74_g6v1v"]
 [ext_resource type="Shader" uid="uid://1iof5c6ynfip" path="res://src/3d/Scenes/rooms/Forcefield.gdshader" id="81_loyml"]
 [ext_resource type="PackedScene" uid="uid://doii310bxjkrj" path="res://src/3d/Scenes/objects/Journal/Journal.tscn" id="82_lghuq"]
+[ext_resource type="Script" uid="uid://cgptylv40sonn" path="res://src/3d/Scenes/rooms/BigLight.gd" id="84_nwoen"]
 [ext_resource type="PackedScene" uid="uid://bm30u2fcl3me0" path="res://src/3d/Scenes/objects/Comms/Handstampholder.tscn" id="90_rmr3x"]
 [ext_resource type="PackedScene" uid="uid://dn1ddwty6cqij" path="res://src/3d/Scenes/objects/Comms/Handstamp.tscn" id="91_vfk7l"]
 [ext_resource type="PackedScene" uid="uid://dvmpf6hene282" path="res://src/3d/Scenes/objects/Comms/Button panel.tscn" id="92_rmr3x"]
@@ -154,6 +155,7 @@ sky_material = SubResource("PanoramaSkyMaterial_1vgtj")
 [sub_resource type="Environment" id="Environment_rtr2j"]
 background_mode = 2
 background_color = Color(1, 1, 1, 1)
+background_energy_multiplier = 0.7
 sky = SubResource("Sky_27ann")
 ambient_light_source = 3
 tonemap_mode = 4
@@ -326,28 +328,28 @@ shadow_mesh = SubResource("ArrayMesh_d2e33")
 [sub_resource type="ORMMaterial3D" id="ORMMaterial3D_l645p"]
 albedo_texture = ExtResource("57_3kfck")
 
-[sub_resource type="ViewportTexture" id="ViewportTexture_phtqk"]
+[sub_resource type="ViewportTexture" id="ViewportTexture_euqny"]
 viewport_path = NodePath("MainScreen")
 
-[sub_resource type="ORMMaterial3D" id="ORMMaterial3D_eu8bf"]
+[sub_resource type="ORMMaterial3D" id="ORMMaterial3D_nwoen"]
 resource_local_to_scene = true
-albedo_texture = SubResource("ViewportTexture_phtqk")
+albedo_texture = SubResource("ViewportTexture_euqny")
 
-[sub_resource type="PlaneMesh" id="PlaneMesh_0mhof"]
+[sub_resource type="PlaneMesh" id="PlaneMesh_foo5i"]
 resource_local_to_scene = true
-material = SubResource("ORMMaterial3D_eu8bf")
+material = SubResource("ORMMaterial3D_nwoen")
 size = Vector2(5.2, 4.1)
 
-[sub_resource type="ViewportTexture" id="ViewportTexture_1vgtj"]
+[sub_resource type="ViewportTexture" id="ViewportTexture_gxs5k"]
 viewport_path = NodePath("SideScreen")
 
-[sub_resource type="ORMMaterial3D" id="ORMMaterial3D_27ann"]
+[sub_resource type="ORMMaterial3D" id="ORMMaterial3D_73jvl"]
 resource_local_to_scene = true
-albedo_texture = SubResource("ViewportTexture_1vgtj")
+albedo_texture = SubResource("ViewportTexture_gxs5k")
 
-[sub_resource type="PlaneMesh" id="PlaneMesh_rtr2j"]
+[sub_resource type="PlaneMesh" id="PlaneMesh_u1tyb"]
 resource_local_to_scene = true
-material = SubResource("ORMMaterial3D_27ann")
+material = SubResource("ORMMaterial3D_73jvl")
 size = Vector2(2.7, 4.2)
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_fophp"]
@@ -422,7 +424,7 @@ shader_parameter/edge_darkness = 0.08
 [sub_resource type="ORMMaterial3D" id="ORMMaterial3D_3kfck"]
 albedo_texture = ExtResource("66_loyml")
 
-[sub_resource type="ORMMaterial3D" id="ORMMaterial3D_10sme"]
+[sub_resource type="ORMMaterial3D" id="ORMMaterial3D_2xwvb"]
 resource_local_to_scene = true
 albedo_texture = ExtResource("2_lghuq")
 
@@ -1586,9 +1588,10 @@ origin_offset = Vector3(0, 1.43, 3.205)
 box_projection = true
 
 [node name="CommsReflectionProbe3" type="ReflectionProbe" parent="Enviroment" unique_id=526259782]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6831055, 2.980885, -65.52417)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6831055, 2.980885, -65.55941)
+intensity = 0.7
 max_distance = 50.0
-size = Vector3(40.98291, 8.230736, 40.828453)
+size = Vector3(40.98291, 8.230736, 40.757977)
 origin_offset = Vector3(0, 1.43, 3.205)
 box_projection = true
 
@@ -1596,9 +1599,11 @@ box_projection = true
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -2.0472057, 2.9335608, 12.15301)
 mesh = SubResource("QuadMesh_1cg0m")
 
-[node name="Lights" type="Node" parent="." unique_id=1402692710]
+[node name="OmniLights" type="Node" parent="." unique_id=1402692710]
 
-[node name="SpotLight3D" type="SpotLight3D" parent="Lights" unique_id=1218091133]
+[node name="Tutorial" type="Node" parent="OmniLights" unique_id=269795429]
+
+[node name="SpotLight3D" type="SpotLight3D" parent="OmniLights/Tutorial" unique_id=1218091133]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.0190754, 2.4753315, -2.7868764)
 light_energy = 0.208
 light_indirect_energy = 2.0
@@ -1609,12 +1614,17 @@ spot_range = 6.088815
 spot_attenuation = -0.53
 spot_angle = 26.217869
 
-[node name="OmniLight3D" type="OmniLight3D" parent="Lights" unique_id=1498655275]
+[node name="Elevator" type="Node" parent="OmniLights" unique_id=1932884222]
+
+[node name="OmniLight3D" type="OmniLight3D" parent="OmniLights/Elevator" unique_id=1498655275]
 transform = Transform3D(-0.9988481, 0.00041872996, -0.04798285, 0, 0.9999619, 0.008726327, 0.047984675, 0.008716275, -0.99881005, -2.3141158, 2.8804414, -37.178627)
 light_color = Color(0, 0.30086526, 0.30086514, 1)
+light_energy = 0.8
 light_volumetric_fog_energy = 16.0
-omni_range = 7.454
+omni_range = 10.542
 omni_attenuation = 0.0
+
+[node name="Communication" type="Node" parent="OmniLights" unique_id=1754235847]
 
 [node name="FloorGridMap2" type="GridMap" parent="." unique_id=382107592]
 mesh_library = ExtResource("2_1ds61")
@@ -1642,7 +1652,7 @@ data = {
 metadata/_editor_floor_ = Vector3(0, 1, 0)
 
 [node name="ProtoController" parent="." unique_id=1779789665 node_paths=PackedStringArray("camera", "ray", "hand_marker", "my_crosshairs", "my_HUD_labels") groups=["player"] instance=ExtResource("1_alw4e")]
-transform = Transform3D(0.3624385, 0.040653646, 0.9311205, -4.6024162e-10, 0.9990481, -0.043619428, -0.93200743, 0.015809365, 0.36209363, -0.7714026, 1.0261619, -64.10778)
+transform = Transform3D(-0.99999976, 1.5151405e-06, -2.6683747e-05, 0, 0.99839175, 0.056690082, 2.672673e-05, 0.056690086, -0.9983918, -1.5851126, 0.027676105, -53.243587)
 camera = NodePath("Head/Camera3D")
 ray = NodePath("Head/Camera3D/RayCast3D")
 can_gravity_invert = false
@@ -1676,6 +1686,9 @@ visible = false
 multitool_part = 5
 multitool_id = "multitool"
 object_ref = NodePath(".")
+
+[node name="Circle Piece" parent="ProtoController/Head/Camera3D/MultitoolHolder/Multitool/Circle Piece 1" parent_id_path=PackedInt32Array(1779789665, 51961434, 961166787) index="0" unique_id=412834913]
+surface_material_override/0 = null
 
 [node name="eye left" parent="ProtoController/Head/Camera3D/MultitoolHolder/Multitool/Eye piece 2" parent_id_path=PackedInt32Array(1779789665, 51961434, 1195316989) index="0" unique_id=782421204]
 surface_material_override/0 = null
@@ -2150,10 +2163,10 @@ transition_camera = NodePath("../../../../TransitionCamera")
 transform = Transform3D(1.522376, -8.483976e-05, 0.012492627, -0.00012911856, 0.99992454, 0.011106938, -0.021036148, -0.012284011, 0.9040227, -3.9006805, 0.71328735, -6.031952)
 
 [node name="Main Screen" parent="CommsRoom/Platform/PowerUp Device/PowerUp device" index="12" unique_id=1813707322]
-mesh = SubResource("PlaneMesh_0mhof")
+mesh = SubResource("PlaneMesh_foo5i")
 
 [node name="Side Screen" parent="CommsRoom/Platform/PowerUp Device/PowerUp device" index="13" unique_id=778415305]
-mesh = SubResource("PlaneMesh_rtr2j")
+mesh = SubResource("PlaneMesh_u1tyb")
 
 [node name="CommsPuzzle" parent="CommsRoom/Platform/PowerUp Device/PowerUp device/MainScreen" parent_id_path=PackedInt32Array(831807862, 1235112676, 1045470847) index="0" unique_id=252066882 node_paths=PackedStringArray("multitool_piece", "transition_camera")]
 multitool_piece = NodePath("../../multitool piece 1 lit ")
@@ -2398,99 +2411,150 @@ transform = Transform3D(0.2, 1.6703743e-23, -7.3014383e-31, 0, -8.742278e-09, -0
 [node name="shape_5_hexagon" parent="CommsRoom/Comms Door/Hint" unique_id=263466938 instance=ExtResource("74_6ofj6")]
 transform = Transform3D(0.2, 0, 0, 0, -8.742278e-09, 0.2, 0, -0.2, -8.742278e-09, -3.1264868, 5.155685, -46.431812)
 
-[node name="Light" type="Node" parent="CommsRoom" unique_id=1621430007]
+[node name="WallLights" type="Node" parent="CommsRoom" unique_id=1621430007]
 
-[node name="Final_LampBig" parent="CommsRoom/Light" unique_id=184124568 instance=ExtResource("52_2pegl")]
+[node name="Final_LampBig" parent="CommsRoom/WallLights" unique_id=184124568 instance=ExtResource("52_2pegl")]
 transform = Transform3D(0.4194182, 0.02209933, -9.659924e-10, 0, -1.8358783e-08, -0.42, -0.02209933, 0.4194182, -1.833335e-08, -1.6997666, 5.6054177, -66.88561)
 
-[node name="SpotLight3D" type="SpotLight3D" parent="CommsRoom/Light/Final_LampBig" unique_id=1529217131]
-transform = Transform3D(4.9723177, 0.52538556, -0.005637455, 0.52538556, -4.9711685, 0.106990606, 0.0056373184, -0.10699067, -4.998854, 0.14009666, 3.923706, 1.8349323)
-light_color = Color(0, 1, 1, 1)
-light_energy = 0.5
+[node name="SpotLight3D" type="SpotLight3D" parent="CommsRoom/WallLights/Final_LampBig" unique_id=1529217131]
+transform = Transform3D(0.99446344, 0.10507704, -0.001127374, 0.10507704, -0.99423385, 0.021398133, 0.001127579, -0.02139812, -0.9997704, 0.14009714, 3.9237213, 2.2983246)
+light_color = Color(0.19739276, 0.40164587, 0.40750694, 1)
+light_energy = 16.0
+light_volumetric_fog_energy = 1.504
+light_specular = 1.0
 light_bake_mode = 1
-spot_range = 8.0
-spot_attenuation = 0.2
-spot_angle = 70.0
+spot_range = 5.619
+spot_attenuation = -0.1
+spot_angle = 83.82
+script = ExtResource("84_nwoen")
+pulse_duration = 3.0
+min_energy = 0.6
+max_energy = 1.5
+min_fog_energy = 0.4
+max_fog_energy = 2.5
 
-[node name="Final_Light small" parent="CommsRoom/Light" unique_id=1955380608 instance=ExtResource("53_2pegl")]
-transform = Transform3D(0.19972296, -9.1998853e-10, -0.010523461, 9.187993e-16, -0.19999997, 1.7484552e-08, -0.010523461, -1.7460337e-08, -0.19972296, -15.644214, 3.9334736, -71.65959)
-
-[node name="OmniLight3D" type="OmniLight3D" parent="CommsRoom/Light/Final_Light small" unique_id=82233780]
-transform = Transform3D(5, -1.9539925e-14, 0, 0, 5.0000005, -2.2737368e-13, 0, 8.526513e-14, 5, 0.034057617, 2.0928974, -0.0018005371)
-light_color = Color(0, 1, 1, 1)
-light_energy = 0.2
+[node name="CubicleLight" type="SpotLight3D" parent="CommsRoom/WallLights" unique_id=663851081]
+transform = Transform3D(-2.68428e-08, 0.614092, -0.78923446, -3.449854e-08, 0.78923446, 0.614092, 1, 4.3711395e-08, 8.223945e-15, 14.156101, 3.4812663, -72.60526)
+light_color = Color(1, 1, 0.7647059, 1)
+light_energy = 0.5
+light_indirect_energy = 0.075
+light_volumetric_fog_energy = 0.0
+light_specular = 8.0
 shadow_enabled = true
-omni_range = 10.0
-omni_attenuation = 2.0
+spot_range = 2.67
+spot_attenuation = 0.0
+spot_angle = 65.95
 
-[node name="Final_Light small5" parent="CommsRoom/Light" unique_id=1803612357 instance=ExtResource("53_2pegl")]
-transform = Transform3D(0.19951275, -0.00036522563, 0.013947449, 1.338636e-09, -0.19993144, -0.005235391, 0.013952232, 0.005222637, -0.19944441, -13.713396, 4.2591925, -43.313435)
+[node name="CubicleLight2" type="SpotLight3D" parent="CommsRoom/WallLights" unique_id=1877325993]
+transform = Transform3D(-2.68428e-08, 0.614092, -0.78923446, -3.449854e-08, 0.78923446, 0.614092, 1, 4.371139e-08, 1.4210855e-14, 14.156101, 3.4812663, -65.97535)
+light_color = Color(1, 1, 0.7647059, 1)
+light_energy = 0.5
+light_indirect_energy = 0.075
+light_volumetric_fog_energy = 0.0
+light_specular = 8.0
+shadow_enabled = true
+spot_range = 2.67
+spot_attenuation = 0.0
+spot_angle = 65.95
 
-[node name="OmniLight3D" type="OmniLight3D" parent="CommsRoom/Light/Final_Light small5" unique_id=319686692]
-transform = Transform3D(4.9999995, -1.8626451e-09, 8.940697e-08, 0, 5, 7.4505806e-08, 8.940697e-08, 0, 4.9999986, 5.2236404, -2.2651405, 0.2471466)
+[node name="CubicleLight3" type="SpotLight3D" parent="CommsRoom/WallLights" unique_id=451246805]
+transform = Transform3D(-2.68428e-08, 0.614092, -0.78923446, -3.449854e-08, 0.78923446, 0.614092, 1, 4.371139e-08, 1.4210855e-14, 14.156101, 3.4812663, -58.805557)
+light_color = Color(1, 1, 0.7647059, 1)
+light_energy = 0.5
+light_indirect_energy = 0.075
+light_volumetric_fog_energy = 0.0
+light_specular = 8.0
+shadow_enabled = true
+spot_range = 2.67
+spot_attenuation = 0.0
+spot_angle = 65.95
+
+[node name="CubicleLight4" type="SpotLight3D" parent="CommsRoom/WallLights" unique_id=358355024]
+transform = Transform3D(-2.68428e-08, 0.614092, -0.78923446, -3.449854e-08, 0.78923446, 0.614092, 1, 4.371139e-08, 1.4210855e-14, 14.156101, 3.4812663, -51.211594)
+light_color = Color(1, 1, 0.7647059, 1)
+light_energy = 0.5
+light_indirect_energy = 0.075
+light_volumetric_fog_energy = 0.0
+light_specular = 8.0
+shadow_enabled = true
+spot_range = 2.67
+spot_attenuation = 0.0
+spot_angle = 65.95
+
+[node name="WallLight1" parent="CommsRoom/WallLights" unique_id=1803612357 instance=ExtResource("53_2pegl")]
+transform = Transform3D(8.742276e-09, 1.3200467e-15, -0.20000003, 3.0199153e-08, -0.19999993, 2.470747e-23, -0.19999996, -3.019915e-08, -8.742279e-09, -5.939894, 4.4657836, -46.314686)
+
+[node name="OmniLight3D" type="OmniLight3D" parent="CommsRoom/WallLights/WallLight1" unique_id=1989073203]
+transform = Transform3D(1, 0, -1.7881396e-08, 0, 1, 0, 1.7881396e-08, 0, 1, 5.2236404, -2.2651405, 0.2471466)
 light_color = Color(0, 1, 1, 1)
 light_energy = 0.5
 light_specular = 0.01
 omni_range = 3.557
-omni_attenuation = 0.0
+omni_attenuation = -0.5
 
-[node name="Final_Light small2" parent="CommsRoom/Light" unique_id=1524957417 instance=ExtResource("53_2pegl")]
-transform = Transform3D(0.19972296, -9.1998853e-10, -0.010523461, 9.187993e-16, -0.19999997, 1.7484552e-08, -0.010523461, -1.7460337e-08, -0.19972296, -15.644214, 3.9334736, -60.236595)
+[node name="WallLight2" parent="CommsRoom/WallLights" unique_id=1715513486 instance=ExtResource("53_2pegl")]
+transform = Transform3D(8.742276e-09, 7.642739e-16, -0.20000003, 1.7484552e-08, -0.19999993, 0, -0.19999996, -1.7484549e-08, -8.742279e-09, 1.9967656, 4.4657836, -46.314686)
 
-[node name="OmniLight3D" type="OmniLight3D" parent="CommsRoom/Light/Final_Light small2" unique_id=729689363]
-transform = Transform3D(5, -1.9539925e-14, 0, 0, 5.0000005, -2.2737368e-13, 0, 8.526513e-14, 5, 0.010478973, 2.0604286, -0.00061035156)
+[node name="OmniLight3D" type="OmniLight3D" parent="CommsRoom/WallLights/WallLight2" unique_id=1748658320]
+transform = Transform3D(1, 0, -1.7881396e-08, 0, 1, 0, 1.7881396e-08, 0, 1, 5.2236404, -2.2651405, 0.2471466)
 light_color = Color(0, 1, 1, 1)
-light_energy = 0.2
-shadow_enabled = true
-omni_range = 10.0
-omni_attenuation = 2.0
+light_energy = 0.5
+light_specular = 0.01
+omni_range = 3.557
+omni_attenuation = -0.5
 
-[node name="Final_Light small3" parent="CommsRoom/Light" unique_id=965773089 instance=ExtResource("53_2pegl")]
-transform = Transform3D(8.742278e-09, -7.6427407e-16, -0.2, -1.7484556e-08, -0.19999997, 0, -0.2, 1.7484552e-08, -8.742278e-09, -10.274429, 3.9334736, -46.360245)
+[node name="WallLight3" parent="CommsRoom/WallLights" unique_id=1361861268 instance=ExtResource("53_2pegl")]
+transform = Transform3D(0.19999996, 1.7484547e-08, 1.7484556e-08, 1.748455e-08, -0.19999993, -6.211762e-23, 1.7484552e-08, 1.07462805e-16, -0.20000003, -15.63658, 3.966127, -58.879898)
 
-[node name="OmniLight3D" type="OmniLight3D" parent="CommsRoom/Light/Final_Light small3" unique_id=255680233]
-transform = Transform3D(4.9999995, 0, -4.2632564e-14, 0, 5.0000005, -8.526514e-14, 4.2632564e-14, 8.526513e-14, 4.9999995, 0.03642273, 2.1463852, 0.06500244)
+[node name="OmniLight3D" type="OmniLight3D" parent="CommsRoom/WallLights/WallLight3" unique_id=1582420742]
+transform = Transform3D(1, 0, -1.7881396e-08, 0, 1, 0, 1.7881396e-08, 0, 1, 5.2236404, -2.2651405, 0.2471466)
 light_color = Color(0, 1, 1, 1)
-light_energy = 0.2
-shadow_enabled = true
-omni_range = 10.0
-omni_attenuation = 2.0
+light_energy = 0.5
+light_specular = 0.01
+omni_range = 3.557
+omni_attenuation = -0.5
 
-[node name="Final_Light small4" parent="CommsRoom/Light" unique_id=1015798416 instance=ExtResource("53_2pegl")]
-transform = Transform3D(8.742278e-09, -7.6427407e-16, -0.2, -1.7484556e-08, -0.19999997, 0, -0.2, 1.7484552e-08, -8.742278e-09, 6.554291, 3.9334736, -46.360245)
+[node name="WallLight4" parent="CommsRoom/WallLights" unique_id=1737308215 instance=ExtResource("53_2pegl")]
+transform = Transform3D(0.19999996, 1.7484547e-08, 1.7484556e-08, 1.748455e-08, -0.19999993, -6.211762e-23, 1.7484552e-08, 1.07462805e-16, -0.20000003, -15.63658, 3.966127, -71.22772)
 
-[node name="OmniLight3D" type="OmniLight3D" parent="CommsRoom/Light/Final_Light small4" unique_id=565412727]
-transform = Transform3D(4.9999995, 0, -4.2632564e-14, 0, 5.0000005, -8.526514e-14, 4.2632564e-14, 8.526513e-14, 4.9999995, 0.11657715, 2.270399, 0.06500244)
+[node name="OmniLight3D" type="OmniLight3D" parent="CommsRoom/WallLights/WallLight4" unique_id=1836997305]
+transform = Transform3D(1, 0, -1.7881396e-08, 0, 1, 0, 1.7881396e-08, 0, 1, 5.2236404, -2.2651405, 0.2471466)
 light_color = Color(0, 1, 1, 1)
-light_energy = 0.2
-shadow_enabled = true
-omni_range = 10.0
-omni_attenuation = 2.0
+light_energy = 0.5
+light_specular = 0.01
+omni_range = 3.557
+omni_attenuation = -0.5
 
-[node name="OmniLight3D" type="OmniLight3D" parent="CommsRoom/Light" unique_id=292227161]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.992824, 3.5685997, -72.60526)
-light_color = Color(1, 1, 0.7647059, 1)
-shadow_enabled = true
-omni_range = 3.0
-omni_attenuation = -0.98
+[node name="WallLight5" parent="CommsRoom/WallLights" unique_id=1932816219 instance=ExtResource("53_2pegl")]
+transform = Transform3D(-0.19999996, -1.7484544e-08, -3.4969112e-08, 1.7484549e-08, -0.19999993, -4.1787706e-22, -3.4969105e-08, -1.6360107e-15, 0.20000003, 15.620657, 3.966127, -69.98633)
 
-[node name="OmniLight3D2" type="OmniLight3D" parent="CommsRoom/Light" unique_id=978342115]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.992824, 3.5685997, -65.73144)
-light_color = Color(1, 1, 0.7647059, 1)
-shadow_enabled = true
-omni_range = 3.0
+[node name="OmniLight3D" type="OmniLight3D" parent="CommsRoom/WallLights/WallLight5" unique_id=656838853]
+transform = Transform3D(1, 0, -1.7881396e-08, 0, 1, 0, 1.7881396e-08, 0, 1, 5.2236404, -2.2651405, 0.2471466)
+light_color = Color(0, 1, 1, 1)
+light_energy = 0.5
+light_specular = 0.01
+omni_range = 3.557
+omni_attenuation = -0.5
 
-[node name="OmniLight3D3" type="OmniLight3D" parent="CommsRoom/Light" unique_id=403363601]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.992824, 3.5685997, -58.792896)
-light_color = Color(1, 1, 0.7647059, 1)
-shadow_enabled = true
-omni_range = 3.0
+[node name="WallLight6" parent="CommsRoom/WallLights" unique_id=1450402420 instance=ExtResource("53_2pegl")]
+transform = Transform3D(-0.19999996, -1.7484544e-08, -3.4969112e-08, 1.7484549e-08, -0.19999993, -4.1787706e-22, -3.4969105e-08, -1.6360107e-15, 0.20000003, 15.620655, 3.966127, -54.263504)
 
-[node name="OmniLight3D4" type="OmniLight3D" parent="CommsRoom/Light" unique_id=155894199]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.992824, 3.5685997, -51.19979)
-light_color = Color(1, 1, 0.7647059, 1)
-shadow_enabled = true
-omni_range = 3.0
+[node name="OmniLight3D" type="OmniLight3D" parent="CommsRoom/WallLights/WallLight6" unique_id=1980262233]
+transform = Transform3D(1, 0, -1.7881396e-08, 0, 1, 0, 1.7881396e-08, 0, 1, 5.2236404, -2.2651405, 0.2471466)
+light_color = Color(0, 1, 1, 1)
+light_energy = 0.5
+light_specular = 0.01
+omni_range = 3.557
+omni_attenuation = -0.5
+
+[node name="MulticaseSpotlight" type="SpotLight3D" parent="CommsRoom/WallLights" unique_id=1522076024]
+transform = Transform3D(-1, -8.742278e-08, -3.821371e-15, 0, -4.371139e-08, 1, -8.742278e-08, 1, 4.371139e-08, 3.590637, 3.388452, -65.09747)
+light_color = Color(1, 0.5137255, 0.20784314, 1)
+light_energy = 11.457
+light_volumetric_fog_energy = 1.378
+spot_range = 1.7539612
+spot_attenuation = -1.0
+spot_angle = 35.696636
 
 [node name="Final_Multitoolcase body" parent="CommsRoom" unique_id=754739194 node_paths=PackedStringArray("player") instance=ExtResource("71_s5xlb")]
 transform = Transform3D(-0.099874265, 0, 0.0050130957, 0, 0.1, 0, -0.0050130957, 0, -0.099874265, 3.644038, 2.1588106, -65.17566)
@@ -2502,8 +2566,18 @@ object_ref = NodePath(".")
 player = NodePath("../../../ProtoController")
 item_data = ExtResource("65_8iy1x")
 
+[node name="Circle Piece" parent="CommsRoom/Final_Multitoolcase body/Multitool/Circle Piece 1" parent_id_path=PackedInt32Array(754739194, 51961434, 961166787) index="0" unique_id=412834913]
+surface_material_override/0 = null
+
 [node name="eye left" parent="CommsRoom/Final_Multitoolcase body/Multitool/Eye piece 2" parent_id_path=PackedInt32Array(754739194, 51961434, 1195316989) index="0" unique_id=782421204]
 surface_material_override/0 = null
+
+[node name="Cylinder_006" parent="CommsRoom/Final_Multitoolcase body/GlassLidPivot/Glass Lid" parent_id_path=PackedInt32Array(754739194, 717662518) index="1" unique_id=1105598102]
+glow_color = Color(1, 0.5798276, 0.6813042, 1)
+min_glow = 4.525
+max_glow = 10.03
+pulse_duration = 13.86
+phase_offset = 9.14
 
 [node name="ScreenLayout1" parent="CommsRoom" unique_id=616831271 instance=ExtResource("1_loyml")]
 transform = Transform3D(1.9106855e-15, -4.371139e-08, 1, -1, -4.371139e-08, 0, 4.371139e-08, -1, -4.371139e-08, -8.799044, 2.6181636, -46.046516)
@@ -2514,10 +2588,10 @@ player_camera = NodePath("../../../ProtoController/Head/Camera3D")
 transition_camera = NodePath("../../../TransitionCamera")
 
 [node name="Screen Alien Language" parent="CommsRoom/ScreenLayout1/MonitorScreen" index="9" unique_id=1030977213]
-surface_material_override/0 = SubResource("ORMMaterial3D_10sme")
+surface_material_override/0 = SubResource("ORMMaterial3D_2xwvb")
 
 [node name="Screen Human Language" parent="CommsRoom/ScreenLayout1/MonitorScreen" index="10" unique_id=1357154903]
-surface_material_override/0 = SubResource("ORMMaterial3D_10sme")
+surface_material_override/0 = SubResource("ORMMaterial3D_2xwvb")
 
 [node name="Props" type="Node" parent="CommsRoom" unique_id=248422852]
 
@@ -2925,6 +2999,30 @@ transform = Transform3D(0.50022006, 0, -1.0907704, 0, 1.2, 0, 1.0907704, 0, 0.50
 
 [node name="Crate13" parent="Elevator Room" unique_id=1564789040 instance=ExtResource("16_o4tcg")]
 transform = Transform3D(-0.4730152, 0, -0.9430171, 0, 1.055, 0, 0.9430171, 0, -0.4730152, 5.2235546, 0.012974501, -42.458862)
+
+[node name="WallLights" type="Node" parent="Elevator Room" unique_id=1641980900]
+
+[node name="WallLight1" parent="Elevator Room/WallLights" unique_id=2043018554 instance=ExtResource("53_2pegl")]
+transform = Transform3D(8.742276e-09, -7.642739e-16, 0.20000003, -1.7484552e-08, -0.19999993, 0, 0.19999997, -1.7484549e-08, -8.742279e-09, -5.8751564, 4.4657836, -45.70218)
+
+[node name="OmniLight3D" type="OmniLight3D" parent="Elevator Room/WallLights/WallLight1" unique_id=319686692]
+transform = Transform3D(1, 0, -1.7881396e-08, 0, 1, 0, 1.7881396e-08, 0, 1, 5.2236404, -2.2651405, 0.2471466)
+light_color = Color(0, 1, 1, 1)
+light_energy = 0.5
+light_specular = 0.01
+omni_range = 3.557
+omni_attenuation = -0.5
+
+[node name="WallLight2" parent="Elevator Room/WallLights" unique_id=429536631 instance=ExtResource("53_2pegl")]
+transform = Transform3D(8.742276e-09, -7.642739e-16, 0.20000003, -1.7484552e-08, -0.19999993, 0, 0.19999997, -1.7484549e-08, -8.742279e-09, 1.9967656, 4.4657836, -45.70218)
+
+[node name="OmniLight3D" type="OmniLight3D" parent="Elevator Room/WallLights/WallLight2" unique_id=1098327470]
+transform = Transform3D(1, 0, -1.7881396e-08, 0, 1, 0, 1.7881396e-08, 0, 1, 5.2236404, -2.2651405, 0.2471466)
+light_color = Color(0, 1, 1, 1)
+light_energy = 0.5
+light_specular = 0.01
+omni_range = 3.557
+omni_attenuation = -0.5
 
 [node name="Pipes" type="Node" parent="." unique_id=1715746100]
 
