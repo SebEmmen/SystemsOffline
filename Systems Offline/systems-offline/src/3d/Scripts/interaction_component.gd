@@ -124,12 +124,13 @@ func interact() -> void:
 				SaveManager.complete_multitool_part(
 					"pickup_multitool_key"
 				)
-
-			object_ref.visible = false
+				if not lore_data:#i added this line temporarily so that lore items dont dissapear grt Daan
+					object_ref.visible = false
 			play_primary_se()
 
 			if lore_data:
 				_open_lore_viewer()
+				return #this is also temp to stop lore items vanishing
 			if item_data:
 				Notification.show_pickup_notification(item_data)
 				Inventory.add_item(item_data)
