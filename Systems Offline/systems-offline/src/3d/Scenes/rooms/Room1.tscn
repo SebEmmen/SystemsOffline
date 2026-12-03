@@ -359,7 +359,7 @@ albedo_texture = SubResource("ViewportTexture_al12k")
 [sub_resource type="PlaneMesh" id="PlaneMesh_egvy2"]
 resource_local_to_scene = true
 material = SubResource("ORMMaterial3D_bp6am")
-size = Vector2(5.2, 4.1)
+size = Vector2(5.1, 4.3)
 
 [sub_resource type="ViewportTexture" id="ViewportTexture_r7gdo"]
 viewport_path = NodePath("SideScreen")
@@ -2024,10 +2024,11 @@ primary_se = ExtResource("20_fs8bd")
 [node name="WireCamera" parent="Tutorial Room/KeypadTouchscreen" index="14" unique_id=100231680]
 transform = Transform3D(1.0077368, -0.012971202, 0.4678314, -0.4676403, -0.07211799, 1.0053256, 0.0186289, -1.1086924, -0.07086762, -0.27692175, 1.5503559, 0.30840063)
 
-[node name="Cover" parent="Tutorial Room/KeypadTouchscreen" index="17" unique_id=1531809847 node_paths=PackedStringArray("keypad", "pivot_left", "pivot_right", "cover_body", "key_start", "key_insert", "key_turn", "key_hanger_target", "object_ref", "player", "player_camera", "transition_camera")]
+[node name="Cover" parent="Tutorial Room/KeypadTouchscreen" index="17" unique_id=1531809847 node_paths=PackedStringArray("keypad", "key", "pivot_left", "pivot_right", "cover_body", "key_start", "key_insert", "key_turn", "key_hanger_target", "object_ref", "player", "player_camera", "transition_camera")]
 script = ExtResource("50_u2kds")
 unlockable_type = 1
 keypad = NodePath("..")
+key = NodePath("../KeyHanger/KeyCinematic")
 pivot_left = NodePath("PivotLeft")
 pivot_right = NodePath("PivotRight")
 cover_body = NodePath("StaticBody3D")
@@ -2155,6 +2156,9 @@ primary_se = ExtResource("24_6lvv6")
 
 [node name="Fallen Crate With Key" parent="Tutorial Room/Crates" unique_id=1071902308 instance=ExtResource("48_o48g7")]
 transform = Transform3D(1.4399979, 0.0024134517, 0, -0.0024134517, 1.4399979, 0, 0, 0, 1.4400003, 9.756282, 4.1350527, -4.6955924)
+
+[node name="Tutorial Key" parent="Tutorial Room/Crates/Fallen Crate With Key" index="2" unique_id=1624140816 node_paths=PackedStringArray("player")]
+player = NodePath("../../../../ProtoController")
 
 [node name="Shelves" type="Node" parent="Tutorial Room" unique_id=763259974]
 
@@ -2576,8 +2580,7 @@ transform = Transform3D(0.6288409, -0.7769088, 0.031171784, 0.051696237, 0.00177
 [node name="Monitor" parent="CommsRoom/Cubicle Hexagon" unique_id=1360259474 instance=ExtResource("65_rwc1x")]
 transform = Transform3D(1.859553, 0, -0.7362491, 0, 2, 0, 0.7362491, 0, 1.859553, 0.801, 1.672, -12.304)
 
-[node name="MonitorScreen" parent="CommsRoom/Cubicle Hexagon/Monitor/ScreenLayout1" parent_id_path=PackedInt32Array(1360259474, 616831271) index="1" unique_id=1106340316 node_paths=PackedStringArray("monitor_power_off_screen", "player", "player_camera", "transition_camera")]
-monitor_power_off_screen = NodePath("../Red lightning bolt")
+[node name="MonitorScreen" parent="CommsRoom/Cubicle Hexagon/Monitor/ScreenLayout1" parent_id_path=PackedInt32Array(1360259474, 616831271) index="1" unique_id=1106340316 node_paths=PackedStringArray("player", "player_camera", "transition_camera")]
 player = NodePath("../../../../../ProtoController")
 player_camera = NodePath("../../../../../ProtoController/Head/Camera3D")
 transition_camera = NodePath("../../../../../TransitionCamera")
@@ -2626,9 +2629,6 @@ want coin
 something on earth
 •	Cool looking metal
 "
-
-[node name="Power Off Screen" parent="CommsRoom/Cubicle Hexagon/Monitor/ScreenLayout1/MonitorScreen" index="11" unique_id=675658206]
-visible = true
 
 [node name="Sprite3D" parent="CommsRoom/Cubicle Hexagon/Monitor/ScreenLayout1/MonitorScreen" index="13" unique_id=829572649]
 texture = ExtResource("71_0mhof")
