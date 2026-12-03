@@ -144,6 +144,14 @@
 [ext_resource type="Texture2D" uid="uid://htbokskkoqbw" path="res://src/3d/Assets/Elevator/textures/Ucupaint Cylinder.007 10 Roughness.png" id="121_log47"]
 [ext_resource type="Texture2D" uid="uid://buf3ji0jlh1j8" path="res://src/3d/Assets/Elevator/textures/Ucupaint Plane.019 Color.002.png" id="122_1ee5a"]
 [ext_resource type="Texture2D" uid="uid://dagolq4xlwrpp" path="res://src/3d/Assets/Elevator/textures/Ucupaint Plane.019 Roughness.002.png" id="123_0a7v6"]
+[ext_resource type="Shader" uid="uid://cfm4qwo6s8kq1" path="res://src/3d/Scenes/objects/Lore Puzzle/Puzzle_Box.gdshader" id="112_10sme"]
+[ext_resource type="PackedScene" uid="uid://b1peaqc1t0v8j" path="res://src/3d/Scenes/objects/Metalsheet items/Metalsheetbox full.scn" id="112_rtr2j"]
+[ext_resource type="PackedScene" uid="uid://b6ffhjlawxl5f" path="res://src/3d/Scenes/objects/Metalsheet items/Metalsheet box empty.tscn" id="113_10sme"]
+[ext_resource type="PackedScene" uid="uid://drk4tagasqt8f" path="res://src/3d/Scenes/objects/Metalsheet items/Medium metalsheetroll.scn" id="114_dwbo7"]
+[ext_resource type="PackedScene" uid="uid://lykwgvlmf18l" path="res://src/3d/Scenes/objects/Metalsheet items/Double metalsheetroll.scn" id="115_px61n"]
+[ext_resource type="PackedScene" uid="uid://bfpqrs60gpccs" path="res://src/3d/Scenes/objects/Metalsheet items/Small metalsheetroll.scn" id="116_3emgi"]
+[ext_resource type="PackedScene" uid="uid://7dn8h1m4k1qf" path="res://src/3d/Scenes/objects/Metalsheet items/Big metalsheetroll.scn" id="117_bm7ry"]
+[ext_resource type="PackedScene" uid="uid://dt83a7ige3mb0" path="res://src/3d/Scenes/objects/Screens/Screen_Layout_2.tscn" id="118_10sme"]
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_0mhof"]
 load_path = "res://.godot/imported/story_studio_05_1k.hdr-005ee03c479c9696ea44ff2f8bfa27dc.bptc.ctex"
@@ -435,8 +443,6 @@ shader_parameter/core_width = 0.75
 shader_parameter/fresnel_core = true
 shader_parameter/edge_darkness = 0.08
 
-[sub_resource type="ORMMaterial3D" id="ORMMaterial3D_3kfck"]
-albedo_texture = ExtResource("66_loyml")
 
 [sub_resource type="ORMMaterial3D" id="ORMMaterial3D_2xwvb"]
 resource_local_to_scene = true
@@ -3779,11 +3785,7 @@ transform = Transform3D(-3.3220655e-08, 0, 0.76, 0, 0.76, 0, -0.76, 0, -3.322065
 [node name="RoofDetail15" parent="Details" unique_id=992155784 instance=ExtResource("110_8yc56")]
 transform = Transform3D(0.76, 0, 0, 0, 0.76, 0, 0, 0, 0.76, 3.2303631, 0.0049996376, -70.25376)
 
-[node name="PuzzleBox" parent="." unique_id=1592141933 instance=ExtResource("111_we7eg")]
-transform = Transform3D(-1.8156361e-09, -0.041536905, -0.027833167, 0.05, -2.1855697e-09, 1.4512716e-16, -1.2166267e-09, -0.027833167, 0.041536905, 7.745135, 0.13483247, -44.44093)
 
-[node name="Screen" parent="PuzzleBox/Lore puzzle model box" parent_id_path=PackedInt32Array(1592141933, 823798465) index="10" unique_id=1255419613]
-surface_material_override/0 = null
 
 [connection signal="body_entered" from="Tutorial Room/FloorWithHole/Area3D" to="Tutorial Room/FloorWithHole" method="_on_area_3d_body_entered"]
 [connection signal="body_entered" from="Elevator Room/Elevator 1st floor/Moving Part/Area3D" to="Elevator Room/Elevator 1st floor/Final_monitor alien elevator/Elevator button" method="_on_area_3d_body_entered"]
