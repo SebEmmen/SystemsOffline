@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="LoreData" format=3 uid="uid://b7yb8s8nwfal7"]
+
+[ext_resource type="Script" uid="uid://dv2k514wa2e5i" path="res://src/2d/Scripts/lore_data.gd" id="1_5l45j"]
+
+[resource]
+script = ExtResource("1_5l45j")
+title = "INDUSTRIAL LUBRICANT"
+body = "Hydrocarbon
+Lithium Stearate 
+Molybdenum Disulfide  
+"
+is_recipe = true
+metadata/_custom_type_script = "uid://dv2k514wa2e5i"

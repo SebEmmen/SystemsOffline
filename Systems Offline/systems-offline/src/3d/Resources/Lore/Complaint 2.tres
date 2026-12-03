@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="LoreData" format=3 uid="uid://dtuy7hvwsi4ho"]
+
+[ext_resource type="Script" uid="uid://dv2k514wa2e5i" path="res://src/2d/Scripts/lore_data.gd" id="1_1giyt"]
+
+[resource]
+script = ExtResource("1_1giyt")
+title = "PLEASE CLEAN UP!"
+subtitle = "TO: Mosa"
+body = "I would like for it to come to attention that Some of our coworkers seem to have forgotten that they are supposed to put the boxes back on the RIGHT SHELVES AFTER THEY’VE used them.
+The boxes are numbered for a reason! I’m getting TIRED of finding food when I’m looking for engine parts!
+Regards: Luwak
+"
+metadata/_custom_type_script = "uid://dv2k514wa2e5i"

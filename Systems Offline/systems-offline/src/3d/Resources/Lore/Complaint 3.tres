@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="LoreData" format=3 uid="uid://cpcqyswocnq06"]
+
+[ext_resource type="Script" uid="uid://dv2k514wa2e5i" path="res://src/2d/Scripts/lore_data.gd" id="1_dqrrc"]
+
+[resource]
+script = ExtResource("1_dqrrc")
+title = "FIX THE ELEVATOR!!!!"
+subtitle = "TO: Mosa"
+body = "CAN SOMEONE PLEASE FIX THE ELEVATOR!!!!! I was stuck in there AGAIN and normally I don’t mind an excuse to get away from work for a while but I was stuck in there with Risto today who just kept talking about his pets!
+Please make sure the elevator is fixed, PROPERLY this time
+Regards: Luwak
+"
+metadata/_custom_type_script = "uid://dv2k514wa2e5i"

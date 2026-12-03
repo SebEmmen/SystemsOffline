@@ -25,26 +25,26 @@ const SPAWNS := {
 	Spawn.ROOM1_ELEVATOR: {
 		"scene": "res://src/3d/Scenes/rooms/Room1.tscn",
 		"position": Vector3(-2.089805, 0.005000, -28.601564),
-		"yaw": -0.41,
+		"yaw": 0,
 		"pitch": 0,
 	},
 	Spawn.ROOM1_COMMS: {
 		"scene": "res://src/3d/Scenes/rooms/Room1.tscn",
 		"position": Vector3(-1.625242, 0.005000, -50.200500),
-		"yaw": 0.40,
-		"pitch": -0.92,
+		"yaw": 0,
+		"pitch": 0,
 	},
 	Spawn.ROOM2_ELEVATOR: {
 		"scene": "res://src/3d/Scenes/rooms/Room2.tscn",
-		"position": Vector3(-10.069670, 0.660472, 8.354153),
-		"yaw": -0.23,
-		"pitch": 19.48,
+		"position": Vector3(-10.126553, -9.707790, 8.245829),
+		"yaw": 0,
+		"pitch": 0,
 	},
 	Spawn.ROOM2_ENGINE: {
 		"scene": "res://src/3d/Scenes/rooms/Room2.tscn",
 		"position": Vector3(17.947350, 0.005000, 6.134831),
-		"yaw": -1.83,
-		"pitch": 21.20,
+		"yaw": 0,
+		"pitch": 0
 	}}
 
 var is_changing_room: bool = false
@@ -397,29 +397,80 @@ func reset_progress() -> void:
 # SCENES
 # --------------------------------------------------
 
-func change_room(spawn: Spawn) -> void:
+
+
+func change_room(
+	spawn: Spawn,
+	elevator_arrival: bool = false
+) -> void:
 	if is_changing_room:
 		return
+
+	if not SPAWNS.has(spawn):
+		push_error("SaveManager: Invalid spawn point!")
+		return
+
 	is_changing_room = true
 
 	var data: Dictionary = SPAWNS[spawn]
+	var path: String = data["scene"]
 
-	var error = get_tree().change_scene_to_file(data["scene"])
+	var packed_scene := SceneLoader.get_loaded_scene(path)
+	var error: Error
+
+	var start_time := Time.get_ticks_msec()
+	
+	if elevator_arrival:
+		await SceneTransition.capture_frame()
+
+	if packed_scene != null:
+		print("[SaveManager] Using preloaded scene: ", path)
+
+		error = get_tree().change_scene_to_packed(
+			packed_scene
+		)
+	else:
+		print("[SaveManager] Loading scene normally: ", path)
+
+		error = get_tree().change_scene_to_file(path)
+
 	if error != OK:
-		push_error("SaveManager: Could not load room: " + data["scene"])
+		push_error("SaveManager: Could not load room: " + path)
+
+		SceneLoader.release_scene(path)
+
+		var current_player := get_player()
+
+		if is_instance_valid(current_player):
+			current_player.enable_controls()
+
 		is_changing_room = false
 		return
 
 	await get_tree().scene_changed
-	await get_tree().process_frame
+
+	SceneLoader.release_scene(path)
 
 	var player := get_player()
+
 	if player == null:
 		push_error("SaveManager: Player not found after room change!")
 		is_changing_room = false
 		return
 
-	player.global_position = data["position"]
+	var elevator := get_tree().get_first_node_in_group(
+		"elevator_arrival"
+	) as Node3D
+
+	var spawn_position: Vector3 = data["position"]
+
+	# Prepare the elevator before positioning the player.
+	if elevator_arrival and is_instance_valid(elevator):
+		player.disable_controls()
+		elevator.call("prepare_arrival")
+
+	# Spawn the player.
+	player.global_position = spawn_position
 	player.velocity = Vector3.ZERO
 
 	player.set_spawn_rotation(
@@ -427,7 +478,27 @@ func change_room(spawn: Spawn) -> void:
 		float(data.get("pitch", 0.0))
 	)
 
+	player.reset_physics_interpolation()
+	
+	if elevator_arrival:
+		await SceneTransition.release_frame()
+
+	print(
+		"[SaveManager] Scene transition completed in ",
+		(Time.get_ticks_msec() - start_time) / 1000.0,
+		" seconds"
+	)
+
+	# Complete the elevator arrival.
+	if elevator_arrival and is_instance_valid(elevator):
+		await elevator.call("play_arrival")
+
+		if is_instance_valid(player):
+			player.velocity = Vector3.ZERO
+			player.enable_controls()
+
 	is_changing_room = false
+
 
 # --------------------------------------------------
 # SETTINGS
