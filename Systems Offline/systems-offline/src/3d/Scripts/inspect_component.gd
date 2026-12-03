@@ -127,11 +127,6 @@ func interact() -> void:
 				enter_crate()
 		
 		InspectType.PUZZLE:
-			if puzzle_id == "elevator" and not SaveManager.dial_puzzle_completed:
-				Notification.show_message("You cannot open it yet...", true)
-				await get_tree().create_timer(1.0).timeout
-				Notification.hide_message()
-				return
 			enter_puzzle()
 		InspectType.MONITOR:
 			enter_monitor()
