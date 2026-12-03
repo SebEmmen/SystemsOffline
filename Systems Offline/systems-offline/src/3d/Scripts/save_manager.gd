@@ -25,14 +25,14 @@ const SPAWNS := {
 	Spawn.ROOM1_ELEVATOR: {
 		"scene": "res://src/3d/Scenes/rooms/Room1.tscn",
 		"position": Vector3(-2.089805, 0.005000, -28.601564),
-		"yaw": -0.41,
+		"yaw": 0,
 		"pitch": 0,
 	},
 	Spawn.ROOM1_COMMS: {
 		"scene": "res://src/3d/Scenes/rooms/Room1.tscn",
 		"position": Vector3(-1.625242, 0.005000, -50.200500),
-		"yaw": 0.40,
-		"pitch": -0.92,
+		"yaw": 0,
+		"pitch": 0,
 	},
 	Spawn.ROOM2_ELEVATOR: {
 		"scene": "res://src/3d/Scenes/rooms/Room2.tscn",
@@ -43,8 +43,8 @@ const SPAWNS := {
 	Spawn.ROOM2_ENGINE: {
 		"scene": "res://src/3d/Scenes/rooms/Room2.tscn",
 		"position": Vector3(17.947350, 0.005000, 6.134831),
-		"yaw": -1.83,
-		"pitch": 21.20,
+		"yaw": 0,
+		"pitch": 0
 	}}
 
 var is_changing_room: bool = false
