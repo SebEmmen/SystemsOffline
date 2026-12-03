@@ -16,6 +16,8 @@ enum ButtonType {
 @export var travel_distance: float = 25.0
 @export var travel_speed: float = 2.0
 var is_moving: bool = false
+var active: bool = false
+var inside: bool = false
 @export var destination_spawn: SaveManager.Spawn = SaveManager.Spawn.ROOM2_ELEVATOR
 
 var loading_start_time: int = 0
@@ -324,7 +326,6 @@ func move_elevator() -> void:
 		return
 
 	if not is_instance_valid(player):
-		return
 		return
 
 	is_moving = true
