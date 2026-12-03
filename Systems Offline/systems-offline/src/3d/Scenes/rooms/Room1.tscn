@@ -3016,7 +3016,7 @@ metadata/extras = {
 "yp_decal": {}
 }
 
-[node name="Elevator button" type="MeshInstance3D" parent="Elevator Room/Elevator 1st floor/Final_monitor alien elevator" unique_id=992554857 node_paths=PackedStringArray("elevator_chamber", "elevator_door", "object_ref", "player", "player_camera", "transition_camera")]
+[node name="Elevator button" type="MeshInstance3D" parent="Elevator Room/Elevator 1st floor/Final_monitor alien elevator" unique_id=992554857 node_paths=PackedStringArray("elevator_chamber", "elevator_door", "red_light_on", "red_light_off", "green_light_on", "green_light_off", "animated_button", "object_ref", "player", "player_camera", "transition_camera")]
 transform = Transform3D(0.0710714, 0.025867864, 0, -0.025867864, 0.0710714, 0, 0, 0, 0.0756326, 1.6024362, -0.47689575, 2.317539)
 mesh = SubResource("ArrayMesh_b22l7")
 script = ExtResource("98_gxs5k")
@@ -3024,6 +3024,12 @@ button_type = 1
 elevator_chamber = NodePath("../../Moving Part")
 elevator_door = NodePath("../../Moving Part/Final_door alien elevator")
 travel_time = 3.0
+red_light_on = NodePath("../Signal light red_001")
+red_light_off = NodePath("../Signal light red off_002")
+green_light_on = NodePath("../Signal light green")
+green_light_off = NodePath("../Signal light green off_002")
+animated_button = NodePath(".")
+press_direction = Vector3(0, -1, 0)
 object_ref = NodePath(".")
 interaction_type = 4
 player = NodePath("../../../../ProtoController")
