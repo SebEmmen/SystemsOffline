@@ -71,10 +71,12 @@ var puzzle_instance: Node
 @export var puzzle_dependent: String
 @export var monitor_icon: Sprite3D
 
+
 @export_subgroup("Monitor Translation")
 @export var monitor_alien_screen: Node3D
 @export var monitor_human_screen: Node3D
 @export var monitor_power_off_screen: Node3D
+
 
 signal monitor_entered
 signal monitor_exited

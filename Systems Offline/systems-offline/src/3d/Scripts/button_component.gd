@@ -1,44 +1,194 @@
 extends InteractableComponent
 
-enum ButtonType{
+enum ButtonType {
 	KEYPAD_BUTTON,
 	ELEVATOR_BUTTON
 }
 
 @export var button_type: ButtonType
 
+
 @export_group("Elevator Button")
-var active := false
-var inside := false
+@export var wires_puzzle_id: String = "elevator"
+@export var required_puzzle_id: String = "reboot_elevator"
 @export var elevator_chamber: Node3D
 @export var elevator_door: Node3D
-@export var travel_distance: float = 5.0  # Height to travel up in meters
-@export var travel_time: float = 5.0     # Time in seconds to reach top
-var is_moving: bool = false
+@export var travel_distance: float = 5.0
+@export var travel_time: float = 5.0
+
+var active := false
+var inside := false
+var is_moving := false
+
+
+@export_group("Elevator Lights")
+@export var red_light_on: Node3D
+@export var red_light_off: Node3D
+@export var green_light_on: Node3D
+@export var green_light_off: Node3D
+
+
+@export_group("Button Animation")
+@export var animated_button: Node3D
+@export var press_direction: Vector3 = Vector3(0, 0, -1)
+@export var press_distance: float = 0.025
+@export var press_duration: float = 0.1
+@export var release_duration: float = 0.2
+@export var hold_duration: float = 0.1
+
+var button_rest_position: Vector3
+var button_animating := false
+
 
 @export_group("Keypad Button")
 @export var key_value: String
 @export var button_mesh: MeshInstance3D
 @export var hover_material: Material
 
+
 func _ready() -> void:
 	_setup_audio_players()
 	interaction_type = InteractionType.BUTTON
+
+	if animated_button:
+		button_rest_position = animated_button.position
+
+	if button_type == ButtonType.ELEVATOR_BUTTON:
+		SaveManager.puzzle_completed.connect(
+			_on_puzzle_completed
+		)
+
+		update_elevator_availability()
+
+
+# --------------------------------------------------
+# INTERACTION
+# --------------------------------------------------
 
 func interact() -> void:
 	match button_type:
 		ButtonType.KEYPAD_BUTTON:
 			keypad_button_interact()
+
 		ButtonType.ELEVATOR_BUTTON:
-			if !SaveManager.dial_puzzle_completed:
+			if not is_elevator_unlocked():
 				return
+
 			elevator_button_interact()
 
-#region Elevator Button Functions
+
+# --------------------------------------------------
+# ELEVATOR AVAILABILITY
+# --------------------------------------------------
+
+func is_elevator_unlocked() -> bool:
+	return (
+		SaveManager.is_puzzle_completed(wires_puzzle_id)
+		and SaveManager.is_puzzle_completed(required_puzzle_id)
+	)
+
+
+func _on_puzzle_completed(id: String) -> void:
+	if id == wires_puzzle_id or id == required_puzzle_id:
+		update_elevator_availability()
+
+
+func update_elevator_availability() -> void:
+	var powered := SaveManager.is_puzzle_completed(
+		wires_puzzle_id
+	)
+
+	var unlocked := is_elevator_unlocked()
+
+	var show_red := powered and not unlocked
+	var show_green := unlocked
+
+	# Red lights
+	if red_light_on:
+		red_light_on.visible = show_red
+
+	if red_light_off:
+		red_light_off.visible = not show_red
+
+	# Green lights
+	if green_light_on:
+		green_light_on.visible = show_green
+
+	if green_light_off:
+		green_light_off.visible = not show_green
+
+	# Only allow pressing after the reboot.
+	can_interact = unlocked and not active
+
+	print("[Elevator] Powered: ", powered)
+	print("[Elevator] Unlocked: ", unlocked)
+
+
+# --------------------------------------------------
+# BUTTON PRESS ANIMATION
+# --------------------------------------------------
+
+func animate_button_press() -> void:
+	if not animated_button or button_animating:
+		return
+
+	button_animating = true
+
+	var pressed_position := (
+		button_rest_position
+		+ press_direction.normalized() * press_distance
+	)
+
+	var tween := create_tween()
+
+	# Push the button inward.
+	tween.tween_property(
+		animated_button,
+		"position",
+		pressed_position,
+		press_duration
+	).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+
+	# Briefly hold the button.
+	tween.tween_interval(hold_duration)
+
+	# Return to its original position.
+	tween.tween_property(
+		animated_button,
+		"position",
+		button_rest_position,
+		release_duration
+	).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+
+	await tween.finished
+
+	button_animating = false
+
+
+# --------------------------------------------------
+# ELEVATOR BUTTON
+# --------------------------------------------------
+
 func elevator_button_interact() -> void:
+	if not is_elevator_unlocked():
+		return
+
+	if active or is_moving or button_animating:
+		return
+
 	active = true
-	if active and SaveManager.is_puzzle_completed("elevator"):
-		Notification.show_message("The elevator is leaving soon! Step inside!", true)
+	can_interact = false
+
+	animate_button_press()
+
+	Notification.show_message(
+		"The elevator is leaving soon! Step inside!",
+		true
+	)
+
+	# Also handles the case where the player
+	# is already inside the elevator.
+	move_elevator()
 
 
 func _on_area_3d_body_entered(body: Node3D) -> void:
@@ -47,9 +197,13 @@ func _on_area_3d_body_entered(body: Node3D) -> void:
 
 	player = body
 	inside = true
+
 	move_elevator()
 
-	print("I'm inside ", inside, " and button is pressed ", active)
+	print(
+		"I'm inside ", inside,
+		" and button is pressed ", active
+	)
 
 
 func _on_area_3d_body_exited(body: Node3D) -> void:
@@ -57,39 +211,67 @@ func _on_area_3d_body_exited(body: Node3D) -> void:
 		return
 
 	inside = false
-	print("I'm inside ", inside, " and button is pressed ", active)
+
+	print(
+		"I'm inside ", inside,
+		" and button is pressed ", active
+	)
 
 
 func move_elevator() -> void:
 	if not elevator_chamber or is_moving:
 		return
-	if not active or not inside or not SaveManager.is_puzzle_completed("elevator"):
+
+	if not active or not inside:
 		return
+
+	if not is_elevator_unlocked():
+		return
+
 	is_moving = true
+
 	play_primary_se()
 	player.disable_controls()
-	
-	var target_y: float = elevator_chamber.position.y + travel_distance
-	var tween: Tween = create_tween()
-	
+
+	var target_y: float = (
+		elevator_chamber.position.y + travel_distance
+	)
+
+	var tween := create_tween()
+
 	tween.set_trans(Tween.TRANS_SINE)
 	tween.set_ease(Tween.EASE_IN_OUT)
-	tween.tween_property(elevator_chamber, "position:y", target_y, travel_time)
-	tween.finished.connect(func(): is_moving = false)
-	
-	# Go to the end of alpha screen 1 second after the elevator starts moving
-	get_tree().create_timer(1.0).timeout.connect( _go_to_lab)
+
+	tween.tween_property(
+		elevator_chamber,
+		"position:y",
+		target_y,
+		travel_time
+	)
+
+	tween.finished.connect(
+		func(): is_moving = false
+	)
+
+	# Transition to the next room.
+	get_tree().create_timer(1.0).timeout.connect(
+		_go_to_lab
+	)
 
 
 func _go_to_lab() -> void:
 	if not is_inside_tree():
 		return
 
-	SaveManager.change_room(SaveManager.Spawn.ROOM2_ELEVATOR)
-	
-#endregion
+	SaveManager.change_room(
+		SaveManager.Spawn.ROOM2_ELEVATOR
+	)
 
-#region Keypad Button Functions
+
+# --------------------------------------------------
+# KEYPAD BUTTON
+# --------------------------------------------------
+
 func keypad_button_interact() -> void:
 	var keypad = get_parent().get_parent().get_parent()
 
@@ -97,12 +279,21 @@ func keypad_button_interact() -> void:
 		return
 
 	print("Hit node: ", name, " | key value: ", key_value)
+
 	play_primary_se()
 	keypad.press_key(key_value)
 
+
 func set_hovered(hovered: bool) -> void:
+	if not button_mesh:
+		return
+
+	if button_type == ButtonType.ELEVATOR_BUTTON:
+		if not is_elevator_unlocked() or active:
+			button_mesh.material_overlay = null
+			return
+
 	if hovered:
 		button_mesh.material_overlay = hover_material
 	else:
 		button_mesh.material_overlay = null
-#endregion

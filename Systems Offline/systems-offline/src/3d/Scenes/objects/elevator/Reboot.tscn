@@ -1,8 +1,7 @@
 [gd_scene format=4 uid="uid://bq2u65hl7rbw7"]
 
-[ext_resource type="Script" uid="uid://bxnaijtt63euh" path="res://src/3d/Scripts/inspect_component.gd" id="1_20b73"]
-[ext_resource type="Script" uid="uid://dd4ygpcm00aan" path="res://src/3d/Scenes/objects/elevator/reboot.gd" id="1_dqtc2"]
 [ext_resource type="Texture2D" uid="uid://diu3f2hxcg5pu" path="res://src/3d/Assets/Comm room/textures/Ucupaint Cube Color.png" id="2_35nxi"]
+[ext_resource type="Script" uid="uid://bm86wlbu6xc1x" path="res://src/3d/Scenes/objects/elevator/rebootcomponent.gd" id="2_dqtc2"]
 [ext_resource type="Texture2D" uid="uid://cpaedqisliv12" path="res://src/3d/Assets/Comm room/textures/Ucupaint Plane.012 Color.png" id="3_od0wb"]
 [ext_resource type="Texture2D" uid="uid://uiyx4h2crk5s" path="res://src/3d/Assets/Comm room/textures/Ucupaint Plane.012 Roughness.png" id="4_culpt"]
 [ext_resource type="Texture2D" uid="uid://ddoeflsu00k" path="res://src/3d/Assets/Comm room/textures/Ucupaint Plane.019 Color.001.png" id="5_dqtc2"]
@@ -13,6 +12,7 @@
 [ext_resource type="PackedScene" uid="uid://xpc2a670rll0" path="res://src/3d/Scenes/objects/elevator/RebootScreen.tscn" id="10_35nxi"]
 [ext_resource type="Texture2D" uid="uid://fc8w4hnkuwhl" path="res://src/3d/Assets/Multitool/Futuristic Rotated Multitool HUD Emblem.png" id="10_od0wb"]
 [ext_resource type="PackedScene" uid="uid://do2v08m4rk0es" path="res://src/3d/Assets/Wires puzzle/Red lightning bolt.blend" id="11_culpt"]
+[ext_resource type="Script" uid="uid://h83aobbp1yus" path="res://src/3d/Scenes/objects/elevator/reboot_static_body_3d.gd" id="13_dqtc2"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4jkp4"]
 resource_name = "Cube"
@@ -258,9 +258,6 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_v73wb")
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_cfkm1"]
-size = Vector3(13.210489, 0.35471624, 9.712905)
-
 [sub_resource type="ORMMaterial3D" id="ORMMaterial3D_l42ft"]
 albedo_texture = ExtResource("10_od0wb")
 
@@ -269,7 +266,7 @@ material = SubResource("ORMMaterial3D_l42ft")
 size = Vector2(12, 9)
 
 [sub_resource type="ViewportTexture" id="ViewportTexture_p103l"]
-viewport_path = NodePath("SubViewport")
+viewport_path = NodePath("MonitorScreen/SubViewport")
 
 [sub_resource type="ORMMaterial3D" id="ORMMaterial3D_63e20"]
 resource_local_to_scene = true
@@ -286,24 +283,27 @@ size = Vector2(8.5, 12)
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_w1wvh"]
 albedo_color = Color(0, 0, 0, 1)
 
-[node name="Reboot" type="Node3D" unique_id=1193194818 node_paths=PackedStringArray("power_off_screen", "red_lightning_bolt", "multitool_screen", "reboot_screen", "reboot_viewport")]
-script = ExtResource("1_dqtc2")
-power_puzzle_id = "elevator"
-power_off_screen = NodePath("MonitorScreen/Power Off Screen")
-red_lightning_bolt = NodePath("MonitorScreen/Red lightning bolt")
-multitool_screen = NodePath("MonitorScreen/MultitoolScreen")
-reboot_screen = NodePath("MonitorScreen/RebootScreen")
-reboot_viewport = NodePath("SubViewport")
+[sub_resource type="BoxShape3D" id="BoxShape3D_cfkm1"]
+size = Vector3(13.210489, 0.51415014, 9.712905)
+
+[node name="Reboot" type="Node3D" unique_id=1193194818]
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=1043227173]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 1.6799998, 0)
 
-[node name="MonitorScreen" type="Node3D" parent="." unique_id=1106340316 node_paths=PackedStringArray("inspect_camera", "object_ref")]
+[node name="MonitorScreen" type="Node3D" parent="." unique_id=1106340316 node_paths=PackedStringArray("power_off_screen", "multitool_screen", "screen_viewport", "screen_mesh", "reboot_puzzle", "inspect_camera", "lightning_off", "main_screen")]
 transform = Transform3D(0.25000006, 0, 0, 0, 0.25000006, 0, 0, 0, 0.25000003, 0.09149504, 0, 0.013672873)
-script = ExtResource("1_20b73")
+script = ExtResource("2_dqtc2")
+power_puzzle_id = "elevator"
+power_off_screen = NodePath("Power Off Screen")
+multitool_screen = NodePath("MultitoolScreen")
+screen_viewport = NodePath("SubViewport")
+screen_mesh = NodePath("RebootScreen")
+reboot_puzzle = NodePath("SubViewport/RebootScreen")
+inspect_type = 3
 inspect_camera = NodePath("../Camera3D")
-object_ref = NodePath(".")
-interaction_type = 1
+lightning_off = NodePath("Red lightning bolt")
+main_screen = NodePath("RebootScreen")
 
 [node name="Cube" type="MeshInstance3D" parent="MonitorScreen" unique_id=848619084]
 transform = Transform3D(1.01264, 0, 0, 0, 0.60081935, 0, 0, 0, 0.99609715, 0, 0.48167214, 0)
@@ -362,12 +362,6 @@ metadata/extras = {
 "yp_decal": {}
 }
 
-[node name="StaticBody3D" type="StaticBody3D" parent="MonitorScreen" unique_id=1725811874]
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="MonitorScreen/StaticBody3D" unique_id=356522942]
-transform = Transform3D(0.9999999, 2.9802322e-08, 2.9802322e-08, 0, 0.99999994, 2.2351742e-08, 0, 7.450581e-09, 0.99999994, -0.011657715, 0.34646416, 0)
-shape = SubResource("BoxShape3D_cfkm1")
-
 [node name="MultitoolScreen" type="MeshInstance3D" parent="MonitorScreen" unique_id=2027916901]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5404413, 0)
 visible = false
@@ -387,7 +381,19 @@ surface_material_override/0 = SubResource("StandardMaterial3D_w1wvh")
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 7.4360287e-09, 0.52673155, 2.2351742e-08)
 visible = false
 
-[node name="SubViewport" type="SubViewport" parent="." unique_id=1654990536]
+[node name="SubViewport" type="SubViewport" parent="MonitorScreen" unique_id=1654990536]
+handle_input_locally = false
 size = Vector2i(1152, 648)
+render_target_update_mode = 4
 
-[node name="RebootScreen" parent="SubViewport" unique_id=675432412 instance=ExtResource("10_35nxi")]
+[node name="RebootScreen" parent="MonitorScreen/SubViewport" unique_id=675432412 instance=ExtResource("10_35nxi")]
+
+[node name="StaticBody3D" type="StaticBody3D" parent="MonitorScreen" unique_id=1725811874 node_paths=PackedStringArray("sub_viewport", "screen_mesh", "inspect")]
+script = ExtResource("13_dqtc2")
+sub_viewport = NodePath("../SubViewport")
+screen_mesh = NodePath("../RebootScreen")
+inspect = NodePath("..")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="MonitorScreen/StaticBody3D" unique_id=356522942]
+transform = Transform3D(0.9999999, 2.9802322e-08, 2.9802322e-08, 0, 0.9999999, 2.2351742e-08, 0, 7.450581e-09, 0.9999999, -0.011657715, 0.4261811, 0)
+shape = SubResource("BoxShape3D_cfkm1")
