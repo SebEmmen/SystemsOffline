@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="LoreData" format=3 uid="uid://cbupcysurb1r8"]
+
+[ext_resource type="Script" uid="uid://dv2k514wa2e5i" path="res://src/2d/Scripts/lore_data.gd" id="1_avmcq"]
+
+[resource]
+script = ExtResource("1_avmcq")
+title = "Bird Food"
+body = "Triglyceride
+Glucopyranoside
+Polysorbate
+"
+is_recipe = true
+metadata/_custom_type_script = "uid://dv2k514wa2e5i"
