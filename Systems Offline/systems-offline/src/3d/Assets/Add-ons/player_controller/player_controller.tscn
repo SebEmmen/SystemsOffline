@@ -18,6 +18,7 @@ radius = 0.4
 height = 1.8
 
 [node name="ProtoController" type="CharacterBody3D" unique_id=1779789665 node_paths=PackedStringArray("camera", "arm", "ray")]
+collision_layer = 3
 script = ExtResource("1_ucva2")
 camera = NodePath("Head/Camera3D")
 arm = NodePath("Head/Camera3D/Arms")
@@ -46,6 +47,7 @@ current = true
 [node name="RayCast3D" type="RayCast3D" parent="Head/Camera3D" unique_id=428450941 groups=["player_interaction_ray"]]
 transform = Transform3D(2, 0, 0, 0, -8.742278e-08, -2, 0, 2, -8.742278e-08, 0, 0, 0)
 target_position = Vector3(0, -1.5, 0)
+collision_mask = 5
 script = ExtResource("2_1ae3g")
 
 [node name="Arms" parent="Head/Camera3D" unique_id=791901379 instance=ExtResource("3_j2wtt")]
@@ -57,7 +59,7 @@ transform = Transform3D(-0.1701603, 0.06269607, -0.98342013, -0.5924727, 0.79094
 script = ExtResource("3_q8aoj")
 upgrades = [NodePath("Multitool/Circle Piece 1/Circle Piece"), NodePath("Multitool/Eye piece 2/eye left"), NodePath("Multitool/Eye piece 3/eye middle"), NodePath("Multitool/Eye piece 4/eye right")]
 upgrades_ids = Array[String](["comms_upgrade", "gravity_upgrade", "strength_upgrade", "shrink_upgrade"])
-upgrade_inputs = Array[StringName]([&"multitool_piece_2"])
+upgrade_inputs = Array[StringName]([&"", &"gravity_invert", &""])
 
 [node name="Multitool" parent="Head/Camera3D/MultitoolHolder" unique_id=51961434 node_paths=PackedStringArray("object_ref") instance=ExtResource("3_j2dax")]
 transform = Transform3D(0.4348643, 0.005020678, 0.11561929, -0.11563003, 0.03736592, 0.43328223, -0.0047663264, -0.44841793, 0.037399214, 0.020069718, -0.048737288, 0.4330762)
