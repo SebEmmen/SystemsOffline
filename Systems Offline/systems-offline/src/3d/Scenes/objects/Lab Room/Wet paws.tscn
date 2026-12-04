@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://djuq44vm2mjew"]
+
+[ext_resource type="PackedScene" uid="uid://txny5mm05oq6" path="res://src/3d/Assets/Lab room/broken tank/wet paws.glb" id="1_kkwnd"]
+
+[node name="WetPaws" type="Node3D" unique_id=648198079]
+
+[node name="wet paws" parent="." unique_id=1372429319 instance=ExtResource("1_kkwnd")]
+transform = Transform3D(0.28, 0, 0, 0, 0.28, 0, 0, 0, 0.28, 0.07584238, -0.27079368, -0.71410775)
+
+[editable path="wet paws"]
