@@ -1,0 +1,144 @@
+[gd_scene format=3 uid="uid://co0mntaamx60w"]
+
+[sub_resource type="StyleBoxFlat" id="Panel"]
+content_margin_left = 16.0
+content_margin_top = 14.0
+content_margin_right = 16.0
+content_margin_bottom = 14.0
+bg_color = Color(0.09, 0.11, 0.13, 0.96)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.4, 0.5, 0.54, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxLine" id="Line"]
+color = Color(0.32, 0.39, 0.42, 1)
+
+[sub_resource type="StyleBoxFlat" id="Key"]
+bg_color = Color(0.16, 0.2, 0.23, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 2
+border_color = Color(0.53, 0.65, 0.69, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[node name="BridgeControls" type="CanvasLayer" unique_id=63326113]
+layer = 5
+
+[node name="Panel" type="PanelContainer" parent="." unique_id=1269004538]
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 909.0
+offset_top = -323.0
+offset_right = 1167.0
+offset_bottom = -106.0
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("Panel")
+
+[node name="Content" type="VBoxContainer" parent="Panel" unique_id=1490444018]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 12
+
+[node name="Heading" type="Label" parent="Panel/Content" unique_id=1353242383]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.61, 0.76, 0.8, 1)
+theme_override_font_sizes/font_size = 15
+text = "BRIDGE CONTROLS"
+
+[node name="Divider" type="HSeparator" parent="Panel/Content" unique_id=635930636]
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/separator = SubResource("Line")
+
+[node name="Grab" type="HBoxContainer" parent="Panel/Content" unique_id=1066845311]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 12
+
+[node name="Key" type="PanelContainer" parent="Panel/Content/Grab" unique_id=1874294603]
+custom_minimum_size = Vector2(48, 40)
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("Key")
+
+[node name="Label" type="Label" parent="Panel/Content/Grab/Key" unique_id=2145760947]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.82, 0.94, 0.98, 1)
+theme_override_font_sizes/font_size = 15
+text = "LMB"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Text" type="VBoxContainer" parent="Panel/Content/Grab" unique_id=1710103446]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 2
+
+[node name="Action" type="Label" parent="Panel/Content/Grab/Text" unique_id=1541653554]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "GRAB / DRAG"
+
+[node name="Hint" type="Label" parent="Panel/Content/Grab/Text" unique_id=1591451940]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.58, 0.65, 0.69, 1)
+theme_override_font_sizes/font_size = 12
+text = "Hold left mouse button"
+
+[node name="Rotate" type="HBoxContainer" parent="Panel/Content" unique_id=663247587]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 12
+
+[node name="Key" type="PanelContainer" parent="Panel/Content/Rotate" unique_id=820554790]
+custom_minimum_size = Vector2(48, 40)
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("Key")
+
+[node name="Label" type="Label" parent="Panel/Content/Rotate/Key" unique_id=430092141]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.82, 0.94, 0.98, 1)
+theme_override_font_sizes/font_size = 22
+text = "R"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Text" type="VBoxContainer" parent="Panel/Content/Rotate" unique_id=702256480]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 2
+
+[node name="Action" type="Label" parent="Panel/Content/Rotate/Text" unique_id=1302918758]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "ROTATE 90°"
+
+[node name="Hint" type="Label" parent="Panel/Content/Rotate/Text" unique_id=2085813888]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.58, 0.65, 0.69, 1)
+theme_override_font_sizes/font_size = 12
+text = "Press while holding bridge"
+
+[node name="FooterDivider" type="HSeparator" parent="Panel/Content" unique_id=2146857185]
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/separator = SubResource("Line")
+
+[node name="Footer" type="Label" parent="Panel/Content" unique_id=1065854299]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.57, 0.75, 0.8, 1)
+theme_override_font_sizes/font_size = 11
+text = "●  MANUAL CONNECTION MODE"

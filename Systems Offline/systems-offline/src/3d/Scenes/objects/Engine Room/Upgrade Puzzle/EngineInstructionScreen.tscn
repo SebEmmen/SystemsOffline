@@ -1,0 +1,243 @@
+[gd_scene load_steps=2 format=3]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_goal"]
+bg_color = Color(0.063, 0.169, 0.192, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.145, 0.553, 0.624, 1)
+
+[node name="EngineInstructionScreen" type="Control"]
+custom_minimum_size = Vector2(280, 420)
+layout_mode = 0
+offset_right = 280.0
+offset_bottom = 420.0
+mouse_filter = 2
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.027, 0.09, 0.114, 1)
+
+[node name="Frame" type="Line2D" parent="."]
+points = PackedVector2Array(8, 25, 25, 8, 255, 8, 272, 25, 272, 395, 255, 412, 25, 412, 8, 395)
+closed = true
+width = 2.0
+default_color = Color(0.145, 0.553, 0.624, 1)
+antialiased = true
+
+[node name="Title" type="Label" parent="."]
+offset_left = 20.0
+offset_top = 20.0
+offset_right = 260.0
+offset_bottom = 48.0
+theme_override_colors/font_color = Color(0.345, 0.851, 0.922, 1)
+theme_override_font_sizes/font_size = 23
+text = "ENGINE LINK"
+horizontal_alignment = 1
+
+[node name="Divider" type="Line2D" parent="."]
+points = PackedVector2Array(25, 55, 255, 55)
+width = 1.0
+default_color = Color(0.145, 0.553, 0.624, 1)
+
+[node name="SwapHeading" type="Label" parent="."]
+offset_left = 20.0
+offset_top = 65.0
+offset_right = 260.0
+offset_bottom = 93.0
+theme_override_colors/font_color = Color(1, 0.702, 0.278, 1)
+theme_override_font_sizes/font_size = 20
+text = "SWAP"
+horizontal_alignment = 1
+
+[node name="SwapInstructions" type="Label" parent="."]
+offset_left = 15.0
+offset_top = 143.0
+offset_right = 265.0
+offset_bottom = 184.0
+theme_override_colors/font_color = Color(0.725, 0.91, 0.937, 1)
+theme_override_font_sizes/font_size = 16
+text = "Click two rings to\nswap their positions."
+horizontal_alignment = 1
+
+[node name="Divider2" type="Line2D" parent="."]
+points = PackedVector2Array(25, 193, 255, 193)
+width = 1.0
+default_color = Color(0.125, 0.318, 0.357, 1)
+
+[node name="RotateHeading" type="Label" parent="."]
+offset_left = 20.0
+offset_top = 201.0
+offset_right = 260.0
+offset_bottom = 228.0
+theme_override_colors/font_color = Color(1, 0.702, 0.278, 1)
+theme_override_font_sizes/font_size = 20
+text = "ROTATE"
+horizontal_alignment = 1
+
+[node name="RotateInstructions" type="Label" parent="."]
+offset_left = 15.0
+offset_top = 291.0
+offset_right = 265.0
+offset_bottom = 338.0
+theme_override_colors/font_color = Color(0.725, 0.91, 0.937, 1)
+theme_override_font_sizes/font_size = 16
+text = "Click and drag a ring\nto rotate it."
+horizontal_alignment = 1
+
+[node name="Objective" type="Panel" parent="."]
+offset_left = 20.0
+offset_top = 347.0
+offset_right = 260.0
+offset_bottom = 398.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_goal")
+
+[node name="Heading" type="Label" parent="Objective"]
+offset_right = 240.0
+offset_top = 3.0
+offset_bottom = 23.0
+theme_override_colors/font_color = Color(1, 0.702, 0.278, 1)
+theme_override_font_sizes/font_size = 14
+text = "OBJECTIVE"
+horizontal_alignment = 1
+
+[node name="Text" type="Label" parent="Objective"]
+offset_left = 3.0
+offset_top = 23.0
+offset_right = 237.0
+offset_bottom = 48.0
+theme_override_colors/font_color = Color(0.725, 0.91, 0.937, 1)
+theme_override_font_sizes/font_size = 15
+text = "Connect the start and end dots."
+horizontal_alignment = 1
+
+[node name="SwapRingA" type="Node2D" parent="."]
+position = Vector2(75, 118)
+
+[node name="Disc" type="Polygon2D" parent="SwapRingA"]
+color = Color(1, 0.702, 0.278, 1)
+polygon = PackedVector2Array(18.000, 0.000, 17.846, 2.349, 17.387, 4.659, 16.630, 6.888, 15.588, 9.000, 14.280, 10.958, 12.728, 12.728, 10.958, 14.280, 9.000, 15.588, 6.888, 16.630, 4.659, 17.387, 2.349, 17.846, 0.000, 18.000, -2.349, 17.846, -4.659, 17.387, -6.888, 16.630, -9.000, 15.588, -10.958, 14.280, -12.728, 12.728, -14.280, 10.958, -15.588, 9.000, -16.630, 6.888, -17.387, 4.659, -17.846, 2.349, -18.000, 0.000, -17.846, -2.349, -17.387, -4.659, -16.630, -6.888, -15.588, -9.000, -14.280, -10.958, -12.728, -12.728, -10.958, -14.280, -9.000, -15.588, -6.888, -16.630, -4.659, -17.387, -2.349, -17.846, -0.000, -18.000, 2.349, -17.846, 4.659, -17.387, 6.888, -16.630, 9.000, -15.588, 10.958, -14.280, 12.728, -12.728, 14.280, -10.958, 15.588, -9.000, 16.630, -6.888, 17.387, -4.659, 17.846, -2.349)
+
+[node name="Outline" type="Line2D" parent="SwapRingA"]
+points = PackedVector2Array(18.000, 0.000, 17.846, 2.349, 17.387, 4.659, 16.630, 6.888, 15.588, 9.000, 14.280, 10.958, 12.728, 12.728, 10.958, 14.280, 9.000, 15.588, 6.888, 16.630, 4.659, 17.387, 2.349, 17.846, 0.000, 18.000, -2.349, 17.846, -4.659, 17.387, -6.888, 16.630, -9.000, 15.588, -10.958, 14.280, -12.728, 12.728, -14.280, 10.958, -15.588, 9.000, -16.630, 6.888, -17.387, 4.659, -17.846, 2.349, -18.000, 0.000, -17.846, -2.349, -17.387, -4.659, -16.630, -6.888, -15.588, -9.000, -14.280, -10.958, -12.728, -12.728, -10.958, -14.280, -9.000, -15.588, -6.888, -16.630, -4.659, -17.387, -2.349, -17.846, -0.000, -18.000, 2.349, -17.846, 4.659, -17.387, 6.888, -16.630, 9.000, -15.588, 10.958, -14.280, 12.728, -12.728, 14.280, -10.958, 15.588, -9.000, 16.630, -6.888, 17.387, -4.659, 17.846, -2.349)
+width = 2.0
+default_color = Color(0.212, 0.714, 0.812, 1)
+antialiased = true
+closed = true
+
+[node name="CrossH" type="Line2D" parent="SwapRingA"]
+points = PackedVector2Array(-8.000, 0.000, 8.000, 0.000)
+width = 7.0
+default_color = Color(0.212, 0.714, 0.812, 1)
+antialiased = true
+
+[node name="CrossV" type="Line2D" parent="SwapRingA"]
+points = PackedVector2Array(0.000, -8.000, 0.000, 8.000)
+width = 7.0
+default_color = Color(0.212, 0.714, 0.812, 1)
+antialiased = true
+
+[node name="SwapRingB" type="Node2D" parent="."]
+position = Vector2(205, 118)
+
+[node name="Disc" type="Polygon2D" parent="SwapRingB"]
+color = Color(1, 0.702, 0.278, 1)
+polygon = PackedVector2Array(18.000, 0.000, 17.846, 2.349, 17.387, 4.659, 16.630, 6.888, 15.588, 9.000, 14.280, 10.958, 12.728, 12.728, 10.958, 14.280, 9.000, 15.588, 6.888, 16.630, 4.659, 17.387, 2.349, 17.846, 0.000, 18.000, -2.349, 17.846, -4.659, 17.387, -6.888, 16.630, -9.000, 15.588, -10.958, 14.280, -12.728, 12.728, -14.280, 10.958, -15.588, 9.000, -16.630, 6.888, -17.387, 4.659, -17.846, 2.349, -18.000, 0.000, -17.846, -2.349, -17.387, -4.659, -16.630, -6.888, -15.588, -9.000, -14.280, -10.958, -12.728, -12.728, -10.958, -14.280, -9.000, -15.588, -6.888, -16.630, -4.659, -17.387, -2.349, -17.846, -0.000, -18.000, 2.349, -17.846, 4.659, -17.387, 6.888, -16.630, 9.000, -15.588, 10.958, -14.280, 12.728, -12.728, 14.280, -10.958, 15.588, -9.000, 16.630, -6.888, 17.387, -4.659, 17.846, -2.349)
+
+[node name="Outline" type="Line2D" parent="SwapRingB"]
+points = PackedVector2Array(18.000, 0.000, 17.846, 2.349, 17.387, 4.659, 16.630, 6.888, 15.588, 9.000, 14.280, 10.958, 12.728, 12.728, 10.958, 14.280, 9.000, 15.588, 6.888, 16.630, 4.659, 17.387, 2.349, 17.846, 0.000, 18.000, -2.349, 17.846, -4.659, 17.387, -6.888, 16.630, -9.000, 15.588, -10.958, 14.280, -12.728, 12.728, -14.280, 10.958, -15.588, 9.000, -16.630, 6.888, -17.387, 4.659, -17.846, 2.349, -18.000, 0.000, -17.846, -2.349, -17.387, -4.659, -16.630, -6.888, -15.588, -9.000, -14.280, -10.958, -12.728, -12.728, -10.958, -14.280, -9.000, -15.588, -6.888, -16.630, -4.659, -17.387, -2.349, -17.846, -0.000, -18.000, 2.349, -17.846, 4.659, -17.387, 6.888, -16.630, 9.000, -15.588, 10.958, -14.280, 12.728, -12.728, 14.280, -10.958, 15.588, -9.000, 16.630, -6.888, 17.387, -4.659, 17.846, -2.349)
+width = 2.0
+default_color = Color(0.212, 0.714, 0.812, 1)
+antialiased = true
+closed = true
+
+[node name="CrossH" type="Line2D" parent="SwapRingB"]
+points = PackedVector2Array(-8.000, 0.000, 8.000, 0.000)
+width = 7.0
+default_color = Color(0.212, 0.714, 0.812, 1)
+antialiased = true
+
+[node name="CrossV" type="Line2D" parent="SwapRingB"]
+points = PackedVector2Array(0.000, -8.000, 0.000, 8.000)
+width = 7.0
+default_color = Color(0.212, 0.714, 0.812, 1)
+antialiased = true
+
+[node name="RotateRing" type="Node2D" parent="."]
+position = Vector2(140, 259)
+rotation = 0.610865
+
+[node name="ArmTop" type="Polygon2D" parent="RotateRing"]
+color = Color(1, 0.702, 0.278, 1)
+polygon = PackedVector2Array(-6, -13, 0, -32, 6, -13)
+
+[node name="ArmBottom" type="Polygon2D" parent="RotateRing"]
+color = Color(1, 0.702, 0.278, 1)
+polygon = PackedVector2Array(-6, 13, 0, 32, 6, 13)
+
+[node name="Disc" type="Polygon2D" parent="RotateRing"]
+color = Color(1, 0.702, 0.278, 1)
+polygon = PackedVector2Array(18.000, 0.000, 17.846, 2.349, 17.387, 4.659, 16.630, 6.888, 15.588, 9.000, 14.280, 10.958, 12.728, 12.728, 10.958, 14.280, 9.000, 15.588, 6.888, 16.630, 4.659, 17.387, 2.349, 17.846, 0.000, 18.000, -2.349, 17.846, -4.659, 17.387, -6.888, 16.630, -9.000, 15.588, -10.958, 14.280, -12.728, 12.728, -14.280, 10.958, -15.588, 9.000, -16.630, 6.888, -17.387, 4.659, -17.846, 2.349, -18.000, 0.000, -17.846, -2.349, -17.387, -4.659, -16.630, -6.888, -15.588, -9.000, -14.280, -10.958, -12.728, -12.728, -10.958, -14.280, -9.000, -15.588, -6.888, -16.630, -4.659, -17.387, -2.349, -17.846, -0.000, -18.000, 2.349, -17.846, 4.659, -17.387, 6.888, -16.630, 9.000, -15.588, 10.958, -14.280, 12.728, -12.728, 14.280, -10.958, 15.588, -9.000, 16.630, -6.888, 17.387, -4.659, 17.846, -2.349)
+
+[node name="Outline" type="Line2D" parent="RotateRing"]
+points = PackedVector2Array(18.000, 0.000, 17.846, 2.349, 17.387, 4.659, 16.630, 6.888, 15.588, 9.000, 14.280, 10.958, 12.728, 12.728, 10.958, 14.280, 9.000, 15.588, 6.888, 16.630, 4.659, 17.387, 2.349, 17.846, 0.000, 18.000, -2.349, 17.846, -4.659, 17.387, -6.888, 16.630, -9.000, 15.588, -10.958, 14.280, -12.728, 12.728, -14.280, 10.958, -15.588, 9.000, -16.630, 6.888, -17.387, 4.659, -17.846, 2.349, -18.000, 0.000, -17.846, -2.349, -17.387, -4.659, -16.630, -6.888, -15.588, -9.000, -14.280, -10.958, -12.728, -12.728, -10.958, -14.280, -9.000, -15.588, -6.888, -16.630, -4.659, -17.387, -2.349, -17.846, -0.000, -18.000, 2.349, -17.846, 4.659, -17.387, 6.888, -16.630, 9.000, -15.588, 10.958, -14.280, 12.728, -12.728, 14.280, -10.958, 15.588, -9.000, 16.630, -6.888, 17.387, -4.659, 17.846, -2.349)
+width = 2.0
+default_color = Color(0.212, 0.714, 0.812, 1)
+antialiased = true
+closed = true
+
+[node name="CrossH" type="Line2D" parent="RotateRing"]
+points = PackedVector2Array(-8.000, 0.000, 8.000, 0.000)
+width = 7.0
+default_color = Color(0.212, 0.714, 0.812, 1)
+antialiased = true
+
+[node name="CrossV" type="Line2D" parent="RotateRing"]
+points = PackedVector2Array(0.000, -8.000, 0.000, 8.000)
+width = 7.0
+default_color = Color(0.212, 0.714, 0.812, 1)
+antialiased = true
+
+[node name="SwapRight" type="Line2D" parent="."]
+points = PackedVector2Array(103.000, 111.000, 175.000, 111.000, 168.000, 104.000)
+width = 2.0
+default_color = Color(0.345, 0.851, 0.922, 1)
+antialiased = true
+
+[node name="SwapLeft" type="Line2D" parent="."]
+points = PackedVector2Array(177.000, 128.000, 105.000, 128.000, 112.000, 135.000)
+width = 2.0
+default_color = Color(0.345, 0.851, 0.922, 1)
+antialiased = true
+
+[node name="RotateArrowA" type="Line2D" parent="."]
+points = PackedVector2Array(111.022, 266.765, 110.383, 263.779, 110.051, 260.744, 110.029, 257.691, 110.317, 254.652, 110.912, 251.658, 111.809, 248.739, 112.998, 245.927, 114.466, 243.251, 116.199, 240.737, 118.179, 238.413, 120.384, 236.302, 122.793, 234.425, 125.379, 232.804, 128.118, 231.454, 130.979, 230.388, 133.933, 229.620, 136.951, 229.155, 140.000, 229.000, 143.049, 229.155, 146.067, 229.620, 149.021, 230.388, 151.882, 231.454, 154.621, 232.804, 157.207, 234.425)
+width = 2.0
+default_color = Color(0.345, 0.851, 0.922, 1)
+antialiased = true
+
+[node name="RotateArrowAHead" type="Line2D" parent="."]
+points = PackedVector2Array(148.223, 233.886, 157.207, 234.425, 152.807, 226.574)
+width = 2.0
+default_color = Color(0.345, 0.851, 0.922, 1)
+antialiased = true
+
+[node name="RotateArrowB" type="Line2D" parent="."]
+points = PackedVector2Array(168.978, 251.235, 169.617, 254.221, 169.949, 257.256, 169.971, 260.309, 169.683, 263.348, 169.088, 266.342, 168.191, 269.261, 167.002, 272.073, 165.534, 274.749, 163.801, 277.263, 161.821, 279.587, 159.616, 281.698, 157.207, 283.575, 154.621, 285.196, 151.882, 286.546, 149.021, 287.612, 146.067, 288.380, 143.049, 288.845, 140.000, 289.000, 136.951, 288.845, 133.933, 288.380, 130.979, 287.612, 128.118, 286.546, 125.379, 285.196, 122.793, 283.575)
+width = 2.0
+default_color = Color(0.345, 0.851, 0.922, 1)
+antialiased = true
+
+[node name="RotateArrowBHead" type="Line2D" parent="."]
+points = PackedVector2Array(131.777, 284.114, 122.793, 283.575, 127.193, 291.426)
+width = 2.0
+default_color = Color(0.345, 0.851, 0.922, 1)
+antialiased = true

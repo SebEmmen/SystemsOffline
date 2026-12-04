@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://bn54t5k60ftbs"]
+
+[ext_resource type="Script" uid="uid://couvt2wh1xqds" path="res://src/3d/Scenes/objects/Engine Room/Upgrade Puzzle/Ring.gd" id="1_v0e6n"]
+[ext_resource type="Texture2D" uid="uid://ban6hkqldtx0" path="res://src/3d/Scenes/objects/Engine Room/Upgrade Puzzle/Gear_body.svg" id="1_y7fvk"]
+[ext_resource type="Texture2D" uid="uid://csh4o4kplkqms" path="res://src/3d/Scenes/objects/Engine Room/Upgrade Puzzle/Gear_arm_medium.svg" id="2_v0e6n"]
+[ext_resource type="Texture2D" uid="uid://8ja48tbrh01p" path="res://src/3d/Scenes/objects/Engine Room/Upgrade Puzzle/Gear_arm_short.svg" id="3_4b87w"]
+
+[node name="OneShortOneMedAngle" type="Node2D" unique_id=1920339828 node_paths=PackedStringArray("end_a", "end_b", "ring_sprite", "connector_a", "connector_b")]
+script = ExtResource("1_v0e6n")
+end_a = NodePath("Marker2D")
+end_b = NodePath("Marker2D2")
+ring_sprite = NodePath("GearBody")
+connector_a = NodePath("GearArmMedium")
+connector_b = NodePath("GearArmShort")
+
+[node name="GearBody" type="Sprite2D" parent="." unique_id=1169626155]
+texture = ExtResource("1_y7fvk")
+
+[node name="GearArmMedium" type="Sprite2D" parent="." unique_id=1534212089]
+position = Vector2(30, 0)
+rotation = 1.5707964
+texture = ExtResource("2_v0e6n")
+
+[node name="GearArmShort" type="Sprite2D" parent="." unique_id=1123511239]
+position = Vector2(15, 12.999999)
+rotation = 2.268928
+texture = ExtResource("3_4b87w")
+
+[node name="Marker2D" type="Marker2D" parent="." unique_id=795134073]
+position = Vector2(47, 0)
+
+[node name="Marker2D2" type="Marker2D" parent="." unique_id=631180226]
+position = Vector2(20, 17)

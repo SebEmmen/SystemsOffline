@@ -561,6 +561,13 @@ func ready_cover() -> void:
 
 
 func open_cover() -> void:
+	print("[COVER] Interaction received")
+	print("[COVER] Locked: ", locked)
+	print("[COVER] Open: ", open)
+	print("[COVER] Is interacting: ", is_interacting)
+	print("[COVER] Held item ID: ", player.get_held_item_id())
+	print("[COVER] Current held item: ", player.current_held_item)
+
 	if is_interacting or open:
 		return
 	if keypad and keypad.fixed:

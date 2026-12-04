@@ -18,6 +18,8 @@ enum ButtonType {
 var active: bool = false
 var inside: bool = false
 var is_moving: bool = false
+var active: bool = false
+var inside: bool = false
 @export var destination_spawn: SaveManager.Spawn = SaveManager.Spawn.ROOM2_ELEVATOR
 
 var loading_start_time: int = 0

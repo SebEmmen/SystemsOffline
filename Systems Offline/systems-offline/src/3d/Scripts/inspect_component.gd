@@ -51,6 +51,7 @@ var lid_animating: bool = false
 @export var wire_cover: RigidBody3D
 @export var movable_objects: Node3D
 @export var cover: MeshInstance3D
+@export var bridge_controls_scene: PackedScene
 
 var cover_home: Transform3D
 var fixed: bool = false
@@ -70,6 +71,7 @@ var puzzle_instance: Node
 @export var side_screen: MeshInstance3D
 @export var puzzle_dependent: String
 @export var monitor_icon: Sprite3D
+@export var engine_puzzle: Node
 
 
 @export_subgroup("Monitor Translation")
@@ -406,23 +408,37 @@ func _return_cover() -> void:
 
 func _open_puzzle_viewport() -> void:
 	puzzle_layer = puzzle_overlay_scene.instantiate()
-	puzzle_viewport = puzzle_layer.get_node("SubViewportContainer/SubViewport")
+	puzzle_viewport = puzzle_layer.get_node(
+		"SubViewportContainer/SubViewport"
+	)
 
-	puzzle_instance = (load(puzzle_scene) as PackedScene).instantiate()
+	puzzle_instance = (
+		load(puzzle_scene) as PackedScene
+	).instantiate()
+
 	puzzle_viewport.add_child(puzzle_instance)
 
 	var emitter := _find_puzzle_emitter(puzzle_instance)
+
 	if emitter == null:
-		push_error("No node with puzzle_completed found in " + puzzle_scene)
+		push_error(
+			"No node with puzzle_completed found in " 
+			+ puzzle_scene
+		)
 	else:
 		print("Connecting to puzzle script on: ", emitter.get_path())
 		emitter.puzzle_completed.connect(_on_puzzle_completed)
 		emitter.puzzle_exited.connect(exit_puzzle)
 
-	print("overlay: ", puzzle_overlay_scene, " | scene: ", puzzle_scene)
-	print("emitter: ", emitter)
+	# Add the bridge controls to the puzzle overlay
+	if bridge_controls_scene:
+		var bridge_controls = bridge_controls_scene.instantiate()
+		puzzle_layer.add_child(bridge_controls)
+
+		if bridge_controls is CanvasLayer:
+			bridge_controls.layer = puzzle_layer.layer + 1
+
 	get_tree().root.add_child(puzzle_layer)
-	print("overlay in tree: ", puzzle_layer.is_inside_tree())
 
 func _find_puzzle_emitter(root: Node) -> Node:
 	if root.has_signal("puzzle_completed"):
@@ -552,6 +568,8 @@ func update_monitor() -> void:
 func exit_monitor() -> void:
 	if not monitor_active or is_transitioning:
 		return
+	if is_instance_valid(engine_puzzle) and engine_puzzle.call("is_completion_sequence_running"):
+		return
 
 	monitor_active = false
 	monitor_exited.emit()
@@ -563,10 +581,18 @@ func exit_monitor() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	await get_tree().process_frame
 	player.enable_controls()
+	if is_instance_valid(engine_puzzle) and engine_puzzle.get("completed"):
+		SaveManager.save_game()
 #endregion
 func _input(event: InputEvent) -> void:
 	if not is_interacting or is_transitioning:
 		return
+
+	if OS.is_debug_build() and monitor_active and is_instance_valid(engine_puzzle):
+		if event is InputEventKey and event.keycode == KEY_F10 and event.pressed and not event.echo:
+			engine_puzzle.call("debug_complete")
+			get_viewport().set_input_as_handled()
+			return
 
 	if inspect_type == InspectType.PUZZLE:
 		if event.is_action_pressed("ui_cancel"):

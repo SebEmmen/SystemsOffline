@@ -114,6 +114,8 @@
 [ext_resource type="PackedScene" uid="uid://7ygeev1h461s" path="res://src/3d/Scenes/objects/Lab Room/Pear shaped flask.tscn" id="68_621n8"]
 [ext_resource type="PackedScene" uid="uid://d4bt1wb3nvq07" path="res://src/3d/Scenes/objects/Lore Puzzle/Puzzle_Box.tscn" id="69_c5b41"]
 [ext_resource type="PackedScene" uid="uid://c7a6oaf87hf2n" path="res://src/3d/Scenes/objects/wire puzzles/wire_puzzle_lab.tscn" id="71_pa264"]
+[ext_resource type="PackedScene" uid="uid://dcfh1rvkoeuqm" path="res://src/3d/Scenes/objects/Engine Room/Upgrade Puzzle/UpgradeScreen.tscn" id="85_lv8ja"]
+[ext_resource type="PackedScene" uid="uid://cu7p0n88dqm8k" path="res://src/3d/Scenes/objects/Multitool/multitool_piece_3.tscn" id="86_lv8ja"]
 [ext_resource type="PackedScene" uid="uid://b4c7wlu4yddvh" path="res://src/3d/Scenes/objects/Kitchen/Coffeemachine.scn" id="85_5dthn"]
 [ext_resource type="PackedScene" uid="uid://dgg1x81cgpt0i" path="res://src/3d/Scenes/objects/Kitchen/Conveyer and storage.scn" id="86_f0s3k"]
 
@@ -2455,6 +2457,24 @@ transform = Transform3D(0.38426414, 0.33400366, 0.07750863, 0.09822906, 0.004301
 [node name="FloorWithHole" parent="Engine Room" unique_id=2103590163 instance=ExtResource("22_md5ph")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18, 0, 6)
 
+[node name="UpgradeScreenEngine" parent="Engine Room" unique_id=2004128755 instance=ExtResource("85_lv8ja")]
+transform = Transform3D(-6.5567085e-09, 0.15, 0, -0.15, -6.5567085e-09, 0, 0, 0, 0.15, 16.48487, 2.0162544, -15.177891)
+
+[node name="Final_Power up device" parent="Engine Room/UpgradeScreenEngine" index="1" unique_id=2121979830 node_paths=PackedStringArray("player", "player_camera", "transition_camera")]
+player = NodePath("../../../ProtoController")
+player_camera = NodePath("../../../ProtoController/Head/Camera3D")
+transition_camera = NodePath("../../../TransitionCamera")
+
+[node name="EngineUpgradePuzzle" parent="Engine Room/UpgradeScreenEngine/Final_Power up device/MainScreen" parent_id_path=PackedInt32Array(2004128755, 514269480) index="0" unique_id=621427899 node_paths=PackedStringArray("multitool_piece")]
+multitool_piece = NodePath("../../../eye middle lit")
+
+[node name="eye middle lit" parent="Engine Room/UpgradeScreenEngine" unique_id=665818096 node_paths=PackedStringArray("player", "player_camera", "transition_camera") instance=ExtResource("86_lv8ja")]
+transform = Transform3D(-6.9140526e-08, -3.333333, -1.2825531e-07, 1.5817509, -1.4570462e-07, 2.9341393, -2.9341393, 0, 1.5817509, -3.7664185, -0.80300903, -6.1717453)
+visible = false
+player = NodePath("../../../ProtoController")
+player_camera = NodePath("../../../TransitionCamera")
+transition_camera = NodePath("../../../ProtoController/Head/Camera3D")
+
 [node name="WiresEnginePuzzle" parent="Engine Room" unique_id=85002442 node_paths=PackedStringArray("player", "player_camera", "transition_camera") instance=ExtResource("49_lwffk")]
 transform = Transform3D(-4.371139e-09, 0.10000001, 0, -0.10000001, -4.371139e-09, 0, 0, 0, 0.1, 16.196766, 1.5196533, -12.779255)
 player = NodePath("../../ProtoController")
@@ -3086,6 +3106,8 @@ transform = Transform3D(-1, -8.742278e-08, 0, 8.742278e-08, -1, 0, 0, 0, 1, 3.97
 [editable path="Lab/WirePuzzleLab/LabPuzzle/Connection 3/WireSocket4"]
 [editable path="Lab/WirePuzzleLab/LabPuzzle/Connection 3/WireSocket4/wire connection part"]
 [editable path="Lab/WirePuzzleLab/LabPuzzle/Wire space big"]
+[editable path="Engine Room/UpgradeScreenEngine"]
+[editable path="Engine Room/UpgradeScreenEngine/Final_Power up device/MainScreen/EngineUpgradePuzzle"]
 [editable path="Engine Room/WiresEnginePuzzle"]
 [editable path="Engine Room/WiresEnginePuzzle/Engine Puzzle/Wire space big"]
 [editable path="Engine Room/WiresEnginePuzzle/Engine Puzzle/Wire space big/Connection 1/Beginning Wire"]
