@@ -18,6 +18,7 @@ radius = 0.4
 height = 1.8
 
 [node name="ProtoController" type="CharacterBody3D" unique_id=1779789665 node_paths=PackedStringArray("camera", "arm", "ray")]
+collision_layer = 3
 script = ExtResource("1_ucva2")
 camera = NodePath("Head/Camera3D")
 arm = NodePath("Head/Camera3D/Arms")
@@ -46,6 +47,7 @@ current = true
 [node name="RayCast3D" type="RayCast3D" parent="Head/Camera3D" unique_id=428450941 groups=["player_interaction_ray"]]
 transform = Transform3D(2, 0, 0, 0, -8.742278e-08, -2, 0, 2, -8.742278e-08, 0, 0, 0)
 target_position = Vector3(0, -1.5, 0)
+collision_mask = 5
 script = ExtResource("2_1ae3g")
 
 [node name="Arms" parent="Head/Camera3D" unique_id=791901379 instance=ExtResource("3_j2wtt")]

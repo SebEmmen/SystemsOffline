@@ -13,6 +13,7 @@ enum Spawn {
 	ROOM2_ELEVATOR,
 	ROOM2_ENGINE,
 	ROOM1_COMMS,
+	ROOM1_GRAVITY_PAD
 }
 
 const SPAWNS := {
@@ -43,6 +44,12 @@ const SPAWNS := {
 	Spawn.ROOM2_ENGINE: {
 		"scene": "res://src/3d/Scenes/rooms/Room2.tscn",
 		"position": Vector3(17.947350, 0.005000, 6.134831),
+		"yaw": 0,
+		"pitch": 0
+	},
+	Spawn.ROOM1_GRAVITY_PAD: {
+		"scene": "res://src/3d/Scenes/rooms/Room1.tscn",
+		"position": Vector3(-10.0, 0.005000, -6.0),
 		"yaw": 0,
 		"pitch": 0
 	}}
@@ -561,8 +568,14 @@ func change_room(
 	var spawn_position: Vector3 = data["position"]
 
 	if elevator_arrival and is_instance_valid(elevator):
-		player.disable_controls()
-		elevator.call("prepare_arrival")
+		await elevator.call("play_arrival")
+
+	if is_instance_valid(player):
+		player.velocity = Vector3.ZERO
+		player.enable_controls()
+
+	# Save the destination room and restored progression.
+	save_game()
 
 	player.global_position = spawn_position
 	player.velocity = Vector3.ZERO

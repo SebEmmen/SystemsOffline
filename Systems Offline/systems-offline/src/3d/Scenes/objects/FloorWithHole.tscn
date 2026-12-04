@@ -27,7 +27,7 @@ render_priority = 0
 shader = ExtResource("3_4k4qw")
 shader_parameter/hologram_color = Color(0.54974216, 0.30419204, 0.0077433717, 1)
 shader_parameter/activation = 1.0
-shader_parameter/opacity = 0.25
+shader_parameter/opacity = 1.0
 shader_parameter/scan_density = 180.000008075
 shader_parameter/scan_speed = 0.5930000281675
 shader_parameter/scan_angle = 45.0
@@ -59,7 +59,6 @@ _surfaces = [{
 }]
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_r5iys"]
-height = 0.4
 radius = 1.5
 
 [node name="FloorWithHole" type="Node3D" unique_id=2103590163]

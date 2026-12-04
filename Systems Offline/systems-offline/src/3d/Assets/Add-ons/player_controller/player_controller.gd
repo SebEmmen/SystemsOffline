@@ -314,11 +314,18 @@ func _physics_process(delta: float) -> void:
 			ray.scale = Vector3.ONE * 2.0
 
 	# Gravity inversion.
-	if can_gravity_invert and controls_enabled and not gravity_flipping and Input.is_action_just_pressed("gravity_invert"):
-		if is_on_floor() and has_gravity:
-			start_gravity_flip()
-		else:
-			print("[GRAVITY] Must be on a surface with gravity enabled")
+	if Input.is_action_just_pressed("gravity_invert"):
+		if can_gravity_invert and controls_enabled and not gravity_flipping:
+
+			if not is_on_gravity_pad():
+				Notification.show_message(
+					"Stand on a gravity pad to invert gravity.",
+					true
+				)
+
+			elif is_on_floor() and has_gravity:
+				Notification.hide_message()
+				start_gravity_flip()
 
 	# Sprinting
 	if can_sprint and controls_enabled and Input.is_action_pressed(input_sprint):
@@ -617,7 +624,36 @@ func check_input_mappings() -> void:
 		)
 		can_sprint = false
 
+#region Gravity Pads
 
+var gravity_pads: Array[Node3D] = []
+
+
+func enter_gravity_pad(pad: Node3D) -> void:
+	if not gravity_pads.has(pad):
+		gravity_pads.append(pad)
+
+	print("[PLAYER] Entered gravity pad")
+
+
+func exit_gravity_pad(pad: Node3D) -> void:
+	gravity_pads.erase(pad)
+
+	print("[PLAYER] Left gravity pad")
+
+
+func is_on_gravity_pad() -> bool:
+	for pad in gravity_pads:
+		if not is_instance_valid(pad):
+			continue
+
+		if pad.has_method("can_use_pad"):
+			if pad.can_use_pad(self):
+				return true
+
+	return false
+
+#endregion
 
 #region step
 func is_surface_too_steep(normal: Vector3) -> bool:

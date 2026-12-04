@@ -157,11 +157,16 @@ func _get_interactable_node(node: Node) -> Node:
 	if node == null:
 		return null
 
-	# Preserve original interaction detection.
+	# Gravity pads are activated by standing on them,
+	# not by interacting with them.
+	if node is GravityPad:
+		return null
+
+	# Check for interactable objects.
 	if "interaction_type" in node or node.has_method("interact"):
 		return node
 
-	# Only check direct children of the actual collision body.
+	# Check direct children of the collision body.
 	if node == get_collider():
 		for child in node.get_children():
 			if (
@@ -172,5 +177,5 @@ func _get_interactable_node(node: Node) -> Node:
 			):
 				return child
 
-	# Preserve original upward search.
+	# Continue searching upwards.
 	return _get_interactable_node(node.get_parent())
