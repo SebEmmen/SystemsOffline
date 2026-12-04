@@ -2,20 +2,20 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dqiech8hwyx41"
-path.s3tc="res://.godot/imported/Couch astronomy_Cube Color.png-89abdd95fe3942173e56891b78445e62.s3tc.ctex"
+uid="uid://cg5fe3rdi8xtv"
+path.s3tc="res://.godot/imported/wet paws_Sphere 1 Color.png-89dd7a9cb7c8daa7c6cb45961f5dad48.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
-"md5": "65b05bc295e3c701217296c0db09a39f"
+"md5": "d746172c6b9556c6099a25be141de862"
 }
 
 [deps]
 
-source_file="res://src/3d/Assets/Astronomy/Couch astronomy_Cube Color.png"
-dest_files=["res://.godot/imported/Couch astronomy_Cube Color.png-89abdd95fe3942173e56891b78445e62.s3tc.ctex"]
+source_file="res://src/3d/Assets/Lab room/broken tank/wet paws_Sphere 1 Color.png"
+dest_files=["res://.godot/imported/wet paws_Sphere 1 Color.png-89dd7a9cb7c8daa7c6cb45961f5dad48.s3tc.ctex"]
 
 [params]
 
