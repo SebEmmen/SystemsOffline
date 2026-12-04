@@ -221,7 +221,12 @@ func set_inactive() -> void:
 	state = FlaskState.INACTIVE
 	can_interact = false
 
-	object_ref.visible = false
+	if is_output_beaker:
+		object_ref.show()
+		set_liquid(LiquidData.Type.NONE)
+	else:
+		object_ref.hide()
+
 	_set_collision_enabled(false)
 
 
@@ -319,8 +324,13 @@ func consume_output() -> void:
 	if holder and holder.held_flask == self:
 		holder.release_flask()
 
+	# Return the beaker to the mixer.
 	return_home()
+
+	# Empty the beaker.
 	set_liquid(LiquidData.Type.NONE)
+
+	# Keep the empty beaker visible but non-interactable.
 	set_inactive()
 
 

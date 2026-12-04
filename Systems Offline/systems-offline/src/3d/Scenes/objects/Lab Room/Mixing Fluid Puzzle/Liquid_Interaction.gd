@@ -183,3 +183,19 @@ func _drink_coffee(flask: FlaskPickup) -> void:
 	)
 
 	coffee_consumed.emit()
+
+func get_interaction_message() -> String:
+	match action:
+		Action.MIX:
+			return "Press [E] to mix ingredients"
+
+		Action.FUEL_ENGINE:
+			return "Press [E] to fill engine tank"
+
+		Action.DISPOSE:
+			return "Press [E] to dispose of mixture"
+
+		Action.DRINK_COFFEE:
+			return "Press [E] to drink coffee"
+
+	return "Press [E] to interact"

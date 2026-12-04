@@ -103,6 +103,7 @@
 [ext_resource type="PackedScene" uid="uid://csm2p8oscce55" path="res://src/3d/Scenes/objects/Birds/Black bird.scn" id="57_aog76"]
 [ext_resource type="Shader" uid="uid://beqsmko7km16a" path="res://src/3d/Scenes/rooms/door_sparks.gdshader" id="57_puwjo"]
 [ext_resource type="PackedScene" uid="uid://bcru5u5m4n2ni" path="res://src/3d/Scenes/objects/Cages/Cage combi 3.tscn" id="58_umc0a"]
+[ext_resource type="PackedScene" uid="uid://0sc7mw7ua3ex" path="res://src/3d/Scenes/objects/Lab Room/Mixing Fluid Puzzle/WasteContainer.tscn" id="58_urpsg"]
 [ext_resource type="PackedScene" uid="uid://dl1tsrr6oaob" path="res://src/3d/Scenes/objects/Lab Room/Bunsen burner.tscn" id="60_c5b41"]
 [ext_resource type="PackedScene" uid="uid://dty0c4plv33wg" path="res://src/3d/Scenes/objects/Lab Room/Funnel.tscn" id="61_c3xgp"]
 [ext_resource type="PackedScene" uid="uid://dfoxguhfgkyyy" path="res://src/3d/Scenes/objects/Lab Room/Petri dish.tscn" id="62_pa264"]
@@ -1590,7 +1591,7 @@ shading_mode = 0
 albedo_texture = ExtResource("21_65l0n")
 metadata/_gltf_primary_texture_coord = 0
 
-[sub_resource type="ArrayMesh" id="ArrayMesh_055nx"]
+[sub_resource type="ArrayMesh" id="ArrayMesh_urpsg"]
 resource_local_to_scene = true
 _surfaces = [{
 "aabb": AABB(1, -0.9615378, -0.9615378, 0.6852896, 1.9230756, 1.9230756),
@@ -1606,7 +1607,7 @@ _surfaces = [{
 }]
 blend_shape_mode = 0
 
-[sub_resource type="ArrayMesh" id="ArrayMesh_gxcxr"]
+[sub_resource type="ArrayMesh" id="ArrayMesh_055nx"]
 resource_local_to_scene = true
 resource_name = "Lore puzzle model box_Cube_008"
 _surfaces = [{
@@ -1624,33 +1625,33 @@ _surfaces = [{
 "vertex_data": PackedByteArray("AAAAAAAAqioAAP//AACqKgAA/////6oqAAAAAP//qir/////AABU1f//qqr//1TV////////VNX//wAAAABU1f//AAD//1TVAAAAAAAA////////AAD//wAA//8AAP////8AAAAA//8AAP/////+f/////////5///+qqv///n///wAA///+fwAAAAD///5/AAD//wAA/7//////////vwAA//////+//////wAA/78AAAAA////v///AAAAAP+/AAAAAAAA/7///wAA////vwAAqqoAAKoqAACqqv//qioAAFVVAACqKgAAVVX//6oq//+qqgAAVNX//1VVAABU1f//VVX//1TVAACqqgAA/////6qqAAD//wAAVVUAAP////9VVQAA//8AAKqq///+f///VVX///5/AABVVf///n9U1VTVVNVU1VTVVNVU1VTVqqpUVaqqVVWqqlRVqqpUVaqqVFX///9/////f////3////9//3////9/////f////3////9///////9/////f////3////9/AAD/fwAA/38AAP9/AAD/f1TVVNVU1VTVVNVU1VTVVNWqqlVVqqpVVaqqVVX///9/////f////3////9//3////9/////f///")
 }]
 blend_shape_mode = 0
-shadow_mesh = SubResource("ArrayMesh_055nx")
+shadow_mesh = SubResource("ArrayMesh_urpsg")
 
-[sub_resource type="ViewportTexture" id="ViewportTexture_7d4vf"]
+[sub_resource type="ViewportTexture" id="ViewportTexture_gxcxr"]
 viewport_path = NodePath("MainScreen")
 
-[sub_resource type="ORMMaterial3D" id="ORMMaterial3D_2xh2h"]
+[sub_resource type="ORMMaterial3D" id="ORMMaterial3D_7d4vf"]
 resource_local_to_scene = true
-albedo_texture = SubResource("ViewportTexture_7d4vf")
+albedo_texture = SubResource("ViewportTexture_gxcxr")
 
-[sub_resource type="PlaneMesh" id="PlaneMesh_1q10y"]
+[sub_resource type="PlaneMesh" id="PlaneMesh_2xh2h"]
 resource_local_to_scene = true
-material = SubResource("ORMMaterial3D_2xh2h")
+material = SubResource("ORMMaterial3D_7d4vf")
 size = Vector2(5.1, 4.3)
 
-[sub_resource type="ViewportTexture" id="ViewportTexture_ogu4l"]
+[sub_resource type="ViewportTexture" id="ViewportTexture_1q10y"]
 viewport_path = NodePath("SideScreen")
 
-[sub_resource type="ORMMaterial3D" id="ORMMaterial3D_7x3s7"]
+[sub_resource type="ORMMaterial3D" id="ORMMaterial3D_ogu4l"]
 resource_local_to_scene = true
-albedo_texture = SubResource("ViewportTexture_ogu4l")
+albedo_texture = SubResource("ViewportTexture_1q10y")
 
-[sub_resource type="PlaneMesh" id="PlaneMesh_y1hqk"]
+[sub_resource type="PlaneMesh" id="PlaneMesh_7x3s7"]
 resource_local_to_scene = true
-material = SubResource("ORMMaterial3D_7x3s7")
+material = SubResource("ORMMaterial3D_ogu4l")
 size = Vector2(2.7, 4.2)
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_l66y6"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_y1hqk"]
 render_priority = 0
 shader = ExtResource("81_7vaf4")
 shader_parameter/liquid_color = Color(0.1882353, 0.70980394, 0.70980394, 1)
@@ -1668,13 +1669,13 @@ shader_parameter/radius = 1.0
 shader_parameter/surface_offset = 0.002
 shader_parameter/taper = 0.0
 
-[sub_resource type="TextMesh" id="TextMesh_urpsg"]
+[sub_resource type="TextMesh" id="TextMesh_l66y6"]
 material = SubResource("ShaderMaterial_ihkit")
 text = "Sodium Bicarbonate"
 pixel_size = 0.011
 depth = 0.001
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_vo00y"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_hfvj4"]
 render_priority = 0
 shader = ExtResource("81_7vaf4")
 shader_parameter/liquid_color = Color(0.8784314, 0.4, 0.4, 1)
@@ -1684,13 +1685,13 @@ shader_parameter/wave_frequency = 25.0
 shader_parameter/glow_strength = 0.3
 shader_parameter/mesh_height = 0.2
 
-[sub_resource type="TextMesh" id="TextMesh_7vaf4"]
+[sub_resource type="TextMesh" id="TextMesh_vo00y"]
 material = SubResource("ShaderMaterial_ihkit")
 text = "Ammonium Nitrate"
 pixel_size = 0.011
 depth = 0.001
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_7vaf4"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_uvoii"]
 render_priority = 0
 shader = ExtResource("81_7vaf4")
 shader_parameter/liquid_color = Color(0.40392157, 0.30588236, 0.654902, 1)
@@ -1700,34 +1701,130 @@ shader_parameter/wave_frequency = 25.0
 shader_parameter/glow_strength = 0.3
 shader_parameter/mesh_height = 0.2
 
-[sub_resource type="TextMesh" id="TextMesh_055nx"]
+[sub_resource type="TextMesh" id="TextMesh_q3woa"]
 material = SubResource("ShaderMaterial_ihkit")
 text = "Glucopyranoside"
 pixel_size = 0.011
 depth = 0.001
 
-[sub_resource type="ViewportTexture" id="ViewportTexture_q3woa"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_wqyqn"]
+render_priority = 0
+shader = ExtResource("81_7vaf4")
+shader_parameter/liquid_color = Color(0.42745098, 0.61960787, 0.92156863, 1)
+shader_parameter/wave_strength = 0.030000001425
+shader_parameter/wave_speed = 2.0
+shader_parameter/wave_frequency = 25.0
+shader_parameter/glow_strength = 0.3
+shader_parameter/mesh_height = 0.2
+
+[sub_resource type="TextMesh" id="TextMesh_prpu3"]
+material = SubResource("ShaderMaterial_ihkit")
+text = "Polysorbate"
+pixel_size = 0.011
+depth = 0.001
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_qacs7"]
+render_priority = 0
+shader = ExtResource("81_7vaf4")
+shader_parameter/liquid_color = Color(0.94509804, 0.7607843, 0.19607843, 1)
+shader_parameter/wave_strength = 0.030000001425
+shader_parameter/wave_speed = 2.0
+shader_parameter/wave_frequency = 25.0
+shader_parameter/glow_strength = 0.3
+shader_parameter/mesh_height = 0.2
+
+[sub_resource type="TextMesh" id="TextMesh_pejar"]
+material = SubResource("ShaderMaterial_ihkit")
+text = "Lithium Stearate"
+pixel_size = 0.011
+depth = 0.001
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_tt1d6"]
+render_priority = 0
+shader = ExtResource("81_7vaf4")
+shader_parameter/liquid_color = Color(0.41568628, 0.65882355, 0.30980393, 1)
+shader_parameter/wave_strength = 0.030000001425
+shader_parameter/wave_speed = 2.0
+shader_parameter/wave_frequency = 25.0
+shader_parameter/glow_strength = 0.3
+shader_parameter/mesh_height = 0.2
+
+[sub_resource type="TextMesh" id="TextMesh_og7sy"]
+material = SubResource("ShaderMaterial_ihkit")
+text = "Molybdenum Disulfide"
+pixel_size = 0.011
+depth = 0.001
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_g3d7s"]
+render_priority = 0
+shader = ExtResource("81_7vaf4")
+shader_parameter/liquid_color = Color(0.95686275, 0.5529412, 0.7607843, 1)
+shader_parameter/wave_strength = 0.030000001425
+shader_parameter/wave_speed = 2.0
+shader_parameter/wave_frequency = 25.0
+shader_parameter/glow_strength = 0.3
+shader_parameter/mesh_height = 0.2
+
+[sub_resource type="TextMesh" id="TextMesh_uip1s"]
+material = SubResource("ShaderMaterial_ihkit")
+text = "Trimethylxanthine"
+pixel_size = 0.011
+depth = 0.001
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_0gipi"]
+render_priority = 0
+shader = ExtResource("81_7vaf4")
+shader_parameter/liquid_color = Color(0.68235296, 0.4627451, 0.23529412, 1)
+shader_parameter/wave_strength = 0.030000001425
+shader_parameter/wave_speed = 2.0
+shader_parameter/wave_frequency = 25.0
+shader_parameter/glow_strength = 0.3
+shader_parameter/mesh_height = 0.2
+
+[sub_resource type="TextMesh" id="TextMesh_8lx2h"]
+material = SubResource("ShaderMaterial_ihkit")
+text = "Chlorogenic Acid"
+pixel_size = 0.011
+depth = 0.001
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_tu53c"]
+render_priority = 0
+shader = ExtResource("81_7vaf4")
+shader_parameter/liquid_color = Color(0.76862746, 0.96862745, 1, 1)
+shader_parameter/wave_strength = 0.030000001425
+shader_parameter/wave_speed = 2.0
+shader_parameter/wave_frequency = 25.0
+shader_parameter/glow_strength = 0.3
+shader_parameter/mesh_height = 0.2
+
+[sub_resource type="TextMesh" id="TextMesh_dmm6h"]
+material = SubResource("ShaderMaterial_ihkit")
+text = "Dihydrogen Monoxide"
+pixel_size = 0.011
+depth = 0.001
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_f8jxr"]
 viewport_path = NodePath("Final_Power up device/MainScreen")
 
-[sub_resource type="ORMMaterial3D" id="ORMMaterial3D_wqyqn"]
+[sub_resource type="ORMMaterial3D" id="ORMMaterial3D_s44om"]
 resource_local_to_scene = true
-albedo_texture = SubResource("ViewportTexture_q3woa")
+albedo_texture = SubResource("ViewportTexture_f8jxr")
 
-[sub_resource type="PlaneMesh" id="PlaneMesh_prpu3"]
+[sub_resource type="PlaneMesh" id="PlaneMesh_tbqbu"]
 resource_local_to_scene = true
-material = SubResource("ORMMaterial3D_wqyqn")
+material = SubResource("ORMMaterial3D_s44om")
 size = Vector2(5.1, 4.3)
 
-[sub_resource type="ViewportTexture" id="ViewportTexture_qacs7"]
+[sub_resource type="ViewportTexture" id="ViewportTexture_aabts"]
 viewport_path = NodePath("Final_Power up device/SideScreen")
 
-[sub_resource type="ORMMaterial3D" id="ORMMaterial3D_pejar"]
+[sub_resource type="ORMMaterial3D" id="ORMMaterial3D_lhxvi"]
 resource_local_to_scene = true
-albedo_texture = SubResource("ViewportTexture_qacs7")
+albedo_texture = SubResource("ViewportTexture_aabts")
 
-[sub_resource type="PlaneMesh" id="PlaneMesh_tt1d6"]
+[sub_resource type="PlaneMesh" id="PlaneMesh_hlf7h"]
 resource_local_to_scene = true
-material = SubResource("ORMMaterial3D_pejar")
+material = SubResource("ORMMaterial3D_lhxvi")
 size = Vector2(2.7, 4.2)
 
 [sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_wf7d1"]
@@ -1791,19 +1888,19 @@ size = Vector2(0.012, 0.065)
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_v750r"]
 albedo_color = Color(0, 1, 0, 1)
 
-[sub_resource type="ViewportTexture" id="ViewportTexture_og7sy"]
+[sub_resource type="ViewportTexture" id="ViewportTexture_2wn0j"]
 viewport_path = NodePath("Final_Screen on and off/SubViewport")
 
-[sub_resource type="ORMMaterial3D" id="ORMMaterial3D_g3d7s"]
+[sub_resource type="ORMMaterial3D" id="ORMMaterial3D_i8hsr"]
 resource_local_to_scene = true
-albedo_texture = SubResource("ViewportTexture_og7sy")
+albedo_texture = SubResource("ViewportTexture_2wn0j")
 
-[sub_resource type="PlaneMesh" id="PlaneMesh_uip1s"]
+[sub_resource type="PlaneMesh" id="PlaneMesh_a1lsq"]
 resource_local_to_scene = true
-material = SubResource("ORMMaterial3D_g3d7s")
+material = SubResource("ORMMaterial3D_i8hsr")
 size = Vector2(12, 8.5)
 
-[sub_resource type="ArrayMesh" id="ArrayMesh_0gipi"]
+[sub_resource type="ArrayMesh" id="ArrayMesh_3g5a2"]
 resource_local_to_scene = true
 _surfaces = [{
 "aabb": AABB(1, -0.9615378, -0.9615378, 0.6852896, 1.9230756, 1.9230756),
@@ -1819,7 +1916,7 @@ _surfaces = [{
 }]
 blend_shape_mode = 0
 
-[sub_resource type="ArrayMesh" id="ArrayMesh_8lx2h"]
+[sub_resource type="ArrayMesh" id="ArrayMesh_cw828"]
 resource_local_to_scene = true
 resource_name = "Lore puzzle model box_Cube_008"
 _surfaces = [{
@@ -1837,7 +1934,7 @@ _surfaces = [{
 "vertex_data": PackedByteArray("AAAAAAAAqioAAP//AACqKgAA/////6oqAAAAAP//qir/////AABU1f//qqr//1TV////////VNX//wAAAABU1f//AAD//1TVAAAAAAAA////////AAD//wAA//8AAP////8AAAAA//8AAP/////+f/////////5///+qqv///n///wAA///+fwAAAAD///5/AAD//wAA/7//////////vwAA//////+//////wAA/78AAAAA////v///AAAAAP+/AAAAAAAA/7///wAA////vwAAqqoAAKoqAACqqv//qioAAFVVAACqKgAAVVX//6oq//+qqgAAVNX//1VVAABU1f//VVX//1TVAACqqgAA/////6qqAAD//wAAVVUAAP////9VVQAA//8AAKqq///+f///VVX///5/AABVVf///n9U1VTVVNVU1VTVVNVU1VTVqqpUVaqqVVWqqlRVqqpUVaqqVFX///9/////f////3////9//3////9/////f////3////9///////9/////f////3////9/AAD/fwAA/38AAP9/AAD/f1TVVNVU1VTVVNVU1VTVVNWqqlVVqqpVVaqqVVX///9/////f////3////9//3////9/////f///")
 }]
 blend_shape_mode = 0
-shadow_mesh = SubResource("ArrayMesh_0gipi")
+shadow_mesh = SubResource("ArrayMesh_3g5a2")
 
 [node name="Room2" type="Node3D" unique_id=1728398301]
 
@@ -2235,7 +2332,7 @@ player_camera = NodePath("../../../ProtoController/Head/Camera3D")
 transition_camera = NodePath("../../../TransitionCamera")
 
 [node name="Screen" parent="Lab/PuzzleBox/Lore puzzle model box" index="11" unique_id=1255419613]
-mesh = SubResource("ArrayMesh_gxcxr")
+mesh = SubResource("ArrayMesh_055nx")
 
 [node name="Final_Power up device" parent="Lab" unique_id=1412531148 node_paths=PackedStringArray("player", "player_camera", "transition_camera") instance=ExtResource("49_o6v87")]
 transform = Transform3D(-3.3454075e-05, -8.554344e-09, -0.15, -0.085397094, 0.12331803, 1.9038838e-05, 0.12331803, 0.085397094, -2.7508142e-05, -11.823721, 1.2527643, -16.888128)
@@ -2245,10 +2342,10 @@ player_camera = NodePath("../../ProtoController/Head/Camera3D")
 transition_camera = NodePath("../../TransitionCamera")
 
 [node name="Main Screen" parent="Lab/Final_Power up device" index="13" unique_id=1813707322]
-mesh = SubResource("PlaneMesh_1q10y")
+mesh = SubResource("PlaneMesh_2xh2h")
 
 [node name="Side Screen" parent="Lab/Final_Power up device" index="14" unique_id=778415305]
-mesh = SubResource("PlaneMesh_y1hqk")
+mesh = SubResource("PlaneMesh_7x3s7")
 
 [node name="StaticBody3D" parent="Lab/Final_Power up device" index="18" unique_id=1071024214 node_paths=PackedStringArray("sub_viewport", "screen_mesh", "inspect", "puzzle")]
 sub_viewport = NodePath("../MainScreen")
@@ -2305,6 +2402,8 @@ transform = Transform3D(-0.003000636, 0, 0.09995497, 0, 0.1, 0, -0.09995497, 0, 
 transform = Transform3D(7.0000014, 0, 0, 0, 7, 0, 0, 0, 7.0000014, -0.0019264221, 0.052880287, 0.063840866)
 
 [node name="MixerBeaker" parent="Lab/Mixer/OutputBeaker" parent_id_path=PackedInt32Array(118773802, 173122447) index="0" unique_id=853824722]
+has_liquid = false
+hold_scale = 0.5
 interaction_type = null
 is_multitool_key = null
 is_part_of_tutorial = null
@@ -2313,6 +2412,9 @@ pickup_message = null
 rotation_speed = null
 array_sounds = null
 quest_event_id = null
+
+[node name="WasteContainer" parent="Lab" unique_id=463735297 instance=ExtResource("58_urpsg")]
+transform = Transform3D(-0.35011554, 0, 0.93670654, 0, 1, 0, -0.93670654, 0, -0.35011554, -2.3547502, 1.079123, 6.6053314)
 
 [node name="Birds" type="Node" parent="Lab" unique_id=282181421]
 
@@ -2435,10 +2537,12 @@ transform = Transform3D(0.38426414, 0.33400366, 0.07750863, 0.09822906, 0.004301
 [node name="Mixer Flasks" type="Node" parent="Lab" unique_id=2130142784]
 
 [node name="Sodium Bicarbonate" parent="Lab/Mixer Flasks" unique_id=1519466146 instance=ExtResource("80_kedxu")]
-transform = Transform3D(0.1, 0, 0, 0, 0.1, 0, 0, 0, 0.1, -2.24451, 1.079802, 4.1493473)
+transform = Transform3D(-0.08884426, 0, -0.045898773, 0, 0.099999994, 0, 0.045898773, 0, -0.08884426, 2.7042484, 1.4174808, 6.5757957)
 
-[node name="FlaskPickup" parent="Lab/Mixer Flasks/Sodium Bicarbonate/Mixer-lab (Erlenmeyer flask)/StaticBody3D" parent_id_path=PackedInt32Array(1519466146, 450719811) index="1" unique_id=636805295]
+[node name="FlaskPickup" parent="Lab/Mixer Flasks/Sodium Bicarbonate/Mixer-lab (Erlenmeyer flask)/StaticBody3D" parent_id_path=PackedInt32Array(1519466146, 450719811) index="1" unique_id=636805295 node_paths=PackedStringArray("player")]
 liquid_type = 2
+interaction_type = null
+player = NodePath("../../../../../../ProtoController")
 is_multitool_key = null
 is_part_of_tutorial = null
 is_holdable = null
@@ -2448,16 +2552,17 @@ array_sounds = null
 quest_event_id = null
 
 [node name="Liquid" parent="Lab/Mixer Flasks/Sodium Bicarbonate" index="1" unique_id=397549094]
-material_override = SubResource("ShaderMaterial_l66y6")
+material_override = SubResource("ShaderMaterial_y1hqk")
 
 [node name="CurvedLabel" parent="Lab/Mixer Flasks/Sodium Bicarbonate" index="2" unique_id=1440192433]
-mesh = SubResource("TextMesh_urpsg")
+mesh = SubResource("TextMesh_l66y6")
 
 [node name="Ammonium Nitrate" parent="Lab/Mixer Flasks" unique_id=14229172 instance=ExtResource("80_kedxu")]
-transform = Transform3D(0.1, 0, 0, 0, 0.1, 0, 0, 0, 0.1, -2.4547455, 1.0798019, 4.4419923)
+transform = Transform3D(-0.0999589, 0, 0.0028669157, 0, 0.1, 0, -0.0028669157, 0, -0.0999589, 3.0158439, 1.4174807, 5.9298863)
 
 [node name="FlaskPickup" parent="Lab/Mixer Flasks/Ammonium Nitrate/Mixer-lab (Erlenmeyer flask)/StaticBody3D" parent_id_path=PackedInt32Array(14229172, 450719811) index="1" unique_id=636805295 node_paths=PackedStringArray("player")]
 liquid_type = 1
+interaction_type = null
 player = NodePath("../../../../../../ProtoController")
 is_multitool_key = null
 is_part_of_tutorial = null
@@ -2468,16 +2573,17 @@ array_sounds = null
 quest_event_id = null
 
 [node name="Liquid" parent="Lab/Mixer Flasks/Ammonium Nitrate" index="1" unique_id=397549094]
-material_override = SubResource("ShaderMaterial_vo00y")
+material_override = SubResource("ShaderMaterial_hfvj4")
 
 [node name="CurvedLabel" parent="Lab/Mixer Flasks/Ammonium Nitrate" index="2" unique_id=1440192433]
-mesh = SubResource("TextMesh_7vaf4")
+mesh = SubResource("TextMesh_vo00y")
 
 [node name="Glucopyranoside" parent="Lab/Mixer Flasks" unique_id=875496828 instance=ExtResource("80_kedxu")]
-transform = Transform3D(0.1, 0, 0, 0, 0.1, 0, 0, 0, 0.1, -2.24451, 1.079802, 4.7026243)
+transform = Transform3D(-0.095031336, 0, -0.031129498, 0, 0.099999994, 0, 0.031129498, 0, -0.095031336, 2.7519073, 1.4174808, 4.202061)
 
 [node name="FlaskPickup" parent="Lab/Mixer Flasks/Glucopyranoside/Mixer-lab (Erlenmeyer flask)/StaticBody3D" parent_id_path=PackedInt32Array(875496828, 450719811) index="1" unique_id=636805295 node_paths=PackedStringArray("player")]
 liquid_type = 3
+interaction_type = null
 player = NodePath("../../../../../../ProtoController")
 is_multitool_key = null
 is_part_of_tutorial = null
@@ -2488,10 +2594,136 @@ array_sounds = null
 quest_event_id = null
 
 [node name="Liquid" parent="Lab/Mixer Flasks/Glucopyranoside" index="1" unique_id=397549094]
-material_override = SubResource("ShaderMaterial_7vaf4")
+material_override = SubResource("ShaderMaterial_uvoii")
 
 [node name="CurvedLabel" parent="Lab/Mixer Flasks/Glucopyranoside" index="2" unique_id=1440192433]
-mesh = SubResource("TextMesh_055nx")
+mesh = SubResource("TextMesh_q3woa")
+
+[node name="Polysorbate" parent="Lab/Mixer Flasks" unique_id=71750607 instance=ExtResource("80_kedxu")]
+transform = Transform3D(-0.0999589, 0, 0.0028669157, 0, 0.1, 0, -0.0028669157, 0, -0.0999589, 3.1012595, 1.4174808, 5.090065)
+
+[node name="FlaskPickup" parent="Lab/Mixer Flasks/Polysorbate/Mixer-lab (Erlenmeyer flask)/StaticBody3D" parent_id_path=PackedInt32Array(71750607, 450719811) index="1" unique_id=636805295 node_paths=PackedStringArray("player")]
+liquid_type = 4
+interaction_type = null
+player = NodePath("../../../../../../ProtoController")
+is_multitool_key = null
+is_part_of_tutorial = null
+is_holdable = null
+pickup_message = null
+rotation_speed = null
+array_sounds = null
+quest_event_id = null
+
+[node name="Liquid" parent="Lab/Mixer Flasks/Polysorbate" index="1" unique_id=397549094]
+material_override = SubResource("ShaderMaterial_wqyqn")
+
+[node name="CurvedLabel" parent="Lab/Mixer Flasks/Polysorbate" index="2" unique_id=1440192433]
+mesh = SubResource("TextMesh_prpu3")
+
+[node name="Lithium Stearate" parent="Lab/Mixer Flasks" unique_id=560667229 instance=ExtResource("80_kedxu")]
+transform = Transform3D(-0.0999589, 0, 0.0028669157, 0, 0.1, 0, -0.0028669157, 0, -0.0999589, 2.6525278, 1.4174808, 6.128029)
+
+[node name="FlaskPickup" parent="Lab/Mixer Flasks/Lithium Stearate/Mixer-lab (Erlenmeyer flask)/StaticBody3D" parent_id_path=PackedInt32Array(560667229, 450719811) index="1" unique_id=636805295 node_paths=PackedStringArray("player")]
+liquid_type = 5
+interaction_type = null
+player = NodePath("../../../../../../ProtoController")
+is_multitool_key = null
+is_part_of_tutorial = null
+is_holdable = null
+pickup_message = null
+rotation_speed = null
+array_sounds = null
+quest_event_id = null
+
+[node name="Liquid" parent="Lab/Mixer Flasks/Lithium Stearate" index="1" unique_id=397549094]
+material_override = SubResource("ShaderMaterial_qacs7")
+
+[node name="CurvedLabel" parent="Lab/Mixer Flasks/Lithium Stearate" index="2" unique_id=1440192433]
+mesh = SubResource("TextMesh_pejar")
+
+[node name="Molybdenum Disulfide" parent="Lab/Mixer Flasks" unique_id=623840888 instance=ExtResource("80_kedxu")]
+transform = Transform3D(-0.056099176, 0, 0.08278215, 0, 0.09999999, 0, -0.08278215, 0, -0.056099176, 3.0932853, 1.4174808, 4.6126404)
+
+[node name="FlaskPickup" parent="Lab/Mixer Flasks/Molybdenum Disulfide/Mixer-lab (Erlenmeyer flask)/StaticBody3D" parent_id_path=PackedInt32Array(623840888, 450719811) index="1" unique_id=636805295 node_paths=PackedStringArray("player")]
+liquid_type = 6
+interaction_type = null
+player = NodePath("../../../../../../ProtoController")
+is_multitool_key = null
+is_part_of_tutorial = null
+is_holdable = null
+pickup_message = null
+rotation_speed = null
+array_sounds = null
+quest_event_id = null
+
+[node name="Liquid" parent="Lab/Mixer Flasks/Molybdenum Disulfide" index="1" unique_id=397549094]
+material_override = SubResource("ShaderMaterial_tt1d6")
+
+[node name="CurvedLabel" parent="Lab/Mixer Flasks/Molybdenum Disulfide" index="2" unique_id=1440192433]
+mesh = SubResource("TextMesh_og7sy")
+
+[node name="Trimethylxanthine" parent="Lab/Mixer Flasks" unique_id=1587353709 instance=ExtResource("80_kedxu")]
+transform = Transform3D(-0.09305593, 0.00010258911, 0.036613975, 0.00039459718, 0.09999663, 0.0007227036, -0.036611993, 0.00081699603, -0.09305317, 2.9552462, 1.4174808, 6.2944508)
+
+[node name="FlaskPickup" parent="Lab/Mixer Flasks/Trimethylxanthine/Mixer-lab (Erlenmeyer flask)/StaticBody3D" parent_id_path=PackedInt32Array(1587353709, 450719811) index="1" unique_id=636805295 node_paths=PackedStringArray("player")]
+liquid_type = 7
+interaction_type = null
+player = NodePath("../../../../../../ProtoController")
+is_multitool_key = null
+is_part_of_tutorial = null
+is_holdable = null
+pickup_message = null
+rotation_speed = null
+array_sounds = null
+quest_event_id = null
+
+[node name="Liquid" parent="Lab/Mixer Flasks/Trimethylxanthine" index="1" unique_id=397549094]
+material_override = SubResource("ShaderMaterial_g3d7s")
+
+[node name="CurvedLabel" parent="Lab/Mixer Flasks/Trimethylxanthine" index="2" unique_id=1440192433]
+mesh = SubResource("TextMesh_uip1s")
+
+[node name="Chlorogenic Acid" parent="Lab/Mixer Flasks" unique_id=1432864043 instance=ExtResource("80_kedxu")]
+transform = Transform3D(-0.0999589, 0, 0.0028669157, 0, 0.1, 0, -0.0028669157, 0, -0.0999589, 2.8538136, 1.4174808, 5.592473)
+
+[node name="FlaskPickup" parent="Lab/Mixer Flasks/Chlorogenic Acid/Mixer-lab (Erlenmeyer flask)/StaticBody3D" parent_id_path=PackedInt32Array(1432864043, 450719811) index="1" unique_id=636805295 node_paths=PackedStringArray("player")]
+liquid_type = 8
+interaction_type = null
+player = NodePath("../../../../../../ProtoController")
+is_multitool_key = null
+is_part_of_tutorial = null
+is_holdable = null
+pickup_message = null
+rotation_speed = null
+array_sounds = null
+quest_event_id = null
+
+[node name="Liquid" parent="Lab/Mixer Flasks/Chlorogenic Acid" index="1" unique_id=397549094]
+material_override = SubResource("ShaderMaterial_0gipi")
+
+[node name="CurvedLabel" parent="Lab/Mixer Flasks/Chlorogenic Acid" index="2" unique_id=1440192433]
+mesh = SubResource("TextMesh_8lx2h")
+
+[node name="Dihydrogen Monoxide" parent="Lab/Mixer Flasks" unique_id=2084606863 instance=ExtResource("80_kedxu")]
+transform = Transform3D(-0.0999589, 0, 0.0028669157, 0, 0.1, 0, -0.0028669157, 0, -0.0999589, 2.6765902, 1.4174808, 4.7529883)
+
+[node name="FlaskPickup" parent="Lab/Mixer Flasks/Dihydrogen Monoxide/Mixer-lab (Erlenmeyer flask)/StaticBody3D" parent_id_path=PackedInt32Array(2084606863, 450719811) index="1" unique_id=636805295 node_paths=PackedStringArray("player")]
+liquid_type = 9
+interaction_type = null
+player = NodePath("../../../../../../ProtoController")
+is_multitool_key = null
+is_part_of_tutorial = null
+is_holdable = null
+pickup_message = null
+rotation_speed = null
+array_sounds = null
+quest_event_id = null
+
+[node name="Liquid" parent="Lab/Mixer Flasks/Dihydrogen Monoxide" index="1" unique_id=397549094]
+material_override = SubResource("ShaderMaterial_tu53c")
+
+[node name="CurvedLabel" parent="Lab/Mixer Flasks/Dihydrogen Monoxide" index="2" unique_id=1440192433]
+mesh = SubResource("TextMesh_dmm6h")
 
 [node name="Engine Room" type="Node" parent="." unique_id=266432225]
 
@@ -2507,10 +2739,10 @@ player_camera = NodePath("../../../ProtoController/Head/Camera3D")
 transition_camera = NodePath("../../../TransitionCamera")
 
 [node name="Main Screen" parent="Engine Room/UpgradeScreenEngine/Final_Power up device" index="12" unique_id=1682995392]
-mesh = SubResource("PlaneMesh_prpu3")
+mesh = SubResource("PlaneMesh_tbqbu")
 
 [node name="Side Screen" parent="Engine Room/UpgradeScreenEngine/Final_Power up device" index="13" unique_id=919604644]
-mesh = SubResource("PlaneMesh_tt1d6")
+mesh = SubResource("PlaneMesh_hlf7h")
 
 [node name="EngineUpgradePuzzle" parent="Engine Room/UpgradeScreenEngine/Final_Power up device/MainScreen" parent_id_path=PackedInt32Array(2004128755, 514269480) index="0" unique_id=621427899 node_paths=PackedStringArray("multitool_piece")]
 multitool_piece = NodePath("../../../eye middle lit")
@@ -2697,7 +2929,7 @@ player_camera = NodePath("../../../ProtoController/Head/Camera3D")
 transition_camera = NodePath("../../../TransitionCamera")
 
 [node name="Main Screen" parent="Engine Room/Boiler/BoilerPuzzleScreen/Final_Screen on and off" parent_id_path=PackedInt32Array(1148602733, 1234801884, 1985759081) index="8" unique_id=2042944516]
-mesh = SubResource("PlaneMesh_uip1s")
+mesh = SubResource("PlaneMesh_a1lsq")
 
 [node name="FuelTank2" parent="Engine Room" unique_id=126686054 instance=ExtResource("15_bipn2")]
 transform = Transform3D(-1.0000001, 0, -8.7422784e-08, 0, 1, 0, 8.7422784e-08, 0, -1.0000001, 27.523663, 3.0584803, 0.21245193)
@@ -2794,7 +3026,7 @@ player_camera = NodePath("../../../ProtoController/Head/Camera3D")
 transition_camera = NodePath("../../../TransitionCamera")
 
 [node name="Screen" parent="Astronomy/PuzzleBox3/Lore puzzle model box" index="11" unique_id=1255419613]
-mesh = SubResource("ArrayMesh_8lx2h")
+mesh = SubResource("ArrayMesh_cw828")
 
 [node name="Pipes around the rooms" type="Node" parent="." unique_id=517175589]
 
@@ -3140,6 +3372,12 @@ transform = Transform3D(-1, -8.742278e-08, 0, 8.742278e-08, -1, 0, 0, 0, 1, 3.97
 [editable path="Lab/Mixer Flasks/Sodium Bicarbonate"]
 [editable path="Lab/Mixer Flasks/Ammonium Nitrate"]
 [editable path="Lab/Mixer Flasks/Glucopyranoside"]
+[editable path="Lab/Mixer Flasks/Polysorbate"]
+[editable path="Lab/Mixer Flasks/Lithium Stearate"]
+[editable path="Lab/Mixer Flasks/Molybdenum Disulfide"]
+[editable path="Lab/Mixer Flasks/Trimethylxanthine"]
+[editable path="Lab/Mixer Flasks/Chlorogenic Acid"]
+[editable path="Lab/Mixer Flasks/Dihydrogen Monoxide"]
 [editable path="Engine Room/UpgradeScreenEngine"]
 [editable path="Engine Room/UpgradeScreenEngine/Final_Power up device/MainScreen/EngineUpgradePuzzle"]
 [editable path="Engine Room/WiresEnginePuzzle"]
