@@ -341,8 +341,11 @@ func _update_upgrades() -> void:
 			upgrade_unlocked_states[i] = false
 			_set_upgrade_active_if_needed(i, false)
 
-		# Keep the first upgrade active.
-		if i == 0 and unlocked:
+		# Keep passive upgrades permanently active.
+		if unlocked and upgrades_ids[i] in [
+			"comms_upgrade",
+			"strength_upgrade"
+		]:
 			_set_upgrade_active_if_needed(i, true)
 
 

@@ -233,13 +233,20 @@ func interact_upgrade() -> void:
 	queue_free()
 
 func unlock_pickup() -> void:
-	if SaveManager.is_multitool_part_complete(_get_upgrade_id()):
+	var upgrade_id := _get_upgrade_id()
+
+	if upgrade_id.is_empty():
+		return
+
+	if SaveManager.is_multitool_part_complete(upgrade_id):
+		return
+
+	if not _is_pickup_unlocked():
 		return
 
 	can_interact = true
-	object_ref.visible = true
 
 	if is_instance_valid(object_ref):
 		object_ref.visible = true
 
-	print("[MULTITOOL] Pickup unlocked: ", _get_upgrade_id())
+	print("[MULTITOOL] Pickup unlocked: ", upgrade_id)

@@ -12,7 +12,7 @@ shader = ExtResource("4_6kbyr")
 shader_parameter/glow_color = Color(1, 0.6509804, 0.2509804, 1)
 shader_parameter/glow_strength = 10.0
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_5cieh"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_hg1j0"]
 render_priority = 0
 shader = ExtResource("4_u4ddo")
 shader_parameter/base_color = Color(0.19076914, 0.3440975, 0.16231093, 1)
@@ -32,7 +32,7 @@ item_data = ExtResource("3_d5wvf")
 [node name="eye middle" parent="." index="0" unique_id=916164256]
 transform = Transform3D(0.13175948, -0.06772377, -0.05299886, 0.05244598, -0.0034647374, 0.16062067, -0.0657691, -0.13843827, 0.02190705, 0, 0, 0)
 material_overlay = SubResource("ShaderMaterial_6kbyr")
-surface_material_override/0 = SubResource("ShaderMaterial_5cieh")
+surface_material_override/0 = SubResource("ShaderMaterial_hg1j0")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="." index="1" unique_id=292978964]
 

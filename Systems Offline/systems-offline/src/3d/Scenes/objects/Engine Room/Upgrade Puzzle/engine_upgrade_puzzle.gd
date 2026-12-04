@@ -19,8 +19,8 @@ signal puzzle_exited
 
 @export_group("Multitool")
 @export var multitool_piece: Node3D
-@export var upgrade_rise_height: float = 0.3
-@export var upgrade_rise_duration: float = 3.0
+@export var piece_movement: Vector3 = Vector3(0, 0.3, 0)
+@export var piece_duration: float = 3.0
 
 @export_group("Camera Transition")
 @export var transition_camera: Camera3D
@@ -43,10 +43,10 @@ var _previous_camera: Camera3D
 @export_group("Inspection")
 @export var inspect_component: InspectComponent
 @export var upgrade_item_id: String = "strength_upgrade"
-@export var reveal_delay: float = 0.8
+@export var reveal_delay: float = 0.2
 
 @export_group("Puzzle Progress")
-@export var puzzle_id: String = "strength_upgrade"
+@export var puzzle_id: String = "engine_upgrade"
 
 @export_group("Completion Feedback")
 @export var completion_panel: Control
@@ -106,7 +106,7 @@ func _initialize_3d_state() -> void:
 	_set_completion_meshes(completed)
 	_set_upgrade_available(completed and not SaveManager.is_multitool_part_complete(upgrade_item_id))
 	if completed and is_instance_valid(multitool_piece) and multitool_piece.visible:
-		multitool_piece.global_position = _upgrade_home + Vector3.UP * upgrade_rise_height
+		multitool_piece.global_position = _upgrade_home + piece_movement
 	print("[EnginePuzzle] Ready | valid=", valid, " | upgrade=", multitool_piece, " | camera=", transition_camera, " | inspect=", inspect_component)
 	if is_instance_valid(inspect_component) and inspect_component.monitor_active:
 		activate()
@@ -132,14 +132,38 @@ func _set_completion_meshes(solved: bool) -> void:
 		invalid.visible = not solved
 
 
-func _set_upgrade_available(available: bool, interactable: bool = true) -> void:
+func _set_upgrade_available(
+	available: bool,
+	interactable: bool = true
+) -> void:
+
 	if not is_instance_valid(multitool_piece):
+		push_warning("[EnginePuzzle] Multitool piece missing!")
 		return
+
+	if SaveManager.is_multitool_part_complete(upgrade_item_id):
+		available = false
+
 	multitool_piece.visible = available
+
+	# Update the pickup component.
 	if "can_interact" in multitool_piece:
-		multitool_piece.set("can_interact", available and interactable)
-	else:
-		push_warning("[EnginePuzzle] Upgrade node has no can_interact property; assign the pickup root")
+		multitool_piece.set(
+			"can_interact",
+			available and interactable
+		)
+
+	# Also update the actual physical model.
+	if "object_ref" in multitool_piece:
+		var model := multitool_piece.get("object_ref") as Node3D
+
+		if is_instance_valid(model):
+			model.visible = available
+
+	print("[EnginePuzzle] Upgrade available: ", available)
+	print("[EnginePuzzle] Upgrade visible: ",
+		multitool_piece.is_visible_in_tree()
+	)
 
 
 func activate() -> void:
@@ -419,41 +443,58 @@ func _check_completion() -> void:
 func _complete_puzzle() -> void:
 	if completed:
 		return
+
 	completed = true
 	_completion_sequence_running = true
+
 	_set_interaction(false)
+
 	if selected_ring:
 		selected_ring.set_selected(false)
 		selected_ring = null
 
-	# SaveManager emits a signal synchronously; apply visuals afterwards.
 	SaveManager.complete_puzzle(puzzle_id)
+
 	_set_completion_meshes(true)
-	print("[EnginePuzzle] Completed: ", puzzle_id)
+
 	if completion_sound:
 		completion_sound.play()
 
-	var upgrade_available := is_instance_valid(multitool_piece) and not SaveManager.is_multitool_part_complete(upgrade_item_id)
-	print("[EnginePuzzle] Active=", _active, " | Upgrade available=", upgrade_available)
+	var upgrade_available := (
+		is_instance_valid(multitool_piece)
+		and not SaveManager.is_multitool_part_complete(
+			upgrade_item_id
+		)
+	)
+
 	if upgrade_available:
 		_set_upgrade_available(true, false)
-	else:
-		push_warning("[EnginePuzzle] Upgrade missing or already collected")
 
-	await get_tree().create_timer(reveal_delay).timeout
-	if upgrade_available and is_instance_valid(multitool_piece):
 		if _active:
 			await pan_to_multitool_piece()
-		else:
-			print("[EnginePuzzle] Reveal skipped: inspection ended")
-		if is_instance_valid(multitool_piece) and not SaveManager.is_multitool_part_complete(upgrade_item_id):
-			if _upgrade_home_set:
-				multitool_piece.global_position = _upgrade_home + Vector3.UP * upgrade_rise_height
-			_set_upgrade_available(true)
+
+		if is_instance_valid(multitool_piece):
+			if not SaveManager.is_multitool_part_complete(
+				upgrade_item_id
+			):
+				if _upgrade_home_set:
+					multitool_piece.global_position = (
+						_upgrade_home + piece_movement
+					)
+
+				_set_upgrade_available(true)
 
 	_completion_sequence_running = false
-	print("[EnginePuzzle] Completion sequence finished")
+
+	SaveManager.save_game()
+
 	puzzle_completed.emit()
+
+	if is_instance_valid(inspect_component):
+		if inspect_component.monitor_active:
+			inspect_component.exit_monitor()
+
+	print("[EnginePuzzle] Completion sequence finished")
 
 
 func _play_completion_animation() -> void:
@@ -570,59 +611,104 @@ func pan_to_multitool_piece() -> void:
 	if _panning:
 		return
 
-	if transition_camera == null or multitool_piece == null:
-		push_error("PAN: Transition camera or Multitool piece not assigned!")
+	if not is_instance_valid(multitool_piece):
+		push_error("[EnginePuzzle] Multitool piece not assigned!")
+		return
+
+	if not is_instance_valid(transition_camera):
+		push_error("[EnginePuzzle] Transition camera not assigned!")
 		return
 
 	var inspect_camera := get_tree().root.get_camera_3d()
+
 	if inspect_camera == null or inspect_camera == transition_camera:
-		push_error("PAN: No valid inspect camera!")
+		push_error("[EnginePuzzle] No valid inspect camera!")
 		return
-	
+
 	multitool_piece.visible = true
+
 	_panning = true
 	_pan_cancelled = false
 
+	# Store camera properties.
+	_previous_camera = inspect_camera
+	_camera_original_transform = transition_camera.transform
+	_camera_original_top_level = transition_camera.top_level
+	_camera_original_fov = transition_camera.fov
+
 	var start_transform := inspect_camera.global_transform.orthonormalized()
 	var target_transform := transition_camera.global_transform.orthonormalized()
-	var original_transform := transition_camera.transform
-	var original_top_level := transition_camera.top_level
+
 	var start_fov := inspect_camera.fov
 	var target_fov := transition_camera.fov
 
+	# Start from the inspection camera.
 	transition_camera.top_level = true
 	transition_camera.global_transform = start_transform
 	transition_camera.fov = start_fov
 	transition_camera.make_current()
 
-	var piece_target := multitool_piece.global_position + Vector3.UP * 0.3
+	# Calculate the multitool destination.
+	if not _upgrade_home_set:
+		_upgrade_home = multitool_piece.global_position
+		_upgrade_home_set = true
 
+	var piece_target := _upgrade_home + piece_movement
+
+	# Pan towards the multitool.
 	_pan_tween = create_tween()
 	_pan_tween.set_parallel(true)
-	_pan_tween.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN_OUT)
-	_pan_tween.tween_property(transition_camera, "global_transform", target_transform, camera_duration)
-	_pan_tween.tween_property(transition_camera, "fov", target_fov, camera_duration)
-	_pan_tween.tween_property(multitool_piece, "global_position", piece_target, 3.0) \
-		.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	_pan_tween.set_trans(Tween.TRANS_QUAD)
+	_pan_tween.set_ease(Tween.EASE_IN_OUT)
+
+	_pan_tween.tween_property(
+		transition_camera,
+		"global_transform",
+		target_transform,
+		camera_duration
+	)
+
+	_pan_tween.tween_property(
+		transition_camera,
+		"fov",
+		target_fov,
+		camera_duration
+	)
+
+	# Animate the multitool out of its holder.
+	_pan_tween.tween_property(
+		multitool_piece,
+		"global_position",
+		piece_target,
+		piece_duration
+	).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 
 	await _pan_tween.finished
 
+	# Return to the inspection camera.
 	if not _pan_cancelled:
 		_return_tween = create_tween()
 		_return_tween.set_parallel(true)
-		_return_tween.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN_OUT)
-		_return_tween.tween_property(transition_camera, "global_transform", start_transform, return_duration)
-		_return_tween.tween_property(transition_camera, "fov", start_fov, return_duration)
+		_return_tween.set_trans(Tween.TRANS_QUAD)
+		_return_tween.set_ease(Tween.EASE_IN_OUT)
+
+		_return_tween.tween_property(
+			transition_camera,
+			"global_transform",
+			start_transform,
+			return_duration
+		)
+
+		_return_tween.tween_property(
+			transition_camera,
+			"fov",
+			start_fov,
+			return_duration
+		)
+
 		await _return_tween.finished
 
-	# Only hand the view back if the transition camera still owns it
-	if not _pan_cancelled and transition_camera.current \
-			and is_instance_valid(inspect_camera) and inspect_camera.is_inside_tree():
-		inspect_camera.make_current()
-
-	transition_camera.top_level = original_top_level
-	transition_camera.transform = original_transform
-	transition_camera.fov = target_fov
+	_restore_camera()
 
 	_panning = false
 
