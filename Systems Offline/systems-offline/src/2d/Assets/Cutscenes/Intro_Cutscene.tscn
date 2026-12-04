@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://duy2q3f2vq6ou"]
 
 [ext_resource type="Script" uid="uid://bc5hubgcmkt1h" path="res://src/2d/Assets/Cutscenes/intro_cutscene.gd" id="1_wet8b"]
-[ext_resource type="VideoStream" uid="uid://b5n7hgufgsuef" path="res://src/2d/Assets/Cutscenes/Final_Intro_converted.ogv" id="2_wet8b"]
+[ext_resource type="VideoStream" uid="uid://bwhy0k4ha0hq0" path="res://src/2d/Assets/Cutscenes/Final final_intro.ogv" id="2_wet8b"]
 
 [node name="IntroCutscene" type="Control" unique_id=1658320775]
 layout_mode = 3

@@ -567,16 +567,12 @@ func change_room(
 
 	var spawn_position: Vector3 = data["position"]
 
+	# Prepare the elevator before spawning the player.
 	if elevator_arrival and is_instance_valid(elevator):
-		await elevator.call("play_arrival")
+		player.disable_controls()
+		elevator.call("prepare_arrival")
 
-	if is_instance_valid(player):
-		player.velocity = Vector3.ZERO
-		player.enable_controls()
-
-	# Save the destination room and restored progression.
-	save_game()
-
+	# Position the player inside the elevator.
 	player.global_position = spawn_position
 	player.velocity = Vector3.ZERO
 
@@ -612,8 +608,8 @@ func change_room(
 			puzzle_completed.emit(id)
 
 	# ==========================================
-	# FINISH ELEVATOR ARRIVAL
-	# ==========================================
+# FINISH ELEVATOR ARRIVAL
+# ==========================================
 
 	if elevator_arrival:
 		await SceneTransition.release_frame()
@@ -624,12 +620,14 @@ func change_room(
 		" seconds"
 	)
 
+# Only play the elevator arrival animation once.
 	if elevator_arrival and is_instance_valid(elevator):
 		await elevator.call("play_arrival")
 
-		if is_instance_valid(player):
-			player.velocity = Vector3.ZERO
-			player.enable_controls()
+# Restore controls for both elevator and forcefield travel.
+	if is_instance_valid(player):
+		player.velocity = Vector3.ZERO
+		player.enable_controls()
 
 	# Save the destination room and restored progression.
 	save_game()

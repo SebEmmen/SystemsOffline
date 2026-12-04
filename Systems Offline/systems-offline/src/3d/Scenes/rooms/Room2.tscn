@@ -116,11 +116,13 @@
 [ext_resource type="PackedScene" uid="uid://c7a6oaf87hf2n" path="res://src/3d/Scenes/objects/wire puzzles/wire_puzzle_lab.tscn" id="71_pa264"]
 [ext_resource type="PackedScene" uid="uid://0artuy3euo7r" path="res://src/3d/Scenes/objects/Lab Room/Mixing Fluid Puzzle/Mixer Flask.tscn" id="80_kedxu"]
 [ext_resource type="Shader" uid="uid://uflqwnybpjvn" path="res://src/3d/Scenes/objects/Lab Room/Mixing Fluid Puzzle/Liquid.gdshader" id="81_7vaf4"]
+[ext_resource type="PackedScene" uid="uid://boj66pdf77qpy" path="res://src/3d/Scenes/objects/Screens/Screen_Layout_5.tscn" id="83_1q10y"]
 [ext_resource type="PackedScene" uid="uid://b4c7wlu4yddvh" path="res://src/3d/Scenes/objects/Kitchen/Coffeemachine.scn" id="85_5dthn"]
 [ext_resource type="PackedScene" uid="uid://dcfh1rvkoeuqm" path="res://src/3d/Scenes/objects/Engine Room/Upgrade Puzzle/UpgradeScreen.tscn" id="85_lv8ja"]
 [ext_resource type="Script" uid="uid://dlogf1myqa0jk" path="res://src/3d/Scripts/multitool.gd" id="86_2xh2h"]
 [ext_resource type="PackedScene" uid="uid://dgg1x81cgpt0i" path="res://src/3d/Scenes/objects/Kitchen/Conveyer and storage.scn" id="86_f0s3k"]
 [ext_resource type="PackedScene" uid="uid://cu7p0n88dqm8k" path="res://src/3d/Scenes/objects/Multitool/multitool_piece_3.tscn" id="86_lv8ja"]
+[ext_resource type="PackedScene" uid="uid://db81i7lhrwr5a" path="res://src/3d/Scenes/objects/Screens/Screen_Layout_4.tscn" id="106_ogu4l"]
 [ext_resource type="PackedScene" uid="uid://b0njetb6hy0i1" path="res://src/3d/Scenes/objects/Lab Room/Broken tank.tscn" id="119_mhmiq"]
 [ext_resource type="PackedScene" uid="uid://ciunqms0gq7p1" path="res://src/3d/Scenes/objects/Lab Room/Mixing Fluid Puzzle/Mixer.tscn" id="119_xwede"]
 [ext_resource type="PackedScene" uid="uid://t442h0iy1rm8" path="res://src/3d/Scenes/objects/Lab Room/Liquid spill.tscn" id="120_7vaf4"]
@@ -1951,6 +1953,52 @@ resource_local_to_scene = true
 material = SubResource("ORMMaterial3D_bopwg")
 size = Vector2(12, 8.5)
 
+[sub_resource type="ArrayMesh" id="ArrayMesh_ogu4l"]
+resource_local_to_scene = true
+_surfaces = [{
+"aabb": AABB(1, -0.9615378, -0.9615378, 0.6852896, 1.9230756, 1.9230756),
+"format": 34896613377,
+"index_count": 84,
+"index_data": PackedByteArray("CQACAAoACQABAAIACQAFAAEAAQADAAIAAQAFAAMACQALAAUACwADAAUAAgADAAYACwAGAAMAAgAGAAoADAALAAkADAAJAAoADQAGAAsADAANAAsADQAOAAYACgAGAA4ADAAKAA8ACgAOAA8AAAAMAA8AAAANAAwADwAOAAcAAAAPAAQADwAHAAQACAAHAA4ACAAOAA0ABAAHAAgAAAAIAA0ABAAIAAAA"),
+"lods": [0.0003583732, PackedByteArray("AAABAAIAAQADAAIAAAACAAQAAQAFAAMAAAAFAAEAAgADAAYABQAGAAMAAgAHAAQAAgAGAAcABAAIAAAAAAAIAAUABAAHAAgACAAGAAUACAAHAAYA")],
+"name": "Cube.005",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 16,
+"vertex_data": PackedByteArray("AAAAAAAAAAAAAP//AAAAAAAA/////wAA////////AAAAAAAA//8AAP////8AAAAA//+qqv//AAD//wAA//8AAP//AAAAAAAAAACqqgAAAAAAAKqq//8AAP//qqoAAAAAAABVVQAAAAD//1VVAAAAAP//VVX//wAAAABVVf//AAA=")
+}]
+blend_shape_mode = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_7x3s7"]
+resource_local_to_scene = true
+resource_name = "Lore puzzle model box_Cube_008"
+_surfaces = [{
+"aabb": AABB(1, -0.9615378, -0.9615378, 0.6852896, 1.9230756, 1.9230756),
+"attribute_data": PackedByteArray("nLBhv2HPYb9hz5ygnLCcoP9//3+qqv///3///////3//////nLBhv2HPYb9hz2G/nLBhv2HPnKBhz5ygIMWcoJywnKCcsJygYc9hv2HPnKBhz5ygYc9hv5ywnKCcsGG/nLBhv5ywnKAgxWG/IMWcoN66Yb/eupygqar/f1TV/39U1f//IMVhvyDFYb/eumG/3rphvyDFnKDeupyg3rqcoA=="),
+"format": 34896613399,
+"index_count": 84,
+"index_data": PackedByteArray("GgACABsAGgABAAIAHAAaABsAHAAbAB0AAAAcAB0AAAAdAAMAHgAGAAQAHgAFAAYAHwAFAB4AHwAgAAUABwAgAB8ABwAIACAAIQAKAAsAIQAiAAoAIwAiACEAIwAkACIACQAkACMACQAMACQADQAPACUADQAOAA8AJQAPACYAJQAmACcAJwAmABAAJwAQABEAEgATABQAEgAVABMAFgAXABgAFgAZABcA"),
+"lods": [0.0003583732, PackedByteArray("AAABAAIAAAACAAMABAAFAAYABwAFAAQABwAIAAUACQAKAAsACQAMAAoADQAOAA8ADQAPABAADQAQABEAEgATABQAEgAVABMAFgAXABgAFgAZABcA")],
+"material": SubResource("StandardMaterial3D_xq7d3"),
+"name": "Cube.005",
+"primitive": 3,
+"uv_scale": Vector4(2, 2, 0, 0),
+"vertex_count": 40,
+"vertex_data": PackedByteArray("AAAAAAAAqioAAP//AACqKgAA/////6oqAAAAAP//qir/////AABU1f//qqr//1TV////////VNX//wAAAABU1f//AAD//1TVAAAAAAAA////////AAD//wAA//8AAP////8AAAAA//8AAP/////+f/////////5///+qqv///n///wAA///+fwAAAAD///5/AAD//wAA/7//////////vwAA//////+//////wAA/78AAAAA////v///AAAAAP+/AAAAAAAA/7///wAA////vwAAqqoAAKoqAACqqv//qioAAFVVAACqKgAAVVX//6oq//+qqgAAVNX//1VVAABU1f//VVX//1TVAACqqgAA/////6qqAAD//wAAVVUAAP////9VVQAA//8AAKqq///+f///VVX///5/AABVVf///n9U1VTVVNVU1VTVVNVU1VTVqqpUVaqqVVWqqlRVqqpUVaqqVFX///9/////f////3////9//3////9/////f////3////9///////9/////f////3////9/AAD/fwAA/38AAP9/AAD/f1TVVNVU1VTVVNVU1VTVVNWqqlVVqqpVVaqqVVX///9/////f////3////9//3////9/////f///")
+}]
+blend_shape_mode = 0
+shadow_mesh = SubResource("ArrayMesh_ogu4l")
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_y1hqk"]
+viewport_path = NodePath("Lore puzzle model box/SubViewport")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_l66y6"]
+resource_local_to_scene = true
+render_priority = 0
+shader = ExtResource("21_vwyaw")
+shader_parameter/screen_tex = SubResource("ViewportTexture_y1hqk")
+shader_parameter/rotation_steps = 3
+
 [sub_resource type="ArrayMesh" id="ArrayMesh_l0g5h"]
 resource_local_to_scene = true
 _surfaces = [{
@@ -2015,7 +2063,6 @@ box_projection = true
 
 [node name="ReflectionProbe2" type="ReflectionProbe" parent="Enviroment/Lighting" unique_id=625534926]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5332298, 3.8651948, -0.22767258)
-visible = false
 blend_distance = 1.8
 size = Vector3(33.98562, 11.099626, 39.47027)
 origin_offset = Vector3(0, 1.43, 3.205)
@@ -2078,6 +2125,9 @@ visible = false
 
 [node name="MultitoolHolder" parent="ProtoController/Head/Camera3D" index="2" unique_id=1661896159]
 upgrade_inputs = Array[StringName]([&"gravity_upgrade"])
+
+[node name="eye left" parent="ProtoController/Head/Camera3D/MultitoolHolder/Multitool/Eye piece 2" parent_id_path=PackedInt32Array(1779789665, 51961434, 1195316989) index="0" unique_id=782421204]
+surface_material_override/0 = null
 
 [node name="StairsAheadRayCast3D" parent="ProtoController" index="3" unique_id=1955223396]
 transform = Transform3D(1, 7.450581e-09, 0, 0, 1, 0, 0, -1.4901161e-08, 0.99999994, 0, 0.5488181, -1.2075739)
@@ -2164,7 +2214,7 @@ transition_camera = NodePath("../../../TransitionCameraAfterGame")
 transform = Transform3D(1.5852164, -4.227482, 4.9050913, 3.6014357, 4.7724285, 2.9492414, -5.3815603, 1.9485282, 3.4185505, -0.80373, 4.7578583, -2.4532166)
 
 [node name="Eye piece 2" parent="Lab/UpgradeScreen" unique_id=1195316989 node_paths=PackedStringArray("player") instance=ExtResource("18_gxcxr")]
-transform = Transform3D(1.6679842, -0.5813222, 0.6782503, -0.60293305, 0.52714336, 1.5030894, -0.8531613, -1.5090586, 0.26378185, -3.9463081, -0.6593399, -5.968956)
+transform = Transform3D(3.328947, -1.1603196, 1.3536617, -1.2033281, 1.0521777, 2.9998882, -1.7027314, -3.0120766, 0.5264591, -3.9463081, -0.6593399, -5.968956)
 visible = false
 player = NodePath("../../../ProtoController")
 
@@ -2466,6 +2516,10 @@ transition_camera = NodePath("../../../TransitionCamera")
 mesh = SubResource("ArrayMesh_vo00y")
 surface_material_override/0 = SubResource("ShaderMaterial_q3woa")
 
+[node name="MathPuzzle" parent="Lab/PuzzleBox/Lore puzzle model box/SubViewport" parent_id_path=PackedInt32Array(1592141933, 825438630) index="0" unique_id=2080747034]
+equations = ["■ + ⬤ = 10", "■ - ⬤ = 4", "▲ * ⬤  = 18", "◆ + ▲ = 14"]
+solution = Array[int]([7, 3, 6, 8])
+
 [node name="WirePuzzleLab" parent="Lab" unique_id=1572411848 node_paths=PackedStringArray("power_off", "power_on", "wire_cover", "object_ref", "player", "player_camera", "transition_camera") instance=ExtResource("71_pa264")]
 transform = Transform3D(-3.4969108e-09, 0.07999999, 0, -0.07999999, -3.4969108e-09, 0, 0, 0, 0.08, -13.806774, 0.88384354, -13.41901)
 inspect_type = 2
@@ -2766,7 +2820,71 @@ material_override = SubResource("ShaderMaterial_lhxvi")
 [node name="CurvedLabel" parent="Lab/Mixer Flasks/Dihydrogen Monoxide" index="2" unique_id=1440192433]
 mesh = SubResource("TextMesh_hlf7h")
 
+[node name="Coffee Recipe" parent="Lab" unique_id=466421514 instance=ExtResource("106_ogu4l")]
+transform = Transform3D(0.11098474, 0, 0.2787156, 0, 0.29999998, 0, -0.2787156, 0, 0.11098474, 7.816966, 1.0626261, 7.0418997)
+
+[node name="MonitorScreen" parent="Lab/Coffee Recipe" index="1" unique_id=1106340316 node_paths=PackedStringArray("inspect_camera", "alien_language_screen", "human_language_screen", "player", "player_camera", "transition_camera")]
+inspect_type = 0
+inspect_camera = NodePath("../Camera3D")
+alien_language_screen = NodePath("Screen Alien Language")
+human_language_screen = NodePath("Screen Human Language")
+player = NodePath("../../../ProtoController")
+player_camera = NodePath("../../../ProtoController/Head/Camera3D")
+transition_camera = NodePath("../../../TransitionCamera")
+
+[node name="Screen Alien Language" parent="Lab/Coffee Recipe/MonitorScreen" index="9" unique_id=1573090266]
+visible = false
+
+[node name="Screen Human Language" parent="Lab/Coffee Recipe/MonitorScreen" index="10" unique_id=945348161]
+visible = true
+
+[node name="Title" parent="Lab/Coffee Recipe/MonitorScreen/Screen Human Language" index="0" unique_id=399302458]
+text = "Recipe:
+Coffee"
+
+[node name="Text" parent="Lab/Coffee Recipe/MonitorScreen/Screen Human Language" index="1" unique_id=836360723]
+text = "Ever since our first visit we have spent years 
+perfecting the recipe for coffee. Even though
+we believe there is still chance for improvement
+this is the current BEST recipe:
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 
+ Trimethylxanthine +
+Chlorogenic Acid +
+Dihydrogen Monoxide"
+font_size = 1150
+
 [node name="Engine Room" type="Node" parent="." unique_id=266432225]
+
+[node name="EngineFuel Poster" parent="Engine Room" unique_id=791785827 instance=ExtResource("83_1q10y")]
+transform = Transform3D(-3.496881e-08, 0.79999316, 0.0033130553, -0.8, -3.4969112e-08, -1.110223e-17, 1.4481824e-10, -0.0033130553, 0.79999316, 16.09073, 2.0523052, -0.5909004)
+
+[node name="MonitorScreen" parent="Engine Room/EngineFuel Poster" index="1" unique_id=1106340316 node_paths=PackedStringArray("inspect_camera", "human_language_screen", "player", "player_camera", "transition_camera")]
+inspect_camera = NodePath("../Camera3D")
+human_language_screen = NodePath("Screen Human Language")
+player = NodePath("../../../ProtoController")
+player_camera = NodePath("../../../ProtoController/Head/Camera3D")
+transition_camera = NodePath("../../../TransitionCamera")
+
+[node name="Screen Alien Language" parent="Engine Room/EngineFuel Poster/MonitorScreen" index="9" unique_id=1520159449]
+visible = false
+
+[node name="Screen Human Language" parent="Engine Room/EngineFuel Poster/MonitorScreen" index="10" unique_id=889697428]
+visible = true
+
+[node name="Title" parent="Engine Room/EngineFuel Poster/MonitorScreen/Screen Human Language" index="0" unique_id=1548777787]
+text = "Recipe: 
+Engine Fuel
+"
+
+[node name="Text" parent="Engine Room/EngineFuel Poster/MonitorScreen/Screen Human Language" index="1" unique_id=1317118596]
+transform = Transform3D(0.05, 0, 0, -4.440892e-16, -2.1855697e-09, 0.05, 8.881784e-16, -0.05, -2.1855695e-09, 0.009454727, 0.004638672, 1.9477015)
+text = "After further research the best 
+mixture for engine fuel is to combine 
+ - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 
+Ammonium Nitrate + 
+Sodium Bicarbonate + 
+Glucopyranoside"
+font_size = 1500
 
 [node name="FloorWithHole" parent="Engine Room" unique_id=2103590163 instance=ExtResource("22_md5ph")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18, 0, 6)
@@ -3072,6 +3190,28 @@ transform = Transform3D(-0.30000004, 0, 2.6226836e-08, 0, 0.29999998, 0, -2.6226
 
 [node name="GravityPad3" parent="Engine Room" unique_id=1356309998 instance=ExtResource("126_7d4vf")]
 transform = Transform3D(0.30000004, -2.6226832e-08, -2.6226836e-08, -2.6226836e-08, -0.29999998, 0, -2.6226836e-08, 2.2928225e-15, -0.30000004, 21.88445, 8.015749, -14.325402)
+
+[node name="PuzzleBox" parent="Engine Room" unique_id=582440076 instance=ExtResource("69_c5b41")]
+transform = Transform3D(-0.03506739, 0, -0.03564096, 0, 0.05000001, 0, 0.03564095, 0, -0.035067398, 20.648071, 1.1948214, -16.925491)
+
+[node name="SpotLight3D" type="SpotLight3D" parent="Engine Room/PuzzleBox/Camera3D" parent_id_path=PackedInt32Array(582440076, 228418649) index="0" unique_id=1750985856]
+spot_range = 0.648
+spot_angle = 50.37
+spot_angle_attenuation = 0.02627802
+
+[node name="Lore puzzle model box" parent="Engine Room/PuzzleBox" index="1" unique_id=823798465 node_paths=PackedStringArray("player", "player_camera", "transition_camera")]
+lore_puzzle_id = "lore_puzzle_lab"
+player = NodePath("../../../ProtoController")
+player_camera = NodePath("../../../ProtoController/Head/Camera3D")
+transition_camera = NodePath("../../../TransitionCamera")
+
+[node name="Screen" parent="Engine Room/PuzzleBox/Lore puzzle model box" index="11" unique_id=1255419613]
+mesh = SubResource("ArrayMesh_7x3s7")
+surface_material_override/0 = SubResource("ShaderMaterial_l66y6")
+
+[node name="MathPuzzle" parent="Engine Room/PuzzleBox/Lore puzzle model box/SubViewport" parent_id_path=PackedInt32Array(582440076, 825438630) index="0" unique_id=2080747034]
+equations = ["■ + ⬤ = 13", "▲ + ◆ = 7", "■ - ▲  = 5", "⬤ *  ◆ = 20"]
+solution = Array[int]([8, 5, 3, 6])
 
 [node name="Astronomy" type="Node" parent="." unique_id=1169981703]
 
@@ -3473,6 +3613,10 @@ transform = Transform3D(-0.48558134, 0, 0.37740663, 0, 0.6149999, 0, -0.37740663
 [editable path="Lab/Mixer Flasks/Trimethylxanthine"]
 [editable path="Lab/Mixer Flasks/Chlorogenic Acid"]
 [editable path="Lab/Mixer Flasks/Dihydrogen Monoxide"]
+[editable path="Lab/Coffee Recipe"]
+[editable path="Lab/Coffee Recipe/MonitorScreen"]
+[editable path="Engine Room/EngineFuel Poster"]
+[editable path="Engine Room/EngineFuel Poster/MonitorScreen"]
 [editable path="Engine Room/UpgradeScreenEngine"]
 [editable path="Engine Room/UpgradeScreenEngine/Final_Power up device/MainScreen/EngineUpgradePuzzle"]
 [editable path="Engine Room/WiresEnginePuzzle"]
@@ -3510,4 +3654,5 @@ transform = Transform3D(-0.48558134, 0, 0.37740663, 0, 0.6149999, 0, -0.37740663
 [editable path="Engine Room/FuelTank3"]
 [editable path="Engine Room/FuelTank3/Final_Fuel tank 3"]
 [editable path="Engine Room/FuelTank3/Final_Tank Cap/Final_Tank Valve"]
+[editable path="Engine Room/PuzzleBox"]
 [editable path="Astronomy/PuzzleBox3"]
