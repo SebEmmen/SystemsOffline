@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://b3rfafetvl2ru"]
+
+[ext_resource type="Texture2D" uid="uid://b4m28mf6xgqwn" path="res://src/3d/Assets/2D images/HIbernation_door_n_window.png" id="1_xyo8m"]
+
+[node name="HibernationFront" type="Node3D" unique_id=375668801]
+
+[node name="Sprite3D" type="Sprite3D" parent="." unique_id=1855481735]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.2715116, 0)
+render_priority = 2
+texture = ExtResource("1_xyo8m")

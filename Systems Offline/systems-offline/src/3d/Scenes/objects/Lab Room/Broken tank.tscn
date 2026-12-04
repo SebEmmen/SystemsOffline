@@ -1,0 +1,48 @@
+[gd_scene format=3 uid="uid://b0njetb6hy0i1"]
+
+[ext_resource type="PackedScene" uid="uid://cvwbjt0pyy7u4" path="res://src/3d/Assets/Lab room/broken tank/big tank broken.gltf" id="1_pawmf"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_27mlf"]
+height = 41.39087
+radius = 1.0
+
+[node name="BrokenTank" type="Node3D" unique_id=581496324]
+
+[node name="big tank broken" parent="." unique_id=852967313 instance=ExtResource("1_pawmf")]
+transform = Transform3D(0.6, 0, 0, 0, 0.6, 0, 0, 0, 0.6, 0, 0, 0)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=1547574147]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=1997026614]
+transform = Transform3D(0.66814774, 0, 0, 0, 0.047313947, 0, 0, 0, 0.66814774, 0, 0.8566971, 0)
+shape = SubResource("CylinderShape3D_27mlf")
+
+[node name="Label3D" type="Label3D" parent="." unique_id=1593934992]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.66856146)
+modulate = Color(0.47058824, 0.68235296, 0.4392157, 1)
+text = "B"
+font_size = 14
+outline_size = 0
+
+[node name="Label3D2" type="Label3D" parent="." unique_id=726917274]
+transform = Transform3D(0.99527484, 0, 0.09709811, 0, 1, 0, -0.09709811, 0, 0.99527484, 0.062972814, 0, 0.66299415)
+modulate = Color(0.47058824, 0.68235296, 0.4392157, 1)
+text = "E"
+font_size = 14
+outline_size = 0
+
+[node name="Label3D3" type="Label3D" parent="." unique_id=363858828]
+transform = Transform3D(0.9775859, 0, 0.21053733, 0, 1, 0, -0.21053733, 0, 0.9775859, 0.13374956, 0, 0.65535724)
+modulate = Color(0.47058824, 0.68235296, 0.4392157, 1)
+text = "A"
+font_size = 14
+outline_size = 0
+
+[node name="Label3D4" type="Label3D" parent="." unique_id=630509010]
+transform = Transform3D(0.9585758, 0, 0.2848377, 0, 1, 0, -0.2848377, 0, 0.9585758, 0.2054419, 0, 0.6335884)
+modulate = Color(0.46985823, 0.68093574, 0.43905562, 1)
+text = "N"
+font_size = 14
+outline_size = 0
+
+[editable path="big tank broken"]
