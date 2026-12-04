@@ -10,6 +10,8 @@ var held_flask: FlaskPickup = null
 
 func _ready() -> void:
 	add_to_group("flask_holder")
+	print("[HOLDER] Registered")
+	print("[HOLDER] FlaskHoderPosition: ", hold_position)
 
 
 func has_flask() -> bool:
@@ -17,30 +19,45 @@ func has_flask() -> bool:
 
 
 func pick_up(flask: FlaskPickup) -> void:
+	print("[HOLDER] Pickup requested")
+
 	if not is_instance_valid(flask):
+		push_error("[HOLDER] Invalid flask")
 		return
 
 	if not is_instance_valid(hold_position):
-		push_error("FlaskHolder: Missing hold position")
+		push_error("[HOLDER] HandMarker not assigned!")
 		return
 
 	if held_flask == flask:
 		return
 
-	# Return the previous flask before picking up another.
 	if has_flask():
 		return_held_flask()
 
+	var controller := get_parent()
+
+	if "current_held_item" in controller:
+		if is_instance_valid(controller.current_held_item):
+			controller.current_held_item.drop_item()
+			controller.current_held_item = null
+
 	held_flask = flask
+
+	print("[HOLDER] Moving flask to hand")
+
 	flask.move_to_hand(hold_position)
 
+	print("[HOLDER] Flask parent: ", flask.object_ref.get_parent())
+	print("[HOLDER] Flask position: ", flask.object_ref.global_position)
+	print("[HOLDER] Hand position: ", hold_position.global_position)
+
 	Notification.show_message(
-		LiquidData.get_liquid_name(flask.liquid_type),
+		"Holding: " + LiquidData.get_liquid_name(flask.liquid_type),
 		false
 	)
 
 	held_flask_changed.emit(held_flask)
-
 
 func release_flask() -> FlaskPickup:
 	var flask := held_flask

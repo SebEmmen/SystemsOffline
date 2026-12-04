@@ -20,7 +20,13 @@ enum FlaskState {
 @export_group("Holding Settings")
 @export var hold_offset: Vector3 = Vector3.ZERO
 @export var hold_rotation: Vector3 = Vector3.ZERO
+@export var hold_scale: float = 1.0
 
+@export_group("Slot Settings")
+@export var slot_offset: Vector3 = Vector3.ZERO
+@export var slot_rotation: Vector3 = Vector3.ZERO
+
+var original_global_scale: Vector3 = Vector3.ONE
 
 var state: FlaskState = FlaskState.HOME
 
@@ -45,6 +51,7 @@ func _ready() -> void:
 	# Remember the original position permanently.
 	home_parent = object_ref.get_parent()
 	home_transform = object_ref.transform
+	original_global_scale = object_ref.global_basis.get_scale()
 
 	_find_collision_shapes(object_ref)
 
@@ -71,10 +78,14 @@ func _ready() -> void:
 # ---------------------------------
 
 func interact() -> void:
+	print("[FLASK] Interaction received")
+
 	if not can_interact:
+		print("[FLASK] Cannot interact")
 		return
 
 	if state != FlaskState.HOME:
+		print("[FLASK] Incorrect state: ", state)
 		return
 
 	var holder := get_tree().get_first_node_in_group(
@@ -82,38 +93,88 @@ func interact() -> void:
 	) as FlaskHolder
 
 	if holder == null:
-		push_warning("FlaskPickup: FlaskHolder not found")
+		push_error("[FLASK] FlaskHolder not found!")
 		return
+
+	print("[FLASK] Holder found: ", holder)
+	print("[FLASK] Hold position: ", holder.hold_position)
 
 	play_primary_se()
 	holder.pick_up(self)
-
 
 # ---------------------------------
 # MOVEMENT
 # ---------------------------------
 
 func move_to_hand(target: Marker3D) -> void:
+	if not is_instance_valid(target):
+		return
+
 	state = FlaskState.HELD
 	can_interact = false
 
 	object_ref.visible = true
 	_set_collision_enabled(false)
 
-	object_ref.reparent(target, false)
-	object_ref.position = hold_offset
-	object_ref.rotation_degrees = hold_rotation
+	object_ref.reparent(target, true)
+
+	var target_basis := target.global_basis.orthonormalized()
+
+	var rotation_offset := Basis.from_euler(
+		hold_rotation * PI / 180.0
+	)
+
+	var final_basis := (
+		target_basis * rotation_offset
+	).scaled_local(original_global_scale * hold_scale)
+
+	object_ref.global_transform = Transform3D(
+		final_basis,
+		target.global_position + target_basis * hold_offset
+	)
+
+	object_ref.reset_physics_interpolation()
 
 
 func move_to_slot(target: Marker3D) -> void:
+	if not is_instance_valid(target):
+		push_error("[FLASK] Invalid SnapPoint!")
+		return
+
 	state = FlaskState.IN_MIXER
 	can_interact = false
 
 	_set_collision_enabled(false)
 
-	object_ref.reparent(target, false)
-	object_ref.position = Vector3.ZERO
-	object_ref.rotation = Vector3.ZERO
+	object_ref.reparent(target, true)
+
+	# Construct the target rotation without inheriting scale.
+	var target_basis := target.global_basis.orthonormalized()
+
+	var rotation_offset := Basis.from_euler(
+		slot_rotation * PI / 180.0
+	)
+
+	var final_basis := (
+		target_basis * rotation_offset
+	).scaled_local(original_global_scale)
+
+	# Position the flask at the SnapPoint.
+	object_ref.global_transform = Transform3D(
+		final_basis,
+		target.global_position + target_basis * slot_offset
+	)
+
+	object_ref.show()
+	object_ref.reset_physics_interpolation()
+
+	print("[FLASK] Placed in mixer")
+	print("[FLASK] SnapPoint: ", target.get_path())
+	print("[FLASK] Target position: ", target.global_position)
+	print("[FLASK] Actual position: ", object_ref.global_position)
+	print("[FLASK] Original scale: ", original_global_scale)
+	print("[FLASK] Current scale: ", object_ref.global_basis.get_scale())
+	print("[FLASK] Visible: ", object_ref.is_visible_in_tree())
 
 
 func return_home() -> void:
@@ -211,3 +272,7 @@ func _set_collision_enabled(enabled: bool) -> void:
 	for shape in collision_shapes:
 		if is_instance_valid(shape):
 			shape.set_deferred("disabled", not enabled)
+
+func get_interaction_message() -> String:
+	return "Press [E] to pick up " + \
+		LiquidData.get_liquid_name(liquid_type)

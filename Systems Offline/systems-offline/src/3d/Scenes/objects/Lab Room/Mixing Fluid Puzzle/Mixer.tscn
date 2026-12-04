@@ -27,10 +27,11 @@ button_light = NodePath("Mixer-Lab/Cylinder")
 transform = Transform3D(0.99999994, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
 shape = SubResource("BoxShape3D_nba37")
 
-[node name="Interaction" type="Node3D" parent="Mixer-Lab/Cylinder" parent_id_path=PackedInt32Array(551446312, 1018861623) index="1" unique_id=1931984237 node_paths=PackedStringArray("mixer", "object_ref")]
+[node name="Interaction" type="Node3D" parent="Mixer-Lab/Cylinder/StaticBody3D" unique_id=1931984237 node_paths=PackedStringArray("mixer", "object_ref")]
+transform = Transform3D(0.99999994, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
 script = ExtResource("3_3ccja")
-mixer = NodePath("../../..")
-object_ref = NodePath("..")
+mixer = NodePath("../../../..")
+object_ref = NodePath("../..")
 
 [node name="Slot1" type="StaticBody3D" parent="." unique_id=520943189]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.6890898, 7.7441425, 2.1573234)
