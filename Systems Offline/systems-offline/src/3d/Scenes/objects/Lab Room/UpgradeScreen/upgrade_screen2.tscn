@@ -696,3 +696,6 @@ mesh = SubResource("PlaneMesh_iqgja")
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=142413618]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2.1289363, 0)
 mesh = SubResource("SphereMesh_r5iys")
+
+[node name="TransitionCameraAfterGame" type="Camera3D" parent="." unique_id=79617162]
+transform = Transform3D(-3.5447083e-08, -0.24845181, 0.96864426, 0.8109348, -0.56678915, -0.1453782, 0.58513653, 0.7855073, 0.20147824, 0.9916457, 2.8670938, 1.2472227)
