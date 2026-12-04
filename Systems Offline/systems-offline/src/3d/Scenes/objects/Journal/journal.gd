@@ -4,6 +4,14 @@ extends CanvasLayer
 const SAVE_PATH := "user://journal.json"
 const TOTAL_PAGES := 20
 
+@export var birds: Array[JournalBird] = [
+	JournalBird.new(), JournalBird.new(), JournalBird.new(),
+	JournalBird.new(), JournalBird.new(), JournalBird.new()
+]
+
+var left_bird_page: VBoxContainer
+var right_bird_page: VBoxContainer
+
 # --------------------------------------------------
 # QUEST SCENES
 # --------------------------------------------------
@@ -73,7 +81,6 @@ var quest_scene_lookup: Dictionary = {
 	"communications": COMMUNICATIONS_QUEST
 }
 
-var bird_pages: Array[String] = []
 var diary_pages: Array[String] = []
 
 var current_tab: JournalTab = JournalTab.NOTES
@@ -141,6 +148,13 @@ func _ready() -> void:
 
 	style_handwriting(left_text)
 	style_handwriting(right_text)
+
+	birds.resize(6)
+	for index in range(birds.size()):
+		if birds[index] == null:
+			birds[index] = JournalBird.new()
+	left_bird_page = build_bird_page(left_text, 0)
+	right_bird_page = build_bird_page(right_text, 3)
 
 	update_tab_content()
 	
@@ -226,13 +240,6 @@ func close_journal() -> void:
 # --------------------------------------------------
 
 func initialize_collections() -> void:
-	bird_pages = [
-		"Bird Encyclopedia\n\nDiscover birds to unlock information about them.",
-		"No birds discovered yet.",
-		"Forest Birds\n\nSpecies information will appear here.",
-		"Observations\n\nHabitat, behavior, and calls."
-	]
-
 	diary_pages = [
 		"Dialogue History\n\nPreviously heard conversations appear here.",
 		"No dialogue recorded yet.",
@@ -243,9 +250,6 @@ func initialize_collections() -> void:
 
 func get_active_pages() -> Array[String]:
 	match current_tab:
-		JournalTab.BIRDS:
-			return bird_pages
-
 		JournalTab.DIARY:
 			return diary_pages
 
@@ -258,6 +262,9 @@ func get_active_pages() -> Array[String]:
 
 
 func get_max_spread() -> int:
+	if current_tab == JournalTab.BIRDS:
+		return 0
+
 	if current_tab == JournalTab.QUESTS:
 		var completed_count: int = QuestManager.get_completed_quests().size()
 
@@ -431,8 +438,116 @@ func update_quest_checkboxes(
 
 		checkbox.disabled = true
 
+func build_bird_page(text_field: TextEdit, first_index: int) -> VBoxContainer:
+	var page := VBoxContainer.new()
+	page.add_theme_constant_override("separation", 6)
+	var theme_style := Theme.new()
+	theme_style.default_font = text_field.get_theme_font("font")
+	theme_style.default_font_size = 16
+	theme_style.set_color("font_color", "Label", Color("#493526"))
+	page.theme = theme_style
+	text_field.get_parent().add_child(page)
+	for side in [SIDE_LEFT, SIDE_TOP, SIDE_RIGHT, SIDE_BOTTOM]:
+		page.set_anchor(side, text_field.get_anchor(side))
+		page.set_offset(side, text_field.get_offset(side))
+
+	for index in range(first_index, first_index + 3):
+		page.add_child(build_bird_entry(birds[index], index))
+	return page
+
+
+func build_bird_entry(bird: JournalBird, index: int) -> HBoxContainer:
+	var entry := HBoxContainer.new()
+	entry.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	entry.add_theme_constant_override("separation", 10)
+
+	var photo := CenterContainer.new()
+	photo.custom_minimum_size = Vector2(92, 82)
+	photo.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	entry.add_child(photo)
+
+	var portrait := TextureRect.new()
+	portrait.texture = bird.portrait
+	portrait.custom_minimum_size = Vector2(92, 82)
+	portrait.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	portrait.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	photo.add_child(portrait)
+
+	var details := VBoxContainer.new()
+	details.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	details.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	details.add_theme_constant_override("separation", 0)
+	entry.add_child(details)
+
+	var heading := Label.new()
+	heading.text = bird.bird_name if not bird.bird_name.is_empty() else "Bird %d" % (index + 1)
+	heading.add_theme_font_size_override("font_size", 20)
+	heading.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	heading.tooltip_text = heading.text
+	details.add_child(heading)
+
+	var columns := HBoxContainer.new()
+	columns.add_theme_constant_override("separation", 8)
+	details.add_child(columns)
+
+	var middle := GridContainer.new()
+	middle.columns = 2
+	middle.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	middle.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
+	middle.add_theme_constant_override("h_separation", 4)
+	middle.add_theme_constant_override("v_separation", 1)
+	columns.add_child(middle)
+	add_bird_rating(middle, "Speed", bird.speed)
+	add_bird_rating(middle, "Strength", bird.strength)
+	add_bird_rating(middle, "Eyesight", bird.eyesight)
+
+	var right := VBoxContainer.new()
+	right.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	right.add_theme_constant_override("separation", 1)
+	columns.add_child(right)
+
+	var right_ratings := GridContainer.new()
+	right_ratings.columns = 2
+	right_ratings.add_theme_constant_override("h_separation", 4)
+	right_ratings.add_theme_constant_override("v_separation", 1)
+	right.add_child(right_ratings)
+	add_bird_rating(right_ratings, "Camouflage", bird.camouflage)
+	add_bird_rating(right_ratings, "Wingspan", bird.Wingspan)
+
+	var food := Label.new()
+	food.text = "Diet: " + bird.Diet
+	food.add_theme_font_size_override("font_size", 14)
+	food.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	food.tooltip_text = food.text
+	right.add_child(food)
+
+	return entry
+
+
+func add_bird_rating(grid: GridContainer, caption: String, rating: int) -> void:
+	var label := Label.new()
+	label.text = caption
+	label.add_theme_font_size_override("font_size", 13)
+	grid.add_child(label)
+
+	var bar := HBoxContainer.new()
+	bar.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	bar.add_theme_constant_override("separation", 2)
+	bar.tooltip_text = "%s: %d / 5" % [caption, rating]
+	grid.add_child(bar)
+	for index in range(5):
+		var segment := ColorRect.new()
+		segment.custom_minimum_size = Vector2(6, 5)
+		segment.color = Color("#765333") if index < rating else Color("#c8b18f")
+		segment.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		bar.add_child(segment)
+
+
 func update_pages() -> void:
 	updating_pages = true
+	var show_birds := current_tab == JournalTab.BIRDS
+	left_bird_page.visible = show_birds
+	right_bird_page.visible = show_birds
 
 	# Remove content from the previous spread.
 	clear_content(left_content)
@@ -463,14 +578,22 @@ func update_pages() -> void:
 		return
 
 	# ----------------------------------------------
-	# BIRDS / DIARY / NOTES: Text-based pages
+	# BIRDS: Illustrated spread
 	# ----------------------------------------------
 
 	left_content.visible = false
 	right_content.visible = false
 
-	left_text.visible = true
-	right_text.visible = true
+	left_text.visible = not show_birds
+	right_text.visible = not show_birds
+	if show_birds:
+		left_number.text = "1"
+		right_number.text = "2"
+		update_navigation_buttons()
+		updating_pages = false
+		return
+
+	# DIARY / NOTES: Text-based pages.
 
 	var collection := get_active_pages()
 
