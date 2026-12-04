@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://3q1v4u6sjl5g"
-path="res://.godot/imported/Couch astronomy.glb-1f4c3af318e4ceb0ef6c63fc1ae7696b.scn"
+uid="uid://r5ehbgbpaw3b"
+path="res://.godot/imported/Couch astronomy3.0.glb-47893940597cfdb56efd240a8a4b43e0.scn"
 
 [deps]
 
-source_file="res://src/3d/Assets/Astronomy/Couch astronomy.glb"
-dest_files=["res://.godot/imported/Couch astronomy.glb-1f4c3af318e4ceb0ef6c63fc1ae7696b.scn"]
+source_file="res://src/3d/Assets/Astronomy/Couch astronomy3.0.glb"
+dest_files=["res://.godot/imported/Couch astronomy3.0.glb-47893940597cfdb56efd240a8a4b43e0.scn"]
 
 [params]
 
