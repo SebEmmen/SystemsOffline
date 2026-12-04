@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://txny5mm05oq6"
-path="res://.godot/imported/wet paws.glb-808b44333088549da2a55ff17f7bd78b.scn"
+uid="uid://bqtgfacdnm57"
+path="res://.godot/imported/Dome.glb-cdf4ce73d9a2394e18ba641e79d39f9c.scn"
 
 [deps]
 
-source_file="res://src/3d/Assets/Lab room/broken tank/wet paws.glb"
-dest_files=["res://.godot/imported/wet paws.glb-808b44333088549da2a55ff17f7bd78b.scn"]
+source_file="res://src/3d/Assets/Astronomy/Dome.glb"
+dest_files=["res://.godot/imported/Dome.glb-cdf4ce73d9a2394e18ba641e79d39f9c.scn"]
 
 [params]
 

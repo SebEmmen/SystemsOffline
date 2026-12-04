@@ -124,6 +124,7 @@ func _refresh() -> void:
 		_toggle_player_strength
 	)
 
+	_add_command(_utils, "Activate Laboratory Power", _activate_lab_power)
 	_add_command(_utils, "Unlock All Quests", _unlock_all_quests)
 	_add_command(_utils, "Copy Player Spawn Data", _copy_position)
 	_add_command(_utils, "Restart Scene", _restart_scene)
@@ -203,6 +204,8 @@ func _get_solver_label(puzzle: Node) -> String:
 				return "Solve Bird Puzzle"
 			"math_puzzle.gd":
 				return "Solve Math Puzzle"
+			"wires_lab_puzzle.gd":
+				return "Solve Laboratory Wires"
 
 	return "Solve " + String(puzzle.name).capitalize()
 
@@ -518,6 +521,18 @@ func _list_scene_commands(
 					"label": "Solve Elevator Wires",
 					"action": _solve_elevator_station.bind(station),
 				})
+		
+		elif station.puzzle_id == "lab":
+			print("[LAB DEBUG] Fixed: ", station.fixed,
+				" | Interacting: ", station.is_interacting,
+				" | Completed: ", SaveManager.is_puzzle_completed("lab"))
+			if not station.fixed and not station.is_interacting:
+				if not SaveManager.is_puzzle_completed("lab"):
+					solvers.append({
+						"label": "Solve Laboratory Wires",
+						"action": _solve_lab_station.bind(station),
+					})
+					
 		elif (
 			station.puzzle_id == "comms"
 			or station.puzzle_scene == "uid://lvydm5j7dvmt"
@@ -557,7 +572,17 @@ func _solve_comms_station(station: InspectComponent) -> void:
 
 	station.call_deferred("_on_puzzle_completed")
 
+func _solve_lab_station(station: InspectComponent) -> void:
+	if not is_instance_valid(station) or station.fixed:
+		return
 
+	if SaveManager.is_puzzle_completed("lab"):
+		return
+
+	_close_menu()
+
+	station.call_deferred("_on_puzzle_completed")
+	
 func _matches_search(label: String) -> bool:
 	var query := _search.text.strip_edges().to_lower()
 	return query.is_empty() or label.to_lower().contains(query)
@@ -577,3 +602,11 @@ func _add_button(parent: Container, label: String, action: Callable) -> Button:
 	button.pressed.connect(action)
 	parent.add_child(button)
 	return button
+	
+func _activate_lab_power() -> void:
+	_close_menu()
+
+	SaveManager.complete_puzzle("lab")
+	SaveManager.save_game()
+
+	print("[DEV] Laboratory power activated.")

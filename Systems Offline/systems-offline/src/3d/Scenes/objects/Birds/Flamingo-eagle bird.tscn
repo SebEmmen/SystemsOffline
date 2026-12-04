@@ -10,7 +10,7 @@ height = 5.774658
 [node name="Eagle flamingo_shaing head" parent="." unique_id=913765770 instance=ExtResource("1_2eqjw")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.35936058, 3.5511563, 0.23637497)
 
-[node name="Skeleton3D" parent="Eagle flamingo_shaing head/Armature" parent_id_path=PackedInt32Array(913765770, 855952481) index="0" unique_id=1430702340]
+[node name="Skeleton3D" parent="Eagle flamingo_shaing head/Armature" parent_id_path=PackedInt32Array(913765770, 39104121) index="0" unique_id=713701500]
 bones/0/rotation = Quaternion(-0.075797096, -0.0034323616, 0.18681353, 0.97946095)
 bones/2/rotation = Quaternion(0.0339977, 0.006464095, 0.046961255, 0.9982971)
 bones/3/rotation = Quaternion(-0.20611271, 0.5324653, 0.81171685, 0.12294004)
@@ -44,6 +44,9 @@ bones/31/scale = Vector3(1.0320084, 1.0320083, 1.0320082)
 bones/32/rotation = Quaternion(-0.6259879, 0.0014302245, 0.32044238, 0.7109529)
 bones/33/rotation = Quaternion(-0.24586725, -0.05964201, 0.27827546, 0.9265824)
 bones/33/scale = Vector3(1.2138233, 1.2138233, 1.2138234)
+
+[node name="AnimationPlayer" parent="Eagle flamingo_shaing head" index="1" unique_id=11120265]
+autoplay = &"ArmatureAction"
 
 [node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=1698464738]
 

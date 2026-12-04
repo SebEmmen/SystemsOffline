@@ -22,6 +22,15 @@ var _last_pos := Vector2.ZERO
 @export var puzzle: DialPuzzle2D
 
 func _ready() -> void:
+	
+	if is_instance_valid(sub_viewport) and is_instance_valid(screen_mesh):
+		var material := screen_mesh.get_active_material(0)
+
+		if material is BaseMaterial3D:
+			var screen_material := material.duplicate() as BaseMaterial3D
+			screen_material.albedo_texture = sub_viewport.get_texture()
+			screen_mesh.set_surface_override_material(0, screen_material)
+	
 	input_ray_pickable = true
 	get_viewport().physics_object_picking = true
 	input_event.connect(_on_input_event)
