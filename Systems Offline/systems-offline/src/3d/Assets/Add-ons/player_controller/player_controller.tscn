@@ -80,6 +80,7 @@ target_position = Vector3(0, -0.75, 0)
 [node name="FlaskHolder" type="Node3D" parent="." unique_id=2106806478 node_paths=PackedStringArray("hold_position")]
 script = ExtResource("7_shqri")
 hold_position = NodePath("../Head/Camera3D/FlaskHolderPostition")
+drink_angle = 45.0
 
 [editable path="Head/Camera3D/MultitoolHolder/Multitool"]
 [editable path="Head/Camera3D/MultitoolHolder/Multitool/MULTITOOL MAIN BODY2"]
