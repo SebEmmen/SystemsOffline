@@ -4,6 +4,7 @@ extends Control
 
 signal solved
 signal wrong_attempt
+signal correct_attempt
 
 @export_group("Puzzle")
 @export var dials: Array[Dial2D] = []
@@ -108,6 +109,7 @@ func _on_check_pressed() -> void:
 		multitool_piece.can_interact = true
 		invalid.visible = false
 		valid.visible = true
+		correct_attempt.emit()
 
 		_set_active(false)
 

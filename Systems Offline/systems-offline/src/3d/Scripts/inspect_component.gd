@@ -78,6 +78,7 @@ var puzzle_instance: Node
 @export var monitor_alien_screen: Node3D
 @export var monitor_human_screen: Node3D
 @export var monitor_power_off_screen: Node3D
+@export var translation_puzzle: DialPuzzle2D
 
 
 signal monitor_entered
@@ -110,6 +111,10 @@ func _ready() -> void:
 			SaveManager.multitool_part_completed.connect(
 				_on_multitool_part_completed
 			)
+
+			if translation_puzzle:
+				translation_puzzle.correct_attempt.connect(play_secondary_se)
+				translation_puzzle.wrong_attempt.connect(play_tertiary_se)
 
 			update_monitor()
 
