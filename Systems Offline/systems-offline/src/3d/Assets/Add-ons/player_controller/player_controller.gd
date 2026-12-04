@@ -149,6 +149,7 @@ func load_save_data(data: Dictionary) -> void:
 	gravity_flipping = false
 	left_surface = false
 	controls_enabled = true
+	restore_multitool_abilities()
 
 #endregion
 #region Step
@@ -209,6 +210,23 @@ func _ready() -> void:
 
 	capture_mouse()
 
+	if not SaveManager.multitool_part_completed.is_connected(_on_multitool_part_completed):
+		SaveManager.multitool_part_completed.connect(_on_multitool_part_completed)
+	restore_multitool_abilities()
+
+func restore_multitool_abilities() -> void:
+	var owns_multitool := SaveManager.is_multitool_part_complete("pickup_multitool")
+	can_gravity_invert = owns_multitool and SaveManager.is_multitool_part_complete("gravity_upgrade")
+	can_shrink = owns_multitool and SaveManager.is_multitool_part_complete("shrink_upgrade")
+	has_strength = owns_multitool and SaveManager.is_multitool_part_complete("strength_upgrade")
+	print("[PLAYER] Multitool: ", owns_multitool, " | Gravity: ", can_gravity_invert, " | Shrink: ", can_shrink, " | Strength: ", has_strength)
+	print("[PLAYER] Controls enabled: ", controls_enabled)
+
+
+func _on_multitool_part_completed(_id: String) -> void:
+	restore_multitool_abilities()
+
+
 func set_base_fov(value: float) -> void:
 	base_fov = value
 	camera.fov = base_fov + (SHRUNK_FOV_OFFSET if is_shrunk else 0.0)
@@ -226,6 +244,11 @@ func play_primary_se() -> void:
 #endregion
 
 func _input(event: InputEvent) -> void:
+	# Diagnostic only: do not consume equipment or gravity inputs.
+	if not event.is_echo():
+		if event.is_action_pressed("equip_multitool") or event.is_action_pressed("gravity_invert"):
+			print("[PLAYER INPUT] Ownership: ", SaveManager.is_multitool_part_complete("pickup_multitool"), " | Controls: ", controls_enabled, " | Gravity unlocked: ", can_gravity_invert)
+			print("[PLAYER INPUT] Camera current: ", is_instance_valid(camera) and camera.current, " | On floor: ", is_on_floor(), " | Gravity flipping: ", gravity_flipping)
 	if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_9:
 		if debug_fuel_puzzle_id != "" and not SaveManager.is_puzzle_completed(debug_fuel_puzzle_id):
 			SaveManager.complete_puzzle(debug_fuel_puzzle_id)

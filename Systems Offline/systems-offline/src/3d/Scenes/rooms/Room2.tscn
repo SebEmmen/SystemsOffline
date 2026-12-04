@@ -2039,7 +2039,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
 visible = false
 
 [node name="MultitoolHolder" parent="ProtoController/Head/Camera3D" index="2" unique_id=1661896159]
-visible = false
+upgrade_inputs = Array[StringName]([&"gravity_upgrade"])
 
 [node name="StairsAheadRayCast3D" parent="ProtoController" index="3" unique_id=1955223396]
 transform = Transform3D(1, 7.450581e-09, 0, 0, 1, 0, 0, -1.4901161e-08, 0.99999994, 0, 0.5488181, -1.2075739)

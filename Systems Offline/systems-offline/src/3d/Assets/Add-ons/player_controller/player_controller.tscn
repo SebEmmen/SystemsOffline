@@ -59,8 +59,11 @@ upgrades = [NodePath("Multitool/Circle Piece 1/Circle Piece"), NodePath("Multito
 upgrades_ids = Array[String](["comms_upgrade", "gravity_upgrade", "strength_upgrade", "shrink_upgrade"])
 upgrade_inputs = Array[StringName]([&"multitool_piece_2"])
 
-[node name="Multitool" parent="Head/Camera3D/MultitoolHolder" unique_id=51961434 instance=ExtResource("3_j2dax")]
+[node name="Multitool" parent="Head/Camera3D/MultitoolHolder" unique_id=51961434 node_paths=PackedStringArray("object_ref") instance=ExtResource("3_j2dax")]
 transform = Transform3D(0.4348643, 0.005020678, 0.11561929, -0.11563003, 0.03736592, 0.43328223, -0.0047663264, -0.44841793, 0.037399214, 0.020069718, -0.048737288, 0.4330762)
+multitool_part = 5
+multitool_id = "multitool"
+object_ref = NodePath(".")
 
 [node name="FlaskHolderPostition" type="Marker3D" parent="Head/Camera3D" unique_id=970114259]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3, -0.25, -0.6)
