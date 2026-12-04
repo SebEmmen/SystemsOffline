@@ -1,6 +1,6 @@
+@tool
 class_name FlaskPickup
 extends InteractableComponent
-
 
 enum FlaskState {
 	HOME,
@@ -11,9 +11,27 @@ enum FlaskState {
 
 
 @export_group("Liquid Settings")
-@export var liquid_type: LiquidData.Type = LiquidData.Type.NONE
-@export var liquid_mesh: MeshInstance3D
-@export var curved_label: MeshInstance3D
+
+@export var liquid_type: LiquidData.Type = LiquidData.Type.NONE:
+	set(value):
+		liquid_type = value
+		_refresh_liquid.call_deferred()
+
+@export var has_liquid: bool = true:
+	set(value):
+		has_liquid = value
+		_refresh_liquid.call_deferred()
+
+@export var liquid_mesh: MeshInstance3D:
+	set(value):
+		liquid_mesh = value
+		_refresh_liquid.call_deferred()
+
+@export var curved_label: MeshInstance3D:
+	set(value):
+		curved_label = value
+		_refresh_liquid.call_deferred()
+
 @export var flat_label: Label3D
 @export var is_output_beaker: bool = false
 
@@ -39,6 +57,11 @@ var collision_shapes: Array[CollisionShape3D] = []
 
 
 func _ready() -> void:
+	if Engine.is_editor_hint():
+		update_liquid_visuals()
+		return
+
+	# Keep the rest of your existing _ready() below.
 	_setup_audio_players()
 
 	interaction_type = InteractionType.PICKUP
@@ -208,6 +231,25 @@ func set_inactive() -> void:
 
 func set_liquid(new_type: int) -> void:
 	liquid_type = new_type as LiquidData.Type
+	has_liquid = new_type != LiquidData.Type.NONE
+
+	update_liquid_visuals()
+
+
+func remove_liquid() -> void:
+	has_liquid = false
+	update_liquid_visuals()
+
+
+func refill_liquid() -> void:
+	has_liquid = true
+	update_liquid_visuals()
+
+
+func _refresh_liquid() -> void:
+	if not is_inside_tree():
+		return
+
 	update_liquid_visuals()
 
 
@@ -215,22 +257,48 @@ func update_liquid_visuals() -> void:
 	var liquid_name := LiquidData.get_liquid_name(liquid_type)
 	var liquid_color := LiquidData.get_liquid_color(liquid_type)
 
-	if liquid_mesh:
-		liquid_mesh.visible = liquid_type != LiquidData.Type.NONE
+	# ---------------------------------
+	# LIQUID MESH
+	# ---------------------------------
 
-	if liquid_material:
-		liquid_material.set_shader_parameter(
-			"liquid_color",
-			liquid_color
+	if is_instance_valid(liquid_mesh):
+		liquid_mesh.visible = (
+			has_liquid
+			and liquid_type != LiquidData.Type.NONE
 		)
 
-	if curved_label:
-		var text_mesh := curved_label.mesh as TextMesh
+		if liquid_material == null:
+			var material := liquid_mesh.get_active_material(0)
 
-		if text_mesh:
+			if material is ShaderMaterial:
+				liquid_material = material.duplicate() as ShaderMaterial
+
+				liquid_mesh.material_override = liquid_material
+
+		if liquid_material:
+			liquid_material.set_shader_parameter(
+				"liquid_color",
+				liquid_color
+			)
+
+	# ---------------------------------
+	# CURVED LABEL
+	# ---------------------------------
+
+	if is_instance_valid(curved_label):
+		if curved_label.mesh is TextMesh:
+
+			var text_mesh := curved_label.mesh.duplicate() as TextMesh
+
 			text_mesh.text = liquid_name
 
-	if flat_label:
+			curved_label.mesh = text_mesh
+
+	# ---------------------------------
+	# FLAT LABEL
+	# ---------------------------------
+
+	if is_instance_valid(flat_label):
 		flat_label.text = liquid_name
 
 

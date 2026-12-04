@@ -69,6 +69,12 @@ func all_slots_filled() -> bool:
 		if slot == null or not slot.is_filled():
 			return false
 
+		if not slot.inserted_flask.has_liquid:
+			return false
+
+		if slot.get_liquid_type() == LiquidData.Type.NONE:
+			return false
+
 	return true
 
 
@@ -143,13 +149,21 @@ func start_mixing() -> void:
 		if animation_player.has_animation("mix"):
 			animation_player.play("mix")
 
+	# Drain all ingredient flasks.
+	for slot in slots:
+		if slot.is_filled():
+			slot.inserted_flask.remove_liquid()
+
 	await get_tree().create_timer(mixing_duration).timeout
 
 	# Activate the finished mixture.
 	output_beaker.activate_output(result)
 
-	# Return ingredients to their original positions.
+	# Refill and return ingredient flasks.
 	for slot in slots:
+		if slot.is_filled():
+			slot.inserted_flask.refill_liquid()
+
 		slot.return_inserted_flask()
 		slot.set_locked(false)
 
@@ -167,7 +181,6 @@ func start_mixing() -> void:
 	)
 
 	mixing_completed.emit(result)
-
 
 # ---------------------------------
 # BUTTON LIGHT

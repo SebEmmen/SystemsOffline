@@ -90,7 +90,7 @@ shader_parameter/taper = 0.0
 [sub_resource type="TextMesh" id="TextMesh_ihkit"]
 material = SubResource("ShaderMaterial_ihkit")
 text = "Ammonium Nitrate"
-pixel_size = 0.007
+pixel_size = 0.011
 depth = 0.001
 
 [node name="MixerFlask" type="Node3D" unique_id=1519466146]
@@ -108,7 +108,6 @@ shape = SubResource("BoxShape3D_xvlu2")
 
 [node name="FlaskPickup" type="Node3D" parent="Mixer-lab (Erlenmeyer flask)/StaticBody3D" unique_id=636805295 node_paths=PackedStringArray("liquid_mesh", "curved_label", "object_ref")]
 script = ExtResource("7_82i0q")
-liquid_type = 1
 liquid_mesh = NodePath("../../../Liquid")
 curved_label = NodePath("../../../CurvedLabel")
 object_ref = NodePath("../../..")
