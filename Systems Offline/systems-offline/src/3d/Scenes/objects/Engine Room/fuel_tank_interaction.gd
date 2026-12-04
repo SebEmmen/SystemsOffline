@@ -9,6 +9,9 @@ signal fuel_added
 @export var cap_open_position: Marker3D
 @export var pour_position: Marker3D
 
+@export_group("Tank Liquid")
+@export var tank_liquid: TankLiquidLevel
+
 @export_group("Animation Settings")
 @export var valve_rotation: Vector3 = Vector3(0, 180, 0)
 @export var valve_duration: float = 0.8
@@ -44,9 +47,15 @@ func _ready() -> void:
 	if tank_valve:
 		closed_valve_rotation = tank_valve.rotation_degrees
 
-	is_fuelled = SaveManager.is_puzzle_completed(
-		fuel_puzzle_id
-	)
+	# Listen for changes to the saved puzzle state.
+	if not SaveManager.puzzle_completed.is_connected(
+		_on_saved_puzzle_completed
+	):
+		SaveManager.puzzle_completed.connect(
+			_on_saved_puzzle_completed
+		)
+
+	apply_saved_state()
 
 
 # ---------------------------------
@@ -54,15 +63,7 @@ func _ready() -> void:
 # ---------------------------------
 
 func interact() -> void:
-	if not can_interact or is_refuelling:
-		return
-
-	if is_fuelled:
-		Notification.say(
-			"The tank already has enough fuel.",
-			"MC",
-			3.0
-		)
+	if not can_interact or is_refuelling or is_fuelled:
 		return
 
 	var holder := get_tree().get_first_node_in_group(
@@ -112,6 +113,7 @@ func interact() -> void:
 	if not flask.has_liquid:
 		return
 
+	# Validate required components.
 	if not tank_cap or not tank_valve:
 		push_error("[FuelTank] Cap or valve missing")
 		return
@@ -120,10 +122,54 @@ func interact() -> void:
 		push_error("[FuelTank] Animation markers missing")
 		return
 
+	if not is_instance_valid(tank_liquid):
+		push_error("[FuelTank] TankLiquidLevel not assigned")
+		return
+
 	if not is_instance_valid(flask.object_ref):
 		return
 
+	if fuel_puzzle_id.is_empty():
+		push_error("[FuelTank] Fuel puzzle ID is empty")
+		return
+
+	if get_tree().current_scene == null:
+		return
+
 	start_refuelling(holder, flask)
+
+
+# ---------------------------------
+# LIQUID LEVEL
+# ---------------------------------
+
+func set_liquid_level(value: float) -> void:
+	if is_instance_valid(tank_liquid):
+		tank_liquid.set_fill_level(value)
+
+
+# ---------------------------------
+# SAVE STATE
+# ---------------------------------
+
+func apply_saved_state() -> void:
+	is_fuelled = (
+		not fuel_puzzle_id.is_empty()
+		and SaveManager.is_puzzle_completed(fuel_puzzle_id)
+	)
+
+	can_interact = not is_fuelled and not is_refuelling
+
+	# Do not change the liquid level here.
+	# The fuel distribution puzzle handles restoring
+	# all three physical tank levels.
+
+
+func _on_saved_puzzle_completed(id: String) -> void:
+	if id != fuel_puzzle_id:
+		return
+
+	apply_saved_state()
 
 
 # ---------------------------------
@@ -138,13 +184,12 @@ func start_refuelling(
 	is_refuelling = true
 	can_interact = false
 
-	# Release the beaker from the player's holder.
+	# Release the beaker from the player's hand.
 	holder.release_flask()
 
 	var beaker := flask.object_ref
 
-	# Detach the beaker from the player's hand.
-	# Preserve its global position and scale.
+	# Preserve the beaker's global transform.
 	beaker.reparent(get_tree().current_scene, true)
 
 	Notification.hide_message()
@@ -155,6 +200,7 @@ func start_refuelling(
 		3.0
 	)
 
+	# Play the refuelling sequence.
 	await open_valve()
 	await open_cap()
 	await move_beaker(beaker)
@@ -162,19 +208,21 @@ func start_refuelling(
 	await close_cap()
 	await close_valve()
 
-	# Return the empty beaker to the mixer.
-	flask.consume_output()
-
-	# Save puzzle completion.
+	# Permanently disable the cap interaction.
 	is_fuelled = true
+	is_refuelling = false
+	can_interact = false
 
+	# Complete ONLY the fuel addition puzzle.
+	# The distribution puzzle remains incomplete.
 	SaveManager.complete_puzzle(fuel_puzzle_id)
 
+	# Update quest progression.
 	if quest_event_id != "":
 		QuestManager.record_event(quest_event_id)
 
-	is_refuelling = false
-	can_interact = true
+	# Persist the completed fuel addition puzzle.
+	SaveManager.save_game()
 
 	fuel_added.emit()
 
@@ -183,6 +231,9 @@ func start_refuelling(
 		"MC",
 		4.0
 	)
+
+	print("[FuelTank] Refuelling completed")
+	print("[FuelTank] Saved puzzle: ", fuel_puzzle_id)
 
 
 # ---------------------------------
@@ -226,7 +277,7 @@ func open_cap() -> void:
 	tween.set_trans(Tween.TRANS_SINE)
 	tween.set_ease(Tween.EASE_IN_OUT)
 
-	# Lift the cap first.
+	# Lift the cap.
 	tween.tween_property(
 		tank_cap,
 		"global_position",
@@ -282,9 +333,9 @@ func move_beaker(beaker: Node3D) -> void:
 
 func pour_fuel(flask: FlaskPickup) -> void:
 	var beaker := flask.object_ref
-
 	var original_rotation := beaker.rotation_degrees
 
+	# Tilt the beaker.
 	var tilt_tween := create_tween()
 
 	tilt_tween.set_trans(Tween.TRANS_SINE)
@@ -302,9 +353,23 @@ func pour_fuel(flask: FlaskPickup) -> void:
 	if pouring_sound:
 		pouring_sound.play()
 
-	await get_tree().create_timer(
+	# Fill physical Tank 1 gradually.
+	# TankLiquidLevel handles the mesh transformation.
+	var fill_tween := create_tween()
+
+	fill_tween.set_trans(Tween.TRANS_LINEAR)
+
+	fill_tween.tween_method(
+		set_liquid_level,
+		tank_liquid.fill_level,
+		1.0,
 		pour_duration
-	).timeout
+	)
+
+	await fill_tween.finished
+
+	# Ensure the tank is completely filled.
+	tank_liquid.set_level_instant(1.0)
 
 	# Empty the beaker.
 	flask.remove_liquid()
@@ -327,7 +392,7 @@ func pour_fuel(flask: FlaskPickup) -> void:
 
 	await return_tween.finished
 
-	# Remove the beaker from the opening before closing.
+	# Return the empty beaker to the mixer.
 	flask.consume_output()
 
 
@@ -383,7 +448,7 @@ func close_valve() -> void:
 
 func get_interaction_message() -> String:
 	if is_fuelled:
-		return "Fuel tank filled"
+		return ""
 
 	if is_refuelling:
 		return "Refuelling..."
