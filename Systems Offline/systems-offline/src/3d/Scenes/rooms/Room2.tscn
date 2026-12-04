@@ -1817,10 +1817,8 @@ data = {
 [node name="TransitionCamera" parent="." unique_id=1841913826 instance=ExtResource("4_c3xgp")]
 visible = false
 
-[node name="ProtoController" parent="." unique_id=1779789665 node_paths=PackedStringArray("camera", "ray") groups=["player"] instance=ExtResource("3_v0fyp")]
+[node name="ProtoController" parent="." unique_id=1779789665 groups=["player"] instance=ExtResource("3_v0fyp")]
 transform = Transform3D(-0.99138206, 0.039125677, 0.12502307, 0.03841034, 0.9992291, -0.0081279725, -0.12524468, -0.0032557456, -0.99212044, -9.31545, 0.023615241, 1.0715189)
-camera = NodePath("Head/Camera3D")
-ray = NodePath("Head/Camera3D/RayCast3D")
 primary_se = ExtResource("4_f0p20")
 
 [node name="Camera3D" parent="ProtoController/Head" parent_id_path=PackedInt32Array(1779789665, 405265329) index="0" unique_id=1159036928]
@@ -1913,13 +1911,12 @@ transform = Transform3D(0.0710714, 0.025867864, 0, -0.025867864, 0.0710714, 0, 0
 mesh = SubResource("ArrayMesh_b22l7")
 script = ExtResource("23_4m3q1")
 button_type = 1
-travel_time = 3.0
-destination_spawn = 1
-travel_direction = 1
-interaction_type = 4
 elevator_chamber = NodePath("../../Moving Part")
 elevator_door = NodePath("../../Moving Part/Final_door alien elevator")
+destination_spawn = 1
+travel_direction = 1
 object_ref = NodePath(".")
+interaction_type = 4
 player = NodePath("../../../../ProtoController")
 metadata/extras = {
 "yp_decal": {}

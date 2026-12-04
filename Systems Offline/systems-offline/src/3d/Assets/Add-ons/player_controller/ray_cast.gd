@@ -156,6 +156,22 @@ func _hide_all_ui() -> void:
 func _get_interactable_node(node: Node) -> Node:
 	if node == null:
 		return null
+
+	# Preserve original interaction detection.
 	if "interaction_type" in node or node.has_method("interact"):
 		return node
+
+	# Only check direct children of the actual collision body.
+	if node == get_collider():
+		for child in node.get_children():
+			if child is FlaskPickup:
+				return child
+
+			if child is MixerSlot:
+				return child
+
+			if child is LiquidInteraction:
+				return child
+
+	# Preserve original upward search.
 	return _get_interactable_node(node.get_parent())
