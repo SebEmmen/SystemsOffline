@@ -1618,7 +1618,7 @@ shading_mode = 0
 albedo_texture = ExtResource("21_65l0n")
 metadata/_gltf_primary_texture_coord = 0
 
-[sub_resource type="ArrayMesh" id="ArrayMesh_gxcxr"]
+[sub_resource type="ArrayMesh" id="ArrayMesh_hfvj4"]
 resource_local_to_scene = true
 _surfaces = [{
 "aabb": AABB(1, -0.9615378, -0.9615378, 0.6852896, 1.9230756, 1.9230756),
@@ -1634,7 +1634,7 @@ _surfaces = [{
 }]
 blend_shape_mode = 0
 
-[sub_resource type="ArrayMesh" id="ArrayMesh_7d4vf"]
+[sub_resource type="ArrayMesh" id="ArrayMesh_vo00y"]
 resource_local_to_scene = true
 resource_name = "Lore puzzle model box_Cube_008"
 _surfaces = [{
@@ -1652,30 +1652,30 @@ _surfaces = [{
 "vertex_data": PackedByteArray("AAAAAAAAqioAAP//AACqKgAA/////6oqAAAAAP//qir/////AABU1f//qqr//1TV////////VNX//wAAAABU1f//AAD//1TVAAAAAAAA////////AAD//wAA//8AAP////8AAAAA//8AAP/////+f/////////5///+qqv///n///wAA///+fwAAAAD///5/AAD//wAA/7//////////vwAA//////+//////wAA/78AAAAA////v///AAAAAP+/AAAAAAAA/7///wAA////vwAAqqoAAKoqAACqqv//qioAAFVVAACqKgAAVVX//6oq//+qqgAAVNX//1VVAABU1f//VVX//1TVAACqqgAA/////6qqAAD//wAAVVUAAP////9VVQAA//8AAKqq///+f///VVX///5/AABVVf///n9U1VTVVNVU1VTVVNVU1VTVqqpUVaqqVVWqqlRVqqpUVaqqVFX///9/////f////3////9//3////9/////f////3////9///////9/////f////3////9/AAD/fwAA/38AAP9/AAD/f1TVVNVU1VTVVNVU1VTVVNWqqlVVqqpVVaqqVVX///9/////f////3////9//3////9/////f///")
 }]
 blend_shape_mode = 0
-shadow_mesh = SubResource("ArrayMesh_gxcxr")
+shadow_mesh = SubResource("ArrayMesh_hfvj4")
 
-[sub_resource type="ViewportTexture" id="ViewportTexture_2xh2h"]
+[sub_resource type="ViewportTexture" id="ViewportTexture_uvoii"]
 viewport_path = NodePath("MainScreen")
 
-[sub_resource type="ORMMaterial3D" id="ORMMaterial3D_1q10y"]
+[sub_resource type="ORMMaterial3D" id="ORMMaterial3D_q3woa"]
 resource_local_to_scene = true
-albedo_texture = SubResource("ViewportTexture_2xh2h")
+albedo_texture = SubResource("ViewportTexture_uvoii")
 
-[sub_resource type="PlaneMesh" id="PlaneMesh_ogu4l"]
+[sub_resource type="PlaneMesh" id="PlaneMesh_wqyqn"]
 resource_local_to_scene = true
-material = SubResource("ORMMaterial3D_1q10y")
+material = SubResource("ORMMaterial3D_q3woa")
 size = Vector2(5.1, 4.3)
 
-[sub_resource type="ViewportTexture" id="ViewportTexture_7x3s7"]
+[sub_resource type="ViewportTexture" id="ViewportTexture_prpu3"]
 viewport_path = NodePath("SideScreen")
 
-[sub_resource type="ORMMaterial3D" id="ORMMaterial3D_y1hqk"]
+[sub_resource type="ORMMaterial3D" id="ORMMaterial3D_qacs7"]
 resource_local_to_scene = true
-albedo_texture = SubResource("ViewportTexture_7x3s7")
+albedo_texture = SubResource("ViewportTexture_prpu3")
 
-[sub_resource type="PlaneMesh" id="PlaneMesh_l66y6"]
+[sub_resource type="PlaneMesh" id="PlaneMesh_pejar"]
 resource_local_to_scene = true
-material = SubResource("ORMMaterial3D_y1hqk")
+material = SubResource("ORMMaterial3D_qacs7")
 size = Vector2(2.7, 4.2)
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_hfvj4"]
@@ -1824,28 +1824,28 @@ text = "Dihydrogen Monoxide"
 pixel_size = 0.011
 depth = 0.001
 
-[sub_resource type="ViewportTexture" id="ViewportTexture_tbqbu"]
+[sub_resource type="ViewportTexture" id="ViewportTexture_tt1d6"]
 viewport_path = NodePath("Final_Power up device/MainScreen")
 
-[sub_resource type="ORMMaterial3D" id="ORMMaterial3D_aabts"]
+[sub_resource type="ORMMaterial3D" id="ORMMaterial3D_og7sy"]
 resource_local_to_scene = true
-albedo_texture = SubResource("ViewportTexture_tbqbu")
+albedo_texture = SubResource("ViewportTexture_tt1d6")
 
-[sub_resource type="PlaneMesh" id="PlaneMesh_lhxvi"]
+[sub_resource type="PlaneMesh" id="PlaneMesh_g3d7s"]
 resource_local_to_scene = true
-material = SubResource("ORMMaterial3D_aabts")
+material = SubResource("ORMMaterial3D_og7sy")
 size = Vector2(5.1, 4.3)
 
-[sub_resource type="ViewportTexture" id="ViewportTexture_hlf7h"]
+[sub_resource type="ViewportTexture" id="ViewportTexture_uip1s"]
 viewport_path = NodePath("Final_Power up device/SideScreen")
 
-[sub_resource type="ORMMaterial3D" id="ORMMaterial3D_2wn0j"]
+[sub_resource type="ORMMaterial3D" id="ORMMaterial3D_0gipi"]
 resource_local_to_scene = true
-albedo_texture = SubResource("ViewportTexture_hlf7h")
+albedo_texture = SubResource("ViewportTexture_uip1s")
 
-[sub_resource type="PlaneMesh" id="PlaneMesh_i8hsr"]
+[sub_resource type="PlaneMesh" id="PlaneMesh_8lx2h"]
 resource_local_to_scene = true
-material = SubResource("ORMMaterial3D_2wn0j")
+material = SubResource("ORMMaterial3D_0gipi")
 size = Vector2(2.7, 4.2)
 
 [sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_wf7d1"]
@@ -1912,19 +1912,19 @@ shader_parameter/intensity = 5.0
 material = SubResource("ShaderMaterial_dwu7m")
 size = Vector2(0.012, 0.065)
 
-[sub_resource type="ViewportTexture" id="ViewportTexture_a1lsq"]
+[sub_resource type="ViewportTexture" id="ViewportTexture_tu53c"]
 viewport_path = NodePath("Final_Screen on and off/SubViewport")
 
-[sub_resource type="ORMMaterial3D" id="ORMMaterial3D_3g5a2"]
+[sub_resource type="ORMMaterial3D" id="ORMMaterial3D_dmm6h"]
 resource_local_to_scene = true
-albedo_texture = SubResource("ViewportTexture_a1lsq")
+albedo_texture = SubResource("ViewportTexture_tu53c")
 
-[sub_resource type="PlaneMesh" id="PlaneMesh_cw828"]
+[sub_resource type="PlaneMesh" id="PlaneMesh_f8jxr"]
 resource_local_to_scene = true
-material = SubResource("ORMMaterial3D_3g5a2")
+material = SubResource("ORMMaterial3D_dmm6h")
 size = Vector2(12, 8.5)
 
-[sub_resource type="ArrayMesh" id="ArrayMesh_aej20"]
+[sub_resource type="ArrayMesh" id="ArrayMesh_s44om"]
 resource_local_to_scene = true
 _surfaces = [{
 "aabb": AABB(1, -0.9615378, -0.9615378, 0.6852896, 1.9230756, 1.9230756),
@@ -1940,7 +1940,7 @@ _surfaces = [{
 }]
 blend_shape_mode = 0
 
-[sub_resource type="ArrayMesh" id="ArrayMesh_r34dk"]
+[sub_resource type="ArrayMesh" id="ArrayMesh_tbqbu"]
 resource_local_to_scene = true
 resource_name = "Lore puzzle model box_Cube_008"
 _surfaces = [{
@@ -1958,7 +1958,7 @@ _surfaces = [{
 "vertex_data": PackedByteArray("AAAAAAAAqioAAP//AACqKgAA/////6oqAAAAAP//qir/////AABU1f//qqr//1TV////////VNX//wAAAABU1f//AAD//1TVAAAAAAAA////////AAD//wAA//8AAP////8AAAAA//8AAP/////+f/////////5///+qqv///n///wAA///+fwAAAAD///5/AAD//wAA/7//////////vwAA//////+//////wAA/78AAAAA////v///AAAAAP+/AAAAAAAA/7///wAA////vwAAqqoAAKoqAACqqv//qioAAFVVAACqKgAAVVX//6oq//+qqgAAVNX//1VVAABU1f//VVX//1TVAACqqgAA/////6qqAAD//wAAVVUAAP////9VVQAA//8AAKqq///+f///VVX///5/AABVVf///n9U1VTVVNVU1VTVVNVU1VTVqqpUVaqqVVWqqlRVqqpUVaqqVFX///9/////f////3////9//3////9/////f////3////9///////9/////f////3////9/AAD/fwAA/38AAP9/AAD/f1TVVNVU1VTVVNVU1VTVVNWqqlVVqqpVVaqqVVX///9/////f////3////9//3////9/////f///")
 }]
 blend_shape_mode = 0
-shadow_mesh = SubResource("ArrayMesh_aej20")
+shadow_mesh = SubResource("ArrayMesh_s44om")
 
 [node name="Room2" type="Node3D" unique_id=1728398301]
 
@@ -2399,7 +2399,7 @@ player_camera = NodePath("../../../ProtoController/Head/Camera3D")
 transition_camera = NodePath("../../../TransitionCamera")
 
 [node name="Screen" parent="Lab/PuzzleBox/Lore puzzle model box" index="11" unique_id=1255419613]
-mesh = SubResource("ArrayMesh_7d4vf")
+mesh = SubResource("ArrayMesh_vo00y")
 
 [node name="Final_Power up device" parent="Lab" unique_id=1412531148 node_paths=PackedStringArray("player", "player_camera", "transition_camera") instance=ExtResource("49_o6v87")]
 transform = Transform3D(-3.3454075e-05, -8.554344e-09, -0.15, -0.085397094, 0.12331803, 1.9038838e-05, 0.12331803, 0.085397094, -2.7508142e-05, -11.823721, 1.2527643, -16.888128)
@@ -2409,10 +2409,10 @@ player_camera = NodePath("../../ProtoController/Head/Camera3D")
 transition_camera = NodePath("../../TransitionCamera")
 
 [node name="Main Screen" parent="Lab/Final_Power up device" index="13" unique_id=1813707322]
-mesh = SubResource("PlaneMesh_ogu4l")
+mesh = SubResource("PlaneMesh_wqyqn")
 
 [node name="Side Screen" parent="Lab/Final_Power up device" index="14" unique_id=778415305]
-mesh = SubResource("PlaneMesh_l66y6")
+mesh = SubResource("PlaneMesh_pejar")
 
 [node name="StaticBody3D" parent="Lab/Final_Power up device" index="18" unique_id=1071024214 node_paths=PackedStringArray("sub_viewport", "screen_mesh", "inspect", "puzzle")]
 sub_viewport = NodePath("../MainScreen")
@@ -2813,10 +2813,10 @@ player_camera = NodePath("../../../ProtoController/Head/Camera3D")
 transition_camera = NodePath("../../../TransitionCamera")
 
 [node name="Main Screen" parent="Engine Room/UpgradeScreenEngine/Final_Power up device" index="12" unique_id=1682995392]
-mesh = SubResource("PlaneMesh_lhxvi")
+mesh = SubResource("PlaneMesh_g3d7s")
 
 [node name="Side Screen" parent="Engine Room/UpgradeScreenEngine/Final_Power up device" index="13" unique_id=919604644]
-mesh = SubResource("PlaneMesh_i8hsr")
+mesh = SubResource("PlaneMesh_8lx2h")
 
 [node name="EngineUpgradePuzzle" parent="Engine Room/UpgradeScreenEngine/Final_Power up device/MainScreen" parent_id_path=PackedInt32Array(2004128755, 514269480) index="0" unique_id=621427899 node_paths=PackedStringArray("multitool_piece")]
 multitool_piece = NodePath("../../../eye middle lit")
@@ -3015,7 +3015,7 @@ player_camera = NodePath("../../../ProtoController/Head/Camera3D")
 transition_camera = NodePath("../../../TransitionCamera")
 
 [node name="Main Screen" parent="Engine Room/Boiler/BoilerPuzzleScreen/Final_Screen on and off" parent_id_path=PackedInt32Array(1148602733, 1234801884, 1985759081) index="8" unique_id=2042944516]
-mesh = SubResource("PlaneMesh_cw828")
+mesh = SubResource("PlaneMesh_f8jxr")
 
 [node name="FuelLevelScreen" parent="Engine Room/Boiler/BoilerPuzzleScreen/Final_Screen on and off/SubViewport" parent_id_path=PackedInt32Array(1148602733, 1234801884, 1168346323) index="0" unique_id=194534804 node_paths=PackedStringArray("physical_tanks")]
 physical_tanks = [NodePath("../../../../../FuelTank1/Liquid"), NodePath("../../../../../FuelTank2/Liquid"), NodePath("../../../../../FuelTank3/Liquid")]
@@ -3120,7 +3120,7 @@ player_camera = NodePath("../../../ProtoController/Head/Camera3D")
 transition_camera = NodePath("../../../TransitionCamera")
 
 [node name="Screen" parent="Astronomy/PuzzleBox3/Lore puzzle model box" index="11" unique_id=1255419613]
-mesh = SubResource("ArrayMesh_r34dk")
+mesh = SubResource("ArrayMesh_tbqbu")
 
 [node name="Pipes around the rooms" type="Node" parent="." unique_id=517175589]
 
