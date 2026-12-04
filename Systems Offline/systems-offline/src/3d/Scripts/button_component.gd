@@ -15,9 +15,9 @@ enum ButtonType {
 @export var elevator_door: Node3D
 @export var travel_distance: float = 25.0
 @export var travel_speed: float = 2.0
-var is_moving: bool = false
 var active: bool = false
 var inside: bool = false
+var is_moving: bool = false
 @export var destination_spawn: SaveManager.Spawn = SaveManager.Spawn.ROOM2_ELEVATOR
 
 var loading_start_time: int = 0
