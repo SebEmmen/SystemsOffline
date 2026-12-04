@@ -7,7 +7,6 @@
 [ext_resource type="PackedScene" uid="uid://bc7c5x5egoq0x" path="res://src/3d/Scenes/objects/wire puzzles/PuzzleOverlay.tscn" id="2_d3sol"]
 [ext_resource type="PackedScene" uid="uid://bph2hdbnppk6f" path="res://src/3d/Scenes/objects/wire puzzles/SingleStationarySocket.tscn" id="3_0flwi"]
 [ext_resource type="PackedScene" uid="uid://bdiq02uhgsvgr" path="res://src/3d/Scenes/objects/wire puzzles/wire_puzzle_stationary.scn" id="4_7g0at"]
-[ext_resource type="AudioStream" uid="uid://cslcps5oineav" path="res://src/3d/Sound/Wire puzzle/Removing cover.wav" id="4_61i6m"]
 [ext_resource type="PackedScene" uid="uid://caifkoh0yqg7" path="res://src/3d/Scenes/objects/wire puzzles/socket_rails.tscn" id="5_0flwi"]
 [ext_resource type="PackedScene" uid="uid://bo7durwoq4ehb" path="res://src/3d/Scenes/objects/wire puzzles/MovableSingleStationarySocket.tscn" id="5_vn2f3"]
 [ext_resource type="PackedScene" uid="uid://dwj74bp66brsq" path="res://src/3d/Scenes/objects/wire puzzles/BentStationarySocket.scn" id="6_vn2f3"]
@@ -39,7 +38,6 @@ wire_cover = NodePath("WireCoverLarge")
 bridge_controls_scene = ExtResource("21_ll7jk")
 object_ref = NodePath(".")
 interaction_type = 1
-primary_se = ExtResource("4_61i6m")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=650734527]
 transform = Transform3D(1, 0, 0, 0, 0.001172737, 0.9999993, 0, -0.9999993, 0.001172737, 0, 0, 0)
@@ -55,7 +53,7 @@ bridges = [NodePath("Wire space big/Bridge Pieces/PuzzleBridgeBend"), NodePath("
 
 [node name="Wire space big" parent="Engine Puzzle" unique_id=230880919 instance=ExtResource("1_lpx5j")]
 
-[node name="Cube_018" parent="Engine Puzzle/Wire space big" index="0" unique_id=153086344]
+[node name="Cube_018" parent="Engine Puzzle/Wire space big" index="0" unique_id=1363082597]
 transform = Transform3D(1.6266118, 0, 0, 0, 1, 0, 0, 0, 1.2482903, -0.0025424957, -9.536743e-07, -0.014570236)
 
 [node name="StaticBody3D" type="StaticBody3D" parent="Engine Puzzle/Wire space big" unique_id=182665906]

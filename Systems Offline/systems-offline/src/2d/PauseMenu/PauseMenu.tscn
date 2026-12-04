@@ -6,8 +6,8 @@
 [ext_resource type="FontFile" uid="uid://bu7d0fwnhl5n4" path="res://src/2d/Fonts/MatixType/MatrixType-Bold.ttf" id="4_bold_font"]
 [ext_resource type="Texture2D" uid="uid://cww6x5l2lihss" path="res://src/2d/Assets/kitefin_logo.svg" id="5_kitefin_logo"]
 [ext_resource type="Shader" uid="uid://flukwg68kqde" path="res://src/2d/Shaders/pause_backdrop.gdshader" id="6_backdrop_shader"]
-[ext_resource type="AudioStream" uid="uid://bxq2gbqeqli0i" path="res://src/3d/Sound/Menu/Hover button.wav" id="7_mkcwb"]
-[ext_resource type="AudioStream" uid="uid://p7kp5h3ebhnh" path="res://src/3d/Sound/Menu/Menu button click.wav" id="8_mkcwb"]
+[ext_resource type="AudioStream" uid="uid://do73p80to2008" path="res://src/3d/Sound/press(temp).mp3" id="7_sound_hover"]
+[ext_resource type="AudioStream" uid="uid://bwthc5dy7ajr6" path="res://src/3d/Sound/correct.mp3" id="8_sound_confirm"]
 [ext_resource type="AudioStream" uid="uid://bty5575j4ueu3" path="res://src/3d/Sound/door(open).mp3" id="9_sound_trans"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_backdrop"]
@@ -713,16 +713,16 @@ color = Color(0, 0, 0, 1)
 [node name="Audio" type="Node" parent="." unique_id=513614103]
 
 [node name="SoundHover" type="AudioStreamPlayer" parent="Audio" unique_id=1130256180]
-stream = ExtResource("7_mkcwb")
+stream = ExtResource("7_sound_hover")
 volume_db = -12.0
 
 [node name="SoundClick" type="AudioStreamPlayer" parent="Audio" unique_id=2089725083]
-stream = ExtResource("8_mkcwb")
+stream = ExtResource("7_sound_hover")
 volume_db = -6.0
 pitch_scale = 1.2
 
 [node name="SoundConfirm" type="AudioStreamPlayer" parent="Audio" unique_id=1349908692]
-stream = ExtResource("8_mkcwb")
+stream = ExtResource("8_sound_confirm")
 volume_db = -8.0
 
 [node name="SoundTransition" type="AudioStreamPlayer" parent="Audio" unique_id=579121292]
