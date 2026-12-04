@@ -164,13 +164,12 @@ func _get_interactable_node(node: Node) -> Node:
 	# Only check direct children of the actual collision body.
 	if node == get_collider():
 		for child in node.get_children():
-			if child is FlaskPickup:
-				return child
-
-			if child is MixerSlot:
-				return child
-
-			if child is LiquidInteraction:
+			if (
+				child is FlaskPickup
+				or child is MixerSlot
+				or child is LiquidInteraction
+				or child is FuelTankInteraction
+			):
 				return child
 
 	# Preserve original upward search.
