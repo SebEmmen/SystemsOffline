@@ -1,0 +1,229 @@
+[gd_scene format=3 uid="uid://bqxfcf2h076yw"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_goal"]
+bg_color = Color(0.063, 0.169, 0.192, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.145, 0.553, 0.624, 1)
+
+[node name="LaboratoryInstructionScreen" type="Control" unique_id=446782689]
+custom_minimum_size = Vector2(280, 420)
+layout_mode = 3
+anchors_preset = 0
+offset_left = 1.0
+offset_top = -7.0
+offset_right = 281.0
+offset_bottom = 413.0
+mouse_filter = 2
+
+[node name="Background" type="ColorRect" parent="." unique_id=1685790663]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.027, 0.09, 0.114, 1)
+
+[node name="Frame" type="Line2D" parent="." unique_id=384781812]
+points = PackedVector2Array(8, 25, 25, 8, 255, 8, 272, 25, 272, 395, 255, 412, 25, 412, 8, 395)
+closed = true
+width = 2.0
+default_color = Color(0.145, 0.553, 0.624, 1)
+antialiased = true
+
+[node name="Title" type="Label" parent="." unique_id=559204639]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 20.0
+offset_right = 260.0
+offset_bottom = 48.0
+theme_override_colors/font_color = Color(0.345, 0.851, 0.922, 1)
+theme_override_font_sizes/font_size = 23
+text = "LABORATORY"
+horizontal_alignment = 1
+
+[node name="Divider" type="Line2D" parent="." unique_id=1137081000]
+points = PackedVector2Array(25, 55, 255, 55)
+width = 1.0
+default_color = Color(0.145, 0.553, 0.624, 1)
+
+[node name="Objective" type="Panel" parent="." unique_id=12776193]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 347.0
+offset_right = 260.0
+offset_bottom = 398.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_goal")
+
+[node name="Heading" type="Label" parent="Objective" unique_id=283010740]
+layout_mode = 0
+offset_top = 3.0
+offset_right = 240.0
+offset_bottom = 23.0
+theme_override_colors/font_color = Color(1, 0.702, 0.278, 1)
+theme_override_font_sizes/font_size = 14
+text = "OBJECTIVE"
+horizontal_alignment = 1
+
+[node name="Text" type="Label" parent="Objective" unique_id=1638121440]
+layout_mode = 0
+offset_left = 3.0
+offset_top = 23.0
+offset_right = 237.0
+offset_bottom = 48.0
+theme_override_colors/font_color = Color(0.725, 0.91, 0.937, 1)
+theme_override_font_sizes/font_size = 15
+text = "Identify the five birds."
+horizontal_alignment = 1
+
+[node name="AccessHeading" type="Label" parent="." unique_id=186895339]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 62.0
+offset_right = 260.0
+offset_bottom = 90.0
+theme_override_colors/font_color = Color(1, 0.702, 0.278, 1)
+theme_override_font_sizes/font_size = 20
+text = "ACCESS CODE"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Number1" type="Label" parent="." unique_id=979774053]
+layout_mode = 0
+offset_left = 26.0
+offset_top = 96.0
+offset_right = 52.0
+offset_bottom = 136.0
+theme_override_colors/font_color = Color(1, 0.702, 0.278, 1)
+theme_override_font_sizes/font_size = 16
+text = "01"
+vertical_alignment = 1
+
+[node name="Clue1" type="Label" parent="." unique_id=1343229476]
+layout_mode = 0
+offset_left = 58.0
+offset_top = 96.0
+offset_right = 255.0
+offset_bottom = 136.0
+theme_override_colors/font_color = Color(0.725, 0.91, 0.937, 1)
+theme_override_font_sizes/font_size = 16
+text = "Fastest bird"
+vertical_alignment = 1
+
+[node name="ClueDivider1" type="Line2D" parent="." unique_id=675691837]
+points = PackedVector2Array(25, 138, 255, 138)
+width = 1.0
+default_color = Color(0.125, 0.318, 0.357, 1)
+
+[node name="Number2" type="Label" parent="." unique_id=876910527]
+layout_mode = 0
+offset_left = 26.0
+offset_top = 143.0
+offset_right = 52.0
+offset_bottom = 183.0
+theme_override_colors/font_color = Color(1, 0.702, 0.278, 1)
+theme_override_font_sizes/font_size = 16
+text = "02"
+vertical_alignment = 1
+
+[node name="Clue2" type="Label" parent="." unique_id=1897037160]
+layout_mode = 0
+offset_left = 58.0
+offset_top = 143.0
+offset_right = 255.0
+offset_bottom = 183.0
+theme_override_colors/font_color = Color(0.725, 0.91, 0.937, 1)
+theme_override_font_sizes/font_size = 16
+text = "Best-sighted bird"
+vertical_alignment = 1
+
+[node name="ClueDivider2" type="Line2D" parent="." unique_id=453125996]
+points = PackedVector2Array(25, 185, 255, 185)
+width = 1.0
+default_color = Color(0.125, 0.318, 0.357, 1)
+
+[node name="Number3" type="Label" parent="." unique_id=1107216635]
+layout_mode = 0
+offset_left = 26.0
+offset_top = 190.0
+offset_right = 52.0
+offset_bottom = 230.0
+theme_override_colors/font_color = Color(1, 0.702, 0.278, 1)
+theme_override_font_sizes/font_size = 16
+text = "03"
+vertical_alignment = 1
+
+[node name="Clue3" type="Label" parent="." unique_id=1648114973]
+layout_mode = 0
+offset_left = 58.0
+offset_top = 190.0
+offset_right = 255.0
+offset_bottom = 230.0
+theme_override_colors/font_color = Color(0.725, 0.91, 0.937, 1)
+theme_override_font_sizes/font_size = 16
+text = "Fruit-eating bird"
+vertical_alignment = 1
+
+[node name="ClueDivider3" type="Line2D" parent="." unique_id=2045136187]
+points = PackedVector2Array(25, 232, 255, 232)
+width = 1.0
+default_color = Color(0.125, 0.318, 0.357, 1)
+
+[node name="Number4" type="Label" parent="." unique_id=888569647]
+layout_mode = 0
+offset_left = 26.0
+offset_top = 237.0
+offset_right = 52.0
+offset_bottom = 277.0
+theme_override_colors/font_color = Color(1, 0.702, 0.278, 1)
+theme_override_font_sizes/font_size = 16
+text = "04"
+vertical_alignment = 1
+
+[node name="Clue4" type="Label" parent="." unique_id=1091185626]
+layout_mode = 0
+offset_left = 58.0
+offset_top = 236.0
+offset_right = 255.0
+offset_bottom = 276.0
+theme_override_colors/font_color = Color(0.725, 0.91, 0.937, 1)
+theme_override_font_sizes/font_size = 16
+text = "Least camouflaged bird"
+vertical_alignment = 1
+
+[node name="ClueDivider4" type="Line2D" parent="." unique_id=1909511658]
+points = PackedVector2Array(25, 279, 255, 279)
+width = 1.0
+default_color = Color(0.125, 0.318, 0.357, 1)
+
+[node name="Number5" type="Label" parent="." unique_id=333431585]
+layout_mode = 0
+offset_left = 26.0
+offset_top = 284.0
+offset_right = 52.0
+offset_bottom = 324.0
+theme_override_colors/font_color = Color(1, 0.702, 0.278, 1)
+theme_override_font_sizes/font_size = 16
+text = "05"
+vertical_alignment = 1
+
+[node name="Clue5" type="Label" parent="." unique_id=60614875]
+layout_mode = 0
+offset_left = 58.0
+offset_top = 284.0
+offset_right = 255.0
+offset_bottom = 324.0
+theme_override_colors/font_color = Color(0.725, 0.91, 0.937, 1)
+theme_override_font_sizes/font_size = 16
+text = "Strongest bird"
+vertical_alignment = 1
+
+[node name="ClueDivider5" type="Line2D" parent="." unique_id=479715013]
+points = PackedVector2Array(25, 326, 255, 326)
+width = 1.0
+default_color = Color(0.125, 0.318, 0.357, 1)
