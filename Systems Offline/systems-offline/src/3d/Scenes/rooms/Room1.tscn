@@ -1833,6 +1833,9 @@ visible = false
 [node name="eye left" parent="ProtoController/Head/Camera3D/MultitoolHolder/Multitool/Eye piece 2" parent_id_path=PackedInt32Array(1779789665, 51961434, 1195316989) index="0" unique_id=782421204]
 surface_material_override/0 = null
 
+[node name="eye middle" parent="ProtoController/Head/Camera3D/MultitoolHolder/Multitool/Eye piece 3" parent_id_path=PackedInt32Array(1779789665, 51961434, 1442694302) index="0" unique_id=1103352389]
+surface_material_override/0 = null
+
 [node name="HUD" parent="." unique_id=1615179516 instance=ExtResource("6_1v5mr")]
 
 [node name="JournalNotification" parent="HUD" unique_id=1336883950 instance=ExtResource("8_o48g7")]
@@ -1884,6 +1887,9 @@ notification_ui = NodePath("../NotificationUI")
 visible = false
 
 [node name="Tutorial Room" type="Node" parent="." unique_id=238724803]
+
+[node name="GravityPad" parent="Tutorial Room" unique_id=2113192005 instance=ExtResource("68_vhosf")]
+transform = Transform3D(-1.3113417e-08, 0, -0.3, 0, 0.29999998, 0, 0.3, 0, -1.3113417e-08, -10, 0.028526425, -6)
 
 [node name="FloorWithHole" type="Node3D" parent="Tutorial Room" unique_id=2103590163]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 6, -6)
@@ -2073,6 +2079,7 @@ transform = Transform3D(-0.45346525, 0, 1.1110216, 0, 1.1999999, 0, -1.1110216, 
 script = ExtResource("17_wvn26")
 inspect_type = 1
 inspect_camera = NodePath("CrateCamera")
+inspection_quest_event = ""
 number_label = NodePath("Label3D")
 number = "4"
 crate_lid = NodePath("Plane_002")
@@ -2094,6 +2101,7 @@ transform = Transform3D(0.2749278, 0, 0.7512755, 0, 0.8, 0, -0.7512755, 0, 0.274
 script = ExtResource("17_wvn26")
 inspect_type = 1
 inspect_camera = NodePath("CrateCamera")
+inspection_quest_event = ""
 number_label = NodePath("Label3D")
 number = "2"
 crate_lid = NodePath("Plane_002")
@@ -2115,6 +2123,7 @@ transform = Transform3D(0.5255426, 0, -0.85076725, 0, 1, 0, 0.85076725, 0, 0.525
 script = ExtResource("17_wvn26")
 inspect_type = 1
 inspect_camera = NodePath("CrateCamera")
+inspection_quest_event = ""
 number_label = NodePath("Label3D")
 number = "9"
 crate_lid = NodePath("Plane_002")
@@ -2136,6 +2145,7 @@ transform = Transform3D(-0.39433628, 0, -0.45221552, 0, 0.59999996, 0, 0.4522155
 script = ExtResource("17_wvn26")
 inspect_type = 1
 inspect_camera = NodePath("CrateCamera")
+inspection_quest_event = ""
 number_label = NodePath("Label3D")
 number = "7"
 crate_lid = NodePath("Plane_002")
@@ -2265,11 +2275,12 @@ is_multitool_key = true
 item_data = ExtResource("45_nnjxg")
 primary_se = ExtResource("24_gav43")
 
-[node name="WirePuzzleTest" parent="CommsRoom" unique_id=2100949581 node_paths=PackedStringArray("inspect_camera", "object_ref", "player", "player_camera", "transition_camera") instance=ExtResource("40_qbvi1")]
+[node name="WirePuzzleTest" parent="CommsRoom" unique_id=2100949581 node_paths=PackedStringArray("inspect_camera", "electrical_sparks", "object_ref", "player", "player_camera", "transition_camera") instance=ExtResource("40_qbvi1")]
 transform = Transform3D(3.2385863e-09, -0.07409022, 0.030176796, -0.08, -3.496911e-09, 8.8817804e-17, 1.3190695e-09, -0.030176796, -0.07409022, -7.5541897, 1.4380639, -68.33988)
 inspect_type = 2
 inspect_camera = NodePath("Camera3D")
 puzzle_scene = "uid://lvydm5j7dvmt"
+electrical_sparks = NodePath("")
 object_ref = NodePath("Wire Puzzle Comms")
 interaction_type = 1
 player = NodePath("../../ProtoController")
@@ -2375,9 +2386,6 @@ mesh = SubResource("PlaneMesh_67twj")
 multitool_piece = NodePath("../../multitool piece 1 lit ")
 transition_camera = NodePath("../../../TransitionCameraAfterGame")
 
-[node name="GravityPad" parent="CommsRoom/Platform/PowerUp Device/PowerUp device/MainScreen" parent_id_path=PackedInt32Array(831807862, 1235112676, 1045470847) index="1" unique_id=2113192005 instance=ExtResource("68_vhosf")]
-transform = Transform3D(-1.3113417e-08, 0, -0.3, 0, 0.29999998, 0, 0.3, 0, -1.3113417e-08, -10, 0.028526425, -6)
-
 [node name="StaticBody3D" parent="CommsRoom/Platform/PowerUp Device/PowerUp device" index="18" unique_id=1071024214 node_paths=PackedStringArray("sub_viewport", "screen_mesh", "inspect", "puzzle")]
 sub_viewport = NodePath("../MainScreen")
 screen_mesh = NodePath("../Main Screen")
@@ -2389,6 +2397,15 @@ transform = Transform3D(-1.6392764, 0.7772039, -0.16152981, 1.0765462, 1.5129477
 visible = false
 required_puzzle_id = ""
 player = NodePath("../../../../../ProtoController")
+
+[node name="SpotLight3D" type="SpotLight3D" parent="CommsRoom/Platform/PowerUp Device/PowerUp device" index="22" unique_id=674965334]
+transform = Transform3D(-6.102963, -0.15637247, 1.0534465, -0.026645668, -0.34610033, -5.9708476, 0.6141963, -5.6247673, -0.075734556, 0.062738776, -1.1285183, -0.13451321)
+light_color = Color(0.06949362, 0.33369243, 0.47713435, 1)
+light_volumetric_fog_energy = 100.0
+spot_range = 1.1062684
+spot_attenuation = 0.0
+spot_angle = 89.99
+spot_angle_attenuation = 0.0003675879
 
 [node name="TransitionCameraAfterGame" type="Camera3D" parent="CommsRoom/Platform/PowerUp Device" parent_id_path=PackedInt32Array(831807862, 1147756009) index="4" unique_id=1599651723]
 transform = Transform3D(0.3394029, 0.28334936, 1.6069527, 0, 1.9696155, -0.34729666, -1.6317425, 0.058936752, 0.33424664, 0.9916458, 2.8670936, 1.2472229)
@@ -2912,6 +2929,9 @@ item_data = ExtResource("65_8iy1x")
 [node name="eye left" parent="CommsRoom/Final_Multitoolcase body/Multitool/Eye piece 2" parent_id_path=PackedInt32Array(754739194, 51961434, 1195316989) index="0" unique_id=782421204]
 surface_material_override/0 = null
 
+[node name="eye middle" parent="CommsRoom/Final_Multitoolcase body/Multitool/Eye piece 3" parent_id_path=PackedInt32Array(754739194, 51961434, 1442694302) index="0" unique_id=1103352389]
+surface_material_override/0 = null
+
 [node name="Cylinder_006" parent="CommsRoom/Final_Multitoolcase body/GlassLidPivot/Glass Lid" parent_id_path=PackedInt32Array(754739194, 717662518) index="1" unique_id=1432880282]
 glow_color = Color(1, 0.5798276, 0.6813042, 1)
 min_glow = 4.525
@@ -3380,6 +3400,7 @@ transform = Transform3D(1, -3.5527137e-15, -2.1175824e-22, 3.5527137e-15, 1, 3.5
 [node name="WireCover" parent="Elevator Room/WirePuzzleElevator/ElevatorPuzzle" index="5" unique_id=396484773]
 visible = true
 push_force = 4.0
+removal_quest_event = "elevator_discovered"
 
 [node name="Crate12" parent="Elevator Room" unique_id=392132124 instance=ExtResource("16_o4tcg")]
 transform = Transform3D(0.37166035, 0, -1.2978325, 0, 1.3500001, 0, 1.2978325, 0, 0.37166035, 5.4188557, 0.012974501, -44.63842)
@@ -3458,7 +3479,9 @@ surface_material_override/0 = SubResource("ORMMaterial3D_tmkd5")
 [node name="Reboot" parent="Elevator Room" unique_id=1193194818 instance=ExtResource("106_bm7ry")]
 transform = Transform3D(0.2, 0, 0, 0, -8.742278e-09, -0.2, 0, 0.2, -8.742278e-09, 1.2097352, 1.3989519, -34.56787)
 
-[node name="MonitorScreen" parent="Elevator Room/Reboot" index="1" unique_id=1106340316 node_paths=PackedStringArray("object_ref", "player", "player_camera", "transition_camera")]
+[node name="MonitorScreen" parent="Elevator Room/Reboot" index="1" unique_id=1106340316 node_paths=PackedStringArray("monitor_spotlight", "object_ref", "player", "player_camera", "transition_camera")]
+inspection_quest_event = "elevator_discovered"
+monitor_spotlight = NodePath("../SpotLight3D")
 object_ref = NodePath("..")
 player = NodePath("../../../ProtoController")
 player_camera = NodePath("../../../ProtoController/Head/Camera3D")
@@ -3469,6 +3492,15 @@ mesh = SubResource("PlaneMesh_5jrtf")
 
 [node name="StaticBody3D" parent="Elevator Room/Reboot/MonitorScreen" index="13" unique_id=1725811874]
 rotation_steps = 0
+
+[node name="SpotLight3D" type="SpotLight3D" parent="Elevator Room/Reboot" unique_id=312776530]
+transform = Transform3D(4.9999795, 0, -0.014301256, 0.014278684, -0.28054225, 4.9921036, -0.0008024173, -4.9921227, -0.28054115, 0.019939115, 0.65756434, 0.03716386)
+light_color = Color(0.4745098, 0.8509804, 0.8, 1)
+light_energy = 0.8
+light_volumetric_fog_energy = 100.0
+spot_range = 0.54624796
+spot_attenuation = 0.0
+spot_angle = 89.99
 
 [node name="Pipes" type="Node" parent="." unique_id=1715746100]
 

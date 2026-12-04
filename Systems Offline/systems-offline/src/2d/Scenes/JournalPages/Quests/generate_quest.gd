@@ -17,11 +17,12 @@ const QUESTS := [
 	},
 	{
 		"filename": "ElevatorQuest.tscn",
-		"title": "Complete the Elevator Puzzle",
-		"description": "Solve the elevator puzzle and continue through the ship.",
+		"title": "Restore the Elevator",
+		"description": "The elevator appears to be offline. Find a way to restore its functionality.",
 		"objectives": [
-			"Finish the communications puzzle",
-			"Grab the multitool"
+			"Restore power to the elevator control panel",
+			"Find and acquire the multitool",
+			"Reboot the elevator control panel"
 		]
 	},
 	{

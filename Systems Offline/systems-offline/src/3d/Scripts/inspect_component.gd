@@ -17,6 +17,9 @@ enum InspectType{
 @export var inspect_camera : Camera3D
 #endregion
 
+@export_group("Quest Discovery")
+@export var inspection_quest_event: String = ""
+
 #region Poster Variable
 @export_group("Poster")
 var default_font: Font = ThemeDB.fallback_font
@@ -52,6 +55,7 @@ var lid_animating: bool = false
 @export var movable_objects: Node3D
 @export var cover: MeshInstance3D
 @export var bridge_controls_scene: PackedScene
+@export var electrical_sparks: Node3D
 
 var cover_home: Transform3D
 var fixed: bool = false
@@ -73,6 +77,7 @@ var puzzle_instance: Node
 @export var monitor_icon: Sprite3D
 @export var engine_puzzle: Node
 @export var monitor_puzzle: Node
+@export var monitor_spotlight: SpotLight3D
 
 
 
@@ -144,6 +149,17 @@ func interact() -> void:
 			enter_puzzle()
 		InspectType.MONITOR:
 			enter_monitor()
+
+func _record_inspection_quest() -> void:
+	if inspection_quest_event.is_empty():
+		return
+
+	QuestManager.record_event(inspection_quest_event)
+
+	print(
+		"[QUEST] Discovered through inspection: ",
+		inspection_quest_event
+	)
 
 func _on_multitool_part_completed(part_id: String) -> void:
 	if part_id != "pickup_multitool" and part_id != "comms_upgrade":
@@ -401,7 +417,9 @@ func ready_puzzle() -> void:
 
 	if elevator_on and elevator_off:
 		elevator_on.visible = fixed
-		elevator_off.visible = not fixed	
+		elevator_off.visible = not fixed
+	if is_instance_valid(electrical_sparks):
+		electrical_sparks.visible = not fixed
 
 func _return_cover() -> void:
 	if wire_cover == null:
@@ -504,7 +522,11 @@ func exit_puzzle() -> void:
 
 func _on_puzzle_completed() -> void:
 	SaveManager.complete_puzzle(puzzle_id)
+	QuestManager.record_event("elevator_discovered")
+	QuestManager.record_event("elevator_power_on")
 	fixed = true
+	if is_instance_valid(electrical_sparks):
+		electrical_sparks.visible = false
 	can_interact = false
 	if movable_objects:
 		movable_objects.visible = true
@@ -539,6 +561,7 @@ func enter_monitor() -> void:
 	await transition(player_camera, inspect_camera)
 
 	monitor_active = true
+	_record_inspection_quest()
 	monitor_entered.emit()
 
 func update_monitor() -> void:
@@ -571,9 +594,14 @@ func update_monitor() -> void:
 	# Power off warning
 	if lightning_off:
 		lightning_off.visible = not powered
-		
+
+	# Monitor icon
 	if monitor_icon:
 		monitor_icon.visible = powered
+
+	# Monitor spotlight
+	if is_instance_valid(monitor_spotlight):
+		monitor_spotlight.visible = powered
 
 func exit_monitor() -> void:
 	if not monitor_active or is_transitioning:

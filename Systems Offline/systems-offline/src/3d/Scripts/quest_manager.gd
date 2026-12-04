@@ -21,6 +21,7 @@ const QUESTS := {
 	"main": {
 		"title": "Escape the Spaceship",
 		"objectives": {
+			"explore_ship": "elevator_discovered",
 			"escape_spaceship": "spaceship_escaped"
 		}
 	},
@@ -33,11 +34,11 @@ const QUESTS := {
 		}
 	},
 	"elevator": {
-		"title": "Fix the Elevator",
+		"title": "Restore the Elevator",
 		"objectives": {
 			"power": "elevator_power_on",
 			"multitool": "multitool_acquired",
-			"rewire": "elevator_rewired"
+			"reboot": "elevator_rebooted"
 		}
 	},
 	"communications": {
@@ -54,6 +55,7 @@ const QUESTS := {
 # Explicit objective order, independent of Dictionary order.
 const OBJECTIVE_ORDER := {
 	"main": [
+		"explore_ship",
 		"escape_spaceship"
 	],
 	"tutorial": [
@@ -64,7 +66,7 @@ const OBJECTIVE_ORDER := {
 	"elevator": [
 		"power",
 		"multitool",
-		"rewire"
+		"reboot"
 	],
 	"communications": [
 		"power",
@@ -259,37 +261,82 @@ func is_quest_unlocked(quest_id: String) -> bool:
 	match quest_id:
 		"main":
 			return true
+
 		"tutorial":
 			return (
 				has_event("tutorial_keypad_locked")
 				or has_event("tutorial_key_found")
 				or has_event("tutorial_key_used")
 			)
+
 		"elevator":
-			return is_quest_completed("tutorial")
+			return has_event("elevator_discovered")
+
 		"communications":
-			return is_quest_completed("elevator")
+			return (
+				has_event("comms_discovered")
+				or has_event("comms_power_on")
+			)
 
 	return false
 
+func get_main_quest_description() -> String:
+	if has_event("spaceship_escaped"):
+		return "Escape successful."
 
-func is_objective_visible(quest_id: String, objective_id: String) -> bool:
+	if has_event("tutorial_room_escaped"):
+		return "Explore the ship for a way out."
+
+	return "Escape the spaceship."
+
+func is_objective_visible(
+	quest_id: String,
+	objective_id: String
+) -> bool:
+
 	if not is_quest_unlocked(quest_id):
 		return false
 
 	if _debug_all_quests_unlocked:
 		return objective_id in get_objective_ids(quest_id)
 
-	if quest_id != "tutorial":
-		return true
+	match quest_id:
 
-	match objective_id:
-		"find_key":
+		"main":
+			match objective_id:
+				"explore_ship":
+					return has_event("tutorial_room_escaped")
+
+				"escape_spaceship":
+					return true
+
+		"tutorial":
+			match objective_id:
+				"find_key":
+					return true
+
+				"discover_code":
+					return has_event("tutorial_key_found")
+
+				"escape":
+					return has_event("tutorial_code_discovered")
+
+		"elevator":
+			match objective_id:
+				"power":
+					return true
+
+				"multitool":
+					return has_event("elevator_power_on")
+
+				"reboot":
+					return (
+						has_event("elevator_power_on")
+						and has_event("multitool_acquired")
+					)
+
+		"communications":
 			return true
-		"discover_code":
-			return has_event("tutorial_key_found")
-		"escape":
-			return has_event("tutorial_code_discovered")
 
 	return false
 

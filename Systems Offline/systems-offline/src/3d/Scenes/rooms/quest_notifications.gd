@@ -6,6 +6,7 @@ extends Node
 const OBJECTIVE_NAMES := {
 	
 	"main": {
+		"explore_ship": "Explore the ship for a way out",
 		"escape_spaceship": "Find a way to escape the spaceship"
 	},
 
@@ -16,9 +17,9 @@ const OBJECTIVE_NAMES := {
 		"escape": "Escape the tutorial room"
 	},
 	"elevator": {
-		"power": "Turn on elevator power",
-		"multitool": "Grab the multitool",
-		"rewire": "Rewire the elevator"
+		"power": "Restore power to the elevator control panel",
+		"multitool": "Find a way to operate the elevator",
+		"reboot": "Reboot the elevator control panel"
 	},
 	"communications": {
 		"power": "Turn on communications power",

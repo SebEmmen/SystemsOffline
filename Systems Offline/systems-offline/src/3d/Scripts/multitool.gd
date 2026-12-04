@@ -182,6 +182,7 @@ func body_interact() -> void:
 	can_interact = false
 
 	equipment.collect_multitool()
+	QuestManager.record_event("multitool_acquired")
 
 	Notification.show_pickup_notification(item_data)
 

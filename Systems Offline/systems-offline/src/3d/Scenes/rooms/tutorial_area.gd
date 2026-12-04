@@ -107,10 +107,13 @@ func _on_body_exited(body: Node3D) -> void:
 	if not QuestManager.has_event("tutorial_code_discovered"):
 		return
 
-	# Prevent completing the quest multiple times.
+	# Prevent duplicate completion.
 	if QuestManager.has_event("tutorial_room_escaped"):
 		return
 
-	print("Player escaped the tutorial room!")
-
 	QuestManager.record_event("tutorial_room_escaped")
+
+	SaveManager.save_game()
+
+	print("[QUEST] Tutorial room escaped")
+	print("[QUEST] Player can now explore the spaceship")

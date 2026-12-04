@@ -68,7 +68,7 @@ theme_override_colors/font_disabled_color = Color(0.28627452, 0.20784314, 0.1490
 theme_override_fonts/font = ExtResource("1_vh05y")
 theme_override_font_sizes/font_size = 20
 disabled = true
-text = "Grab the multitool"
+text = "Find a way to operate the elevator"
 autowrap_mode = 3
 
 [node name="Objective3" type="CheckBox" parent="MarginContainer/VBoxContainer/Objectives" unique_id=1916359589]
@@ -78,6 +78,6 @@ theme_override_colors/font_disabled_color = Color(0.28627452, 0.20784314, 0.1490
 theme_override_fonts/font = ExtResource("1_vh05y")
 theme_override_font_sizes/font_size = 20
 disabled = true
-text = "Rewire the elevator
+text = "Reboot the elevator
 "
 autowrap_mode = 3
