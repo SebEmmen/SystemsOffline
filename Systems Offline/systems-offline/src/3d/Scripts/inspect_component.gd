@@ -72,6 +72,8 @@ var puzzle_instance: Node
 @export var puzzle_dependent: String
 @export var monitor_icon: Sprite3D
 @export var engine_puzzle: Node
+@export var monitor_puzzle: Node
+
 
 
 @export_subgroup("Monitor Translation")
@@ -94,6 +96,7 @@ func _ready() -> void:
 			SaveManager.multitool_part_completed.connect(
 				_on_multitool_part_completed
 			)
+
 			translate()
 
 		InspectType.CRATE:
@@ -110,6 +113,13 @@ func _ready() -> void:
 			SaveManager.multitool_part_completed.connect(
 				_on_multitool_part_completed
 			)
+
+			if is_instance_valid(monitor_puzzle):
+				if monitor_puzzle.has_signal("puzzle_exited"):
+					monitor_puzzle.connect(
+						"puzzle_exited",
+						exit_monitor
+					)
 
 			update_monitor()
 
@@ -568,19 +578,30 @@ func update_monitor() -> void:
 func exit_monitor() -> void:
 	if not monitor_active or is_transitioning:
 		return
-	if is_instance_valid(engine_puzzle) and engine_puzzle.call("is_completion_sequence_running"):
-		return
+
+	if is_instance_valid(engine_puzzle):
+		if engine_puzzle.has_method("is_completion_sequence_running"):
+			if engine_puzzle.call("is_completion_sequence_running"):
+				return
+
+	if is_instance_valid(monitor_puzzle):
+		if monitor_puzzle.has_method("is_completion_sequence_running"):
+			if monitor_puzzle.call("is_completion_sequence_running"):
+				return
 
 	monitor_active = false
 	monitor_exited.emit()
 
 	await transition(inspect_camera, player_camera)
+
 	player.visible = true
 	is_interacting = false
 
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+
 	await get_tree().process_frame
 	player.enable_controls()
+
 	if is_instance_valid(engine_puzzle) and engine_puzzle.get("completed"):
 		SaveManager.save_game()
 #endregion

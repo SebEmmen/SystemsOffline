@@ -2141,8 +2141,9 @@ notification_ui = NodePath("../NotificationUI")
 [node name="UpgradeScreen" parent="Lab" unique_id=1894779597 instance=ExtResource("124_055nx")]
 transform = Transform3D(-0.0026689472, 0.0006467276, -0.14997485, -0.13574311, 0.06376962, 0.0026906691, 0.06377053, 0.13576823, -0.00054939324, -11.770813, 1.289191, -16.79133)
 
-[node name="Final_Power up device" parent="Lab/UpgradeScreen" index="1" unique_id=2121979830 node_paths=PackedStringArray("player", "player_camera", "transition_camera")]
+[node name="Final_Power up device" parent="Lab/UpgradeScreen" index="1" unique_id=2121979830 node_paths=PackedStringArray("monitor_puzzle", "player", "player_camera", "transition_camera")]
 puzzle_dependent = "lab"
+monitor_puzzle = NodePath("MainScreen/LaboratoryUpgradePuzzle2")
 player = NodePath("../../../ProtoController")
 player_camera = NodePath("../../../ProtoController/Head/Camera3D")
 transition_camera = NodePath("../../../TransitionCamera")
@@ -2153,8 +2154,15 @@ mesh = SubResource("PlaneMesh_2xh2h")
 [node name="Side Screen" parent="Lab/UpgradeScreen/Final_Power up device" index="13" unique_id=919604644]
 mesh = SubResource("PlaneMesh_7x3s7")
 
+[node name="LaboratoryUpgradePuzzle2" parent="Lab/UpgradeScreen/Final_Power up device/MainScreen" parent_id_path=PackedInt32Array(1894779597, 514269480) index="0" unique_id=1348474249 node_paths=PackedStringArray("multitool_piece", "transition_camera")]
+multitool_piece = NodePath("../../../Eye piece 2")
+transition_camera = NodePath("../../../TransitionCameraAfterGame")
+
+[node name="TransitionCameraAfterGame" parent="Lab/UpgradeScreen" index="3" unique_id=79617162]
+transform = Transform3D(1.5852164, -4.227482, 4.9050913, 3.6014357, 4.7724285, 2.9492414, -5.3815603, 1.9485282, 3.4185505, -0.80373, 4.7578583, -2.4532166)
+
 [node name="Eye piece 2" parent="Lab/UpgradeScreen" unique_id=1195316989 node_paths=PackedStringArray("player") instance=ExtResource("18_gxcxr")]
-transform = Transform3D(1.6679842, -0.5813223, 0.6782503, -0.60293305, 0.5271434, 1.5030895, -0.8531613, -1.5090586, 0.26378188, -3.9827309, -0.7368851, -5.968643)
+transform = Transform3D(1.6679842, -0.5813222, 0.6782503, -0.60293305, 0.52714336, 1.5030894, -0.8531613, -1.5090586, 0.26378185, -3.9463081, -0.6593399, -5.968956)
 visible = false
 player = NodePath("../../../ProtoController")
 

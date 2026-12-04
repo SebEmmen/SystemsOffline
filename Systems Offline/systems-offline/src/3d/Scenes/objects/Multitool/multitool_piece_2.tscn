@@ -70,6 +70,7 @@ data = PackedVector3Array(-1, 0, 0.2531, 0.6071, 0, 0.3348, -1, 0, 1, 0.6071, 0,
 script = ExtResource("1_cntrj")
 multitool_part = 2
 multitool_id = "gravity_upgrade"
+required_puzzle_id = "laboratory_upgrade"
 object_ref = NodePath(".")
 item_data = ExtResource("2_gn8j7")
 
