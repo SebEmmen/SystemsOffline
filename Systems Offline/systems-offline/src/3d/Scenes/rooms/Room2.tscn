@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://bs72ogkvdd7d6" path="res://src/3d/Assets/Add-ons/player_controller/player_controller.tscn" id="3_v0fyp"]
 [ext_resource type="PackedScene" uid="uid://ss41tr5ct1ni" path="res://src/2d/HUD/HUD.tscn" id="4_45hx4"]
 [ext_resource type="PackedScene" uid="uid://twh75xaqo6qx" path="res://src/3d/Scenes/transition_camera.tscn" id="4_c3xgp"]
+[ext_resource type="AudioStream" uid="uid://ru84l0r2lukf" path="res://src/3d/Sound/footsteps on metal.mp3" id="4_f0p20"]
 [ext_resource type="PackedScene" uid="uid://dlim1triykghc" path="res://src/3d/Scenes/objects/Journal/journal_notification.tscn" id="5_pexpj"]
 [ext_resource type="Script" uid="uid://73n4et8gpfu5" path="res://src/2d/Scripts/UI_Manager.gd" id="6_recx6"]
 [ext_resource type="PackedScene" uid="uid://bon0sodvgf0lp" path="res://src/2d/PauseMenu/PauseMenu.tscn" id="7_bipn2"]
@@ -83,6 +84,7 @@
 [ext_resource type="Texture2D" uid="uid://dagolq4xlwrpp" path="res://src/3d/Assets/Elevator/textures/Ucupaint Plane.019 Roughness.002.png" id="48_tt1d6"]
 [ext_resource type="PackedScene" uid="uid://bwqiop8qhnj21" path="res://src/3d/Scenes/objects/Pipes/Pipe curve 1 no end.tscn" id="49_31wvv"]
 [ext_resource type="PackedScene" uid="uid://dubhhkoigk130" path="res://src/3d/Scenes/objects/wire puzzles/wires_puzzle_engine.tscn" id="49_lwffk"]
+[ext_resource type="PackedScene" uid="uid://dnr33wiuqttu7" path="res://src/3d/Scenes/objects/Comms Puzzle/final_power_up_device.tscn" id="49_o6v87"]
 [ext_resource type="Material" uid="uid://cat6kxhhytckm" path="res://src/3d/Materials/glass.tres" id="49_og7sy"]
 [ext_resource type="Script" uid="uid://dtkp0y6hv2x8o" path="res://src/3d/Scripts/unlockable_component.gd" id="50_rream"]
 [ext_resource type="PackedScene" uid="uid://d3jlaenaenjv5" path="res://src/3d/Scenes/objects/Pipes/Pipe 2 no end.tscn" id="50_wsyno"]
@@ -99,7 +101,7 @@
 [ext_resource type="PackedScene" uid="uid://mlvlsrisovn0" path="res://src/3d/Assets/General reuseable assets/Final_Door right.blend" id="56_b5rbv"]
 [ext_resource type="PackedScene" uid="uid://3rgsvsxi7rhh" path="res://src/3d/Scenes/objects/Birds/Robin-Toucan bird.scn" id="56_n37ny"]
 [ext_resource type="PackedScene" uid="uid://csm2p8oscce55" path="res://src/3d/Scenes/objects/Birds/Black bird.scn" id="57_aog76"]
-[ext_resource type="Shader" uid="uid://dxvord4ktj02a" path="res://src/3d/Scenes/rooms/door_sparks.gdshader" id="57_puwjo"]
+[ext_resource type="Shader" uid="uid://beqsmko7km16a" path="res://src/3d/Scenes/rooms/door_sparks.gdshader" id="57_puwjo"]
 [ext_resource type="PackedScene" uid="uid://bcru5u5m4n2ni" path="res://src/3d/Scenes/objects/Cages/Cage combi 3.tscn" id="58_umc0a"]
 [ext_resource type="PackedScene" uid="uid://0sc7mw7ua3ex" path="res://src/3d/Scenes/objects/Lab Room/Mixing Fluid Puzzle/WasteContainer.tscn" id="58_urpsg"]
 [ext_resource type="PackedScene" uid="uid://dl1tsrr6oaob" path="res://src/3d/Scenes/objects/Lab Room/Bunsen burner.tscn" id="60_c5b41"]
@@ -116,18 +118,13 @@
 [ext_resource type="PackedScene" uid="uid://0artuy3euo7r" path="res://src/3d/Scenes/objects/Lab Room/Mixing Fluid Puzzle/Mixer Flask.tscn" id="80_kedxu"]
 [ext_resource type="Shader" uid="uid://uflqwnybpjvn" path="res://src/3d/Scenes/objects/Lab Room/Mixing Fluid Puzzle/Liquid.gdshader" id="81_7vaf4"]
 [ext_resource type="PackedScene" uid="uid://b4c7wlu4yddvh" path="res://src/3d/Scenes/objects/Kitchen/Coffeemachine.scn" id="85_5dthn"]
-[ext_resource type="PackedScene" uid="uid://dcfh1rvkoeuqm" path="res://src/3d/Scenes/objects/Lab Room/UpgradeScreen/UpgradeScreen.tscn" id="85_lv8ja"]
+[ext_resource type="PackedScene" uid="uid://dcfh1rvkoeuqm" path="res://src/3d/Scenes/objects/Engine Room/Upgrade Puzzle/UpgradeScreen.tscn" id="85_lv8ja"]
 [ext_resource type="PackedScene" uid="uid://dgg1x81cgpt0i" path="res://src/3d/Scenes/objects/Kitchen/Conveyer and storage.scn" id="86_f0s3k"]
 [ext_resource type="PackedScene" uid="uid://cu7p0n88dqm8k" path="res://src/3d/Scenes/objects/Multitool/multitool_piece_3.tscn" id="86_lv8ja"]
 [ext_resource type="PackedScene" uid="uid://b0njetb6hy0i1" path="res://src/3d/Scenes/objects/Lab Room/Broken tank.tscn" id="119_mhmiq"]
 [ext_resource type="PackedScene" uid="uid://ciunqms0gq7p1" path="res://src/3d/Scenes/objects/Lab Room/Mixing Fluid Puzzle/Mixer.tscn" id="119_xwede"]
 [ext_resource type="PackedScene" uid="uid://t442h0iy1rm8" path="res://src/3d/Scenes/objects/Lab Room/Liquid spill.tscn" id="120_7vaf4"]
 [ext_resource type="PackedScene" uid="uid://djuq44vm2mjew" path="res://src/3d/Scenes/objects/Lab Room/Wet paws.tscn" id="121_urpsg"]
-[ext_resource type="PackedScene" uid="uid://b3rfafetvl2ru" path="res://src/3d/Scenes/objects/3d 2d scenes/Hibernation front.tscn" id="122_055nx"]
-[ext_resource type="PackedScene" uid="uid://c224caxc3rgki" path="res://src/3d/Scenes/objects/3d 2d scenes/Hibernation pods.scn" id="123_gxcxr"]
-[ext_resource type="PackedScene" uid="uid://bijem7fnwepi4" path="res://src/3d/Scenes/objects/3d 2d scenes/Hibernation background.scn" id="124_7d4vf"]
-[ext_resource type="PackedScene" uid="uid://c481kk10s3117" path="res://src/3d/Scenes/objects/Collision hibernation.tscn" id="125_gxcxr"]
-[ext_resource type="PackedScene" uid="uid://bekcngbgw3u5p" path="res://src/3d/Scenes/objects/Astronomy/Dome.scn" id="126_7d4vf"]
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_0mhof"]
 load_path = "res://.godot/imported/story_studio_05_1k.hdr-005ee03c479c9696ea44ff2f8bfa27dc.bptc.ctex"
@@ -1915,9 +1912,6 @@ shader_parameter/intensity = 5.0
 material = SubResource("ShaderMaterial_dwu7m")
 size = Vector2(0.012, 0.065)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_v750r"]
-albedo_color = Color(0, 1, 0, 1)
-
 [sub_resource type="ViewportTexture" id="ViewportTexture_a1lsq"]
 viewport_path = NodePath("Final_Screen on and off/SubViewport")
 
@@ -1988,9 +1982,6 @@ blend_distance = 1.8
 size = Vector3(33.98562, 11.099626, 39.47027)
 origin_offset = Vector3(0, 1.43, 3.205)
 box_projection = true
-ambient_mode = 2
-ambient_color = Color(1, 1, 1, 1)
-ambient_color_energy = 2.0
 
 [node name="ReflectionProbe3" type="ReflectionProbe" parent="Enviroment/Lighting" unique_id=457053133]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -37.96987, 6.825306, -0.22767258)
@@ -2028,10 +2019,9 @@ metadata/_editor_floor_ = Vector3(0, 1, 0)
 [node name="TransitionCamera" parent="." unique_id=1841913826 instance=ExtResource("4_c3xgp")]
 visible = false
 
-[node name="ProtoController" parent="." unique_id=1779789665 node_paths=PackedStringArray("camera", "ray") groups=["player"] instance=ExtResource("3_v0fyp")]
+[node name="ProtoController" parent="." unique_id=1779789665 groups=["player"] instance=ExtResource("3_v0fyp")]
 transform = Transform3D(0.6883679, -0.13586472, -0.7125239, 0, 0.9823016, -0.18730621, 0.7253616, 0.12893558, 0.67618495, 19.024187, 0.079922676, -1.202301)
-camera = NodePath("Head/Camera3D")
-ray = NodePath("Head/Camera3D/RayCast3D")
+primary_se = ExtResource("4_f0p20")
 
 [node name="Mesh" parent="ProtoController" index="0" unique_id=1438870549]
 transform = Transform3D(1, 7.450581e-09, 0, 0, 1, 0, 0, -1.4901161e-08, 0.99999994, 0, 0.9000001, -9.536743e-07)
@@ -2517,62 +2507,6 @@ transform = Transform3D(-0.27771837, 0, -0.4337021, 0, 0.515, 0, 0.4337021, 0, -
 [node name="BirdInTank" parent="Lab/Birds" unique_id=568376492 instance=ExtResource("40_aqqhs")]
 transform = Transform3D(1.2108837, 0, -0.70268095, 0, 1.4000001, 0, 0.70268095, 0, 1.2108837, 9.61807, 0.31764412, -15.812507)
 
-[node name="Nametags" type="Node" parent="Lab/Birds" unique_id=1789366159]
-
-[node name="Toubin _nameplate" parent="Lab/Birds/Nametags" unique_id=1859741564 instance=ExtResource("119_xwede")]
-transform = Transform3D(-4.371139e-08, 0, 1.0000001, 0, 1.0000001, 0, -1, 0, -4.3711392e-08, 2.6591923, 1.2055659, -16.15112)
-
-[node name="Label3D" parent="Lab/Birds/Nametags/Toubin _nameplate" index="1" unique_id=2056325124]
-text = "1.  Toubin "
-
-[node name="Chicien _nameplate2" parent="Lab/Birds/Nametags" unique_id=643565143 instance=ExtResource("119_xwede")]
-transform = Transform3D(-4.371139e-08, 0, 1.0000001, 0, 1.0000001, 0, -1, 0, -4.3711392e-08, 4.042991, 2.5798657, -16.15112)
-
-[node name="Label3D" parent="Lab/Birds/Nametags/Chicien _nameplate2" index="1" unique_id=2056325124]
-text = "4. Chicken"
-
-[node name="Crow _nameplate" parent="Lab/Birds/Nametags" unique_id=435123442 instance=ExtResource("119_xwede")]
-transform = Transform3D(-1, 0, 8.7422784e-08, 0, 1.0000001, 0, -8.742278e-08, 0, -1.0000001, -7.063875, 2.5798657, -14.207239)
-
-[node name="Label3D" parent="Lab/Birds/Nametags/Crow _nameplate" index="1" unique_id=2056325124]
-text = "5. Crow"
-
-[node name="Flagle_nameplate" parent="Lab/Birds/Nametags" unique_id=1058721416 instance=ExtResource("119_xwede")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.2635975, 3.0731802, 3.3658667)
-
-[node name="Label3D" parent="Lab/Birds/Nametags/Flagle_nameplate" index="1" unique_id=2056325124]
-text = "2.  Flagle	"
-
-[node name="ToubinLight" type="SpotLight3D" parent="Lab/Birds/Nametags" unique_id=2062166021]
-transform = Transform3D(0.9999906, 0.0010687269, -0.0042081256, 0, 0.96923095, 0.24615312, 0.004341716, -0.24615079, 0.96922183, 2.6727781, 0.9699186, -14.956071)
-spot_range = 2.486
-spot_attenuation = 0.0
-spot_angle = 16.48
-
-[node name="ChickenLight" type="SpotLight3D" parent="Lab/Birds/Nametags" unique_id=1546774085]
-transform = Transform3D(0.99839324, 0.017745469, -0.053814918, 0, 0.9496993, 0.31316334, 0.05666522, -0.31266013, 0.94817334, 4.02135, 2.4153218, -15.048541)
-spot_range = 2.486
-spot_attenuation = 0.0
-spot_angle = 16.48
-
-[node name="CrowLight" type="SpotLight3D" parent="Lab/Birds/Nametags" unique_id=1788115015]
-transform = Transform3D(-0.0697837, -0.07826733, 0.99448705, 0, 0.9969174, 0.07845859, -0.99756217, 0.0054751313, -0.06956859, -5.7179184, 2.093237, -14.3006525)
-light_energy = 20.0
-light_volumetric_fog_energy = 0.0
-light_specular = 0.0
-spot_range = 2.486
-spot_attenuation = -0.5
-spot_angle = 20.73
-
-[node name="EagleLight" type="SpotLight3D" parent="Lab/Birds/Nametags" unique_id=1256293013]
-transform = Transform3D(-0.04793678, 0.5696893, -0.8204609, 0, 0.82140523, 0.570345, 0.9988504, 0.027340498, -0.03937552, 2.0220597, 3.0336084, 3.2490544)
-light_energy = 2.0
-light_volumetric_fog_energy = 0.0
-light_specular = 0.0
-spot_range = 2.486
-spot_attenuation = -0.5
-spot_angle = 20.73
-
 [node name="Details" type="Node" parent="Lab" unique_id=1779332749]
 
 [node name="Funnel2" parent="Lab/Details" unique_id=1113182993 instance=ExtResource("61_c3xgp")]
@@ -2660,7 +2594,7 @@ transform = Transform3D(-0.14923212, 0, -0.0151584465, 0, 0.15, 0, 0.0151584465,
 transform = Transform3D(-0.14425771, 0, -0.014653164, 0, 0.145, 0, 0.014653164, 0, -0.14425771, 7.452466, 0.0050001144, 5.6834626)
 
 [node name="Final_Chair3" parent="Lab/Details" unique_id=542788145 instance=ExtResource("35_53pwo")]
-transform = Transform3D(-0.004632357, 0, 0.14992847, 0, 0.15, 0, -0.14992847, 0, -0.004632357, -12.33304, 0.0050001144, -14.12521)
+transform = Transform3D(-0.004632357, 0, 0.14992847, 0, 0.15, 0, -0.14992847, 0, -0.004632357, -12.33304, 0.0050001144, -14.662656)
 
 [node name="Final_Chair4" parent="Lab/Details" unique_id=593267020 instance=ExtResource("35_53pwo")]
 transform = Transform3D(0.1412525, 0, 0.050475065, 0, 0.15, 0, -0.050475065, 0, 0.1412525, -9.332027, 0.0050001144, -12.910709)
@@ -3080,14 +3014,6 @@ player = NodePath("../../../ProtoController")
 player_camera = NodePath("../../../ProtoController/Head/Camera3D")
 transition_camera = NodePath("../../../TransitionCamera")
 
-[node name="SpotLight3D" type="SpotLight3D" parent="Engine Room/Boiler/BoilerPuzzleScreen/Camera3D" parent_id_path=PackedInt32Array(1148602733, 1234801884, 55254106) index="0" unique_id=1706337659]
-spot_range = 0.473
-spot_angle = 50.37
-spot_angle_attenuation = 0.02627802
-
-[node name="Cube_003" parent="Engine Room/Boiler/BoilerPuzzleScreen/Final_Screen on and off" parent_id_path=PackedInt32Array(1148602733, 1234801884, 1985759081) index="3" unique_id=1040262453]
-surface_material_override/0 = SubResource("StandardMaterial3D_v750r")
-
 [node name="Main Screen" parent="Engine Room/Boiler/BoilerPuzzleScreen/Final_Screen on and off" parent_id_path=PackedInt32Array(1148602733, 1234801884, 1985759081) index="8" unique_id=2042944516]
 mesh = SubResource("PlaneMesh_cw828")
 
@@ -3498,154 +3424,26 @@ transform = Transform3D(4.371139e-08, -3.821371e-15, -1, -8.742278e-08, -1, 0, -
 [node name="ConveyerAndStorage" parent="." unique_id=1469825853 instance=ExtResource("86_f0s3k")]
 transform = Transform3D(-1, -8.742278e-08, 0, 8.742278e-08, -1, 0, 0, 0, 1, 3.97192, 7.9943285, 10.35871)
 
-[node name="UpgradeScreen" type="Node3D" parent="." unique_id=1185248876]
-transform = Transform3D(-3.278354e-09, -5.6782756e-09, -0.14999999, -0.12990381, 0.074999996, 0, 0.07499999, 0.1299038, -6.556707e-09, -11.947138, 1.3536992, -16.678942)
+[node name="BrokenTank" parent="." unique_id=581496324 instance=ExtResource("119_mhmiq")]
+transform = Transform3D(0.6956265, 0, -2.2551503, 0, 2.36, 0, 2.2551503, 0, 0.6956265, 0.5288298, 0.26412663, -5.347865)
 
-[node name="Camera3D" type="Camera3D" parent="UpgradeScreen" unique_id=1360053436]
-transform = Transform3D(-4.371139e-08, -1, -4.371139e-08, 0, -4.371139e-08, 1, -1, 4.371139e-08, 1.9106855e-15, -0.42236722, 4.769969, -0.11735405)
+[node name="LiquidSpill" parent="." unique_id=601688728 instance=ExtResource("120_7vaf4")]
+transform = Transform3D(0.34184134, 0, 2.854605, 0, 2.875, 0, -2.854605, 0, 0.34184134, -2.5758297, 0.0426338, -3.5810397)
 
-[node name="SpotLight3D" type="SpotLight3D" parent="UpgradeScreen/Camera3D" unique_id=1151126824]
-transform = Transform3D(1, 1.7763568e-15, 1.7763568e-15, -8.881784e-16, 1, 0, 0, 0, 1, 0.0018625259, 0.1478939, 0.55925274)
-light_color = Color(0.827451, 0.5058824, 0.16862746, 1)
-light_energy = 0.5
-light_specular = 8.0
-spot_range = 1.7934972
-spot_attenuation = 0.0
-spot_angle = 42.55953
+[node name="WetPaws" parent="." unique_id=648198079 instance=ExtResource("121_urpsg")]
+transform = Transform3D(-0.38529557, 0, 0.47934574, 0, 0.615, 0, -0.47934574, 0, -0.38529557, -4.360976, 0.018924683, -5.6298995)
 
-[node name="Final_Power up device" type="Node3D" parent="UpgradeScreen" unique_id=1584796098 node_paths=PackedStringArray("inspect_camera", "lightning_off", "main_screen", "side_screen", "object_ref", "player", "player_camera", "transition_camera")]
-transform = Transform3D(0.965972, -0.25864667, 0, 0.25864667, 0.965972, 0, 0, 0, 1, -0.29017198, -0.3205064, 0)
-script = ExtResource("119_wqyqn")
-inspect_type = 3
-inspect_camera = NodePath("../Camera3D")
-lightning_off = NodePath("Red lightning bolt")
-main_screen = NodePath("Main Screen")
-side_screen = NodePath("Side Screen")
-puzzle_dependent = "lab"
-object_ref = NodePath(".")
-interaction_type = 1
-player = NodePath("../../ProtoController")
-player_camera = NodePath("../../ProtoController/Head/Camera3D")
-transition_camera = NodePath("../../TransitionCamera")
+[node name="WetPaws2" parent="." unique_id=897596150 instance=ExtResource("121_urpsg")]
+transform = Transform3D(-0.09758258, 0, 0.6072089, 0, 0.61500007, 0, -0.6072089, 0, -0.09758258, -4.360976, 0.018924683, -6.4773054)
 
-[node name="Cube" type="MeshInstance3D" parent="UpgradeScreen/Final_Power up device" unique_id=1494494276]
-transform = Transform3D(1.5225213, 0, 0, 0, 1, 0, 0, 0, 0.90417725, -3.900673, 0.7132775, -6.031943)
-mesh = SubResource("ArrayMesh_x32m6")
+[node name="WetPaws3" parent="." unique_id=1061648893 instance=ExtResource("121_urpsg")]
+transform = Transform3D(-0.36715662, 0, 0.49337727, 0, 0.615, 0, -0.49337727, 0, -0.36715662, -5.4105606, 0.018924683, -6.4773054)
 
-[node name="Cube_001" type="MeshInstance3D" parent="UpgradeScreen/Final_Power up device" unique_id=1081087980]
-transform = Transform3D(1.5225213, 0, 0, 0, 1, 0, 0, 0, 0.90417725, -3.900673, 0.7132775, -6.031943)
-mesh = SubResource("ArrayMesh_76oa8")
+[node name="WetPaws4" parent="." unique_id=1918178545 instance=ExtResource("121_urpsg")]
+transform = Transform3D(-0.06364611, 0, 0.61169785, 0, 0.61499995, 0, -0.61169785, 0, -0.06364611, -5.2011857, -0.0040098727, -7.4679475)
 
-[node name="Cube_002" type="MeshInstance3D" parent="UpgradeScreen/Final_Power up device" unique_id=902253307]
-transform = Transform3D(1.5225213, 0, 0, 0, 1, 0, 0, 0, 0.90417725, -3.900673, 0.7132775, -6.031943)
-mesh = SubResource("ArrayMesh_x1iyt")
-
-[node name="Cube_003" type="MeshInstance3D" parent="UpgradeScreen/Final_Power up device" unique_id=873880741]
-transform = Transform3D(1.5225213, 0, 0, 0, 1, 0, 0, 0, 0.90417725, -3.900673, 0.7132775, -6.031943)
-mesh = SubResource("ArrayMesh_qwd4v")
-
-[node name="Cube_004" type="MeshInstance3D" parent="UpgradeScreen/Final_Power up device" unique_id=1796010556]
-transform = Transform3D(0, 0, 0.90417725, 0, 1, 0, -1.5225213, 0, 0, -0.78897816, 0.039990366, -4.631686)
-mesh = SubResource("ArrayMesh_yodib")
-
-[node name="Cylinder" type="MeshInstance3D" parent="UpgradeScreen/Final_Power up device" unique_id=1114876566]
-transform = Transform3D(0.23701228, 0, 0, 0, 0, -0.23701228, 0, 0.23701228, 0, -0.52754676, 0.040305246, -4.798515)
-mesh = SubResource("ArrayMesh_m8j21")
-
-[node name="Cylinder_001" type="MeshInstance3D" parent="UpgradeScreen/Final_Power up device" unique_id=1057902180]
-transform = Transform3D(0.23701228, 0, 0, 0, 0, -0.23701228, 0, 0.23701228, 0, -1.0393103, 0.040305246, -4.5839496)
-mesh = SubResource("ArrayMesh_t1apn")
-
-[node name="Cylinder_002" type="MeshInstance3D" parent="UpgradeScreen/Final_Power up device" unique_id=817469484]
-transform = Transform3D(0, 0.10883619, -1.2974285e-08, 0, 1.2974285e-08, 0.10883619, 0.10883619, 0, 0, -3.4451249, 0.040305246, -3.162312)
-mesh = SubResource("ArrayMesh_lfjh8")
-
-[node name="Plane" type="MeshInstance3D" parent="UpgradeScreen/Final_Power up device" unique_id=1542145741]
-mesh = SubResource("ArrayMesh_78jqo")
-
-[node name="Plane_001" type="MeshInstance3D" parent="UpgradeScreen/Final_Power up device" unique_id=2004870259]
-mesh = SubResource("ArrayMesh_xsy56")
-
-[node name="HibernationFront2" parent="." unique_id=845964621 instance=ExtResource("122_055nx")]
-transform = Transform3D(1.275, 0, -0.00026078481, 0, 1.23, 0, 0.0002703257, 0, 1.2300001, -46.985, -0.032, -7.908)
-
-[node name="Plane_003" type="MeshInstance3D" parent="UpgradeScreen/Final_Power up device" unique_id=887642593]
-mesh = SubResource("ArrayMesh_tdoi8")
-
-[node name="Main Screen" type="MeshInstance3D" parent="UpgradeScreen/Final_Power up device" unique_id=1477201446]
-transform = Transform3D(-0.004700449, 0, 0.999989, 0, 1, 0, -0.999989, 0, -0.004700449, 0.015914202, 0.273, -1.7067425)
-visible = false
-mesh = SubResource("PlaneMesh_f8jxr")
-
-[node name="Side Screen" type="MeshInstance3D" parent="UpgradeScreen/Final_Power up device" unique_id=1106065747]
-transform = Transform3D(-4.3711385e-08, 0, 0.99999994, 0, 1, 0, -0.99999994, 0, -4.3711385e-08, 0.00042843784, 0.26070154, 2.8935082)
-visible = false
-mesh = SubResource("PlaneMesh_aabts")
-
-[node name="HibernationBackground8" parent="." unique_id=678468297 instance=ExtResource("124_7d4vf")]
-transform = Transform3D(1.5700004, -0.00032263063, 1.4102761e-11, 5.773607e-17, -6.644131e-08, -1.5200001, 0.0003332463, 1.5200001, -6.6441295e-08, -45.641, 0.01, -17.913)
-
-[node name="StaticBody3D" type="StaticBody3D" parent="UpgradeScreen/Final_Power up device" unique_id=2090602660 node_paths=PackedStringArray("sub_viewport", "screen_mesh", "inspect")]
-script = ExtResource("136_hlf7h")
-sub_viewport = NodePath("../MainScreen")
-screen_mesh = NodePath("../Main Screen")
-inspect = NodePath("..")
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="UpgradeScreen/Final_Power up device/StaticBody3D" unique_id=77499344]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.58220553, 0.045977592, 0)
-shape = SubResource("BoxShape3D_1lein")
-
-[node name="MainScreen" type="SubViewport" parent="UpgradeScreen/Final_Power up device" unique_id=514269480]
-disable_3d = true
-size = Vector2i(325, 215)
-render_target_update_mode = 4
-
-[node name="LaboratoryUpgradePuzzle" parent="UpgradeScreen/Final_Power up device/MainScreen" unique_id=1915118648 instance=ExtResource("137_2wn0j")]
-layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_right = 0.0
-offset_bottom = 0.0
-grow_horizontal = 2
-grow_vertical = 2
-theme = SubResource("TerminalTheme")
-
-[node name="SideScreen" type="SubViewport" parent="UpgradeScreen/Final_Power up device" unique_id=670429585]
-size = Vector2i(287, 421)
-render_target_update_mode = 4
-
-[node name="LaboratoryInstructionScreen" parent="UpgradeScreen/Final_Power up device/SideScreen" unique_id=339520389 instance=ExtResource("138_prpu3")]
-offset_left = 0.0
-offset_top = 0.0
-offset_right = 280.0
-offset_bottom = 420.0
-
-[node name="Valid" type="Node3D" parent="UpgradeScreen/Final_Power up device" unique_id=470790965]
-visible = false
-
-[node name="Valid" type="MeshInstance3D" parent="UpgradeScreen/Final_Power up device/Valid" unique_id=692261533]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.0211906, 0.30141318, -1.6544567)
-mesh = SubResource("PlaneMesh_iqgja")
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="UpgradeScreen" unique_id=142413618]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2.1289363, 0)
-mesh = SubResource("SphereMesh_r5iys")
-
-[node name="CollisionHibernation" parent="." unique_id=1299305924 instance=ExtResource("125_gxcxr")]
-transform = Transform3D(1.745, 0, 0, 0, 1.885, 0, 0, 0, 1.885, -47.085, -0.067, 1.055)
-
-[node name="CollisionHibernation2" parent="." unique_id=1991553479 instance=ExtResource("125_gxcxr")]
-transform = Transform3D(1.745, 0, 0, 0, 1.885, 0, 0, 0, 1.885, -47.085, -0.067, -8.796)
-
-[node name="Dome" parent="." unique_id=950026461 instance=ExtResource("126_7d4vf")]
-transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -23.010471, -8.071795, 16.878859)
-
-[node name="RoofDetail" parent="." unique_id=57584887 instance=ExtResource("52_ybwe6")]
-transform = Transform3D(-1.02, 0, -8.917123e-08, 0, 1.02, 0, 8.917123e-08, 0, -1.02, -14.190285, 0.0050001144, 8.116917)
-
-[node name="RoofDetail2" parent="." unique_id=1311533817 instance=ExtResource("52_ybwe6")]
-transform = Transform3D(1.02, 0, 0, 0, 1.02, 0, 0, 0, 1.02, -31.800013, 0.0050001144, 8.665542)
+[node name="WetPaws5" parent="." unique_id=1785230646 instance=ExtResource("121_urpsg")]
+transform = Transform3D(-0.48558134, 0, 0.37740663, 0, 0.6149999, 0, -0.37740663, 0, -0.48558134, -6.350637, -0.0065208673, -7.4679475)
 
 [connection signal="body_entered" from="Lab/Elevator/Moving Part/Area3D" to="Lab/Elevator/Final_monitor alien elevator/Elevator button" method="_on_area_3d_body_entered"]
 [connection signal="body_exited" from="Lab/Elevator/Moving Part/Area3D" to="Lab/Elevator/Final_monitor alien elevator/Elevator button" method="_on_area_3d_body_exited"]
@@ -3660,6 +3458,14 @@ transform = Transform3D(1.02, 0, 0, 0, 1.02, 0, 0, 0, 1.02, -31.800013, 0.005000
 [editable path="UI_Manger/InventoryUI"]
 [editable path="UI_Manger/NotificationUI"]
 [editable path="Lab/PuzzleBox"]
+[editable path="Lab/Final_Power up device"]
+[editable path="Lab/Final_Power up device/MainScreen/CommsPuzzle"]
+[editable path="Lab/Final_Power up device/MainScreen/CommsPuzzle/Dial1"]
+[editable path="Lab/Final_Power up device/MainScreen/CommsPuzzle/Dial2"]
+[editable path="Lab/Final_Power up device/MainScreen/CommsPuzzle/Dial3"]
+[editable path="Lab/Final_Power up device/MainScreen/CommsPuzzle/Dial4"]
+[editable path="Lab/Final_Power up device/MainScreen/CommsPuzzle/Dial5"]
+[editable path="Lab/Final_Power up device/SideScreen/CommsPuzzleSideScreen"]
 [editable path="Lab/WirePuzzleLab"]
 [editable path="Lab/WirePuzzleLab/LabPuzzle/Connection 1/WirePuzzleStationary"]
 [editable path="Lab/WirePuzzleLab/LabPuzzle/Connection 1/MiddleWire"]
@@ -3687,10 +3493,6 @@ transform = Transform3D(1.02, 0, 0, 0, 1.02, 0, 0, 0, 1.02, -31.800013, 0.005000
 [editable path="Lab/Mixer Flasks/Trimethylxanthine"]
 [editable path="Lab/Mixer Flasks/Chlorogenic Acid"]
 [editable path="Lab/Mixer Flasks/Dihydrogen Monoxide"]
-[editable path="Lab/Birds/Nametags/Toubin _nameplate"]
-[editable path="Lab/Birds/Nametags/Chicien _nameplate2"]
-[editable path="Lab/Birds/Nametags/Crow _nameplate"]
-[editable path="Lab/Birds/Nametags/Flagle_nameplate"]
 [editable path="Engine Room/UpgradeScreenEngine"]
 [editable path="Engine Room/UpgradeScreenEngine/Final_Power up device/MainScreen/EngineUpgradePuzzle"]
 [editable path="Engine Room/WiresEnginePuzzle"]
