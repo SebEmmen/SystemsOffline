@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://c54pu4t2c02t8"]
+
+[ext_resource type="PackedScene" uid="uid://ckcbq4bkfg02" path="res://src/3d/Assets/General reuseable assets/crate version 2/crate/crate vers 2 small create (1).gltf" id="1_eupte"]
+[ext_resource type="PackedScene" uid="uid://d26ot20au8jtp" path="res://src/3d/Assets/General reuseable assets/crate version 2/crate lid/crate vers small 2 lid .gltf" id="2_dib1y"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_mo0e7"]
+size = Vector3(2.4168634, 2.225696, 2.4168634)
+
+[node name="CrateShort" type="Node3D" unique_id=1450167713]
+
+[node name="crate vers 2 small create (1)" parent="." unique_id=257887380 instance=ExtResource("1_eupte")]
+
+[node name="crate vers small 2 lid " parent="." unique_id=1449469304 instance=ExtResource("2_dib1y")]
+transform = Transform3D(1.09, 0, 0, 0, 1.09, 0, 0, 0, 1.09, 0, -1.028877, 0)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=493123506]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=426205865]
+transform = Transform3D(0.9477703, 0, 0, 0, 0.9477703, 0, 0, 0, 0.9477703, 0.00079229777, 0.093254685, 0.0005019198)
+shape = SubResource("BoxShape3D_mo0e7")
+
+[editable path="crate vers 2 small create (1)"]
+[editable path="crate vers small 2 lid "]
