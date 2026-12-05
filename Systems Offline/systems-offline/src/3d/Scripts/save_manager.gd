@@ -82,6 +82,11 @@ var tutorial_puzzle_completed: bool = false
 # Key
 #endregion
 
+#region Dialogue
+# dialogue name -> true, for every dialogue that has already played
+var played_dialogues: Dictionary = {}
+#endregion
+
 
 var play_opening_cinematic: bool = false
 
@@ -123,6 +128,7 @@ func save_game() -> void:
 
 		"puzzles": _puzzles_to_json(),
 		"multitool": _multitool_to_json(),
+		"played_dialogues": played_dialogues,
 
 		# QUEST MANAGER: Save completed gameplay events.
 		"quest_progress": QuestManager.get_save_data()
@@ -180,6 +186,8 @@ func load_game() -> void:
 	dial_puzzle_completed = save_data.get("dial_puzzle_completed", false)
 	_puzzles_from_json(save_data.get("puzzles", {}))
 	_multitool_from_json(save_data.get("multitool", {}))
+	var dialogue_data = save_data.get("played_dialogues", {})
+	played_dialogues = dialogue_data if dialogue_data is Dictionary else {}
 
 	dial_puzzle_completed = save_data.get(
 		"dial_puzzle_completed", false
@@ -407,6 +415,7 @@ func reset_progress() -> void:
 
 	puzzles.clear()
 	multitool.clear()
+	played_dialogues.clear()
 
 	current_puzzle_id = ""
 	return_scene = ""
@@ -795,3 +804,14 @@ func get_cover_transform(id: String) -> Transform3D:
 		Basis.from_euler(p["cover_rot"]),
 		p["cover_pos"]
 	)
+
+# --------------------------------------------------
+# DIALOGUE STATE
+# --------------------------------------------------
+
+func has_played_dialogue(id: String) -> bool:
+	return played_dialogues.has(id)
+
+
+func mark_dialogue_played(id: String) -> void:
+	played_dialogues[id] = true

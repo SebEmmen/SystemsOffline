@@ -187,9 +187,13 @@ func interact_door() -> void:
 		if not player.has_strength:
 			play_spark_burst()
 
-			Notification.say("It's jammed. I need more strength to force it open.",
-				"PLAYER",
-				3.0)
+			if not SaveManager.has_played_dialogue("Locked_Engine"):
+				SaveManager.mark_dialogue_played("Locked_Engine")
+				Notification.dialogue_sequence(DialogueLines.Locked_Engine, DialogueLines.Locked_Engine_Audio)
+			else:
+				Notification.say("It's jammed. I need more strength to force it open.",
+					"PLAYER",
+					3.0)
 
 			random_sound_selector()
 			can_interact = true

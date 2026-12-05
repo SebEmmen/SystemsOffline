@@ -151,6 +151,8 @@ func interact() -> void:
 			interact_upgrade()
 
 		MultitoolPart.GRAVITY:
+			Notification.dialogue_sequence(DialogueLines.Collecting_Gravity, DialogueLines.Collecting_Gravity_Audio, 2.1)
+			
 			interact_upgrade()
 
 		MultitoolPart.STRENGTH:

@@ -325,6 +325,10 @@ func _physics_process(delta: float) -> void:
 
 			elif is_on_floor() and has_gravity:
 				Notification.hide_message()
+				
+				if not SaveManager.has_played_dialogue("Using_Gravity"):
+					SaveManager.mark_dialogue_played("Using_Gravity")
+					Notification.dialogue_sequence(DialogueLines.Using_Gravity, DialogueLines.Using_Gravity_Audio, 2.0)
 				start_gravity_flip()
 
 	# Sprinting
