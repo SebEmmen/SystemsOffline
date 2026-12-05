@@ -22,7 +22,7 @@ required_puzzle_id = "dial_puzzle_completed"
 object_ref = NodePath(".")
 item_data = ExtResource("3_7i35y")
 
-[node name="Circle_006" parent="." index="0" unique_id=1732506840]
+[node name="Circle_006" parent="." index="0" unique_id=848513796]
 transform = Transform3D(0.2685758, 0, 0, 0, 0.256522, 0, 0, 0, 0.288294, 0, 0, 0)
 material_overlay = SubResource("ShaderMaterial_43byj")
 
