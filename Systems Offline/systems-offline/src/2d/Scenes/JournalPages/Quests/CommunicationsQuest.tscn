@@ -68,7 +68,7 @@ theme_override_colors/font_disabled_color = Color(0.28627452, 0.20784314, 0.1490
 theme_override_fonts/font = ExtResource("1_rv762")
 theme_override_font_sizes/font_size = 20
 disabled = true
-text = "Folve the communications puzzle"
+text = "Solve the communications puzzle"
 autowrap_mode = 3
 
 [node name="Objective3" type="CheckBox" parent="MarginContainer/VBoxContainer/Objectives" unique_id=411246218]

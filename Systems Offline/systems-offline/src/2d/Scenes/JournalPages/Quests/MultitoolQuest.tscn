@@ -1,4 +1,4 @@
-[gd_scene format=3 uid="uid://cfnsk2s475vdg"]
+[gd_scene format=3 uid="uid://dhfoiw3u1goc8"]
 
 [ext_resource type="FontFile" uid="uid://cfiwv5py05a5i" path="res://src/2d/Assets/Journal/Font/Caveat-Regular.ttf" id="1_i00re"]
 
@@ -78,7 +78,7 @@ theme_override_colors/font_disabled_color = Color(0.28627452, 0.20784314, 0.1490
 theme_override_fonts/font = ExtResource("1_i00re")
 theme_override_font_sizes/font_size = 20
 disabled = true
-text = "1/4 Comminication Upgrade found!"
+text = "1/4 Translate Upgrade found!"
 autowrap_mode = 3
 
 [node name="Objective4" type="CheckBox" parent="MarginContainer/VBoxContainer/Objectives" unique_id=1648464477]
