@@ -244,7 +244,7 @@ data = PackedVector3Array(-1.7796999, -0.00049999997, -4.1654997, -0.1644, 0.000
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_0nw5e"]
 height = 7.0
-radius = 2.5
+radius = 1.5
 
 [node name="GravityPad" type="Node3D" unique_id=2113192005 node_paths=PackedStringArray("detection_area", "light_green", "light_red")]
 script = ExtResource("1_ggsvf")
