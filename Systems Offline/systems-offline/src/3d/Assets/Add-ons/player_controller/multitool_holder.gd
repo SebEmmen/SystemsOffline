@@ -1,201 +1,465 @@
 extends Node3D
 
 @onready var multitool: Node3D = $Multitool
-@onready var camera: Camera3D = get_parent() as Camera3D
-@onready var player: Node = get_node("../../..")
 
-var has_multitool: bool = false
-var is_equipped: bool = false
+@export_group("Player References")
+@export var camera: Camera3D
+@export var player: Node
 
 @export_group("Multitool Upgrades")
 @export var upgrades: Array[Node3D]
 @export var upgrades_ids: Array[String]
-@export var upgrade_inputs: Array[StringName] # Input action names per upgrade (e.g., "comm_ability", "scanner_ability")
+@export var upgrade_inputs: Array[StringName]
 
-# Track materials, tweens, and states individually for each upgrade piece
+var has_multitool: bool = false
+var is_equipped: bool = false
+
 var upgrade_materials: Array[ShaderMaterial] = []
 var upgrade_tweens: Array[Tween] = []
 var upgrade_active_states: Array[bool] = []
+var upgrade_unlocked_states: Array[bool] = []
 
+
+# ---------------------------------
+# INITIALIZATION
+# ---------------------------------
 
 func _ready() -> void:
 	add_to_group("multitool_equipment")
+
 	tree_exiting.connect(_on_tree_exiting)
 
-	# Restore ownership from SaveManager.
-	has_multitool = SaveManager.is_multitool_part_complete(
-		"pickup_multitool"
-	)
-
-	is_equipped = false
-
-	# 1. Setup materials FIRST so upgrade_active_states is populated before checking it
+	_find_player_references()
 	_setup_upgrade_materials()
-	
-	# 2. Then update visibility and upgrades
-	_update_visibility()
-	_update_upgrades()
 
-	# Force the first upgrade to be active immediately upon ready if collected
-	if upgrades_ids.size() > 0 and SaveManager.is_multitool_part_complete(upgrades_ids[0]):
-		_set_upgrade_active(0, true)
+	# Restore ownership from SaveManager.
+	restore_multitool_state()
 
-	# Disable collisions.
+	# Listen for new multitool parts.
+	if not SaveManager.multitool_part_completed.is_connected(
+		_on_multitool_part_completed
+	):
+		SaveManager.multitool_part_completed.connect(
+			_on_multitool_part_completed
+		)
+
+	# Disable collisions on the held multitool.
 	for node in multitool.find_children(
 		"*", "CollisionObject3D", true, false
 	):
 		var collider := node as CollisionObject3D
+
 		collider.collision_layer = 0
 		collider.collision_mask = 0
 
+	# Refresh after the entire player scene is initialized.
+	_finish_initialization.call_deferred()
 
-func _on_tree_exiting() -> void:
-	set_process(false)
-	set_process_unhandled_input(false)
-	# Kill any running tweens so their callbacks don't touch freed materials
-	for tw in upgrade_tweens:
-		if tw and tw.is_valid():
-			tw.kill()
 
-func _setup_upgrade_materials() -> void:
-	upgrade_materials.clear()
-	upgrade_tweens.clear()
-	upgrade_active_states.clear()
-	
-	for upgrade in upgrades:
-		upgrade_active_states.append(false)
-		upgrade_tweens.append(null)
-		
-		var mat: ShaderMaterial = null
-		if upgrade is MeshInstance3D:
-			var mesh_inst := upgrade as MeshInstance3D
-			var active_mat = mesh_inst.get_active_material(0)
-			if active_mat is ShaderMaterial:
-				# Duplicate material so each upgrade piece can glow independently
-				mat = active_mat.duplicate() as ShaderMaterial
-				mesh_inst.set_surface_override_material(0, mat)
-		upgrade_materials.append(mat)
+func _finish_initialization() -> void:
+	_find_player_references()
+	restore_multitool_state()
 
+	print("[MULTITOOL] Initialized")
+	print("[MULTITOOL] Ownership: ", has_multitool)
+	print("[MULTITOOL] Player: ", player)
+	print("[MULTITOOL] Camera: ", camera)
+	print("[MULTITOOL] Save data: ", SaveManager.multitool)
+
+
+func _find_player_references() -> void:
+	# Find the camera through the node hierarchy.
+	if not is_instance_valid(camera):
+		var current := get_parent()
+
+		while current != null:
+			if current is Camera3D:
+				camera = current as Camera3D
+				break
+
+			current = current.get_parent()
+
+	# Find the player through the node hierarchy.
+	if not is_instance_valid(player):
+		var current := get_parent()
+
+		while current != null:
+			if current is CharacterBody3D:
+				player = current
+				break
+
+			current = current.get_parent()
+
+	# Fallback to the player group.
+	if not is_instance_valid(player):
+		player = get_tree().get_first_node_in_group("player")
+
+	if not is_instance_valid(camera):
+		if is_instance_valid(player):
+			camera = player.get("camera") as Camera3D
+
+
+# ---------------------------------
+# RESTORE SAVED STATE
+# ---------------------------------
+
+func restore_multitool_state() -> void:
+	has_multitool = SaveManager.is_multitool_part_complete(
+		"pickup_multitool"
+	)
+
+	if not has_multitool:
+		is_equipped = false
+
+	_update_upgrades()
+	_update_visibility()
+
+
+func _on_multitool_part_completed(id: String) -> void:
+	if id == "pickup_multitool":
+		has_multitool = true
+
+		print("[MULTITOOL] Ownership restored")
+
+	_update_upgrades()
+	_update_visibility()
+
+
+# ---------------------------------
+# COLLECT MULTITOOL
+# ---------------------------------
+
+func collect_multitool() -> void:
+	has_multitool = true
+
+	if not SaveManager.is_multitool_part_complete(
+		"pickup_multitool"
+	):
+		SaveManager.complete_multitool_part(
+			"pickup_multitool"
+		)
+
+	_update_upgrades()
+	_update_visibility()
+
+	print("[MULTITOOL] Multitool collected!")
+
+
+# ---------------------------------
+# INPUT
+# ---------------------------------
 
 func _unhandled_input(event: InputEvent) -> void:
-	if event is InputEventKey and event.echo:
+	if event.is_echo():
 		return
+
+	if not is_instance_valid(player):
+		return
+
+	if not is_instance_valid(camera):
+		return
+
 	if not has_multitool:
 		return
+
 	if not camera.current:
 		return
+
 	if player.get("controls_enabled") != true:
 		return
 
-	# 1. Handle traditional equip/unequip toggle key
+	# Toggle multitool visibility.
 	if event.is_action_pressed("equip_multitool"):
 		is_equipped = not is_equipped
+
 		_update_visibility()
+
+		print("[MULTITOOL] Equipped: ", is_equipped)
+
+		debug_visibility_chain()
+
 		get_viewport().set_input_as_handled()
 		return
 
-	# 2. Handle individual upgrade inputs
+	# Handle individual upgrades.
 	for i in range(upgrade_inputs.size()):
+
 		if i >= upgrades.size():
 			break
-		
-		var action_name = upgrade_inputs[i]
-		
-		# Safely check if the action name is valid and exists in the InputMap first
-		if action_name != &"" and InputMap.has_action(action_name) and event.is_action_pressed(action_name):
-			# If it's the first upgrade (index 0), it is always on—ignore input toggling!
-			if i == 0:
-				get_viewport().set_input_as_handled()
-				break
-			
-			# If the multitool isn't equipped yet, bring it up first!
-			if not is_equipped:
-				is_equipped = true
-				_update_visibility()
-			
-			# Toggle or turn on the glow for other upgrade pieces
-			var new_state = not upgrade_active_states[i] if i < upgrade_active_states.size() else true
-			_set_upgrade_active(i, new_state)
-			
-			get_viewport().set_input_as_handled()
+
+		if i >= upgrades_ids.size():
 			break
 
+		# Only use collected upgrades.
+		if not SaveManager.is_multitool_part_complete(
+			upgrades_ids[i]
+		):
+			continue
 
-func _set_upgrade_active(index: int, active: bool) -> void:
-	if index < 0 or index >= upgrades.size():
-		return
-		
-	if index < upgrade_active_states.size():
-		upgrade_active_states[index] = active
-		
-	var mat = upgrade_materials[index] if index < upgrade_materials.size() else null
-	
-	if index < upgrade_tweens.size() and upgrade_tweens[index] and upgrade_tweens[index].is_running():
-		upgrade_tweens[index].kill()
-		
-	var target_val = 1.0 if active else 0.0
-	var start_val = float(mat.get_shader_parameter("activation")) if mat != null else 0.0
-	
-	if mat != null:
-		var tw = create_tween()
-		if index < upgrade_tweens.size():
-			upgrade_tweens[index] = tw
-		tw.tween_method(
-			func(val):
-				if is_instance_valid(mat):
-					mat.set_shader_parameter("activation", val),
-			start_val,
-			target_val,
-			0.3
-		)
+		var action_name := upgrade_inputs[i]
+
+		if action_name == &"":
+			continue
+
+		if not InputMap.has_action(action_name):
+			continue
+
+		if not event.is_action_pressed(action_name):
+			continue
+
+		# First upgrade remains permanently active.
+		if i == 0:
+			continue
+
+		# Automatically equip the multitool.
+		if not is_equipped:
+			is_equipped = true
+			_update_visibility()
+
+		var new_state := not upgrade_active_states[i]
+
+		_set_upgrade_active(i, new_state)
+
+		# Do not consume the input here.
+		# The player controller may also need this input
+		# to activate gravity or shrinking.
+
+		break
 
 
-func collect_multitool() -> void:
-	if has_multitool:
-		return
-
-	has_multitool = true
-	print("Multitool collected!")
-
+# ---------------------------------
+# VISIBILITY
+# ---------------------------------
 
 func _process(_delta: float) -> void:
+	# Ownership always follows SaveManager.
+	has_multitool = SaveManager.is_multitool_part_complete(
+		"pickup_multitool"
+	)
+
 	_update_visibility()
 	_update_upgrades()
 
 
 func _update_visibility() -> void:
-	if not is_inside_tree() or not is_instance_valid(multitool) or not is_instance_valid(camera) or not is_instance_valid(player):
+	if not is_inside_tree():
 		return
 
-	var should_show : bool = (
+	if not is_instance_valid(multitool):
+		return
+
+	if not is_instance_valid(camera):
+		return
+
+	if not is_instance_valid(player):
+		return
+
+	var should_show: bool = (
 		has_multitool
 		and is_equipped
 		and camera.current
 		and player.get("controls_enabled") == true
 	)
+
+	# Update the equipment container itself.
+	self.visible = should_show
+
+	# Update the multitool model.
 	multitool.visible = should_show
 
+	# Update the player's arm.
 	var arm = player.get("arm")
+
 	if is_instance_valid(arm):
 		arm.visible = should_show
 
+
+# ---------------------------------
+# UPGRADE MATERIALS
+# ---------------------------------
+
+func _setup_upgrade_materials() -> void:
+	upgrade_materials.clear()
+	upgrade_tweens.clear()
+	upgrade_active_states.clear()
+	upgrade_unlocked_states.clear()
+
+	for upgrade in upgrades:
+
+		upgrade_active_states.append(false)
+		upgrade_unlocked_states.append(false)
+		upgrade_tweens.append(null)
+
+		var mat: ShaderMaterial = null
+
+		if upgrade is MeshInstance3D:
+			var mesh_inst := upgrade as MeshInstance3D
+
+			var active_mat := mesh_inst.get_active_material(0)
+
+			if active_mat is ShaderMaterial:
+				mat = active_mat.duplicate() as ShaderMaterial
+
+				mesh_inst.set_surface_override_material(
+					0,
+					mat
+				)
+
+		upgrade_materials.append(mat)
+
+
+# ---------------------------------
+# UPGRADE VISIBILITY
+# ---------------------------------
 
 func _update_upgrades() -> void:
 	if not is_inside_tree():
 		return
 
 	for i in range(upgrades_ids.size()):
+
 		if i >= upgrades.size():
 			break
 
 		var upgrade := upgrades[i]
+
 		if not is_instance_valid(upgrade):
 			continue
 
-		var upgrade_id = upgrades_ids[i]
-		if SaveManager.is_multitool_part_complete(upgrade_id):
-			upgrade.visible = true
-			if i < upgrade_active_states.size() and not upgrade_active_states[i]:
-				_set_upgrade_active(i, true)
+		var unlocked := SaveManager.is_multitool_part_complete(
+			upgrades_ids[i]
+		)
+
+		upgrade.visible = unlocked
+
+		# Only activate an upgrade when it is newly unlocked.
+		if unlocked and not upgrade_unlocked_states[i]:
+			upgrade_unlocked_states[i] = true
+			_set_upgrade_active(i, true)
+
+		elif not unlocked:
+			upgrade_unlocked_states[i] = false
+			_set_upgrade_active_if_needed(i, false)
+
+		# Keep passive upgrades permanently active.
+		if unlocked and upgrades_ids[i] in [
+			"comms_upgrade",
+			"strength_upgrade"
+		]:
+			_set_upgrade_active_if_needed(i, true)
+
+
+func _set_upgrade_active_if_needed(
+	index: int,
+	active: bool
+) -> void:
+
+	if upgrade_active_states[index] != active:
+		_set_upgrade_active(index, active)
+
+
+# ---------------------------------
+# UPGRADE ACTIVATION
+# ---------------------------------
+
+func _set_upgrade_active(
+	index: int,
+	active: bool
+) -> void:
+
+	if index < 0 or index >= upgrades.size():
+		return
+
+	if index >= upgrade_active_states.size():
+		return
+
+	upgrade_active_states[index] = active
+
+	var mat := upgrade_materials[index]
+
+	if not is_instance_valid(mat):
+		return
+
+	var previous_tween := upgrade_tweens[index]
+
+	if previous_tween and previous_tween.is_valid():
+		previous_tween.kill()
+
+	var target_val: float = 1.0 if active else 0.0
+
+	var start_val := float(
+		mat.get_shader_parameter("activation")
+	)
+
+	var tw := create_tween()
+
+	upgrade_tweens[index] = tw
+
+	tw.tween_method(
+		func(value: float):
+			if is_instance_valid(mat):
+				mat.set_shader_parameter(
+					"activation",
+					value
+				),
+		start_val,
+		target_val,
+		0.3
+	)
+
+func _input(event: InputEvent) -> void:
+	if not event.is_action_pressed("equip_multitool"):
+		return
+
+	print("======= MULTITOOL DEBUG =======")
+	print("Scene: ", get_tree().current_scene.name)
+	print("Ownership: ", has_multitool)
+	print("Saved ownership: ",
+		SaveManager.is_multitool_part_complete("pickup_multitool")
+	)
+	print("Equipped: ", is_equipped)
+	print("Multitool valid: ", is_instance_valid(multitool))
+
+	if is_instance_valid(multitool):
+		print("Multitool visible: ", multitool.visible)
+		print("Visible in tree: ", multitool.is_visible_in_tree())
+		print("Children: ", multitool.get_child_count())
+
+	if is_instance_valid(camera):
+		print("Camera current: ", camera.current)
+
+	if is_instance_valid(player):
+		print("Controls enabled: ", player.get("controls_enabled"))
+
+	print("===============================")
+
+
+func debug_visibility_chain() -> void:
+	var current: Node = multitool
+
+	print("======= VISIBILITY CHAIN =======")
+
+	while current != null:
+		if current is Node3D:
+			print(
+				current.name,
+				" | Visible: ", current.visible,
+				" | Visible in tree: ", current.is_visible_in_tree()
+			)
 		else:
-			upgrade.visible = false
+			print(current.name, " | ", current.get_class())
+
+		current = current.get_parent()
+
+	print("================================")
+# ---------------------------------
+# CLEANUP
+# ---------------------------------
+
+func _on_tree_exiting() -> void:
+	set_process(false)
+	set_process_unhandled_input(false)
+
+	for tw in upgrade_tweens:
+		if tw and tw.is_valid():
+			tw.kill()

@@ -3,6 +3,13 @@
 [ext_resource type="Script" uid="uid://dlogf1myqa0jk" path="res://src/3d/Scripts/multitool.gd" id="1_cntrj"]
 [ext_resource type="Shader" uid="uid://k21amkwy8bj8" path="res://src/3d/Scenes/objects/Multitool/Multitool.gdshader" id="1_yql07"]
 [ext_resource type="Resource" uid="uid://dsxl3p5twdwm4" path="res://src/3d/Resources/Multitool_Piece_2.tres" id="2_gn8j7"]
+[ext_resource type="Shader" uid="uid://ddiylfp37bp8b" path="res://src/3d/Scenes/objects/Multitool/multitool_piece_1.gdshader" id="3_5cieh"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_055nx"]
+render_priority = 0
+shader = ExtResource("3_5cieh")
+shader_parameter/glow_color = Color(1, 0.6509804, 0.2509804, 1)
+shader_parameter/glow_strength = 10.0
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ybfrv"]
 resource_name = "Material.001"
@@ -63,11 +70,13 @@ data = PackedVector3Array(-1, 0, 0.2531, 0.6071, 0, 0.3348, -1, 0, 1, 0.6071, 0,
 script = ExtResource("1_cntrj")
 multitool_part = 2
 multitool_id = "gravity_upgrade"
+required_puzzle_id = "laboratory_upgrade"
 object_ref = NodePath(".")
 item_data = ExtResource("2_gn8j7")
 
 [node name="eye left" type="MeshInstance3D" parent="." unique_id=782421204]
-transform = Transform3D(-0.056360934, 0.024304073, 0.021493299, 0.012105716, 0.0049650753, 0.12910941, 0.019894352, 0.06583247, -0.01767232, 0.282875, 0.0075600594, 0.5829963)
+transform = Transform3D(-0.056360934, 0.024304073, 0.021493299, 0.012105716, 0.0049650753, 0.12910941, 0.019894352, 0.06583247, -0.01767232, 0, 0, 0)
+material_overlay = SubResource("ShaderMaterial_055nx")
 mesh = SubResource("ArrayMesh_81bhc")
 surface_material_override/0 = SubResource("ShaderMaterial_hg1j0")
 metadata/extras = {
@@ -77,5 +86,5 @@ metadata/extras = {
 [node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=403007662]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=689566069]
-transform = Transform3D(-0.056360934, 0.024304073, 0.021493299, 0.012105716, 0.0049650753, 0.12910941, 0.019894352, 0.06583247, -0.01767232, 0.282875, 0.0075600594, 0.5829963)
+transform = Transform3D(-0.056360934, 0.024304073, 0.021493299, 0.012105716, 0.0049650753, 0.12910941, 0.019894352, 0.06583247, -0.01767232, 0, 0, 0)
 shape = SubResource("ConcavePolygonShape3D_7h4rb")

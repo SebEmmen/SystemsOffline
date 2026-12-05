@@ -109,9 +109,11 @@ func _refresh() -> void:
 	_add_dropdown(_utils, "Unlock Door", doors)
 
 	var items: Array[Dictionary] = [
-		{"label": "Grab All Keys", "action": _grab_all_keys},
-		{"label": "Get Multitool", "action": _give_multitool},
+	{"label": "Grab All Keys", "action": _grab_all_keys},
+	{"label": "Get Multitool", "action": _give_multitool},
+	{"label": "Get All Multitool Upgrades", "action": _give_all_multitool_upgrades},
 	]
+
 	_add_dropdown(_utils, "Items", items)
 	
 	var strength_enabled: bool = (
@@ -306,6 +308,51 @@ func _grab_all_keys() -> void:
 
 	_status.text = "Tutorial Key and Multitool Key added to inventory."
 
+
+func _give_all_multitool_upgrades() -> void:
+	var equipment := get_tree().get_first_node_in_group(
+		"multitool_equipment"
+	)
+
+	if not is_instance_valid(equipment):
+		_status.text = "The current player has no Multitool holder."
+		return
+
+	# Give the player the multitool itself.
+	equipment.call("collect_multitool")
+
+	# All currently implemented upgrades.
+	var upgrade_ids: Array[String] = [
+		"pickup_multitool",
+		"comms_upgrade",
+		"gravity_upgrade",
+		"strength_upgrade",
+		"shrink_upgrade"
+	]
+
+	# Unlock every upgrade.
+	for id in upgrade_ids:
+		if not SaveManager.is_multitool_part_complete(id):
+			SaveManager.complete_multitool_part(id)
+
+	# Refresh player abilities.
+	var player := _get_player()
+
+	if is_instance_valid(player):
+		if player.has_method("restore_multitool_abilities"):
+			player.call("restore_multitool_abilities")
+
+	# Refresh the equipped multitool model.
+	if equipment.has_method("restore_multitool_state"):
+		equipment.call("restore_multitool_state")
+
+	SaveManager.save_game()
+
+	_refresh()
+
+	_status.text = "All multitool upgrades unlocked!"
+
+	print("[DEV] All multitool upgrades granted.")
 
 func _give_multitool() -> void:
 	var equipment := get_tree().get_first_node_in_group("multitool_equipment")

@@ -2,9 +2,12 @@
 
 [ext_resource type="Texture2D" uid="uid://fas0pv1yk64g" path="res://src/3d/Assets/Comm room/NEW MODELS GLB COMMS/Final_Power up device_Ucupaint Cube Color.png" id="1_3xq0v"]
 [ext_resource type="Script" uid="uid://bxnaijtt63euh" path="res://src/3d/Scripts/inspect_component.gd" id="1_s6n03"]
+[ext_resource type="AudioStream" uid="uid://cvwethywtup78" path="res://src/3d/Sound/random phrases/Dial turning.wav" id="2_8huf0"]
 [ext_resource type="PackedScene" uid="uid://b1e7uqxjadi1j" path="res://src/3d/Scenes/objects/Comms Puzzle/Comms_Puzzle.tscn" id="2_mqd40"]
 [ext_resource type="Texture2D" uid="uid://cjaq306ugkisq" path="res://src/3d/Assets/Comm room/NEW MODELS GLB COMMS/Final_Power up device_Ucupaint Cube Roughness.png" id="2_sesgm"]
+[ext_resource type="AudioStream" uid="uid://wrdcdm6jaaq3" path="res://src/3d/Sound/Screens/Correct answer.wav" id="3_k0awa"]
 [ext_resource type="Texture2D" uid="uid://clr8nxxgf365q" path="res://src/3d/Assets/Comm room/NEW MODELS GLB COMMS/Final_Power up device_Ucupaint Cube.png" id="3_ymfnx"]
+[ext_resource type="AudioStream" uid="uid://cs4v6jx1y3016" path="res://src/3d/Sound/Screens/Wrong answer.wav" id="4_8y0e6"]
 [ext_resource type="Texture2D" uid="uid://c1t0vekyxwoxu" path="res://src/3d/Assets/Comm room/NEW MODELS GLB COMMS/Final_Power up device_Ucupaint Cube_3.png" id="4_mt0bj"]
 [ext_resource type="Texture2D" uid="uid://b8syk41wcf74b" path="res://src/3d/Assets/Comm room/NEW MODELS GLB COMMS/Final_Power up device_Ucupaint Cube_4.png" id="5_0ep7g"]
 [ext_resource type="Texture2D" uid="uid://1fsya327734w" path="res://src/3d/Assets/Comm room/NEW MODELS GLB COMMS/Final_Power up device_Ucupaint Cylinder.png" id="6_74r3d"]
@@ -588,15 +591,19 @@ emission_energy_multiplier = 2.0
 material = SubResource("StandardMaterial3D_7x3ct")
 size = Vector2(1, 3.5)
 
-[node name="Final_Power up device" type="Node3D" unique_id=1412531148 node_paths=PackedStringArray("inspect_camera", "lightning_off", "main_screen", "side_screen", "object_ref")]
+[node name="Final_Power up device" type="Node3D" unique_id=1412531148 node_paths=PackedStringArray("inspect_camera", "lightning_off", "main_screen", "side_screen", "translation_puzzle", "object_ref")]
 script = ExtResource("1_s6n03")
 inspect_type = 3
 inspect_camera = NodePath("Camera3D")
 lightning_off = NodePath("Red lightning bolt")
 main_screen = NodePath("Main Screen")
 side_screen = NodePath("Side Screen")
+translation_puzzle = NodePath("MainScreen/CommsPuzzle")
 object_ref = NodePath(".")
 interaction_type = 1
+primary_se = ExtResource("2_8huf0")
+secondary_se = ExtResource("3_k0awa")
+tertiary_se = ExtResource("4_8y0e6")
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=1849935877]
 transform = Transform3D(-4.371139e-08, -1, -4.371139e-08, 0, -4.371139e-08, 1, -1, 4.371139e-08, 1.9106855e-15, -0.42236722, 4.769969, -0.11735405)

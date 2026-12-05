@@ -156,6 +156,26 @@ func _hide_all_ui() -> void:
 func _get_interactable_node(node: Node) -> Node:
 	if node == null:
 		return null
+
+	# Gravity pads are activated by standing on them,
+	# not by interacting with them.
+	if node is GravityPad:
+		return null
+
+	# Check for interactable objects.
 	if "interaction_type" in node or node.has_method("interact"):
 		return node
+
+	# Check direct children of the collision body.
+	if node == get_collider():
+		for child in node.get_children():
+			if (
+				child is FlaskPickup
+				or child is MixerSlot
+				or child is LiquidInteraction
+				or child is FuelTankInteraction
+			):
+				return child
+
+	# Continue searching upwards.
 	return _get_interactable_node(node.get_parent())
