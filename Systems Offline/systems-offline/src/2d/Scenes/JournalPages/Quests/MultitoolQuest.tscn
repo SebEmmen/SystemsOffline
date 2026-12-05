@@ -1,0 +1,114 @@
+[gd_scene format=3 uid="uid://cfnsk2s475vdg"]
+
+[ext_resource type="FontFile" uid="uid://cfiwv5py05a5i" path="res://src/2d/Assets/Journal/Font/Caveat-Regular.ttf" id="1_i00re"]
+
+[node name="MultitoolQuest" type="Control" unique_id=1822399347]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=335789675]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 66.0
+offset_top = 58.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 15
+theme_override_constants/margin_top = 15
+theme_override_constants/margin_right = 15
+theme_override_constants/margin_bottom = 15
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=1527576386]
+layout_mode = 2
+theme_override_constants/separation = 15
+
+[node name="QuestTitle" type="Label" parent="MarginContainer/VBoxContainer" unique_id=596479386]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.28627452, 0.20784314, 0.14901961, 1)
+theme_override_fonts/font = ExtResource("1_i00re")
+theme_override_font_sizes/font_size = 26
+text = "Collect all Multitool Parts"
+autowrap_mode = 3
+
+[node name="HSeparator" type="HSeparator" parent="MarginContainer/VBoxContainer" unique_id=434137345]
+layout_mode = 2
+
+[node name="QuestDescription" type="Label" parent="MarginContainer/VBoxContainer" unique_id=68602035]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.28627452, 0.20784314, 0.14901961, 1)
+theme_override_fonts/font = ExtResource("1_i00re")
+theme_override_font_sizes/font_size = 20
+text = "Find other upgrades for the multitool"
+autowrap_mode = 3
+
+[node name="Objectives" type="VBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=443357376]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Objective1" type="CheckBox" parent="MarginContainer/VBoxContainer/Objectives" unique_id=17559949]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.28627452, 0.20784314, 0.14901961, 1)
+theme_override_colors/font_disabled_color = Color(0.28627452, 0.20784314, 0.14901961, 1)
+theme_override_fonts/font = ExtResource("1_i00re")
+theme_override_font_sizes/font_size = 20
+disabled = true
+text = "Find the key to open up the multitool container"
+autowrap_mode = 3
+
+[node name="Objective2" type="CheckBox" parent="MarginContainer/VBoxContainer/Objectives" unique_id=586404433]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.28627452, 0.20784314, 0.14901961, 1)
+theme_override_colors/font_disabled_color = Color(0.28627452, 0.20784314, 0.14901961, 1)
+theme_override_fonts/font = ExtResource("1_i00re")
+theme_override_font_sizes/font_size = 20
+disabled = true
+text = "Obtain the multitool body"
+autowrap_mode = 3
+
+[node name="Objective3" type="CheckBox" parent="MarginContainer/VBoxContainer/Objectives" unique_id=1681076378]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.28627452, 0.20784314, 0.14901961, 1)
+theme_override_colors/font_disabled_color = Color(0.28627452, 0.20784314, 0.14901961, 1)
+theme_override_fonts/font = ExtResource("1_i00re")
+theme_override_font_sizes/font_size = 20
+disabled = true
+text = "1/4 Comminication Upgrade found!"
+autowrap_mode = 3
+
+[node name="Objective4" type="CheckBox" parent="MarginContainer/VBoxContainer/Objectives" unique_id=1648464477]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.28627452, 0.20784314, 0.14901961, 1)
+theme_override_colors/font_disabled_color = Color(0.28627452, 0.20784314, 0.14901961, 1)
+theme_override_fonts/font = ExtResource("1_i00re")
+theme_override_font_sizes/font_size = 20
+disabled = true
+text = "2/4 Gravity Upgrade found!"
+autowrap_mode = 3
+
+[node name="Objective5" type="CheckBox" parent="MarginContainer/VBoxContainer/Objectives" unique_id=1429176152]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.28627452, 0.20784314, 0.14901961, 1)
+theme_override_colors/font_disabled_color = Color(0.28627452, 0.20784314, 0.14901961, 1)
+theme_override_fonts/font = ExtResource("1_i00re")
+theme_override_font_sizes/font_size = 20
+disabled = true
+text = "3/4 Strength Upgrade found!
+"
+autowrap_mode = 3
+
+[node name="Objective6" type="CheckBox" parent="MarginContainer/VBoxContainer/Objectives" unique_id=328417709]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.28627452, 0.20784314, 0.14901961, 1)
+theme_override_colors/font_disabled_color = Color(0.28627452, 0.20784314, 0.14901961, 1)
+theme_override_fonts/font = ExtResource("1_i00re")
+theme_override_font_sizes/font_size = 20
+disabled = true
+text = "4/4 Shrink Upgrade found!
+"
+autowrap_mode = 3

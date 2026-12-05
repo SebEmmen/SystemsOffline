@@ -77,7 +77,7 @@ var puzzle_instance: Node
 @export var monitor_icon: Sprite3D
 @export var engine_puzzle: Node
 @export var monitor_puzzle: Node
-@export var monitor_spotlight: SpotLight3D
+@export var monitor_spotlight: OmniLight3D
 
 
 
