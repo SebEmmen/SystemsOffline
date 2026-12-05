@@ -109,9 +109,11 @@ func _refresh() -> void:
 	_add_dropdown(_utils, "Unlock Door", doors)
 
 	var items: Array[Dictionary] = [
-		{"label": "Grab All Keys", "action": _grab_all_keys},
-		{"label": "Get Multitool", "action": _give_multitool},
+	{"label": "Grab All Keys", "action": _grab_all_keys},
+	{"label": "Get Multitool", "action": _give_multitool},
+	{"label": "Get All Multitool Upgrades", "action": _give_all_multitool_upgrades},
 	]
+
 	_add_dropdown(_utils, "Items", items)
 	
 	var strength_enabled: bool = (
@@ -124,7 +126,6 @@ func _refresh() -> void:
 		_toggle_player_strength
 	)
 
-	_add_command(_utils, "Activate Laboratory Power", _activate_lab_power)
 	_add_command(_utils, "Unlock All Quests", _unlock_all_quests)
 	_add_command(_utils, "Copy Player Spawn Data", _copy_position)
 	_add_command(_utils, "Restart Scene", _restart_scene)
@@ -204,8 +205,6 @@ func _get_solver_label(puzzle: Node) -> String:
 				return "Solve Bird Puzzle"
 			"math_puzzle.gd":
 				return "Solve Math Puzzle"
-			"wires_lab_puzzle.gd":
-				return "Solve Laboratory Wires"
 
 	return "Solve " + String(puzzle.name).capitalize()
 
@@ -309,6 +308,51 @@ func _grab_all_keys() -> void:
 
 	_status.text = "Tutorial Key and Multitool Key added to inventory."
 
+
+func _give_all_multitool_upgrades() -> void:
+	var equipment := get_tree().get_first_node_in_group(
+		"multitool_equipment"
+	)
+
+	if not is_instance_valid(equipment):
+		_status.text = "The current player has no Multitool holder."
+		return
+
+	# Give the player the multitool itself.
+	equipment.call("collect_multitool")
+
+	# All currently implemented upgrades.
+	var upgrade_ids: Array[String] = [
+		"pickup_multitool",
+		"comms_upgrade",
+		"gravity_upgrade",
+		"strength_upgrade",
+		"shrink_upgrade"
+	]
+
+	# Unlock every upgrade.
+	for id in upgrade_ids:
+		if not SaveManager.is_multitool_part_complete(id):
+			SaveManager.complete_multitool_part(id)
+
+	# Refresh player abilities.
+	var player := _get_player()
+
+	if is_instance_valid(player):
+		if player.has_method("restore_multitool_abilities"):
+			player.call("restore_multitool_abilities")
+
+	# Refresh the equipped multitool model.
+	if equipment.has_method("restore_multitool_state"):
+		equipment.call("restore_multitool_state")
+
+	SaveManager.save_game()
+
+	_refresh()
+
+	_status.text = "All multitool upgrades unlocked!"
+
+	print("[DEV] All multitool upgrades granted.")
 
 func _give_multitool() -> void:
 	var equipment := get_tree().get_first_node_in_group("multitool_equipment")
@@ -521,18 +565,6 @@ func _list_scene_commands(
 					"label": "Solve Elevator Wires",
 					"action": _solve_elevator_station.bind(station),
 				})
-		
-		elif station.puzzle_id == "lab":
-			print("[LAB DEBUG] Fixed: ", station.fixed,
-				" | Interacting: ", station.is_interacting,
-				" | Completed: ", SaveManager.is_puzzle_completed("lab"))
-			if not station.fixed and not station.is_interacting:
-				if not SaveManager.is_puzzle_completed("lab"):
-					solvers.append({
-						"label": "Solve Laboratory Wires",
-						"action": _solve_lab_station.bind(station),
-					})
-					
 		elif (
 			station.puzzle_id == "comms"
 			or station.puzzle_scene == "uid://lvydm5j7dvmt"
@@ -572,17 +604,7 @@ func _solve_comms_station(station: InspectComponent) -> void:
 
 	station.call_deferred("_on_puzzle_completed")
 
-func _solve_lab_station(station: InspectComponent) -> void:
-	if not is_instance_valid(station) or station.fixed:
-		return
 
-	if SaveManager.is_puzzle_completed("lab"):
-		return
-
-	_close_menu()
-
-	station.call_deferred("_on_puzzle_completed")
-	
 func _matches_search(label: String) -> bool:
 	var query := _search.text.strip_edges().to_lower()
 	return query.is_empty() or label.to_lower().contains(query)
@@ -602,11 +624,3 @@ func _add_button(parent: Container, label: String, action: Callable) -> Button:
 	button.pressed.connect(action)
 	parent.add_child(button)
 	return button
-	
-func _activate_lab_power() -> void:
-	_close_menu()
-
-	SaveManager.complete_puzzle("lab")
-	SaveManager.save_game()
-
-	print("[DEV] Laboratory power activated.")

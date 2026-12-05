@@ -10,6 +10,9 @@ signal hide_requested  # Renamed from 'hide' to avoid engine conflict
 # New subtitle signal
 signal subtitle(text: String, speaker: String, duration: float)
 
+var queue: Array = []
+var busy = false
+var dialogue_audio_player = AudioStreamPlayer.new()
 
 # -------------------------------
 # EXISTING NOTIFICATIONS
@@ -51,7 +54,9 @@ func say(
 	speaker: String = "PLAYER // COMMS",
 	duration: float = 3.5
 ) -> void:
-	subtitle.emit(text, speaker, duration)
+	queue.append([text, speaker, duration])
+	if not busy:
+		process_queue()
 
 
 func say_after_delay(
@@ -62,3 +67,25 @@ func say_after_delay(
 ) -> void:
 	await get_tree().create_timer(delay).timeout
 	say(text, speaker, duration)
+
+
+func dialogue_sequence(
+	messages: Array, 
+	dialogue_audio: AudioStream,
+	delay: float = 0.0
+) -> void:
+	dialogue_audio_player.stream = dialogue_audio
+	add_child(dialogue_audio_player)
+	await get_tree().create_timer(delay).timeout
+	dialogue_audio_player.play()
+	for entry in messages:
+		say(entry[0], entry[1], entry[2])
+
+
+func process_queue() -> void:
+	busy = true
+	while not queue.is_empty():
+		var entry = queue.pop_front()
+		subtitle.emit(entry[0], entry[1], entry[2])
+		await get_tree().create_timer(entry[2]).timeout
+	busy = false

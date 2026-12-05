@@ -1,35 +1,35 @@
-[gd_scene format=4 uid="uid://dn4y5cia7gxgd"]
+[gd_scene format=4 uid="uid://cksd18o1stv6r"]
 
-[ext_resource type="Script" uid="uid://bxnaijtt63euh" path="res://src/3d/Scripts/inspect_component.gd" id="1_8la6s"]
-[ext_resource type="Texture2D" uid="uid://fas0pv1yk64g" path="res://src/3d/Assets/Comm room/NEW MODELS GLB COMMS/Final_Power up device_Ucupaint Cube Color.png" id="2_nkvuo"]
-[ext_resource type="Texture2D" uid="uid://cjaq306ugkisq" path="res://src/3d/Assets/Comm room/NEW MODELS GLB COMMS/Final_Power up device_Ucupaint Cube Roughness.png" id="3_skc3b"]
-[ext_resource type="Texture2D" uid="uid://clr8nxxgf365q" path="res://src/3d/Assets/Comm room/NEW MODELS GLB COMMS/Final_Power up device_Ucupaint Cube.png" id="4_wmcbo"]
-[ext_resource type="Texture2D" uid="uid://c1t0vekyxwoxu" path="res://src/3d/Assets/Comm room/NEW MODELS GLB COMMS/Final_Power up device_Ucupaint Cube_3.png" id="5_4hfmw"]
-[ext_resource type="Texture2D" uid="uid://b8syk41wcf74b" path="res://src/3d/Assets/Comm room/NEW MODELS GLB COMMS/Final_Power up device_Ucupaint Cube_4.png" id="6_l5xre"]
-[ext_resource type="Texture2D" uid="uid://1fsya327734w" path="res://src/3d/Assets/Comm room/NEW MODELS GLB COMMS/Final_Power up device_Ucupaint Cylinder.png" id="7_ao3qq"]
-[ext_resource type="Texture2D" uid="uid://dcruj431hfprj" path="res://src/3d/Assets/Comm room/NEW MODELS GLB COMMS/Final_Power up device_Ucupaint Cylinder_6.png" id="8_bq2uf"]
-[ext_resource type="Texture2D" uid="uid://d27dwrfatsuh" path="res://src/3d/Assets/Comm room/NEW MODELS GLB COMMS/Final_Power up device_Ucupaint Cylinder_7.png" id="9_ij6y6"]
-[ext_resource type="Texture2D" uid="uid://bct8vx1c0lr7y" path="res://src/3d/Assets/Comm room/NEW MODELS GLB COMMS/Final_Power up device_Ucupaint Cylinder_8.png" id="10_i027g"]
-[ext_resource type="Texture2D" uid="uid://r5aehwni3pqy" path="res://src/3d/Assets/Comm room/NEW MODELS GLB COMMS/Final_Power up device_Ucupaint Cylinder_9.png" id="11_716hl"]
-[ext_resource type="Texture2D" uid="uid://dqeq16fyeeulv" path="res://src/3d/Assets/Comm room/NEW MODELS GLB COMMS/Final_Power up device_Ucupaint Cylinder_10.png" id="12_5ytlj"]
-[ext_resource type="Texture2D" uid="uid://olp4r7jwwhkj" path="res://src/3d/Assets/Comm room/NEW MODELS GLB COMMS/Final_Power up device_Ucupaint Plane Color.png" id="13_bavgq"]
-[ext_resource type="Texture2D" uid="uid://tg0uy2p6ftsl" path="res://src/3d/Assets/Comm room/NEW MODELS GLB COMMS/Final_Power up device_Ucupaint Plane Roughness.png" id="14_yv8rs"]
-[ext_resource type="Texture2D" uid="uid://boeacy14pdi0y" path="res://src/3d/Assets/Comm room/NEW MODELS GLB COMMS/Final_Power up device_Ucupaint Plane.png" id="15_o8rbh"]
-[ext_resource type="Texture2D" uid="uid://c468gv7g6ms2a" path="res://src/3d/Assets/Comm room/NEW MODELS GLB COMMS/Final_Power up device_Ucupaint Plane_14.png" id="16_a8ach"]
-[ext_resource type="PackedScene" uid="uid://do2v08m4rk0es" path="res://src/3d/Assets/Wires puzzle/Red lightning bolt.blend" id="17_pc2xf"]
-[ext_resource type="Script" uid="uid://csmxkn2jg1ogs" path="res://src/3d/Scenes/objects/Comms Puzzle/comms_puzzle_subviewport.gd" id="18_dj4xa"]
-[ext_resource type="PackedScene" path="res://src/3d/Scenes/objects/Lab Room/UpgradeScreen/LaboratoryUpgradePuzzle/LaboratoryUpgradePuzzle.tscn" id="19_g00u7"]
-[ext_resource type="PackedScene" path="res://src/3d/Scenes/objects/Lab Room/UpgradeScreen/LaboratoryUpgradePuzzle/LaboratoryInstructionScreen.tscn" id="20_8la6s"]
-[ext_resource type="Material" uid="uid://c2iccg118yex7" path="res://src/3d/Materials/Plane.tres" id="21_yxovy"]
+[ext_resource type="Script" uid="uid://bxnaijtt63euh" path="res://src/3d/Scripts/inspect_component.gd" id="1_yvh0o"]
+[ext_resource type="Texture2D" uid="uid://fas0pv1yk64g" path="res://src/3d/Assets/Comm room/NEW MODELS GLB COMMS/Final_Power up device_Ucupaint Cube Color.png" id="2_bxbu5"]
+[ext_resource type="Texture2D" uid="uid://cjaq306ugkisq" path="res://src/3d/Assets/Comm room/NEW MODELS GLB COMMS/Final_Power up device_Ucupaint Cube Roughness.png" id="3_jwdko"]
+[ext_resource type="Texture2D" uid="uid://clr8nxxgf365q" path="res://src/3d/Assets/Comm room/NEW MODELS GLB COMMS/Final_Power up device_Ucupaint Cube.png" id="4_0p1cf"]
+[ext_resource type="Texture2D" uid="uid://c1t0vekyxwoxu" path="res://src/3d/Assets/Comm room/NEW MODELS GLB COMMS/Final_Power up device_Ucupaint Cube_3.png" id="5_jterl"]
+[ext_resource type="Texture2D" uid="uid://b8syk41wcf74b" path="res://src/3d/Assets/Comm room/NEW MODELS GLB COMMS/Final_Power up device_Ucupaint Cube_4.png" id="6_4emkg"]
+[ext_resource type="Texture2D" uid="uid://1fsya327734w" path="res://src/3d/Assets/Comm room/NEW MODELS GLB COMMS/Final_Power up device_Ucupaint Cylinder.png" id="7_30o0m"]
+[ext_resource type="Texture2D" uid="uid://dcruj431hfprj" path="res://src/3d/Assets/Comm room/NEW MODELS GLB COMMS/Final_Power up device_Ucupaint Cylinder_6.png" id="8_a7fy2"]
+[ext_resource type="Texture2D" uid="uid://d27dwrfatsuh" path="res://src/3d/Assets/Comm room/NEW MODELS GLB COMMS/Final_Power up device_Ucupaint Cylinder_7.png" id="9_y2ahc"]
+[ext_resource type="Texture2D" uid="uid://bct8vx1c0lr7y" path="res://src/3d/Assets/Comm room/NEW MODELS GLB COMMS/Final_Power up device_Ucupaint Cylinder_8.png" id="10_mudk1"]
+[ext_resource type="Texture2D" uid="uid://r5aehwni3pqy" path="res://src/3d/Assets/Comm room/NEW MODELS GLB COMMS/Final_Power up device_Ucupaint Cylinder_9.png" id="11_2xqew"]
+[ext_resource type="Texture2D" uid="uid://dqeq16fyeeulv" path="res://src/3d/Assets/Comm room/NEW MODELS GLB COMMS/Final_Power up device_Ucupaint Cylinder_10.png" id="12_ns4c7"]
+[ext_resource type="Texture2D" uid="uid://olp4r7jwwhkj" path="res://src/3d/Assets/Comm room/NEW MODELS GLB COMMS/Final_Power up device_Ucupaint Plane Color.png" id="13_6q1f6"]
+[ext_resource type="Texture2D" uid="uid://tg0uy2p6ftsl" path="res://src/3d/Assets/Comm room/NEW MODELS GLB COMMS/Final_Power up device_Ucupaint Plane Roughness.png" id="14_7hx7u"]
+[ext_resource type="Texture2D" uid="uid://boeacy14pdi0y" path="res://src/3d/Assets/Comm room/NEW MODELS GLB COMMS/Final_Power up device_Ucupaint Plane.png" id="15_lnhyc"]
+[ext_resource type="Texture2D" uid="uid://c468gv7g6ms2a" path="res://src/3d/Assets/Comm room/NEW MODELS GLB COMMS/Final_Power up device_Ucupaint Plane_14.png" id="16_3gv8c"]
+[ext_resource type="PackedScene" uid="uid://do2v08m4rk0es" path="res://src/3d/Assets/Wires puzzle/Red lightning bolt.blend" id="17_ri32q"]
+[ext_resource type="Script" uid="uid://csmxkn2jg1ogs" path="res://src/3d/Scenes/objects/Comms Puzzle/comms_puzzle_subviewport.gd" id="18_pyk0t"]
+[ext_resource type="PackedScene" path="res://src/3d/Scenes/objects/Lab Room/UpgradeScreen/LaboratoryUpgradePuzzle/LaboratoryUpgradePuzzle.tscn" id="19_w8axd"]
+[ext_resource type="PackedScene" uid="uid://bqxfcf2h076yw" path="res://src/3d/Scenes/objects/Lab Room/UpgradeScreen/LaboratoryUpgradePuzzle/LaboratoryInstructionScreen.tscn" id="20_75s3w"]
+[ext_resource type="Material" uid="uid://c2iccg118yex7" path="res://src/3d/Materials/Plane.tres" id="21_mr7w3"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_c73ef"]
 resource_name = "powerup box"
 cull_mode = 2
-albedo_texture = ExtResource("2_nkvuo")
+albedo_texture = ExtResource("2_bxbu5")
 metallic = 1.0
-metallic_texture = ExtResource("3_skc3b")
+metallic_texture = ExtResource("3_jwdko")
 metallic_texture_channel = 2
-roughness_texture = ExtResource("3_skc3b")
+roughness_texture = ExtResource("3_jwdko")
 roughness_texture_channel = 1
 metadata/_gltf_primary_texture_coord = 0
 
@@ -70,11 +70,11 @@ shadow_mesh = SubResource("ArrayMesh_rv4cg")
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vnn00"]
 resource_name = "end tube powerup"
 cull_mode = 2
-albedo_texture = ExtResource("4_wmcbo")
+albedo_texture = ExtResource("4_0p1cf")
 metallic = 1.0
-metallic_texture = ExtResource("5_4hfmw")
+metallic_texture = ExtResource("5_jterl")
 metallic_texture_channel = 2
-roughness_texture = ExtResource("5_4hfmw")
+roughness_texture = ExtResource("5_jterl")
 roughness_texture_channel = 1
 metadata/_gltf_primary_texture_coord = 0
 
@@ -115,7 +115,7 @@ shadow_mesh = SubResource("ArrayMesh_85d1p")
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_f3mup"]
 resource_name = "antenna powerup"
 cull_mode = 2
-albedo_texture = ExtResource("6_l5xre")
+albedo_texture = ExtResource("6_4emkg")
 metallic = 1.0
 roughness = 0.5
 metadata/_gltf_primary_texture_coord = 0
@@ -195,11 +195,11 @@ shadow_mesh = SubResource("ArrayMesh_3470r")
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_k1xct"]
 resource_name = "start tube powerup"
 cull_mode = 2
-albedo_texture = ExtResource("4_wmcbo")
+albedo_texture = ExtResource("4_0p1cf")
 metallic = 1.0
-metallic_texture = ExtResource("5_4hfmw")
+metallic_texture = ExtResource("5_jterl")
 metallic_texture_channel = 2
-roughness_texture = ExtResource("5_4hfmw")
+roughness_texture = ExtResource("5_jterl")
 roughness_texture_channel = 1
 metadata/_gltf_primary_texture_coord = 0
 
@@ -240,11 +240,11 @@ shadow_mesh = SubResource("ArrayMesh_i1hn3")
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lc0xc"]
 resource_name = "tube 2 powerup"
 cull_mode = 2
-albedo_texture = ExtResource("7_ao3qq")
+albedo_texture = ExtResource("7_30o0m")
 metallic = 1.0
-metallic_texture = ExtResource("8_bq2uf")
+metallic_texture = ExtResource("8_a7fy2")
 metallic_texture_channel = 2
-roughness_texture = ExtResource("8_bq2uf")
+roughness_texture = ExtResource("8_a7fy2")
 roughness_texture_channel = 1
 metadata/_gltf_primary_texture_coord = 0
 
@@ -285,11 +285,11 @@ shadow_mesh = SubResource("ArrayMesh_nedao")
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_i5ku5"]
 resource_name = "tube powerup"
 cull_mode = 2
-albedo_texture = ExtResource("9_ij6y6")
+albedo_texture = ExtResource("9_y2ahc")
 metallic = 1.0
-metallic_texture = ExtResource("10_i027g")
+metallic_texture = ExtResource("10_mudk1")
 metallic_texture_channel = 2
-roughness_texture = ExtResource("10_i027g")
+roughness_texture = ExtResource("10_mudk1")
 roughness_texture_channel = 1
 metadata/_gltf_primary_texture_coord = 0
 
@@ -330,11 +330,11 @@ shadow_mesh = SubResource("ArrayMesh_xpc3q")
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vhvcl"]
 resource_name = "powerup cilinder"
 cull_mode = 2
-albedo_texture = ExtResource("11_716hl")
+albedo_texture = ExtResource("11_2xqew")
 metallic = 1.0
-metallic_texture = ExtResource("12_5ytlj")
+metallic_texture = ExtResource("12_ns4c7")
 metallic_texture_channel = 2
-roughness_texture = ExtResource("12_5ytlj")
+roughness_texture = ExtResource("12_ns4c7")
 roughness_texture_channel = 1
 metadata/_gltf_primary_texture_coord = 0
 
@@ -375,11 +375,11 @@ shadow_mesh = SubResource("ArrayMesh_ecix4")
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ted7e"]
 resource_name = "powerup plane"
 cull_mode = 2
-albedo_texture = ExtResource("13_bavgq")
+albedo_texture = ExtResource("13_6q1f6")
 metallic = 0.11764705
-metallic_texture = ExtResource("14_yv8rs")
+metallic_texture = ExtResource("14_7hx7u")
 metallic_texture_channel = 2
-roughness_texture = ExtResource("14_yv8rs")
+roughness_texture = ExtResource("14_7hx7u")
 roughness_texture_channel = 1
 metadata/_gltf_primary_texture_coord = 0
 
@@ -420,7 +420,7 @@ shadow_mesh = SubResource("ArrayMesh_74gr4")
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_e5uwm"]
 resource_name = "screen powerup"
 cull_mode = 2
-albedo_texture = ExtResource("15_o8rbh")
+albedo_texture = ExtResource("15_lnhyc")
 metallic = 1.0
 metadata/_gltf_primary_texture_coord = 0
 
@@ -459,7 +459,7 @@ shadow_mesh = SubResource("ArrayMesh_tunfr")
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_kn18q"]
 resource_name = "detail powerup"
 cull_mode = 2
-albedo_texture = ExtResource("16_a8ach")
+albedo_texture = ExtResource("16_3gv8c")
 metallic = 1.0
 roughness = 0.4215686
 metadata/_gltf_primary_texture_coord = 0
@@ -501,7 +501,7 @@ shadow_mesh = SubResource("ArrayMesh_wmmvc")
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_g2ub0"]
 resource_name = "detail 2 powerup"
 cull_mode = 2
-albedo_texture = ExtResource("16_a8ach")
+albedo_texture = ExtResource("16_3gv8c")
 metallic = 1.0
 roughness = 0.4215686
 metadata/_gltf_primary_texture_coord = 0
@@ -540,8 +540,12 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_i71h0")
 
+[sub_resource type="ViewportTexture" id="ViewportTexture_055nx"]
+viewport_path = NodePath("Final_Power up device/MainScreen")
+
 [sub_resource type="ORMMaterial3D" id="ORMMaterial3D_e3owv"]
 resource_local_to_scene = true
+albedo_texture = SubResource("ViewportTexture_055nx")
 emission_enabled = true
 emission = Color(1, 1, 1, 1)
 emission_operator = 1
@@ -566,20 +570,6 @@ size = Vector2(2.7, 4.2)
 [sub_resource type="BoxShape3D" id="BoxShape3D_1lein"]
 size = Vector3(6.112157, 0.5682341, 9.183012)
 
-[sub_resource type="StyleBoxFlat" id="ButtonStyle"]
-bg_color = Color(0.08, 0.19, 0.13, 1)
-border_width_left = 1
-border_width_top = 1
-border_width_right = 1
-border_width_bottom = 1
-border_color = Color(0.4, 0.72, 0.48, 1)
-
-[sub_resource type="Theme" id="TerminalTheme"]
-default_font_size = 12
-Button/colors/font_color = Color(0.75, 1, 0.76, 1)
-Button/styles/normal = SubResource("ButtonStyle")
-Label/colors/font_color = Color(0.65, 0.92, 0.67, 1)
-
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_s6n03"]
 albedo_color = Color(7.219613e-08, 0.6722755, 9.62615e-07, 1)
 emission_enabled = true
@@ -591,7 +581,7 @@ material = SubResource("StandardMaterial3D_s6n03")
 size = Vector2(1, 3.5)
 
 [sub_resource type="SphereMesh" id="SphereMesh_r5iys"]
-material = ExtResource("21_yxovy")
+material = ExtResource("21_mr7w3")
 radius = 2.0
 height = 4.0
 
@@ -603,7 +593,7 @@ transform = Transform3D(-4.371139e-08, -1, -4.371139e-08, 0, -4.371139e-08, 1, -
 
 [node name="Final_Power up device" type="Node3D" parent="." unique_id=2121979830 node_paths=PackedStringArray("inspect_camera", "lightning_off", "main_screen", "side_screen", "object_ref", "player_camera", "transition_camera")]
 transform = Transform3D(0.965972, -0.25864667, 0, 0.25864667, 0.965972, 0, 0, 0, 1, -0.29017198, -0.3205064, 0)
-script = ExtResource("1_8la6s")
+script = ExtResource("1_yvh0o")
 inspect_type = 3
 inspect_camera = NodePath("../Camera3D")
 lightning_off = NodePath("Red lightning bolt")
@@ -669,11 +659,11 @@ transform = Transform3D(-4.3711385e-08, 0, 0.99999994, 0, 1, 0, -0.99999994, 0, 
 visible = false
 mesh = SubResource("PlaneMesh_tx2gg")
 
-[node name="Red lightning bolt" parent="Final_Power up device" unique_id=1211662572 instance=ExtResource("17_pc2xf")]
+[node name="Red lightning bolt" parent="Final_Power up device" unique_id=1211662572 instance=ExtResource("17_ri32q")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -0.39056587, 0.24509257, -1.6244621)
 
 [node name="StaticBody3D" type="StaticBody3D" parent="Final_Power up device" unique_id=2090602660 node_paths=PackedStringArray("sub_viewport", "screen_mesh", "inspect")]
-script = ExtResource("18_dj4xa")
+script = ExtResource("18_pyk0t")
 sub_viewport = NodePath("../MainScreen")
 screen_mesh = NodePath("../Main Screen")
 inspect = NodePath("..")
@@ -687,28 +677,14 @@ disable_3d = true
 size = Vector2i(325, 215)
 render_target_update_mode = 4
 
-[node name="LaboratoryUpgradePuzzle" parent="Final_Power up device/MainScreen" unique_id=1915118648 instance=ExtResource("19_g00u7")]
-visible = false
+[node name="LaboratoryUpgradePuzzle2" parent="Final_Power up device/MainScreen" unique_id=1348474249 instance=ExtResource("19_w8axd")]
 layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_right = 0.0
-offset_bottom = 0.0
-grow_horizontal = 2
-grow_vertical = 2
-theme = SubResource("TerminalTheme")
+anchors_preset = 0
 
 [node name="SideScreen" type="SubViewport" parent="Final_Power up device" unique_id=670429585]
 size = Vector2i(280, 420)
 
-[node name="LaboratoryInstructionScreen" parent="Final_Power up device/SideScreen" unique_id=1277643232 instance=ExtResource("20_8la6s")]
-layout_mode = 3
-anchors_preset = 0
-offset_left = 382.0
-offset_top = 81.0
-offset_right = 662.0
-offset_bottom = 501.0
+[node name="LaboratoryInstructionScreen2" parent="Final_Power up device/SideScreen" unique_id=446782689 instance=ExtResource("20_75s3w")]
 
 [node name="Valid" type="Node3D" parent="Final_Power up device" unique_id=470790965]
 visible = false
@@ -720,3 +696,6 @@ mesh = SubResource("PlaneMesh_iqgja")
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=142413618]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2.1289363, 0)
 mesh = SubResource("SphereMesh_r5iys")
+
+[node name="TransitionCameraAfterGame" type="Camera3D" parent="." unique_id=79617162]
+transform = Transform3D(-3.5447083e-08, -0.24845181, 0.96864426, 0.8109348, -0.56678915, -0.1453782, 0.58513653, 0.7855073, 0.20147824, 0.9916457, 2.8670938, 1.2472227)

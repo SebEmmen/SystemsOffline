@@ -1,0 +1,51 @@
+[gd_scene format=3 uid="uid://83sp8lfsqne2"]
+
+[ext_resource type="Script" uid="uid://b5qwoy8uu5g1h" path="res://src/3d/Scenes/objects/Lab Room/Mixing Fluid Puzzle/flask_pickup.gd" id="1_m0gii"]
+[ext_resource type="PackedScene" uid="uid://bxe6h85sv45xi" path="res://src/3d/Assets/Lab room/Lab filler objects/Beaker.glb" id="1_n7dsc"]
+[ext_resource type="Shader" uid="uid://uflqwnybpjvn" path="res://src/3d/Scenes/objects/Lab Room/Mixing Fluid Puzzle/Liquid.gdshader" id="3_8wqp6"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_n7dsc"]
+size = Vector3(2.5357203, 2.4728215, 2.275404)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_m0gii"]
+size = Vector3(1.2506541, 0.5, 2.5)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_m0gii"]
+render_priority = 0
+shader = ExtResource("3_8wqp6")
+shader_parameter/liquid_color = Color(0.1, 0.8, 0.35, 1)
+shader_parameter/wave_strength = 0.010000000475
+shader_parameter/wave_speed = 2.0
+shader_parameter/wave_frequency = 25.0
+shader_parameter/glow_strength = 0.3
+shader_parameter/mesh_height = 0.2
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_r5iys"]
+material = SubResource("ShaderMaterial_m0gii")
+top_radius = 1.0
+bottom_radius = 1.0
+height = 1.5
+
+[node name="MixerBeaker" type="Node3D" unique_id=853824722 node_paths=PackedStringArray("liquid_mesh", "object_ref")]
+script = ExtResource("1_m0gii")
+liquid_mesh = NodePath("Liquid")
+is_output_beaker = true
+object_ref = NodePath(".")
+
+[node name="Beaker" parent="." unique_id=600629184 instance=ExtResource("1_n7dsc")]
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=1115872823]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=896823417]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.13015819, 1.2035892, 0)
+shape = SubResource("BoxShape3D_n7dsc")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="StaticBody3D" unique_id=94343415]
+transform = Transform3D(0.6966813, 1.0582678e-10, -0.0013968704, -0.0012237061, 8.34466e-08, -0.79526734, 4.0552253e-11, 0.7, 9.4803575e-08, -1.488325, 1.063714, -0.0030803513)
+shape = SubResource("BoxShape3D_m0gii")
+
+[node name="Liquid" type="MeshInstance3D" parent="." unique_id=914827951]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7781217, 0)
+mesh = SubResource("CylinderMesh_r5iys")
+
+[editable path="Beaker"]

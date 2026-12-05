@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://c38trfnsdg6bf"]
 
 [ext_resource type="PackedScene" uid="uid://d4mkmy1gqmiy7" path="res://src/3d/Assets/General reuseable assets/pipes/Turning wheel.glb" id="1_dpqsg"]
+[ext_resource type="AudioStream" uid="uid://jvhc8oqwt4l6" path="res://src/3d/Sound/Ambience/Final_Ventilation noise.wav" id="2_euitc"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_euitc"]
 size = Vector3(55.9767, 56, 55.98835)
@@ -15,5 +16,12 @@ transform = Transform3D(0.1, 0, 0, 0, -0.1, 8.742278e-09, 0, -8.742278e-09, -0.1
 [node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=1888625566]
 transform = Transform3D(0.011382631, 0, 0, 0, -0.011382631, 9.951012e-10, 0, -9.951012e-10, -0.011382631, 0.3188463, -0.15119042, -0.23968403)
 shape = SubResource("BoxShape3D_euitc")
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="." unique_id=352817283]
+stream = ExtResource("2_euitc")
+volume_db = -31.698
+unit_size = 20.0
+max_db = -17.237
+autoplay = true
 
 [editable path="Turning wheel"]
