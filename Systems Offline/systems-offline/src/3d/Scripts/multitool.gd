@@ -1,9 +1,7 @@
 class_name Multitool
 extends InteractableComponent
 
-
-
-enum MultitoolPart{
+enum MultitoolPart {
 	BODY,
 	COMMS,
 	GRAVITY,
@@ -15,76 +13,240 @@ enum MultitoolPart{
 @export var multitool_part: MultitoolPart
 @export var multitool_id: String
 
+@export_group("Unlock Requirements")
+@export var required_puzzle_id: String = ""
+
+var _collected := false
+
+
 func _ready() -> void:
+	# Never apply pickup logic to the equipped model.
+	if _is_equipped_model():
+		can_interact = false
+		return
+
+	if multitool_part != MultitoolPart.BODY:
+		SaveManager.puzzle_completed.connect(
+			_on_puzzle_completed
+		)
+
+	_refresh_pickup_state()
+
+
+func _refresh_pickup_state() -> void:
+	if _collected:
+		return
+
+	if multitool_part == MultitoolPart.BODY:
+		if SaveManager.is_multitool_part_complete(
+			"pickup_multitool"
+		):
+			queue_free()
+			return
+
+		return
+
+	var upgrade_id := _get_upgrade_id()
+
+	if upgrade_id.is_empty():
+		push_warning("[MULTITOOL] Missing upgrade ID")
+		can_interact = false
+		return
+
+	# Already collected in a previous session.
+	if SaveManager.is_multitool_part_complete(upgrade_id):
+		can_interact = false
+
+		if is_instance_valid(object_ref):
+			object_ref.visible = false
+
+		queue_free()
+		return
+
+	var unlocked := _is_pickup_unlocked()
+
+	can_interact = unlocked
+
+	if is_instance_valid(object_ref):
+		object_ref.visible = unlocked
+
+
+func _get_upgrade_id() -> String:
+	# Explicit Inspector ID takes priority.
+	if not multitool_id.is_empty():
+		return multitool_id
+
 	match multitool_part:
 		MultitoolPart.BODY:
-			if SaveManager.is_multitool_part_complete("pickup_multitool"):
-				queue_free()
-			pass
-		MultitoolPart.COMMS:
-			if SaveManager.is_multitool_part_complete(item_data.item_id):
-				queue_free()
-				return
+			return "pickup_multitool"
 
-			if not SaveManager.dial_puzzle_completed:
-				can_interact = false
-				object_ref.visible = false
+		MultitoolPart.COMMS:
+			return "comms_upgrade"
+
 		MultitoolPart.GRAVITY:
-			if SaveManager.is_multitool_part_complete(item_data.item_id):
-				can_interact = false
-				object_ref.visible = false
+			return "gravity_upgrade"
+
+		MultitoolPart.STRENGTH:
+			return "strength_upgrade"
+
+		MultitoolPart.SHRINK:
+			return "shrink_upgrade"
+
+		MultitoolPart.ARM:
+			if item_data != null:
+				return item_data.item_id
+
+	return ""
+
+
+func _is_pickup_unlocked() -> bool:
+	if multitool_part == MultitoolPart.COMMS:
+		if not SaveManager.dial_puzzle_completed:
+			return false
+
+	if not required_puzzle_id.is_empty():
+		if not SaveManager.is_puzzle_completed(
+			required_puzzle_id
+		):
+			return false
+
+	return true
+
+
+func _on_puzzle_completed(id: String) -> void:
+	if id == required_puzzle_id:
+		_refresh_pickup_state()
+
+
+func _is_equipped_model() -> bool:
+	var current := get_parent()
+
+	while current != null:
+		if current.has_method("collect_multitool"):
+			return true
+
+		if current.is_in_group("multitool_equipment"):
+			return true
+
+		current = current.get_parent()
+
+	return false
+
 
 func interact() -> void:
+	print("[MULTITOOL] Interaction received: ", name)
+
 	match multitool_part:
 		MultitoolPart.BODY:
 			body_interact()
+
 		MultitoolPart.COMMS:
-			if !SaveManager.dial_puzzle_completed:
+			if not SaveManager.dial_puzzle_completed:
+				print("[MULTITOOL] Dial puzzle not completed")
 				return
+
 			interact_upgrade()
+
 		MultitoolPart.GRAVITY:
 			interact_upgrade()
 
-#region Body functions
+		MultitoolPart.STRENGTH:
+			interact_upgrade()
+
+		MultitoolPart.SHRINK:
+			interact_upgrade()
+
+		MultitoolPart.ARM:
+			interact_upgrade()
+
+
+# ==========================================
+# BODY PICKUP
+# ==========================================
+
 func body_interact() -> void:
-	if not can_interact:
+	if not can_interact or _collected:
 		return
-	
+
 	var equipment := get_tree().get_first_node_in_group(
 		"multitool_equipment"
 	)
-	
+
 	if equipment == null:
-		push_warning("Multitool equipment system not found.")
+		push_warning(
+			"Multitool equipment system not found."
+		)
 		return
 
-	# Collect the Multitool.
-	equipment.collect_multitool()
+	_collected = true
 	can_interact = false
 
-	# Show the pickup notification immediately.
+	equipment.collect_multitool()
+
 	Notification.show_pickup_notification(item_data)
 
-	# Show the equipment hint after the pickup message.
 	Notification.show_message_after_delay(
 		"Press '1' to view the Multitool",
 		true,
 		2.1
 	)
-	print("Object has been picked up!")
-	
-	Inventory.add_item(item_data)
-	SaveManager.complete_multitool_part("pickup_multitool")
-	
-	# Remove the world model.
-	queue_free()
-#endregion
 
-#region Upgrade functions
-func interact_upgrade() -> void:
-	object_ref.visible = false
-	Notification.show_pickup_notification(item_data)
-	SaveManager.complete_multitool_part(item_data.item_id)
-	
+	Inventory.add_item(item_data)
+
+	print("[MULTITOOL] Body picked up!")
+
+	SaveManager.save_game()
+
 	queue_free()
-#endregion
+
+
+# ==========================================
+# UPGRADE PICKUP
+# ==========================================
+
+func interact_upgrade() -> void:
+	var upgrade_id := _get_upgrade_id()
+
+	if SaveManager.is_multitool_part_complete(upgrade_id):
+		print("[MULTITOOL] Upgrade already collected")
+		return
+
+	if not _is_pickup_unlocked():
+		print("[MULTITOOL] Pickup still locked")
+		return
+
+	print("[MULTITOOL] Collecting: ", upgrade_id)
+
+	can_interact = false
+	_collected = true
+
+	if is_instance_valid(object_ref):
+		object_ref.visible = false
+
+	SaveManager.complete_multitool_part(upgrade_id)
+
+	if item_data != null:
+		Notification.show_pickup_notification(item_data)
+
+	SaveManager.save_game()
+
+	queue_free()
+
+func unlock_pickup() -> void:
+	var upgrade_id := _get_upgrade_id()
+
+	if upgrade_id.is_empty():
+		return
+
+	if SaveManager.is_multitool_part_complete(upgrade_id):
+		return
+
+	if not _is_pickup_unlocked():
+		return
+
+	can_interact = true
+
+	if is_instance_valid(object_ref):
+		object_ref.visible = true
+
+	print("[MULTITOOL] Pickup unlocked: ", upgrade_id)

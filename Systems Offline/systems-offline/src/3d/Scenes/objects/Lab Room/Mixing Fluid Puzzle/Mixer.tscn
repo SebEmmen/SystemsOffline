@@ -1,0 +1,83 @@
+[gd_scene format=3 uid="uid://ciunqms0gq7p1"]
+
+[ext_resource type="PackedScene" uid="uid://dkhenorknvj18" path="res://src/3d/Assets/Lab room/Mixer-Lab.glb" id="1_ip6kq"]
+[ext_resource type="Script" uid="uid://cl1210k2ak07x" path="res://src/3d/Scenes/objects/Lab Room/Mixing Fluid Puzzle/liquid_mixer.gd" id="1_nnddd"]
+[ext_resource type="Script" uid="uid://fn61m4xocwcm" path="res://src/3d/Scenes/objects/Lab Room/Mixing Fluid Puzzle/mixer_slot.gd" id="2_on3pn"]
+[ext_resource type="Script" uid="uid://grqeekyts44x" path="res://src/3d/Scenes/objects/Lab Room/Mixing Fluid Puzzle/Liquid_Interaction.gd" id="3_3ccja"]
+[ext_resource type="PackedScene" uid="uid://83sp8lfsqne2" path="res://src/3d/Scenes/objects/Lab Room/Mixing Fluid Puzzle/Mixer Beaker.tscn" id="4_nba37"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_nba37"]
+size = Vector3(2, 3, 2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_r5iys"]
+size = Vector3(3.5, 4, 3.5)
+
+[node name="Mixer" type="Node3D" unique_id=118773802 node_paths=PackedStringArray("slots", "output_beaker", "button_light")]
+script = ExtResource("1_nnddd")
+slots = [NodePath("Slot1/Interaction"), NodePath("Slot2/Interaction"), NodePath("Slot3/Interaction")]
+output_beaker = NodePath("OutputBeaker/MixerBeaker")
+mixing_duration = 2.0
+button_light = NodePath("Mixer-Lab/Cylinder")
+
+[node name="Mixer-Lab" parent="." unique_id=551446312 instance=ExtResource("1_ip6kq")]
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Mixer-Lab/Cylinder" parent_id_path=PackedInt32Array(551446312, 1018861623) index="0" unique_id=528898105]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Mixer-Lab/Cylinder/StaticBody3D" unique_id=503230297]
+transform = Transform3D(0.99999994, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+shape = SubResource("BoxShape3D_nba37")
+
+[node name="Interaction" type="Node3D" parent="Mixer-Lab/Cylinder/StaticBody3D" unique_id=1931984237 node_paths=PackedStringArray("mixer", "object_ref")]
+transform = Transform3D(0.99999994, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+script = ExtResource("3_3ccja")
+mixer = NodePath("../../../..")
+object_ref = NodePath("../..")
+
+[node name="Slot1" type="StaticBody3D" parent="." unique_id=520943189]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.6890898, 7.7441425, 2.1573234)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Slot1" unique_id=166989922]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+shape = SubResource("BoxShape3D_r5iys")
+
+[node name="SnapPoint" type="Marker3D" parent="Slot1" unique_id=171939833]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.04538226, 0, -0.04219818)
+
+[node name="Interaction" type="Node3D" parent="Slot1" unique_id=885952696 node_paths=PackedStringArray("snap_point")]
+script = ExtResource("2_on3pn")
+snap_point = NodePath("../SnapPoint")
+
+[node name="Slot2" type="StaticBody3D" parent="." unique_id=756578594]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5862255, 7.7441425, 2.1683183)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Slot2" unique_id=347450335]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+shape = SubResource("BoxShape3D_r5iys")
+
+[node name="SnapPoint" type="Marker3D" parent="Slot2" unique_id=229177832]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.04538226, 0, -0.04219818)
+
+[node name="Interaction" type="Node3D" parent="Slot2" unique_id=443277962 node_paths=PackedStringArray("snap_point")]
+script = ExtResource("2_on3pn")
+snap_point = NodePath("../SnapPoint")
+
+[node name="Slot3" type="StaticBody3D" parent="." unique_id=24136071]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.050553024, 7.7441425, -4.158195)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Slot3" unique_id=1408884531]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+shape = SubResource("BoxShape3D_r5iys")
+
+[node name="SnapPoint" type="Marker3D" parent="Slot3" unique_id=1133243545]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.04538226, 0, -0.04219818)
+
+[node name="Interaction" type="Node3D" parent="Slot3" unique_id=2079855603 node_paths=PackedStringArray("snap_point")]
+script = ExtResource("2_on3pn")
+snap_point = NodePath("../SnapPoint")
+
+[node name="OutputBeaker" type="Marker3D" parent="." unique_id=173122447]
+
+[node name="MixerBeaker" parent="OutputBeaker" unique_id=853824722 instance=ExtResource("4_nba37")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0, 0)
+
+[editable path="Mixer-Lab"]

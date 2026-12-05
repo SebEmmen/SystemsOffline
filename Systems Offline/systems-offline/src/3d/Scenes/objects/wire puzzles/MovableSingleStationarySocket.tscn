@@ -2,9 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://co1k4qg8t142d" path="res://src/3d/Assets/Wires puzzle/textures/Ucupaint Cylinder Color.png" id="1_6sbwf"]
 [ext_resource type="Script" uid="uid://benpc2el4hbf4" path="res://src/3d/Scenes/objects/wire puzzles/sliding_wire_socket.gd" id="1_wflmh"]
-[ext_resource type="AudioStream" uid="uid://baku54oy6soio" path="res://src/3d/Sound/Wire puzzle/wire connect.mp3" id="2_nhb7r"]
 [ext_resource type="Texture2D" uid="uid://8w6lxa8hcrkm" path="res://src/3d/Assets/Wires puzzle/textures/Ucupaint Sphere.001 Color.001.png" id="2_wflmh"]
-[ext_resource type="AudioStream" uid="uid://crtn1kyqdb6p" path="res://src/3d/Sound/Wire puzzle/wire successfully connected.mp3" id="3_jp7di"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bky7v"]
 resource_name = "Cylinder"
@@ -111,8 +109,6 @@ size = Vector3(2.3, 3.5, 4)
 
 [node name="MovableSingleStationarySocket" type="Area3D" unique_id=1500759308]
 script = ExtResource("1_wflmh")
-primary_se = ExtResource("2_nhb7r")
-secondary_se = ExtResource("3_jp7di")
 
 [node name="stationary part" type="Node3D" parent="." unique_id=371930946]
 
