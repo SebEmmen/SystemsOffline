@@ -75,11 +75,12 @@ layout_mode = 0
 offset_left = 3.0
 offset_top = 23.0
 offset_right = 237.0
-offset_bottom = 48.0
+offset_bottom = 67.875
 theme_override_colors/font_color = Color(0.725, 0.91, 0.937, 1)
 theme_override_font_sizes/font_size = 15
 text = "Identify the five birds."
 horizontal_alignment = 1
+autowrap_mode = 3
 
 [node name="AccessHeading" type="Label" parent="." unique_id=186895339]
 layout_mode = 0

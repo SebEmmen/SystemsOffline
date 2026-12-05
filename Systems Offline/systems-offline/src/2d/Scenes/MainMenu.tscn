@@ -7,8 +7,8 @@
 [ext_resource type="FontFile" uid="uid://bu7d0fwnhl5n4" path="res://src/2d/Fonts/MatixType/MatrixType-Bold.ttf" id="5_bold_font"]
 [ext_resource type="Texture2D" uid="uid://cww6x5l2lihss" path="res://src/2d/Assets/kitefin_logo.svg" id="6_kitefin_logo"]
 [ext_resource type="Shader" uid="uid://dc0mvyi6enjk8" path="res://src/2d/Shaders/scanline.gdshader" id="7_scanline"]
-[ext_resource type="AudioStream" uid="uid://bxq2gbqeqli0i" path="res://src/3d/Sound/Menu/Hover button.wav" id="8_l4qvw"]
-[ext_resource type="AudioStream" uid="uid://p7kp5h3ebhnh" path="res://src/3d/Sound/Menu/Menu button click.wav" id="9_l4qvw"]
+[ext_resource type="AudioStream" uid="uid://ct2wtx30foftn" path="res://src/3d/Sound/Menu/Hover button.wav" id="8_l4qvw"]
+[ext_resource type="AudioStream" uid="uid://dshossykbqjkf" path="res://src/3d/Sound/Menu/Menu button click.wav" id="9_v6vvg"]
 [ext_resource type="AudioStream" uid="uid://bty5575j4ueu3" path="res://src/3d/Sound/door(open).mp3" id="10_sound_trans"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_scan"]
@@ -954,12 +954,12 @@ stream = ExtResource("8_l4qvw")
 volume_db = -12.0
 
 [node name="SoundClick" type="AudioStreamPlayer" parent="Audio" unique_id=426742377]
-stream = ExtResource("9_l4qvw")
+stream = ExtResource("9_v6vvg")
 volume_db = -6.0
 pitch_scale = 1.2
 
 [node name="SoundConfirm" type="AudioStreamPlayer" parent="Audio" unique_id=1136751033]
-stream = ExtResource("9_l4qvw")
+stream = ExtResource("9_v6vvg")
 volume_db = -8.0
 
 [node name="SoundTransition" type="AudioStreamPlayer" parent="Audio" unique_id=683955570]

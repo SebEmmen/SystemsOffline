@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://wrdcdm6jaaq3"
+path="res://.godot/imported/Correct answer.wav-15604be613eeda12bcd43445bd507a4b.sample"
+
+[deps]
+
+source_file="res://src/3d/Sound/Screens/Correct answer.wav"
+dest_files=["res://.godot/imported/Correct answer.wav-15604be613eeda12bcd43445bd507a4b.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

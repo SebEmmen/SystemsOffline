@@ -187,11 +187,9 @@ func interact_door() -> void:
 		if not player.has_strength:
 			play_spark_burst()
 
-			Notification.say(
-				"It's jammed. I need more strength to force it open.",
+			Notification.say("It's jammed. I need more strength to force it open.",
 				"PLAYER",
-				3.0
-			)
+				3.0)
 
 			random_sound_selector()
 			can_interact = true

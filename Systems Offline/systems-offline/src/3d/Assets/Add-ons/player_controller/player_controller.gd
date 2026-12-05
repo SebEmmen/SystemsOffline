@@ -95,7 +95,8 @@ func get_save_data() -> Dictionary:
 		],
 
 		"is_shrunk": is_shrunk,
-		"gravity_invert": gravity_invert
+		"gravity_invert": gravity_invert,
+		"look_yaw": look_rotation.y
 	}
 
 
@@ -122,25 +123,33 @@ func load_save_data(data: Dictionary) -> void:
 
 	if is_shrunk:
 		scale = Vector3.ONE * 0.1
-		camera.fov = 110
+		camera.fov = base_fov + SHRUNK_FOV_OFFSET
 		ray.scale = Vector3.ONE * 0.2
 	else:
 		scale = Vector3.ONE
-		camera.fov = 75
+		camera.fov = base_fov
 		ray.scale = Vector3.ONE * 2.0
 
-	# Restore gravity
+	# Restore gravity and orientation.
+	if gravity_rotation_tween and gravity_rotation_tween.is_valid():
+		gravity_rotation_tween.kill()
 	gravity_invert = data.get("gravity_invert", false)
-
-	if gravity_invert:
-		up_direction = Vector3.DOWN
+	up_direction = Vector3.DOWN if gravity_invert else Vector3.UP
+	gravity_roll = PI if gravity_invert else 0.0
+	if data.has("look_yaw"):
+		look_rotation.y = float(data["look_yaw"])
 	else:
-		up_direction = Vector3.UP
+		var saved_forward := -transform.basis.z.normalized()
+		look_rotation.y = atan2(-saved_forward.x, -saved_forward.z)
+	gravity_rotation_finished = true
+	_update_player_orientation()
+	reset_physics_interpolation()
 
 	velocity = Vector3.ZERO
 	gravity_flipping = false
 	left_surface = false
 	controls_enabled = true
+	restore_multitool_abilities()
 
 #endregion
 #region Step
@@ -154,6 +163,12 @@ var _last_frame_was_on_floor = -INF
 var mouse_captured: bool = false
 var look_rotation: Vector2
 var move_speed: float = 0.0
+@export_group("Gravity Animation")
+@export var gravity_flip_duration: float = 0.8
+@export var gravity_launch_speed: float = 2.0
+var gravity_roll: float = 0.0
+var gravity_rotation_tween: Tween
+var gravity_rotation_finished := true
 var gravity_flipping := false
 var left_surface := false
 var current_move_dir := Vector3.ZERO
@@ -186,10 +201,31 @@ func _ready() -> void:
 		
 
 	
+	gravity_roll = PI if gravity_invert else 0.0
+	up_direction = Vector3.DOWN if gravity_invert else Vector3.UP
+	_update_player_orientation()
+
 	camera_base_position = camera.position
 	camera_base_rotation_z = camera.rotation.z
 
 	capture_mouse()
+
+	if not SaveManager.multitool_part_completed.is_connected(_on_multitool_part_completed):
+		SaveManager.multitool_part_completed.connect(_on_multitool_part_completed)
+	restore_multitool_abilities()
+
+func restore_multitool_abilities() -> void:
+	var owns_multitool := SaveManager.is_multitool_part_complete("pickup_multitool")
+	can_gravity_invert = owns_multitool and SaveManager.is_multitool_part_complete("gravity_upgrade")
+	can_shrink = owns_multitool and SaveManager.is_multitool_part_complete("shrink_upgrade")
+	has_strength = owns_multitool and SaveManager.is_multitool_part_complete("strength_upgrade")
+	print("[PLAYER] Multitool: ", owns_multitool, " | Gravity: ", can_gravity_invert, " | Shrink: ", can_shrink, " | Strength: ", has_strength)
+	print("[PLAYER] Controls enabled: ", controls_enabled)
+
+
+func _on_multitool_part_completed(_id: String) -> void:
+	restore_multitool_abilities()
+
 
 func set_base_fov(value: float) -> void:
 	base_fov = value
@@ -208,6 +244,11 @@ func play_primary_se() -> void:
 #endregion
 
 func _input(event: InputEvent) -> void:
+	# Diagnostic only: do not consume equipment or gravity inputs.
+	if not event.is_echo():
+		if event.is_action_pressed("equip_multitool") or event.is_action_pressed("gravity_invert"):
+			print("[PLAYER INPUT] Ownership: ", SaveManager.is_multitool_part_complete("pickup_multitool"), " | Controls: ", controls_enabled, " | Gravity unlocked: ", can_gravity_invert)
+			print("[PLAYER INPUT] Camera current: ", is_instance_valid(camera) and camera.current, " | On floor: ", is_on_floor(), " | Gravity flipping: ", gravity_flipping)
 	if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_9:
 		if debug_fuel_puzzle_id != "" and not SaveManager.is_puzzle_completed(debug_fuel_puzzle_id):
 			SaveManager.complete_puzzle(debug_fuel_puzzle_id)
@@ -226,10 +267,20 @@ func _unhandled_input(event: InputEvent) -> void:
 	# Look around
 	if mouse_captured and event is InputEventMouseMotion:
 		rotate_look(event.relative)
-	if event.is_action_pressed(input_drop):
-		if current_held_item:
+	if event.is_action_pressed(input_drop) and not event.is_echo():
+		# Gravity takes priority if both actions share a key.
+		if event.is_action_pressed("gravity_invert"):
+			return
+		var holder := get_node_or_null("FlaskHolder") as FlaskHolder
+		if holder and holder.has_flask():
+			if not holder.is_drinking:
+				holder.return_held_flask()
+			get_viewport().set_input_as_handled()
+			return
+		if is_instance_valid(current_held_item):
 			current_held_item.drop_item()
 			current_held_item = null
+			get_viewport().set_input_as_handled()
 
 func get_held_item_id() -> String:
 	if current_held_item == null:
@@ -237,25 +288,22 @@ func get_held_item_id() -> String:
 	return current_held_item.item_data.item_id
 
 func delete_held_item() -> void:
-	current_held_item.queue_free()
+	if is_instance_valid(current_held_item):
+		current_held_item.queue_free()
+	current_held_item = null
 
 func _physics_process(delta: float) -> void:
 	if is_on_floor(): _last_frame_was_on_floor = Engine.get_physics_frames()
 	
 
 
-	# Apply gravity
-	if has_gravity and not gravity_invert:
-		if not is_on_floor():
-			velocity += get_gravity() * delta
-			
-	if has_gravity and gravity_invert:
-		if not is_on_ceiling():
-			velocity += get_gravity() * delta * -1
-	
-	# Shrinking
+	# Apply gravity using Godot's current definition of floor.
+	if has_gravity and (not is_on_floor() or gravity_flipping):
+		var gravity_vector := get_gravity()
+		velocity += (-gravity_vector if gravity_invert else gravity_vector) * delta
+
+	# Shrinking: retain the existing upgrade's is_shrunk state.
 	if can_shrink and controls_enabled and Input.is_action_just_pressed("shrink"):
-		var tween = create_tween().set_parallel(true)
 		if is_shrunk:
 			scale = Vector3.ONE * 0.1
 			camera.fov = base_fov + SHRUNK_FOV_OFFSET
@@ -263,19 +311,21 @@ func _physics_process(delta: float) -> void:
 		else:
 			scale = Vector3.ONE
 			camera.fov = base_fov
-			ray.scale = Vector3.ONE * 2.02
+			ray.scale = Vector3.ONE * 2.0
 
-	# Gravity invert
-	if can_gravity_invert and controls_enabled and Input.is_action_just_pressed("gravity_invert"):
-		if is_on_floor() or is_on_ceiling():
-			gravity_invert = !gravity_invert
-			up_direction = Vector3.DOWN if gravity_invert else Vector3.UP
+	# Gravity inversion.
+	if Input.is_action_just_pressed("gravity_invert"):
+		if can_gravity_invert and controls_enabled and not gravity_flipping:
 
-			gravity_flipping = true
-			left_surface = false
-			controls_enabled = false
-		else:
-			print("Must be on floor or ceiling!")
+			if not is_on_gravity_pad():
+				Notification.show_message(
+					"Stand on a gravity pad to invert gravity.",
+					true
+				)
+
+			elif is_on_floor() and has_gravity:
+				Notification.hide_message()
+				start_gravity_flip()
 
 	# Sprinting
 	if can_sprint and controls_enabled and Input.is_action_pressed(input_sprint):
@@ -304,7 +354,7 @@ func _physics_process(delta: float) -> void:
 			velocity.x = current_move_dir.x * move_speed
 			velocity.z = current_move_dir.z * move_speed
 			
-			if not primary_audio_player.playing:
+			if primary_audio_player and not primary_audio_player.playing:
 				play_primary_se()
 
 		else:
@@ -328,48 +378,71 @@ func _physics_process(delta: float) -> void:
 			primary_audio_player.stop()
 
 			
-	_snap_up_stairs_check(delta)
+	if not gravity_flipping and not gravity_invert:
+		_snap_up_stairs_check(delta)
 	move_and_slide()
-	_snap_down_to_stairs_check()
-	
+	if not gravity_flipping and not gravity_invert:
+		_snap_down_to_stairs_check()
+
 	update_sprint_camera(delta)
-	if primary_audio_player:
-		if primary_audio_player.playing:
-			primary_audio_player.stop
 
-	# Regain controls after gravity flip
+	# Floor means the destination surface under the new up_direction.
+	# No need to observe a separate airborne frame (short gaps can skip it).
 	if gravity_flipping:
-		# First wait until we've actually left the old surface
-		if not is_on_floor() and not is_on_ceiling():
+		if not is_on_floor():
 			left_surface = true
-
-		# Only restore controls after leaving and landing again
-		if left_surface and (is_on_floor() or is_on_ceiling()):
+		if is_on_floor() and gravity_rotation_finished:
 			gravity_flipping = false
 			left_surface = false
 			controls_enabled = true
-		
+			velocity = Vector3.ZERO
+			print("[GRAVITY] Landed; controls restored")
+
+
+func start_gravity_flip() -> void:
+	gravity_invert = not gravity_invert
+	up_direction = Vector3.DOWN if gravity_invert else Vector3.UP
+	gravity_flipping = true
+	gravity_rotation_finished = false
+	left_surface = false
+	controls_enabled = false
+	_snapped_to_stairs_last_frame = false
+	_last_frame_was_on_floor = -INF
+	velocity = -up_direction * gravity_launch_speed
+
+	var target_roll: float = PI if gravity_invert else 0.0
+	if gravity_rotation_tween and gravity_rotation_tween.is_valid():
+		gravity_rotation_tween.kill()
+	gravity_rotation_tween = create_tween().set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
+	gravity_rotation_tween.set_trans(Tween.TRANS_SINE)
+	gravity_rotation_tween.set_ease(Tween.EASE_IN_OUT)
+	gravity_rotation_tween.tween_method(_apply_gravity_roll, gravity_roll, target_roll, maxf(gravity_flip_duration, 0.01))
+	await gravity_rotation_tween.finished
+	_apply_gravity_roll(target_roll)
+	gravity_rotation_finished = true
+
+
+func _apply_gravity_roll(value: float) -> void:
+	gravity_roll = value
+	_update_player_orientation()
+
+
+func _update_player_orientation() -> void:
+	var current_scale := scale
+	var yaw_basis := Basis(Vector3.UP, look_rotation.y)
+	var roll_basis := Basis(Vector3.FORWARD, gravity_roll)
+	transform.basis = (yaw_basis * roll_basis).scaled_local(current_scale)
+	head.rotation = Vector3(look_rotation.x, 0.0, 0.0)
+
+
 func rotate_look(rot_input: Vector2) -> void:
-
 	look_rotation.x -= rot_input.y * look_speed
-
-	look_rotation.x = clamp(
-		look_rotation.x,
-		deg_to_rad(-85),
-		deg_to_rad(85)
-	)
-
-	look_rotation.y -= rot_input.x * look_speed
-
-
-	# Rotate player left/right
-	transform.basis = Basis()
-	rotate_y(look_rotation.y)
-
-
-	# Rotate head up/down
-	head.transform.basis = Basis()
-	head.rotate_x(look_rotation.x)
+	look_rotation.x = clampf(look_rotation.x, deg_to_rad(-85), deg_to_rad(85))
+	if gravity_invert:
+		look_rotation.y += rot_input.x * look_speed
+	else:
+		look_rotation.y -= rot_input.x * look_speed
+	_update_player_orientation()
 
 
 func capture_mouse() -> void:
@@ -391,8 +464,7 @@ func set_spawn_rotation(yaw: float, pitch: float = 0.0) -> void:
 	look_rotation.y = deg_to_rad(yaw)
 	look_rotation.x = deg_to_rad(clampf(pitch, -85.0, 85.0))
 
-	rotation = Vector3(0.0, look_rotation.y, 0.0)
-	head.rotation = Vector3(look_rotation.x, 0.0, 0.0)
+	_update_player_orientation()
 
 	reset_physics_interpolation()
 
@@ -463,7 +535,7 @@ func update_sprint_camera(delta: float) -> void:
 	# FOV CHANGE
 	# --------------------------------
 
-	var target_fov: float = 75.0
+	var target_fov: float = base_fov + (SHRUNK_FOV_OFFSET if is_shrunk else 0.0)
 
 	if is_sprinting:
 		target_fov += sprint_fov_bonus
@@ -552,7 +624,36 @@ func check_input_mappings() -> void:
 		)
 		can_sprint = false
 
+#region Gravity Pads
 
+var gravity_pads: Array[Node3D] = []
+
+
+func enter_gravity_pad(pad: Node3D) -> void:
+	if not gravity_pads.has(pad):
+		gravity_pads.append(pad)
+
+	print("[PLAYER] Entered gravity pad")
+
+
+func exit_gravity_pad(pad: Node3D) -> void:
+	gravity_pads.erase(pad)
+
+	print("[PLAYER] Left gravity pad")
+
+
+func is_on_gravity_pad() -> bool:
+	for pad in gravity_pads:
+		if not is_instance_valid(pad):
+			continue
+
+		if pad.has_method("can_use_pad"):
+			if pad.can_use_pad(self):
+				return true
+
+	return false
+
+#endregion
 
 #region step
 func is_surface_too_steep(normal: Vector3) -> bool:
