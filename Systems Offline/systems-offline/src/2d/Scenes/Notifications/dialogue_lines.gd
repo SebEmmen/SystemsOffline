@@ -16,7 +16,7 @@ const First_Dialogue := [
 	["You can ignore them. ", "AMERO", 1.2],
 	["We come from the planet Espronia, and as you can probably see, we've encountered a slight complication during our travels.", "AMERO", 7.8],
 	["Because somebody said they were an excellent pilot.", "CHIATI", 3.5],
-	["I said I had studied piloting.", "AMERO", 3.2],
+	["I said I studied piloting.", "AMERO", 3.2],
 	["You said you were a prodigy!", "CHIATI", 1.4],
 	["As a result of said complication, the emergency lockdown has been activated.", "AMERO", 4.9],
 	["So you're stuck aboard our ship, and we're stuck in our flight pods on this stupid planet.", "CHIATI", 6.0],
