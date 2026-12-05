@@ -1758,7 +1758,7 @@ mesh = SubResource("QuadMesh_1cg0m")
 
 [node name="SpotLight3D" type="SpotLight3D" parent="OmniLights/Tutorial" unique_id=1218091133]
 transform = Transform3D(0.9995467, 0, -0.030104866, 0, 0.99999994, 0, 0.030104864, 0, 0.99954677, 4.6369643, 2.5016549, -2.5279443)
-light_color = Color(1, 0.47785366, 0.41005647, 1)
+light_color = Color(0.7058824, 0.6117647, 0.4117647, 1)
 light_energy = 0.1
 light_projector = ExtResource("1_vhosf")
 light_specular = 16.0
