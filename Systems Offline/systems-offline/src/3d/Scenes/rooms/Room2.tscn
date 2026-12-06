@@ -2617,7 +2617,7 @@ transform = Transform3D(-6.119594e-09, 0, -0.14, 0, 0.14, 0, 0.14, 0, -6.119594e
 [node name="Mixer" parent="Lab" unique_id=118773802 instance=ExtResource("119_xwede")]
 transform = Transform3D(-0.003000636, 0, 0.09995497, 0, 0.1, 0, -0.09995497, 0, -0.003000636, -2.5685983, 1.0856873, 5.554019)
 
-[node name="Cirkel_005" parent="Lab/Mixer/Mixer-Lab" parent_id_path=PackedInt32Array(118773802, 551446312) index="3" unique_id=1760798413]
+[node name="Cirkel_005" parent="Lab/Mixer/Mixer-Lab" parent_id_path=PackedInt32Array(118773802, 551446312) index="3" unique_id=1585539386]
 transform = Transform3D(7.0000014, 0, 0, 0, 7, 0, 0, 0, 7.0000014, -0.0019264221, 0.052880287, 0.063840866)
 
 [node name="MixerBeaker" parent="Lab/Mixer/OutputBeaker" parent_id_path=PackedInt32Array(118773802, 173122447) index="0" unique_id=853824722]
@@ -2941,6 +2941,12 @@ light_specular = 0.1
 omni_range = 0.68162525
 omni_attenuation = 0.5
 
+[node name="GravityPad" parent="Lab" unique_id=2113192005 instance=ExtResource("126_7d4vf")]
+transform = Transform3D(0.15941267, 0, -0.2541409, 0, 0.29999998, 0, 0.2541409, 0, 0.15941267, -11.298118, 0.028526425, -12.799375)
+
+[node name="GravityPad2" parent="Lab" unique_id=1285814963 instance=ExtResource("126_7d4vf")]
+transform = Transform3D(0.15941958, 2.2217321e-08, 0.2541366, 0, -0.29999998, 2.6226834e-08, 0.2541366, -1.39369005e-08, -0.15941958, -11.298118, 7.9833484, -12.799375)
+
 [node name="Engine Room" type="Node" parent="." unique_id=266432225]
 
 [node name="EngineFuel Poster" parent="Engine Room" unique_id=791785827 instance=ExtResource("83_1q10y")]
@@ -3105,7 +3111,7 @@ transform = Transform3D(3, 0, 0, 0, -1.3113416e-07, -3, 0, 3, -1.3113416e-07, 0,
 [node name="Final_Door handle2" parent="Engine Room/Door/Final_Door left" unique_id=2041671739 instance=ExtResource("54_5dthn")]
 transform = Transform3D(-1, 8.742278e-08, 0, -8.742278e-08, -1, 0, -3.3881318e-21, 0, 1, 0, -0.21, 0)
 
-[node name="Cylinder" parent="Engine Room/Door/Final_Door left/Final_Door handle2" index="0" unique_id=599475573]
+[node name="Cylinder" parent="Engine Room/Door/Final_Door left/Final_Door handle2" index="0" unique_id=1314484003]
 transform = Transform3D(0.08450177, -4.440892e-16, -3.1763736e-22, 0, 0.03360359, 0, -2.1175824e-22, -2.220446e-16, 0.08450177, 0.5418905, -0.026178345, -0.0194149)
 
 [node name="MeshInstance3D" type="StaticBody3D" parent="Engine Room/Door/Final_Door left/Final_Door handle2" unique_id=1725699534 node_paths=PackedStringArray("sliding_door")]
@@ -3259,7 +3265,7 @@ player = NodePath("../../ProtoController")
 player_camera = NodePath("../../ProtoController/Head/Camera3D")
 transition_camera = NodePath("../../ProtoController/Head/Camera3D")
 
-[node name="GravityPad Back to Tutorial" parent="Engine Room" unique_id=2113192005 instance=ExtResource("126_7d4vf")]
+[node name="GravityPad Back to Tutorial" parent="Engine Room" unique_id=841100297 instance=ExtResource("126_7d4vf")]
 transform = Transform3D(-0.3, 2.6226834e-08, 0, -2.6226834e-08, -0.3, 0, 0, 0, 0.3, 18, 8.005, 6)
 
 [node name="Pipes" type="Node" parent="Engine Room" unique_id=143604489]
