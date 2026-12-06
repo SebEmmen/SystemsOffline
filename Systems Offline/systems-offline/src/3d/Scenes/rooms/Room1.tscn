@@ -158,6 +158,8 @@
 [ext_resource type="PackedScene" uid="uid://chko3o1y8kqgt" path="res://src/3d/Scenes/objects/3d 2d scenes/Sky.scn" id="156_vhosf"]
 [ext_resource type="PackedScene" uid="uid://ncgvxl6bbemd" path="res://src/3d/Scenes/objects/3d 2d scenes/Ground.scn" id="157_al12k"]
 [ext_resource type="PackedScene" uid="uid://b22pe64udlduo" path="res://src/3d/Scenes/objects/Screens/BluePrint.tscn" id="158_bp6am"]
+[ext_resource type="PackedScene" uid="uid://b4xq8kkt6ndnu" path="res://src/3d/Scenes/objects/Crates/Crate big.tscn" id="157_bp6am"]
+[ext_resource type="PackedScene" uid="uid://bhl5syfh0gvvu" path="res://src/3d/Scenes/objects/Crates/Crate small.tscn" id="158_egvy2"]
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_0mhof"]
 load_path = "res://.godot/imported/story_studio_05_1k.hdr-005ee03c479c9696ea44ff2f8bfa27dc.bptc.ctex"
@@ -2492,7 +2494,7 @@ transform = Transform3D(0.3394029, 0.28334936, 1.6069527, 0, 1.9696155, -0.34729
 [node name="Cubicle Sphere" parent="CommsRoom" unique_id=1899239903 instance=ExtResource("50_eueio")]
 transform = Transform3D(-0.2, 0, -3.019916e-08, 0, 0.2, 0, 3.019916e-08, 0, -0.2, 14.154125, 0.9567821, -52.770706)
 
-[node name="Circle_010" parent="CommsRoom/Cubicle Sphere/Final_Cubicle roof" parent_id_path=PackedInt32Array(1899239903, 1977459474) index="10" unique_id=1305323279]
+[node name="Circle_010" parent="CommsRoom/Cubicle Sphere/Final_Cubicle roof" parent_id_path=PackedInt32Array(1899239903, 1977459474) index="2" unique_id=840184369]
 surface_material_override/0 = SubResource("ShaderMaterial_fophp")
 
 [node name="Sphere" parent="CommsRoom/Cubicle Sphere" index="3" unique_id=1328355168]
@@ -2525,7 +2527,7 @@ surface_material_override/0 = SubResource("ORMMaterial3D_0a7v6")
 [node name="Cubicle Prism" parent="CommsRoom" unique_id=2084082719 instance=ExtResource("50_eueio")]
 transform = Transform3D(-0.2, 0, -3.019916e-08, 0, 0.2, 0, 3.019916e-08, 0, -0.2, 14.154, 0.957, -60.288067)
 
-[node name="Circle_010" parent="CommsRoom/Cubicle Prism/Final_Cubicle roof" parent_id_path=PackedInt32Array(2084082719, 1977459474) index="10" unique_id=1305323279]
+[node name="Circle_010" parent="CommsRoom/Cubicle Prism/Final_Cubicle roof" parent_id_path=PackedInt32Array(2084082719, 1977459474) index="2" unique_id=840184369]
 surface_material_override/0 = SubResource("ShaderMaterial_nvwfr")
 
 [node name="Prism" parent="CommsRoom/Cubicle Prism" index="2" unique_id=233811967]
@@ -2595,7 +2597,7 @@ texture = ExtResource("70_eu8bf")
 [node name="Cubicle Donut" parent="CommsRoom" unique_id=1709922761 instance=ExtResource("50_eueio")]
 transform = Transform3D(-0.2, 0, -3.019916e-08, 0, 0.2, 0, 3.019916e-08, 0, -0.2, 14.154, 0.957, -74.158)
 
-[node name="Circle_010" parent="CommsRoom/Cubicle Donut/Final_Cubicle roof" parent_id_path=PackedInt32Array(1709922761, 1977459474) index="10" unique_id=1305323279]
+[node name="Circle_010" parent="CommsRoom/Cubicle Donut/Final_Cubicle roof" parent_id_path=PackedInt32Array(1709922761, 1977459474) index="2" unique_id=840184369]
 surface_material_override/0 = SubResource("ShaderMaterial_nbs5u")
 
 [node name="Donut" parent="CommsRoom/Cubicle Donut" index="4" unique_id=626885502]
@@ -2670,7 +2672,7 @@ transform = Transform3D(-0.91569835, 0, -0.40186635, 0, 1, 0, 0.40186635, 0, -0.
 [node name="Cubicle Hexagon" parent="CommsRoom" unique_id=841048580 instance=ExtResource("50_eueio")]
 transform = Transform3D(-0.2, 0, -3.019916e-08, 0, 0.2, 0, 3.019916e-08, 0, -0.2, 14.154, 0.957, -67.396)
 
-[node name="Circle_010" parent="CommsRoom/Cubicle Hexagon/Final_Cubicle roof" parent_id_path=PackedInt32Array(841048580, 1977459474) index="10" unique_id=1305323279]
+[node name="Circle_010" parent="CommsRoom/Cubicle Hexagon/Final_Cubicle roof" parent_id_path=PackedInt32Array(841048580, 1977459474) index="2" unique_id=840184369]
 surface_material_override/0 = SubResource("ShaderMaterial_2pegl")
 
 [node name="Hexagon" parent="CommsRoom/Cubicle Hexagon" index="5" unique_id=1147772406]
@@ -3017,7 +3019,7 @@ surface_material_override/0 = null
 [node name="eye middle" parent="CommsRoom/Final_Multitoolcase body/Multitool/Eye piece 3" parent_id_path=PackedInt32Array(754739194, 51961434, 1442694302) index="0" unique_id=1103352389]
 surface_material_override/0 = null
 
-[node name="Cylinder_006" parent="CommsRoom/Final_Multitoolcase body/GlassLidPivot/Glass Lid" parent_id_path=PackedInt32Array(754739194, 717662518) index="1" unique_id=1432880282]
+[node name="Cylinder_006" parent="CommsRoom/Final_Multitoolcase body/GlassLidPivot/Glass Lid" parent_id_path=PackedInt32Array(754739194, 717662518) index="0" unique_id=1799270217]
 glow_color = Color(1, 0.5798276, 0.6813042, 1)
 min_glow = 4.525
 max_glow = 10.03
@@ -3166,6 +3168,12 @@ transform = Transform3D(0.675, 0, 0, 0, 0.675, 0, 0, 0, 0.675, -14.909069, 0.259
 
 [node name="BigMetalsheetroll" parent="CommsRoom/Props" unique_id=1190658552 instance=ExtResource("117_bm7ry")]
 transform = Transform3D(-0.38751543, -0.08034567, -0.9183552, 0, 0.9961947, -0.08715574, 0.9218632, -0.033774193, -0.3860408, -14.484267, 0.30970094, -58.96333)
+
+[node name="BigMetalsheetroll2" parent="CommsRoom/Props" unique_id=272495110 instance=ExtResource("117_bm7ry")]
+transform = Transform3D(0.27899107, -0.083695106, -0.9566395, 0, 0.9961947, -0.08715574, 0.9602937, 0.024315672, 0.27792943, -14.263342, 0.30970094, -60.146656)
+
+[node name="BigMetalsheetroll3" parent="CommsRoom/Props" unique_id=2075972702 instance=ExtResource("117_bm7ry")]
+transform = Transform3D(-0.9735789, -0.019902095, -0.227482, 0, 0.9961947, -0.08715574, 0.22835095, -0.084852986, -0.96987414, -14.484267, 0.8065965, -59.759327)
 
 [node name="GravityPad2" parent="CommsRoom" unique_id=1317946693 instance=ExtResource("68_vhosf")]
 transform = Transform3D(0.20952462, 1.8317223e-08, 0.21470782, 2.6226834e-08, -0.3, 0, 0.21470782, 1.8770354e-08, -0.20952462, -12.7320385, 5.9649553, -76.97806)
@@ -3510,11 +3518,32 @@ removal_quest_event = "elevator_discovered"
 [node name="Crate12" parent="Elevator Room" unique_id=392132124 instance=ExtResource("16_o4tcg")]
 transform = Transform3D(0.37166035, 0, -1.2978325, 0, 1.3500001, 0, 1.2978325, 0, 0.37166035, 5.4188557, 0.012974501, -44.63842)
 
+[node name="Crate17" parent="Elevator Room" unique_id=1868908388 instance=ExtResource("16_o4tcg")]
+transform = Transform3D(0.9628883, 0, -0.94622767, 0, 1.3500001, 0, 0.94622767, 0, 0.9628883, -8.190634, 0.012974501, -31.970247)
+
 [node name="Crate14" parent="Elevator Room" unique_id=1029753546 instance=ExtResource("16_o4tcg")]
 transform = Transform3D(0.50022006, 0, -1.0907704, 0, 1.2, 0, 1.0907704, 0, 0.50022006, 5.4188557, 1.6299623, -44.63842)
 
+[node name="Crate16" parent="Elevator Room" unique_id=42328647 instance=ExtResource("16_o4tcg")]
+transform = Transform3D(-1.1283458, 0, 0.40845534, 0, 1.2, 0, -0.40845534, 0, -1.1283458, -11.139126, -0.015978873, -42.555668)
+
+[node name="Crate21" parent="Elevator Room" unique_id=305390259 instance=ExtResource("16_o4tcg")]
+transform = Transform3D(-1.1569146, 0, 0.31866726, 0, 1.2, 0, -0.31866726, 0, -1.1569146, -12.707975, -0.015978873, -47.175446)
+
+[node name="Crate18" parent="Elevator Room" unique_id=1090958290 instance=ExtResource("16_o4tcg")]
+transform = Transform3D(-0.70766485, 0, -0.37310925, 0, 0.8, 0, 0.37310925, 0, -0.70766485, -12.986748, 2.1083572, -39.833202)
+
 [node name="Crate13" parent="Elevator Room" unique_id=1564789040 instance=ExtResource("16_o4tcg")]
 transform = Transform3D(-0.4730152, 0, -0.9430171, 0, 1.055, 0, 0.9430171, 0, -0.4730152, 5.2235546, 0.012974501, -42.458862)
+
+[node name="Crate15" parent="Elevator Room" unique_id=855999399 instance=ExtResource("16_o4tcg")]
+transform = Transform3D(-0.96077114, 0, -0.43582508, 0, 1.055, 0, 0.43582508, 0, -0.96077114, -9.52009, 0.012974501, -33.23114)
+
+[node name="Crate19" parent="Elevator Room" unique_id=1621535159 instance=ExtResource("16_o4tcg")]
+transform = Transform3D(-1.1050427, 0, -0.7754876, 0, 1.3500001, 0, 0.7754876, 0, -1.1050427, -14.466853, 0.012974501, -75.634834)
+
+[node name="Crate20" parent="Elevator Room" unique_id=1363721370 instance=ExtResource("16_o4tcg")]
+transform = Transform3D(-0.55123603, 0, -0.899535, 0, 1.0550001, 0, 0.899535, 0, -0.55123603, -13.065467, 0.012974501, -77.2373)
 
 [node name="WallLights" type="Node" parent="Elevator Room" unique_id=1641980900]
 
@@ -4072,6 +4101,54 @@ transform = Transform3D(1.8239105e-07, -9.076342, -12.31085, 0, 12.31085, -9.076
 
 [node name="Node3D7" parent="Details" unique_id=1585078952 instance=ExtResource("157_al12k")]
 transform = Transform3D(17.895, 0, 0, 0, -8.6111436e-07, -19.7, 0, 19.7, -8.6111436e-07, -3.589, -53.276, -71.125)
+
+[node name="Node3D8" parent="." unique_id=755634272 instance=ExtResource("30_4qo6h")]
+transform = Transform3D(-4.0651592e-08, 0, 0.93, 0, 0.93, 0, -0.93, 0, -4.0651592e-08, -12.991127, 0.0050001144, -41.647114)
+
+[node name="CrateBig" parent="." unique_id=825177163 instance=ExtResource("157_bp6am")]
+transform = Transform3D(-0.038239174, 0, 0.5085644, 0, 0.51, 0, -0.5085644, 0, -0.038239174, -13.13499, 1.408684, -39.60513)
+
+[node name="CrateBig2" parent="." unique_id=1948048712 instance=ExtResource("157_bp6am")]
+transform = Transform3D(0.059502102, 0, 0.506517, 0, 0.51, 0, -0.506517, 0, 0.059502102, -13.13499, 2.6604183, -43.652046)
+
+[node name="CrateBig3" parent="." unique_id=1907161178 instance=ExtResource("157_bp6am")]
+transform = Transform3D(0.014031425, 0, 0.66985303, 0, 0.67, 0, -0.66985303, 0, 0.014031425, -13.018711, 4.0782695, -41.507595)
+
+[node name="CrateBig4" parent="." unique_id=1078812876 instance=ExtResource("157_bp6am")]
+transform = Transform3D(-0.48600087, 0, 0.46119747, 0, 0.67, 0, -0.46119747, 0, -0.48600087, -11.6069355, 0.69975233, -35.016)
+
+[node name="CrateSmall" parent="." unique_id=1388825959 instance=ExtResource("158_egvy2")]
+transform = Transform3D(0.47589353, 0, -0.06265257, 0, 0.48, 0, 0.06265257, 0, 0.47589353, -13.066939, 1.3256973, -41.76199)
+
+[node name="CrateSmall5" parent="." unique_id=1385849186 instance=ExtResource("158_egvy2")]
+transform = Transform3D(0.4729958, 0, 0.081700556, 0, 0.48, 0, -0.081700556, 0, 0.4729958, -11.400451, 0.4515403, -39.2581)
+
+[node name="CrateSmall10" parent="." unique_id=127614728 instance=ExtResource("158_egvy2")]
+transform = Transform3D(0.4729958, 0, 0.081700556, 0, 0.48, 0, -0.081700556, 0, 0.4729958, -11.082219, 0.4515403, -46.836395)
+
+[node name="CrateSmall8" parent="." unique_id=31942757 instance=ExtResource("158_egvy2")]
+transform = Transform3D(0.30081937, 0, -0.57055473, 0, 0.645, 0, 0.57055473, 0, 0.30081937, 7.767609, 0.4515403, -35.70387)
+
+[node name="CrateSmall6" parent="." unique_id=490442922 instance=ExtResource("158_egvy2")]
+transform = Transform3D(-0.13620614, 0, -0.3440173, 0, 0.37, 0, 0.3440173, 0, -0.13620614, -11.223196, 1.7415123, -34.897877)
+
+[node name="CrateBig6" parent="." unique_id=1964178926 instance=ExtResource("157_bp6am")]
+transform = Transform3D(-0.65148777, 0, -0.15640835, 0, 0.67, 0, 0.15640835, 0, -0.65148777, -11.159053, 0.69975233, -78.62736)
+
+[node name="CrateSmall9" parent="." unique_id=1384922984 instance=ExtResource("158_egvy2")]
+transform = Transform3D(-0.30492672, 0, -0.20957038, 0, 0.37, 0, 0.20957038, 0, -0.30492672, -10.594778, 1.7415123, -78.78375)
+
+[node name="CrateBig5" parent="." unique_id=1333427243 instance=ExtResource("157_bp6am")]
+transform = Transform3D(0.1048111, 0, 0.66175115, 0, 0.67, 0, -0.66175115, 0, 0.1048111, 8.747617, 0.6922178, -38.17147)
+
+[node name="CrateSmall7" parent="." unique_id=565677961 instance=ExtResource("158_egvy2")]
+transform = Transform3D(-0.33451054, 0, 0.1581224, 0, 0.37, 0, -0.1581224, 0, -0.33451054, 8.61111, 1.7339778, -38.05335)
+
+[node name="CrateSmall4" parent="." unique_id=568863 instance=ExtResource("158_egvy2")]
+transform = Transform3D(0.6895797, 0, -0.024080655, 0, 0.69, 0, 0.024080655, 0, 0.6895797, -13.1391535, 4.021488, -43.939)
+
+[node name="CrateSmall2" parent="." unique_id=371624214 instance=ExtResource("158_egvy2")]
+transform = Transform3D(-0.22868973, 0, 0.3034815, 0, 0.38, 0, -0.3034815, 0, -0.22868973, -13.066939, 1.2635123, -44.07006)
 
 [connection signal="body_entered" from="Tutorial Room/FloorWithHole/Area3D" to="Tutorial Room/FloorWithHole" method="_on_area_3d_body_entered"]
 [connection signal="body_entered" from="Elevator Room/Elevator 1st floor/Moving Part/Area3D" to="Elevator Room/Elevator 1st floor/Final_monitor alien elevator/Elevator button" method="_on_area_3d_body_entered"]
