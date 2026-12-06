@@ -1814,7 +1814,6 @@ metadata/_editor_floor_ = Vector3(0, 1, 0)
 
 [node name="ProtoController" parent="." unique_id=1779789665 node_paths=PackedStringArray("hand_marker", "my_crosshairs", "my_HUD_labels") groups=["player"] instance=ExtResource("1_alw4e")]
 transform = Transform3D(0.99999976, 0, 0, 0, 0.9999999, 0, 0, 0, 0.99999994, -1.7957416, 0.016897082, -30.467205)
-collision_layer = 1
 can_gravity_invert = false
 hand_marker = NodePath("Head/HandMarker")
 sprint_speed = 10.0

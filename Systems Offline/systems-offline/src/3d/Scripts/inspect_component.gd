@@ -98,6 +98,8 @@ var monitor_active := false
 #endregion
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	if Engine.is_editor_hint():
+		return
 	_setup_audio_players()
 
 	match inspect_type:
@@ -198,7 +200,11 @@ func _record_puzzle_completion_quest() -> void:
 
 
 func interact() -> void:
-	if not can_interact:
+	if Engine.is_editor_hint() or not can_interact or is_locked_lore_reward():
+		return
+
+	if lore_data != null:
+		super.interact()
 		return
 
 	match inspect_type:
@@ -627,6 +633,7 @@ func exit_puzzle() -> void:
 
 func _on_puzzle_completed() -> void:
 	SaveManager.complete_puzzle(puzzle_id)
+	record_specific_quest_event(completion_quest_event)
 
 	fixed = true
 
