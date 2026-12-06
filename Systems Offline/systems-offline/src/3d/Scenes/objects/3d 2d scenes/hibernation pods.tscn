@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://bw8nv5pb1m5dl"]
+
+[ext_resource type="Texture2D" uid="uid://ce0unpy42l7ev" path="res://src/3d/Assets/2D images/HIbernation_bed.png" id="1_x1ljm"]
+
+[node name="Node3D" type="Node3D" unique_id=358997445]
+
+[node name="Sprite3D" type="Sprite3D" parent="." unique_id=51218932]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.2624714, 0)
+render_priority = 1
+texture = ExtResource("1_x1ljm")
