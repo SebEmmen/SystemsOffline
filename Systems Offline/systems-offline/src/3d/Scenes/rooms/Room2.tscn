@@ -2213,6 +2213,9 @@ notification_ui = NodePath("../NotificationUI")
 transform = Transform3D(-0.0026689472, 0.0006467276, -0.14997485, -0.13574311, 0.06376962, 0.0026906691, 0.06377053, 0.13576823, -0.00054939324, -11.770813, 1.289191, -16.79133)
 
 [node name="Final_Power up device" parent="Lab/UpgradeScreen" index="1" unique_id=2121979830 node_paths=PackedStringArray("monitor_puzzle", "monitor_spotlight", "player", "player_camera", "transition_camera")]
+inspection_quest_event = "lab_terminal_discovered"
+powered_inspection_quest_event = "lab_terminal_inspected"
+completion_quest_event = "lab_puzzle_completed"
 puzzle_dependent = "lab"
 monitor_puzzle = NodePath("MainScreen/LaboratoryUpgradePuzzle2")
 monitor_spotlight = NodePath("OmniLight3D")
@@ -2607,6 +2610,7 @@ visible = true
 push_force = 3.5
 upward_force = 1.5
 directional = "-z"
+removal_quest_event = "lab_terminal_discovered"
 
 [node name="TableBend" parent="Lab" unique_id=172896715 instance=ExtResource("19_v0fyp")]
 transform = Transform3D(-6.119594e-09, 0, 0.14, 0, 0.14, 0, -0.14, 0, -6.119594e-09, 7.199376, 0, 7.104965)
@@ -3001,6 +3005,9 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18, 0, 6)
 transform = Transform3D(-6.5567085e-09, 0.15, 0, -0.15, -6.5567085e-09, 0, 0, 0, 0.15, 16.48487, 1.7260959, -15.177891)
 
 [node name="Final_Power up device" parent="Engine Room/UpgradeScreenEngine" index="1" unique_id=2121979830 node_paths=PackedStringArray("monitor_spotlight", "player", "player_camera", "transition_camera")]
+inspection_quest_event = "engine_terminal_discovered"
+powered_inspection_quest_event = "engine_terminal_inspected"
+completion_quest_event = "lab_puzzle_completed"
 monitor_spotlight = NodePath("OmniLight3D")
 player = NodePath("../../../ProtoController")
 player_camera = NodePath("../../../ProtoController/Head/Camera3D")
@@ -3070,6 +3077,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.0212564, -0.39234924, -2.8
 
 [node name="WireCoverLarge" parent="Engine Room/WiresEnginePuzzle" index="4" unique_id=340153861]
 visible = true
+removal_quest_event = "engine_terminal_discovered"
 
 [node name="Door" type="Node3D" parent="Engine Room" unique_id=2000211477 node_paths=PackedStringArray("left_door", "right_door", "jammed_crate", "crate_target", "jammed_sparks", "left_handle", "right_handle", "left_button_mesh", "right_button_mesh", "handle_light_on", "handle_light_off", "object_ref", "player", "player_camera", "transition_camera")]
 transform = Transform3D(-4.3711385e-08, 0, 0.99999994, 0, 1, 0, -0.99999994, 0, -4.3711385e-08, 16.345129, 2.4789515, -7.0013423)
@@ -3218,11 +3226,13 @@ surface_material_override/0 = SubResource("StandardMaterial3D_7x3s7")
 
 [node name="BoilerErrorScreen" parent="Engine Room/Boiler" index="2" unique_id=297567033 node_paths=PackedStringArray("player", "player_camera", "transition_camera")]
 transform = Transform3D(-5.9604645e-08, 1, -4.371139e-08, 0, -4.371139e-08, -1, -1, -5.9604645e-08, 0, -0.30968285, 2.469757, 0.007946968)
+inspection_quest_event = "boiler_inspected"
 player = NodePath("../../../ProtoController")
 player_camera = NodePath("../../../ProtoController/Head/Camera3D")
 transition_camera = NodePath("../../../TransitionCamera")
 
 [node name="BoilerPuzzleScreen" parent="Engine Room/Boiler" index="3" unique_id=1234801884 node_paths=PackedStringArray("player", "player_camera", "transition_camera")]
+inspection_quest_event = "boiler_inspected"
 player = NodePath("../../../ProtoController")
 player_camera = NodePath("../../../ProtoController/Head/Camera3D")
 transition_camera = NodePath("../../../TransitionCamera")
