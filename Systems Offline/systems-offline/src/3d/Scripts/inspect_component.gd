@@ -19,6 +19,8 @@ enum InspectType{
 
 @export_group("Quest Discovery")
 @export var inspection_quest_event: String = ""
+@export var powered_inspection_quest_event: String = ""
+@export var translated_inspection_quest_event: String = ""
 
 #region Poster Variable
 @export_group("Poster")
@@ -151,15 +153,34 @@ func interact() -> void:
 			enter_monitor()
 
 func _record_inspection_quest() -> void:
-	if inspection_quest_event.is_empty():
+	if Engine.is_editor_hint():
 		return
 
-	QuestManager.record_event(inspection_quest_event)
+	record_quest_event()
 
-	print(
-		"[QUEST] Discovered through inspection: ",
+	record_specific_quest_event(
 		inspection_quest_event
 	)
+
+	if inspect_type != InspectType.MONITOR:
+		return
+
+	var powered := (
+		puzzle_dependent.is_empty()
+		or SaveManager.is_puzzle_completed(
+			puzzle_dependent
+		)
+	)
+
+	if powered:
+		record_specific_quest_event(
+			powered_inspection_quest_event
+		)
+
+	if powered and SaveManager.can_translate():
+		record_specific_quest_event(
+			translated_inspection_quest_event
+		)
 
 func _on_multitool_part_completed(part_id: String) -> void:
 	if part_id != "pickup_multitool" and part_id != "comms_upgrade":
@@ -275,7 +296,7 @@ func enter_crate() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_HIDDEN
 
 	await enter_inspect()
-
+	_record_inspection_quest()
 
 	
 
@@ -354,6 +375,7 @@ func inspect_poster() -> void:
 
 	await get_tree().process_frame
 	await transition(player_camera, inspect_camera)
+	_record_inspection_quest()
 	
 
 func exit_poster() -> void:
@@ -479,21 +501,32 @@ func _find_puzzle_emitter(root: Node) -> Node:
 func enter_puzzle() -> void:
 	if is_interacting or is_transitioning:
 		return
+
 	if wire_cover and not cover_removed:
 		cover_removed = true
 		cover_drop_time = Time.get_ticks_msec() / 1000.0
+
 		wire_cover.fall_off()
 		play_primary_se()
+
+		_record_inspection_quest()
 		return
 
-	# Cover still falling: ignore the press
+	# Cover still falling: ignore the press.
 	if not _cover_is_settled():
 		return
 
+	_record_inspection_quest()
+
 	is_interacting = true
 	player.disable_controls()
+
 	if wire_cover:
-		SaveManager.set_cover_transform(puzzle_id, wire_cover.global_transform)
+		SaveManager.set_cover_transform(
+			puzzle_id,
+			wire_cover.global_transform
+		)
+
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	_open_puzzle_viewport()
 
@@ -522,22 +555,30 @@ func exit_puzzle() -> void:
 
 func _on_puzzle_completed() -> void:
 	SaveManager.complete_puzzle(puzzle_id)
-	QuestManager.record_event("elevator_discovered")
-	QuestManager.record_event("elevator_power_on")
+
 	fixed = true
+
 	if is_instance_valid(electrical_sparks):
 		electrical_sparks.visible = false
+
 	can_interact = false
+
 	if movable_objects:
 		movable_objects.visible = true
+
+	if cover:
 		cover.visible = true
+
 	if power_on:
 		power_on.visible = true
+
 	if power_off:
 		power_off.visible = false
+
 	if elevator_on and elevator_off:
 		elevator_on.visible = true
 		elevator_off.visible = false
+
 	exit_puzzle()
 	_return_cover()
 

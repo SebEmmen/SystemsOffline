@@ -1844,6 +1844,8 @@ surface_material_override/0 = null
 [node name="HUD" parent="." unique_id=1615179516 instance=ExtResource("6_1v5mr")]
 
 [node name="JournalNotification" parent="HUD" unique_id=1336883950 instance=ExtResource("8_o48g7")]
+notification_text_offset = Vector2(-200, 50)
+notification_duration = 4.0
 
 [node name="UI_Manger" type="CanvasLayer" parent="." unique_id=623705313 node_paths=PackedStringArray("player")]
 process_mode = 3
@@ -1974,11 +1976,14 @@ light_specular = 0.05
 omni_range = 1.79
 omni_attenuation = 0.0
 
-[node name="Tutorial Door" parent="Tutorial Room" unique_id=2000211477 instance=ExtResource("67_gav43")]
+[node name="Tutorial Door" parent="Tutorial Room" unique_id=2000211477 node_paths=PackedStringArray("player") instance=ExtResource("67_gav43")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.057, 2.479, -7.607)
+door_opened_quest_event = "tutorial_room_escaped"
+player = NodePath("../../ProtoController")
 primary_se = ExtResource("16_i6svr")
 secondary_se = ExtResource("17_nvpkd")
 array_sounds = Array[AudioStream]([ExtResource("65_x8cbg"), ExtResource("66_fs8bd"), ExtResource("21_cok2s"), ExtResource("22_gav43"), ExtResource("23_hd0mg")])
+quest_event_id = "tutorial_keypad_locked"
 
 [node name="Hint Tutorial Room" type="Node" parent="Tutorial Room" unique_id=1831487568]
 
@@ -2030,6 +2035,7 @@ transition_camera = NodePath("../../TransitionCamera")
 primary_se = ExtResource("18_3h5nh")
 secondary_se = ExtResource("18_io4pa")
 tertiary_se = ExtResource("20_s5xlb")
+quest_event_id = "tutorial_keypad_locked"
 
 [node name="StaticBody3D" parent="Tutorial Room/KeypadTouchscreen/Key no 0/key no 0" parent_id_path=PackedInt32Array(720174509, 423433996) index="0" unique_id=1969453950]
 primary_se = ExtResource("20_fs8bd")
@@ -2119,6 +2125,8 @@ script = ExtResource("17_wvn26")
 inspect_type = 1
 inspect_camera = NodePath("CrateCamera")
 inspection_quest_event = ""
+powered_inspection_quest_event = ""
+translated_inspection_quest_event = ""
 number_label = NodePath("Label3D")
 number = "4"
 crate_lid = NodePath("Plane_002")
@@ -2141,6 +2149,8 @@ script = ExtResource("17_wvn26")
 inspect_type = 1
 inspect_camera = NodePath("CrateCamera")
 inspection_quest_event = ""
+powered_inspection_quest_event = ""
+translated_inspection_quest_event = ""
 number_label = NodePath("Label3D")
 number = "2"
 crate_lid = NodePath("Plane_002")
@@ -2163,6 +2173,8 @@ script = ExtResource("17_wvn26")
 inspect_type = 1
 inspect_camera = NodePath("CrateCamera")
 inspection_quest_event = ""
+powered_inspection_quest_event = ""
+translated_inspection_quest_event = ""
 number_label = NodePath("Label3D")
 number = "9"
 crate_lid = NodePath("Plane_002")
@@ -2185,6 +2197,8 @@ script = ExtResource("17_wvn26")
 inspect_type = 1
 inspect_camera = NodePath("CrateCamera")
 inspection_quest_event = ""
+powered_inspection_quest_event = ""
+translated_inspection_quest_event = ""
 number_label = NodePath("Label3D")
 number = "7"
 crate_lid = NodePath("Plane_002")
@@ -2316,6 +2330,7 @@ player = NodePath("../../ProtoController")
 is_multitool_key = true
 item_data = ExtResource("45_nnjxg")
 primary_se = ExtResource("24_gav43")
+quest_event_id = "multitool_key_found"
 
 [node name="WirePuzzleTest" parent="CommsRoom" unique_id=2100949581 node_paths=PackedStringArray("inspect_camera", "object_ref", "player", "player_camera", "transition_camera") instance=ExtResource("40_qbvi1")]
 transform = Transform3D(3.2385863e-09, -0.07409022, 0.030176796, -0.08, -3.496911e-09, 8.8817804e-17, 1.3190695e-09, -0.030176796, -0.07409022, -7.5541897, 1.4380639, -68.33988)
@@ -2339,6 +2354,7 @@ script = null
 
 [node name="WireCover" parent="CommsRoom/WirePuzzleTest/Wire Puzzle Comms" index="4" unique_id=396484773]
 visible = true
+removal_quest_event = "comms_discovered"
 
 [node name="Delivery Tubes" parent="CommsRoom" unique_id=1631719345 instance=ExtResource("32_io4pa")]
 transform = Transform3D(0.71447104, 0, -0.69966507, 0, 1, 0, 0.69966507, 0, 0.71447104, 11.919254, 0.06365895, -80.75128)
@@ -2353,6 +2369,7 @@ transform = Transform3D(0.6, 0, 0, 0, 0.5, 0, 0, 0, 0.6, -8.25, -0.03, -72.3)
 transform = Transform3D(-0.6378046, -1.0393207, 1.136132, 0, 1.475688, 1.3499428, -1.5397997, 0.43049985, -0.47060028, 2.248128, 3.3041801, 1.9894943)
 
 [node name="MonitorScreen" parent="CommsRoom/Platform/Monitor/ScreenLayout1" parent_id_path=PackedInt32Array(831807862, 607349523, 616831271) index="1" unique_id=1106340316 node_paths=PackedStringArray("monitor_spotlight", "player", "player_camera", "transition_camera")]
+inspection_quest_event = "comms_discovered"
 monitor_spotlight = NodePath("OmniLight3D")
 player = NodePath("../../../../../ProtoController")
 player_camera = NodePath("../../../../../ProtoController/Head/Camera3D")
@@ -2420,21 +2437,22 @@ transform = Transform3D(-0.64451575, -1.0896553, 1.0839876, 0, 1.4105213, 1.4178
 
 [node name="PowerUp device" parent="CommsRoom/Platform/PowerUp Device" parent_id_path=PackedInt32Array(831807862, 1147756009) index="3" unique_id=1235112676 node_paths=PackedStringArray("inspect_camera", "monitor_spotlight", "player", "player_camera", "transition_camera")]
 inspect_camera = NodePath("../Camera3D")
+inspection_quest_event = "comms_discovered"
+powered_inspection_quest_event = "comms_panel_inspected"
 puzzle_dependent = "comms"
 monitor_spotlight = NodePath("OmniLight3D")
 player = NodePath("../../../../ProtoController")
 player_camera = NodePath("../../../../ProtoController/Head/Camera3D")
 transition_camera = NodePath("../../../../TransitionCamera")
+quest_event_id = "comms_discovered"
 
 [node name="Cube_003" parent="CommsRoom/Platform/PowerUp Device/PowerUp device" index="4" unique_id=1376057407]
 transform = Transform3D(1.522376, -8.483976e-05, 0.012492627, -0.00012911856, 0.99992454, 0.011106938, -0.021036148, -0.012284011, 0.9040227, -3.9006805, 0.71328735, -6.031952)
 
 [node name="Main Screen" parent="CommsRoom/Platform/PowerUp Device/PowerUp device" index="13" unique_id=1813707322]
-visible = true
 mesh = SubResource("PlaneMesh_201cp")
 
 [node name="Side Screen" parent="CommsRoom/Platform/PowerUp Device/PowerUp device" index="14" unique_id=778415305]
-visible = true
 mesh = SubResource("PlaneMesh_log47")
 
 [node name="CommsPuzzle" parent="CommsRoom/Platform/PowerUp Device/PowerUp device/MainScreen" parent_id_path=PackedInt32Array(831807862, 1235112676, 1045470847) index="0" unique_id=252066882 node_paths=PackedStringArray("multitool_piece", "transition_camera")]
@@ -2452,6 +2470,7 @@ transform = Transform3D(-1.6392764, 0.7772039, -0.16152981, 1.0765462, 1.5129477
 visible = false
 required_puzzle_id = ""
 player = NodePath("../../../../../ProtoController")
+quest_event_id = "translation_upgrade_acquired"
 
 [node name="OmniLight3D" type="OmniLight3D" parent="CommsRoom/Platform/PowerUp Device/PowerUp device" index="22" unique_id=205476783]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.1909516e-09, 1.5850143, -0.2716852)
@@ -2488,6 +2507,7 @@ transform = Transform3D(-0.9728843, 0, 0.23129225, 0, 1, 0, -0.23129225, 0, -0.9
 transform = Transform3D(1.859553, 0, -0.7362491, 0, 2, 0, 0.7362491, 0, 1.859553, 0.8016281, 1.6730895, -13.464584)
 
 [node name="MonitorScreen" parent="CommsRoom/Cubicle Sphere/Monitor/ScreenLayout1" parent_id_path=PackedInt32Array(607349523, 616831271) index="1" unique_id=1106340316 node_paths=PackedStringArray("player", "player_camera", "transition_camera")]
+inspection_quest_event = "comms_discovered"
 player = NodePath("../../../../../ProtoController")
 player_camera = NodePath("../../../../../ProtoController/Head/Camera3D")
 transition_camera = NodePath("../../../../../TransitionCamera")
@@ -2517,6 +2537,7 @@ transform = Transform3D(-0.25863707, 0.96590406, -0.011672142, 0.051696237, 0.00
 transform = Transform3D(1.859553, 0, -0.7362491, 0, 2, 0, 0.7362491, 0, 1.859553, 0.801, 1.672, -12.304)
 
 [node name="MonitorScreen" parent="CommsRoom/Cubicle Prism/Monitor/ScreenLayout1" parent_id_path=PackedInt32Array(1701793208, 616831271) index="1" unique_id=1106340316 node_paths=PackedStringArray("player", "player_camera", "transition_camera")]
+inspection_quest_event = "comms_discovered"
 player = NodePath("../../../../../ProtoController")
 player_camera = NodePath("../../../../../ProtoController/Head/Camera3D")
 transition_camera = NodePath("../../../../../TransitionCamera")
@@ -2580,6 +2601,7 @@ visible = true
 transform = Transform3D(1.859553, 0, -0.7362491, 0, 2, 0, 0.7362491, 0, 1.859553, 0.8009949, 1.6720004, -12.479553)
 
 [node name="MonitorScreen" parent="CommsRoom/Cubicle Donut/Monitor/ScreenLayout1" parent_id_path=PackedInt32Array(1084550683, 616831271) index="1" unique_id=1106340316 node_paths=PackedStringArray("player", "player_camera", "transition_camera")]
+inspection_quest_event = "comms_discovered"
 player = NodePath("../../../../../ProtoController")
 player_camera = NodePath("../../../../../ProtoController/Head/Camera3D")
 transition_camera = NodePath("../../../../../TransitionCamera")
@@ -2660,6 +2682,7 @@ transform = Transform3D(0.6288409, -0.7769088, 0.031171784, 0.051696237, 0.00177
 transform = Transform3D(1.859553, 0, -0.7362491, 0, 2, 0, 0.7362491, 0, 1.859553, 0.801, 1.672, -12.304)
 
 [node name="MonitorScreen" parent="CommsRoom/Cubicle Hexagon/Monitor/ScreenLayout1" parent_id_path=PackedInt32Array(1360259474, 616831271) index="1" unique_id=1106340316 node_paths=PackedStringArray("player", "player_camera", "transition_camera")]
+inspection_quest_event = "comms_discovered"
 player = NodePath("../../../../../ProtoController")
 player_camera = NodePath("../../../../../ProtoController/Head/Camera3D")
 transition_camera = NodePath("../../../../../TransitionCamera")
@@ -2976,11 +2999,13 @@ spot_angle = 35.696636
 transform = Transform3D(-0.099874265, 0, 0.0050130957, 0, 0.1, 0, -0.0050130957, 0, -0.099874265, 3.644038, 2.1588106, -65.17566)
 player = NodePath("../../ProtoController")
 array_sounds = Array[AudioStream]([ExtResource("21_sr45x"), ExtResource("22_kc5sd")])
+quest_event_id = "multitool_container_discovered"
 
 [node name="Multitool" parent="CommsRoom/Final_Multitoolcase body" index="2" unique_id=51961434 node_paths=PackedStringArray("object_ref", "player")]
 object_ref = NodePath(".")
 player = NodePath("../../../ProtoController")
 item_data = ExtResource("65_8iy1x")
+quest_event_id = "multitool_acquired"
 
 [node name="eye left" parent="CommsRoom/Final_Multitoolcase body/Multitool/Eye piece 2" parent_id_path=PackedInt32Array(754739194, 51961434, 1195316989) index="0" unique_id=782421204]
 surface_material_override/0 = null
@@ -3555,6 +3580,7 @@ object_ref = NodePath("..")
 player = NodePath("../../../ProtoController")
 player_camera = NodePath("../../../ProtoController/Head/Camera3D")
 transition_camera = NodePath("../../../TransitionCamera")
+quest_event_id = "elevator_discovered"
 
 [node name="RebootScreen" parent="Elevator Room/Reboot/MonitorScreen" index="9" unique_id=1604464448]
 mesh = SubResource("PlaneMesh_m0jop")
@@ -4040,6 +4066,7 @@ transform = Transform3D(17.895, 0, 0, 0, -8.6111436e-07, -19.7, 0, 19.7, -8.6111
 [editable path="ProtoController/Head/Camera3D/MultitoolHolder/Multitool"]
 [editable path="ProtoController/Head/Camera3D/MultitoolHolder/Multitool/MULTITOOL MAIN BODY2"]
 [editable path="HUD"]
+[editable path="HUD/JournalNotification"]
 [editable path="UI_Manger/PauseMenu"]
 [editable path="UI_Manger/InventoryUI"]
 [editable path="UI_Manger/NotificationUI"]

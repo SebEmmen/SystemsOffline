@@ -1,4 +1,3 @@
-
 extends Node
 
 signal objective_completed(quest_id: String, objective_id: String)
@@ -7,97 +6,228 @@ signal quest_completed(quest_id: String)
 signal progress_changed
 signal journal_update(quest_id: String)
 signal unread_changed
+signal translation_available
 
 var _debug_all_quests_unlocked := false
+var _evaluating_progression: bool = false
 
 const QUEST_ORDER: Array[String] = [
 	"main",
 	"tutorial",
 	"elevator",
-	"communications"
+	"communications",
+	"multitool"
 ]
 
 const QUESTS := {
 	"main": {
 		"title": "Escape the Spaceship",
 		"objectives": {
-			"explore_ship": "elevator_discovered",
+			"escape_room": "tutorial_room_escaped",
+			"explore_ship": "engine_room_instructed",
+			"reach_engine": "engine_room_reached",
 			"escape_spaceship": "spaceship_escaped"
 		}
 	},
+
 	"tutorial": {
-		"title": "Escape the Tutorial Room",
+		"title": "Escape the Room",
 		"objectives": {
 			"find_key": "tutorial_key_found",
-			"discover_code": "tutorial_code_discovered",
 			"escape": "tutorial_room_escaped"
 		}
 	},
+
 	"elevator": {
 		"title": "Restore the Elevator",
 		"objectives": {
 			"power": "elevator_power_on",
-			"multitool": "multitool_acquired",
+			"multitool": "elevator_controls_understood",
 			"reboot": "elevator_rebooted"
 		}
 	},
+
 	"communications": {
-		"title": "Finish the Communications Room",
+		"title": "Restore Communications",
 		"objectives": {
 			"power": "comms_power_on",
-			"puzzle": "comms_puzzle_completed",
+			"puzzle": "comms_puzzle_completed"
+		}
+	},
+
+	"multitool": {
+		"title": "Complete the Multitool",
+		"objectives": {
 			"key": "multitool_key_found",
-			"multitool": "multitool_acquired"
+			"body": "multitool_acquired",
+			"translation": "translation_upgrade_acquired",
+			"gravity": "gravity_upgrade_acquired",
+			"strength": "strength_upgrade_acquired",
+			"shrink": "shrink_upgrade_acquired"
 		}
 	}
 }
 
-# Explicit objective order, independent of Dictionary order.
+
 const OBJECTIVE_ORDER := {
 	"main": [
+		"escape_room",
 		"explore_ship",
+		"reach_engine",
 		"escape_spaceship"
 	],
+
 	"tutorial": [
 		"find_key",
-		"discover_code",
 		"escape"
 	],
+
 	"elevator": [
 		"power",
 		"multitool",
 		"reboot"
 	],
+
 	"communications": [
 		"power",
-		"puzzle",
+		"puzzle"
+	],
+
+	"multitool": [
 		"key",
-		"multitool"
+		"body",
+		"translation",
+		"gravity",
+		"strength",
+		"shrink"
 	]
 }
 
+const OBJECTIVE_NAMES := {
+	"main": {
+		"escape_room": "Find a way out of this room",
+		"explore_ship": "Explore the ship for a way out",
+		"reach_engine": "Reach the engine room",
+		"escape_spaceship": "Escape the spaceship"
+	},
+
+	"tutorial": {
+		"find_key": "Find the key",
+		"escape": "Find a way to open the door"
+	},
+
+	"elevator": {
+		"power": "Restore power to the elevator",
+		"multitool": "Find a way to operate the elevator",
+		"reboot": "Reboot the elevator"
+	},
+
+	"communications": {
+		"power": "Restore power to the screens",
+		"puzzle": "Decipher the communications panel"
+	},
+
+	"multitool": {
+		"key": "Find the container key",
+		"body": "Obtain the mysterious device",
+		"translation": "Translation upgrade",
+		"gravity": "Gravity upgrade",
+		"strength": "Strength upgrade",
+		"shrink": "Shrink upgrade"
+	}
+}
 var completed_events: Dictionary = {}
 var unread_quests: Dictionary = {}
+var unread_objectives: Dictionary = {}
+var unread_order: Array[String] = []
 var progress_dirty: bool = false
 
 
 func _ready() -> void:
 	reset_progress()
 
+	SaveManager.multitool_part_completed.connect(
+		_on_multitool_part_completed
+	)
 
+	SaveManager.puzzle_completed.connect(
+		_on_puzzle_completed
+	)
+
+func _on_multitool_part_completed(id: String) -> void:
+
+	match id:
+		"pickup_multitool_key":
+			record_event("multitool_key_found")
+
+		"open_multitool":
+			record_event("multitool_container_opened")
+
+		"pickup_multitool":
+			record_event("multitool_acquired")
+
+		"comms_upgrade":
+			record_event("translation_upgrade_acquired")
+
+		"gravity_upgrade":
+			record_event("gravity_upgrade_acquired")
+
+		"strength_upgrade":
+			record_event("strength_upgrade_acquired")
+
+		"shrink_upgrade":
+			record_event("shrink_upgrade_acquired")
+
+func _on_puzzle_completed(id: String) -> void:
+	match id:
+		"elevator", "wires_puzzle_elevator":
+			record_event("elevator_power_on")
+
+		"comms", "wires_puzzle_comms":
+			record_event("comms_power_on")
+
+		"reboot_elevator":
+			record_event("elevator_rebooted")
 # --------------------------------------------------
 # RESET
 # --------------------------------------------------
 
 func reset_progress() -> void:
+	debug_quest_step = 0
+	_debug_all_quests_unlocked = false
 	completed_events.clear()
 	unread_quests.clear()
+	unread_objectives.clear()
+	unread_order.clear()
 	progress_dirty = false
 
 	unread_changed.emit()
 	progress_changed.emit()
 
+func _evaluate_progression() -> void:
 
+	if _evaluating_progression:
+		return
+
+	_evaluating_progression = true
+
+	# Both multitool components have been acquired.
+	if has_translation_capability():
+
+		if not has_event("translation_available"):
+			record_event("translation_available")
+			translation_available.emit()
+
+	# The player can now operate the elevator controls.
+	if (
+		has_event("elevator_power_on")
+		and has_translation_capability()
+	):
+
+		if not has_event("elevator_controls_understood"):
+			record_event("elevator_controls_understood")
+
+	_evaluating_progression = false
 # --------------------------------------------------
 # RECORD GAMEPLAY EVENTS
 # --------------------------------------------------
@@ -163,40 +293,30 @@ func record_event(event_id: String) -> void:
 			quest_unlocked.emit(quest_id)
 
 	# ----------------------------------------------
-	# DETECT NEW QUESTS AND OBJECTIVES
+	# DETECT NEW OR COMPLETED OBJECTIVES
 	# ----------------------------------------------
-
 	for quest_id in QUEST_ORDER:
-		var has_new_task: bool = false
-
-		# A new quest became available.
-		if not bool(previous_unlocked[quest_id]) \
-		and is_quest_unlocked(quest_id):
-			has_new_task = true
-
-		# A previously hidden objective became visible.
-		if is_quest_unlocked(quest_id):
-			for objective_id in get_objective_ids(quest_id):
-				var key: String = quest_id + ":" + objective_id
-
-				var newly_visible: bool = (
-					not bool(previous_visible[key])
-					and is_objective_visible(
-						quest_id,
-						objective_id
-					)
-				)
-
-				if newly_visible:
-					has_new_task = true
-
-		# Notify once per quest, even if multiple
-		# objectives became visible simultaneously.
-		if has_new_task:
+		if not is_quest_unlocked(quest_id):
+			continue
+		var changed := not bool(previous_unlocked[quest_id])
+		var objectives: Dictionary = QUESTS[quest_id]["objectives"]
+		var updated: Array = unread_objectives.get(quest_id, [])
+		for objective_id in get_objective_ids(quest_id):
+			var key: String = quest_id + ":" + objective_id
+			var newly_visible := not bool(previous_visible[key]) and is_objective_visible(quest_id, objective_id)
+			var just_completed := str(objectives[objective_id]) == event_id
+			if newly_visible or just_completed:
+				changed = true
+				if not updated.has(objective_id):
+					updated.append(objective_id)
+		if changed:
+			unread_objectives[quest_id] = updated
 			mark_quest_unread(quest_id)
 
-	# Refresh the Journal and other quest UI.
 	progress_changed.emit()
+
+	# Evaluate combined progression requirements.
+	_evaluate_progression()
 
 # --------------------------------------------------
 # JOURNAL NOTIFICATIONS
@@ -212,6 +332,8 @@ func mark_quest_unread(quest_id: String) -> void:
 	#print_stack()
 
 	unread_quests[quest_id] = true
+	unread_order.erase(quest_id)
+	unread_order.append(quest_id)
 	progress_dirty = true
 
 	unread_changed.emit()
@@ -224,6 +346,8 @@ func mark_quest_read(quest_id: String) -> void:
 		return
 
 	unread_quests.erase(quest_id)
+	unread_order.erase(quest_id)
+	unread_objectives.erase(quest_id)
 	progress_dirty = true
 
 	unread_changed.emit()
@@ -246,6 +370,18 @@ func get_unread_quests() -> Array[String]:
 
 	return result
 
+func get_latest_unread_quest() -> String:
+	for i in range(unread_order.size() - 1, -1, -1):
+		if is_quest_unread(unread_order[i]) and is_quest_unlocked(unread_order[i]):
+			return unread_order[i]
+	return ""
+
+
+func is_objective_unread(quest_id: String, objective_id: String) -> bool:
+	var ids: Array = unread_objectives.get(quest_id, [])
+	return ids.has(objective_id)
+
+
 func has_event(event_id: String) -> bool:
 	return completed_events.has(event_id)
 
@@ -266,16 +402,28 @@ func is_quest_unlocked(quest_id: String) -> bool:
 			return (
 				has_event("tutorial_keypad_locked")
 				or has_event("tutorial_key_found")
-				or has_event("tutorial_key_used")
+				or has_event("tutorial_room_escaped")
 			)
 
 		"elevator":
-			return has_event("elevator_discovered")
+			return (
+				has_event("elevator_discovered")
+				or has_event("elevator_power_on")
+			)
 
 		"communications":
 			return (
 				has_event("comms_discovered")
 				or has_event("comms_power_on")
+				or has_event("comms_puzzle_completed")
+			)
+
+		"multitool":
+			return (
+				has_event("multitool_container_discovered")
+				or has_event("multitool_key_found")
+				or has_event("multitool_acquired")
+				or has_event("translation_upgrade_acquired")
 			)
 
 	return false
@@ -283,6 +431,14 @@ func is_quest_unlocked(quest_id: String) -> bool:
 func get_main_quest_description() -> String:
 	if has_event("spaceship_escaped"):
 		return "Escape successful."
+
+	if has_event("engine_room_reached"):
+		return "Investigate the engine room."
+
+	if has_event("engine_room_instructed"):
+		if has_event("elevator_rebooted"):
+			return "Take the elevator to the engine room."
+		return "Find a way to reach the engine room."
 
 	if has_event("tutorial_room_escaped"):
 		return "Explore the ship for a way out."
@@ -300,26 +456,33 @@ func is_objective_visible(
 	if _debug_all_quests_unlocked:
 		return objective_id in get_objective_ids(quest_id)
 
+	# Never hide an objective already completed.
+	if is_objective_completed(quest_id, objective_id):
+		return true
+
 	match quest_id:
 
 		"main":
 			match objective_id:
+				"escape_room":
+					return has_event("tutorial_keypad_locked")
+
 				"explore_ship":
 					return has_event("tutorial_room_escaped")
 
+				"reach_engine":
+					return has_event("engine_room_instructed")
+
 				"escape_spaceship":
-					return true
+					return false
 
 		"tutorial":
 			match objective_id:
 				"find_key":
 					return true
 
-				"discover_code":
-					return has_event("tutorial_key_found")
-
 				"escape":
-					return has_event("tutorial_code_discovered")
+					return has_event("tutorial_key_found")
 
 		"elevator":
 			match objective_id:
@@ -332,13 +495,67 @@ func is_objective_visible(
 				"reboot":
 					return (
 						has_event("elevator_power_on")
-						and has_event("multitool_acquired")
+						and has_event("translation_available")
+						and has_event(
+							"elevator_reboot_screen_inspected"
+						)
 					)
 
 		"communications":
-			return true
+			match objective_id:
+				"power":
+					return true
+
+				"puzzle":
+					return (
+						has_event("comms_power_on")
+						and has_event("comms_panel_inspected")
+					)
+
+		"multitool":
+			match objective_id:
+				"key":
+					return has_event(
+						"multitool_container_discovered"
+					)
+
+				"body":
+					return (
+						has_event("multitool_key_found")
+						and has_event("multitool_container_discovered")
+					)
+
+				"translation":
+					return (
+						has_event("translation_upgrade_acquired")
+						or has_event("translation_upgrade_discovered")
+					)
+
+				"gravity":
+					return has_event("gravity_upgrade_discovered")
+
+				"strength":
+					return has_event("strength_upgrade_discovered")
+
+				"shrink":
+					return has_event("shrink_upgrade_discovered")
 
 	return false
+
+func has_multitool_body() -> bool:
+	return SaveManager.is_multitool_part_complete(
+		"pickup_multitool"
+	)
+
+
+func has_translation_upgrade() -> bool:
+	return SaveManager.is_multitool_part_complete(
+		"comms_upgrade"
+	)
+
+
+func has_translation_capability() -> bool:
+	return SaveManager.can_translate()
 
 func is_quest_completed(quest_id: String) -> bool:
 	if not QUESTS.has(quest_id):
@@ -426,8 +643,20 @@ func get_active_quest() -> String:
 
 
 func get_quest_title(quest_id: String) -> String:
+
 	if not QUESTS.has(quest_id):
 		return ""
+
+	if quest_id == "multitool":
+
+		if not has_multitool_body():
+
+			if has_translation_upgrade():
+				return "Mysterious Component"
+
+			return "Mysterious Device"
+
+		return "Complete the Multitool"
 
 	return str(QUESTS[quest_id]["title"])
 
@@ -443,7 +672,79 @@ func get_completed_quests() -> Array[String]:
 
 	return completed
 
+func get_objective_text(
+	quest_id: String,
+	objective_id: String
+) -> String:
 
+	var names: Dictionary = OBJECTIVE_NAMES.get(
+		quest_id, {}
+	)
+
+	return str(names.get(
+		objective_id,
+		objective_id.replace("_", " ").capitalize()
+	))
+
+func get_quest_description(quest_id: String) -> String:
+
+	match quest_id:
+
+		"main":
+			return get_main_quest_description()
+
+		"tutorial":
+			if is_quest_completed("tutorial"):
+				return "I managed to get out of the room."
+
+			if has_event("tutorial_key_found"):
+				return "Perhaps this key will help me open the door."
+
+			return "The door is locked. There must be a way out."
+
+		"elevator":
+			if has_event("elevator_rebooted"):
+				return "The elevator is operational again."
+
+			if (
+				has_event("elevator_power_on")
+				and has_translation_capability()
+			):
+				return "I should be able to understand the controls now."
+
+			if has_event("elevator_power_on"):
+				return "The screen displays a symbol I don't understand."
+
+			return "The elevator doesn't seem to have any power."
+
+		"communications":
+			if has_event("comms_puzzle_completed"):
+				return "I managed to decipher the communications system."
+
+			if has_event("comms_power_on"):
+				return "The screens are working. I should investigate them."
+
+			return "None of these screens seem to be working."
+
+		"multitool":
+			if is_quest_completed("multitool"):
+				return "I've recovered all components of the multitool."
+
+			if has_translation_capability():
+				return "There seem to be more components for this device."
+
+			if has_multitool_body():
+				return "This device seems to be missing some components."
+
+			if has_translation_upgrade():
+				return "I've found a strange component. It must belong to something."
+
+			if has_event("multitool_key_found"):
+				return "This key might open the mysterious container."
+
+			return "There is something unusual inside this container."
+
+	return ""
 # --------------------------------------------------
 # SAVE / LOAD
 # --------------------------------------------------
@@ -452,13 +753,17 @@ func get_completed_quests() -> Array[String]:
 func get_save_data() -> Dictionary:
 	return {
 		"completed_events": completed_events.duplicate(true),
-		"unread_quests": get_unread_quests()
+		"unread_quests": get_unread_quests(),
+		"unread_order": unread_order.duplicate(),
+		"unread_objectives": unread_objectives.duplicate(true)
 	}
 
 
 func load_save_data(data: Dictionary) -> void:
 	completed_events.clear()
 	unread_quests.clear()
+	unread_objectives.clear()
+	unread_order.clear()
 
 	var events = data.get("completed_events", {})
 
@@ -476,6 +781,21 @@ func load_save_data(data: Dictionary) -> void:
 			if QUESTS.has(id):
 				unread_quests[id] = true
 
+	var saved_order = data.get("unread_order", get_unread_quests())
+	if saved_order is Array:
+		for quest_id in saved_order:
+			var id := str(quest_id)
+			if unread_quests.has(id) and not unread_order.has(id):
+				unread_order.append(id)
+	for id in get_unread_quests():
+		if not unread_order.has(id):
+			unread_order.append(id)
+	var saved_objectives = data.get("unread_objectives", {})
+	if saved_objectives is Dictionary:
+		for id in saved_objectives:
+			if unread_quests.has(id) and saved_objectives[id] is Array:
+				unread_objectives[id] = saved_objectives[id].duplicate()
+
 	progress_dirty = false
 
 	unread_changed.emit()
@@ -488,3 +808,130 @@ func debug_unlock_all_quests() -> void:
 
 	_debug_all_quests_unlocked = true
 	progress_changed.emit()
+
+
+func synchronize_saved_progress() -> void:
+
+	var part_ids: Array[String] = [
+		"pickup_multitool_key",
+		"open_multitool",
+		"pickup_multitool",
+		"comms_upgrade",
+		"gravity_upgrade",
+		"strength_upgrade",
+		"shrink_upgrade"
+	]
+
+	for id in part_ids:
+		if SaveManager.is_multitool_part_complete(id):
+			_on_multitool_part_completed(id)
+
+	var puzzle_ids: Array[String] = [
+		"elevator",
+		"comms",
+		"wires_puzzle_elevator",
+		"wires_puzzle_comms",
+		"reboot_elevator"
+	]
+
+	for id in puzzle_ids:
+		if SaveManager.is_puzzle_completed(id):
+			_on_puzzle_completed(id)
+
+	if SaveManager.dial_puzzle_completed:
+		record_event("comms_puzzle_completed")
+
+	_evaluate_progression()
+
+
+
+
+var debug_quest_step: int = 0
+
+const DEBUG_QUEST_EVENTS: Array[String] = [
+	"tutorial_keypad_locked",
+	"tutorial_key_found",
+	"tutorial_room_escaped",
+	"elevator_discovered",
+	"elevator_power_on",
+	"comms_discovered",
+	"comms_power_on",
+	"comms_panel_inspected",
+	"multitool_container_discovered",
+	"comms_puzzle_completed",
+	"translation_upgrade_acquired",
+	"multitool_key_found",
+	"multitool_acquired",
+	"engine_room_instructed",
+	"elevator_reboot_screen_inspected",
+	"elevator_rebooted",
+	"engine_room_reached"
+]
+
+
+func _unhandled_key_input(event: InputEvent) -> void:
+
+	if not OS.is_debug_build():
+		return
+
+	if event is InputEventKey:
+		if event.pressed and not event.echo:
+
+			if event.keycode == KEY_F6:
+				debug_next_quest_step()
+
+
+
+func debug_next_quest_step() -> void:
+
+	if debug_quest_step >= DEBUG_QUEST_EVENTS.size():
+		print("[QUEST DEBUG] All steps completed.")
+		return
+
+	var event_id := DEBUG_QUEST_EVENTS[debug_quest_step]
+
+	match event_id:
+		"multitool_key_found":
+			SaveManager.complete_multitool_part(
+				"pickup_multitool_key"
+			)
+
+		"multitool_acquired":
+			SaveManager.complete_multitool_part(
+				"pickup_multitool"
+			)
+
+		"translation_upgrade_acquired":
+			SaveManager.complete_multitool_part(
+				"comms_upgrade"
+			)
+
+		_:
+			record_event(event_id)
+
+	debug_quest_step += 1
+
+	print(
+		"[QUEST DEBUG] Step ",
+		debug_quest_step,
+		": ",
+		event_id
+	)
+
+func debug_test_journal() -> void:
+
+	if not OS.is_debug_build():
+		return
+
+	record_event("tutorial_keypad_locked")
+	record_event("tutorial_key_found")
+	record_event("tutorial_room_escaped")
+
+	record_event("elevator_discovered")
+	record_event("elevator_power_on")
+
+	record_event("comms_discovered")
+	record_event("comms_power_on")
+	record_event("comms_panel_inspected")
+
+	record_event("multitool_container_discovered")

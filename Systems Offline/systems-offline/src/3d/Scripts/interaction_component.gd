@@ -109,56 +109,70 @@ func random_array_se() -> void:
 		
 #endregion
 
+#region Quest Helper Functions
+
+func record_quest_event() -> void:
+	if Engine.is_editor_hint():
+		return
+
+	if quest_event_id.is_empty():
+		return
+
+	QuestManager.record_event(quest_event_id)
+
+
+func record_specific_quest_event(event_id: String) -> void:
+	if Engine.is_editor_hint():
+		return
+
+	if event_id.is_empty():
+		return
+
+	QuestManager.record_event(event_id)
+
+#endregion
 
 
 func interact() -> void:
-	match interaction_type:
-		InteractionType.PICKUP:
-			if not can_interact:
-				return
+	if Engine.is_editor_hint():
+		return
 
-			print("=== PICKUP DEBUG ===")
-			print("Object: ", object_ref.name)
-			print("Quest event ID: '", quest_event_id, "'")
+	if not can_interact:
+		return
+
+	match interaction_type:
+
+		InteractionType.PICKUP:
 
 			if is_multitool_key:
 				SaveManager.complete_multitool_part(
 					"pickup_multitool_key"
 				)
-				if not lore_data:#i added this line temporarily so that lore items dont dissapear grt Daan
+
+				if not lore_data:
 					object_ref.visible = false
+
 			play_primary_se()
 
 			if lore_data:
+				record_quest_event()
 				_open_lore_viewer()
-				return #this is also temp to stop lore items vanishing
+				return
+
 			if item_data:
-				Notification.show_pickup_notification(item_data)
+				Notification.show_pickup_notification(
+					item_data
+				)
+
 				Inventory.add_item(item_data)
 
-			if not quest_event_id.is_empty():
-				print("Sending quest event: ", quest_event_id)
-
-				QuestManager.record_event(quest_event_id)
-
-				print(
-					"Tutorial key objective completed: ",
-					QuestManager.is_objective_completed(
-						"tutorial",
-						"find_key"
-					)
-				)
-			else:
-				push_warning(
-					"Pickup has no Quest Event ID: " +
-					object_ref.name
-				)
+			record_quest_event()
 
 			can_interact = false
 			queue_free()
 
 		InteractionType.INSPECT:
-			pass
+			record_quest_event()
 
 		InteractionType.UNLOCKABLE:
 			pass

@@ -172,7 +172,8 @@ func load_game() -> void:
 		return
 
 	save_data = loaded_data
-
+		
+	
 	print("--- [LOAD] Starting load_game() ---")
 	print("[LOAD] Raw loaded multitool data: ", save_data.get("multitool", {}))
 
@@ -206,7 +207,7 @@ func load_game() -> void:
 			"SaveManager: Invalid quest data. Resetting quests."
 		)
 		QuestManager.reset_progress()
-
+	QuestManager.synchronize_saved_progress()
 	# ----------------------------------------------
 	# LOAD SCENE
 	# ----------------------------------------------

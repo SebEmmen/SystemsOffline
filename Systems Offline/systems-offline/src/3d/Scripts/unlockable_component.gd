@@ -17,6 +17,8 @@ enum UnlockableType{
 #endregion
 
 #region Door Specific Variables
+@export_group("Door Quest Events")
+@export var door_opened_quest_event: String = ""
 @export_group("Door Panels")
 @export var requires_strength: bool = false
 @export var left_door: Node3D
@@ -201,6 +203,8 @@ func interact_door() -> void:
 		return
 
 	if locked:
+		record_quest_event()
+
 		Notification.locked_notification()
 		random_sound_selector()
 		return
@@ -329,7 +333,7 @@ func stop_jammed_sparks() -> void:
 func open_door() -> void:
 	if jammed_door or permanently_open:
 		return
-	
+
 	if is_open or is_moving or locked:
 		return
 
@@ -348,6 +352,9 @@ func open_door() -> void:
 
 	is_open = true
 	is_moving = false
+
+	# Record successful door opening.
+	record_specific_quest_event(door_opened_quest_event)
 
 	hide_handles_after_delay()
 	_update_door()
@@ -805,6 +812,19 @@ func open_lid() -> void:
 	if is_open or is_moving:
 		return
 
+	record_quest_event()
+
+	# Require the Multitool Case Key.
+	if player.get_held_item_id() != "multitool_key":
+		Notification.say(
+			"Hmm it's locked... Maybe there is a key lying around somewhere.",
+			"PLAYER",
+			3.0
+		)
+
+		random_sound_selector()
+		return
+
 	# Require the Multitool Case Key.
 	if not player.get_held_item_id() == "multitool_key":
 		Notification.say("Hmm it's locked... Maybe there is a key lying around somewhere.", "PLAYER", 3.0)
@@ -818,7 +838,7 @@ func open_lid() -> void:
 	or case_key_turn == null:
 		push_error("Multitool case: Missing animation references.")
 		return
-	SaveManager.complete_multitool_part("open_multitool")
+	
 	is_moving = true
 	can_interact = false
 	locked = false
@@ -880,7 +900,7 @@ func open_lid() -> void:
 		lid_open_duration
 	)
 	await lid_tween.finished
-
+	SaveManager.complete_multitool_part("open_multitool")
 	# Remove the temporary key animation.
 	animated_key.queue_free()
 
