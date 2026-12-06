@@ -2103,7 +2103,7 @@ transform = Transform3D(1.0077368, -0.012971202, 0.4678314, -0.4676403, -0.07211
 script = ExtResource("50_u2kds")
 unlockable_type = 1
 keypad = NodePath("..")
-key = NodePath("../KeyHanger/KeyCinematic")
+key = NodePath("../../Crates/Fallen Crate With Key/Tutorial Key")
 pivot_left = NodePath("PivotLeft")
 pivot_right = NodePath("PivotRight")
 cover_body = NodePath("StaticBody3D")
@@ -2249,6 +2249,8 @@ primary_se = ExtResource("24_6lvv6")
 transform = Transform3D(1.4399979, 0.0024134517, 0, -0.0024134517, 1.4399979, 0, 0, 0, 1.4400003, 9.756282, 4.1350527, -4.6955924)
 
 [node name="Tutorial Key" parent="Tutorial Room/Crates/Fallen Crate With Key" index="2" unique_id=1624140816 node_paths=PackedStringArray("player")]
+transform = Transform3D(0.18234873, 0.009659481, 0.67576295, 0.07599905, 0.6951958, -0.030444942, -0.6715452, 0.08129849, 0.18004853, -0.03664595, 0.3910892, 0.041513197)
+glow_energy = 6.0
 player = NodePath("../../../../ProtoController")
 
 [node name="Shelves" type="Node" parent="Tutorial Room" unique_id=763259974]
@@ -2355,7 +2357,7 @@ solution = Array[int]([7, 4, 3, 9])
 [node name="Multitool key" parent="CommsRoom" unique_id=551226247 node_paths=PackedStringArray("object_ref", "player") instance=ExtResource("67_nvpkd")]
 transform = Transform3D(-0.06757629, 0, -0.07371189, -0.009402253, 0.09918315, 0.008619632, 0.073109776, 0.01275541, -0.0670243, 13.833286, 1.3810412, -64.80668)
 script = ExtResource("47_lghuq")
-glow_energy = 5.0
+glow_energy = 6.0
 object_ref = NodePath(".")
 player = NodePath("../../ProtoController")
 is_multitool_key = true

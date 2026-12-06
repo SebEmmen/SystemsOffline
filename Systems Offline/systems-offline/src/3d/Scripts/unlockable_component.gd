@@ -78,7 +78,7 @@ var audiotimer: bool = false
 @export_group("Cover")
 @export var cover_fade_duration: float = 0.5
 @export var keypad: KeypadComponent
-@export var key: Node3D
+@export var key: RigidBody3D
 @export var pivot_left: Node3D
 @export var pivot_right: Node3D
 @export var cover_body: StaticBody3D
@@ -93,6 +93,8 @@ var audiotimer: bool = false
 @export var needskey_sounds: Array[AudioStream] = []
 #@onready var needskey_sound_player: AudioStreamPlayer3D = $NeedsKeySoundPlayer
 
+
+var cinematic_key_scale: Vector3 = Vector3.ONE
 
 var closed_left_rotation: float
 var closed_right_rotation: float
@@ -613,14 +615,41 @@ func ready_cover() -> void:
 		open = false
 		can_interact = true
 
-	if is_instance_valid(key):
-		if (solved or unlocked) and is_instance_valid(key_hanger_target):
-			key.global_transform = key_hanger_target.global_transform
-			key.show()
-		else:
-			key.hide()
-	else:
-		push_error("Tutorial cover: Key reference is missing!")
+	# The room key stays visible and physical until the player picks it up.
+	if solved or unlocked:
+		_restore_used_key.call_deferred()
+
+
+func _key_marker_transform(marker: Marker3D) -> Transform3D:
+	var result := marker.global_transform
+	result.basis = result.basis.orthonormalized().scaled_local(cinematic_key_scale)
+	return result
+
+
+func _restore_used_key() -> void:
+	if not is_instance_valid(key) or not is_instance_valid(key_hanger_target):
+		push_warning("Tutorial cover: Assign the actual room key and hanger marker.")
+		return
+	cinematic_key_scale = key.global_transform.basis.get_scale()
+	# Disable the pickup component even when it is on a child node.
+	var root_node: Node = key
+	if root_node is HoldableInteractableComponent:
+		root_node.lock_for_cinematic()
+	for child in key.find_children("*", "", true, false):
+		if child is HoldableInteractableComponent:
+			child.lock_for_cinematic()
+	key.freeze = true
+	key.freeze_mode = RigidBody3D.FREEZE_MODE_STATIC
+	key.linear_velocity = Vector3.ZERO
+	key.angular_velocity = Vector3.ZERO
+	key.collision_layer = 0
+	key.collision_mask = 0
+	var animation_parent := key_hanger_target.get_parent() as Node3D
+	if is_instance_valid(animation_parent) and key.get_parent() != animation_parent:
+		key.reparent(animation_parent, true)
+	key.global_transform = _key_marker_transform(key_hanger_target)
+	key.show()
+	key.reset_physics_interpolation()
 
 
 func open_cover() -> void:
@@ -631,7 +660,7 @@ func open_cover() -> void:
 	print("[COVER] Held item ID: ", player.get_held_item_id())
 	print("[COVER] Current held item: ", player.current_held_item)
 
-	if is_interacting or open:
+	if not can_interact or is_interacting or open:
 		return
 	if keypad and keypad.fixed:
 		return
@@ -647,12 +676,24 @@ func open_cover() -> void:
 		random_sound_selector()
 		return
 	
-	if not key or not key_start or not key_insert \
+	if not key_start or not key_insert \
 	or not key_turn or not key_hanger_target:
 		push_error("Key cinematic references are missing!")
 		return
 
-	player.delete_held_item()
+	var held := player.current_held_item as HoldableInteractableComponent
+	if not is_instance_valid(held) or held.item_data == null or held.item_data.item_id != "tutorial_key":
+		return
+	var animation_parent := key_start.get_parent() as Node3D
+	if not is_instance_valid(animation_parent):
+		push_error("Key cinematic: Marker parent must be Node3D.")
+		return
+	var actual_key := held.take_for_cinematic(animation_parent)
+	if not is_instance_valid(actual_key):
+		push_error("Key cinematic: Held key must reference a RigidBody3D.")
+		return
+	key = actual_key
+	cinematic_key_scale = key.global_transform.basis.get_scale()
 
 	is_interacting = true
 	can_interact = false
@@ -660,7 +701,8 @@ func open_cover() -> void:
 	player.disable_controls()
 
 	# 1. Show key in front of keypad
-	key.global_transform = key_start.global_transform
+	key.global_transform = _key_marker_transform(key_start)
+	key.reset_physics_interpolation()
 	key.show()
 	play_tertiary_se()
 
@@ -713,15 +755,16 @@ func open_cover() -> void:
 	await fly_key_to_hanger()
 
 	# 6. Leave key hanging
-	key.global_transform = key_hanger_target.global_transform
+	key.global_transform = _key_marker_transform(key_hanger_target)
 
 	# 7. Restore gameplay
 	locked = false
 	open = true
 	is_interacting = false
-	can_interact = true
+	can_interact = false
 	keypad.can_interact = not keypad.fixed
 	player.enable_controls()
+	SaveManager.save_game()
 	
 	
 
@@ -801,14 +844,14 @@ func whiplash() -> void:
 
 
 func move_key_to(target: Marker3D, duration: float) -> void:
-	var tween := create_tween()
+	var tween := create_tween().set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
 	tween.set_trans(Tween.TRANS_SINE)
 	tween.set_ease(Tween.EASE_IN_OUT)
 
 	tween.tween_property(
 		key,
 		"global_transform",
-		target.global_transform,
+		_key_marker_transform(target),
 		duration
 	)
 
@@ -829,18 +872,18 @@ func _update_key_flight(
 		4.0 * key_arc_height * progress * (1.0 - progress)
 	)
 
-	var rotation := start.basis.slerp(
-		target.basis, progress
-	)
+	var rotation := start.basis.orthonormalized().slerp(
+		target.basis.orthonormalized(), progress
+	).scaled_local(cinematic_key_scale)
 
 	key.global_transform = Transform3D(rotation, position)
 
 
 func fly_key_to_hanger() -> void:
 	var start := key.global_transform
-	var target := key_hanger_target.global_transform
+	var target := _key_marker_transform(key_hanger_target)
 
-	var tween := create_tween()
+	var tween := create_tween().set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
 	tween.set_trans(Tween.TRANS_SINE)
 	tween.set_ease(Tween.EASE_IN_OUT)
 
