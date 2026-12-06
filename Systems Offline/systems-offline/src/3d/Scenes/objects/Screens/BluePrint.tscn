@@ -1,0 +1,249 @@
+[gd_scene format=4 uid="uid://b22pe64udlduo"]
+
+[ext_resource type="PackedScene" uid="uid://dypfubayp0rr7" path="res://src/3d/Assets/Comm room/Final_Screen on and off.blend" id="1_2owsr"]
+[ext_resource type="Script" uid="uid://bxnaijtt63euh" path="res://src/3d/Scripts/inspect_component.gd" id="2_1cy7b"]
+[ext_resource type="Texture2D" uid="uid://bsdkw2gpfkfmg" path="res://src/3d/Assets/Comm room/textures/Ucupaint Sphere.002 Color.png" id="3_nswsi"]
+[ext_resource type="Shader" uid="uid://7n71e5t20lb1" path="res://src/3d/Scenes/objects/Screens/BluePrint.gdshader" id="4_uo6t8"]
+[ext_resource type="Texture2D" uid="uid://4kxennx7llvx" path="res://src/3d/Resources/blueprintShip.png" id="5_p5twg"]
+[ext_resource type="FontFile" uid="uid://bb2octp1dlvtc" path="res://src/2d/Fonts/Systems-Offline (2).ttf" id="6_i1qbs"]
+[ext_resource type="PackedScene" uid="uid://do2v08m4rk0es" path="res://src/3d/Assets/Wires puzzle/Red lightning bolt.blend" id="7_0qnvs"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_uvdby"]
+resource_name = "Material.003"
+cull_mode = 2
+albedo_texture = ExtResource("3_nswsi")
+roughness = 0.5
+emission_enabled = true
+emission = Color(0.3718403, 0.9952051, 1, 1)
+metadata/extras = {
+"yp": {
+"active_ypaint_node": "Group",
+"expand_content": 0.0
+}
+}
+metadata/_gltf_primary_texture_coord = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_iuo3k"]
+_surfaces = [{
+"aabb": AABB(-5.8936343, -0.07449354, -4.274616, 11.787269, 0.14898708, 8.549232),
+"format": 34896613377,
+"index_count": 84,
+"index_data": PackedByteArray("AAABAAIAAAADAAEABAACAAEAAwAEAAEABQAAAAIABQADAAAABQACAAYAAgAHAAYABAAHAAIABgAIAAUABgAHAAgACQAFAAgACQADAAUACQAIAAcAAwAKAAQACQAHAAsAAwAMAAoAAwAJAAwADQAEAAoADQAKAAwABwAEAA4ADgAEAA0ABwAOAAsADAAOAA0ACwAPAAkADAAJAA8ACwAOAA8ADAAPAA4A"),
+"name": "Material.003",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 16,
+"vertex_data": PackedByteArray("Eh8AAP//AAAAAP//kNAAABIf/////wAAAAAAAJDQAAAAAP//bi8AAOzgAAD//wAA7OD/////AAD/////kNAAAP//AACQ0AAA//8AAG4vAAAAAAAAbi8AAP////9uLwAAEh8AAAAAAAASH///AAAAAOzg//8AAAAA7OAAAAAAAAA=")
+}]
+blend_shape_mode = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_uu1y1"]
+resource_name = "Final_Screen on and off_Cube_004"
+_surfaces = [{
+"aabb": AABB(-5.8936343, -0.07449354, -4.274616, 11.787269, 0.14898708, 8.549232),
+"attribute_data": PackedByteArray("/1////+fI/T/n////18j9P+fOrj/X9rL/186uP+f2sv/nyN0aF0thf9fI3SWoi2FlqLSOv9f20toXdI6/5/bS/8f20vEJ/9//x8jdP9fI3RoXS2FaF3SOsQn/z//X9tL/18j9P+f2sv/nyP0/1/ay2hd0jr/n8QHlqLSOv9fxAf/n9tLlqIthf+fI3T/3yN0Otj/fzrY/z+WotI6/9/bS/9fOriWoi2F/586uGhdLYX/XyN0/5/bS/+fI3T/X9tL"),
+"format": 34896613399,
+"index_count": 84,
+"index_data": PackedByteArray("AAABAAIAAAADAAEABAAFAAYABAAHAAUACAAJAAoACAALAAkADAANAA4ADAAPAA0AEAARABIAEAATABEAEQATABQAEwAQABUAFQAQABYAEwAVABcAGAAZABoAGAAbABkAHAAdAB4AHAAfAB0AIAAhACIAIAAjACEAIQAjACQAIwAgACUAJQAgACYAIwAlACcAKAApACoAKAArACkALAAtAC4ALAAvAC0A"),
+"material": SubResource("StandardMaterial3D_uvdby"),
+"name": "Material.003",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 48,
+"vertex_data": PackedByteArray("Eh8AAP//vsYAAP//kNC+xhIf/////77GAAAAAJDQvsYSH///AABE6AAAAABuL0ToEh8AAAAAROgAAP//bi9E6P////9uL0To7OAAAAAAROj//wAAbi9E6Ozg//8AAETo7OD/////vsb//wAAkNC+xuzgAAD//77G/////5DQvsYAAAAAkNACwBIfAAAAAP+/AAAAAG4v/7///wAAbi8CwOzgAAAAAAbA7OAAAP//CsASHwAA//8RwP//AACQ0AfCAAAAAJDQVNUAAP//bi9U1QAA//+Q0FTVAAAAAG4vVNXs4AAA////vxIf//////+/7OD//////78SHwAA////v/////+Q0AT/7OD//wAAIf7/////bi8T8wAA//9uLwD/Eh///wAAmf0SH//////m/+zg/////4T+AAD//5DQ//8SHwAAAAD//+zg//8AAP//Eh///wAA///s4AAAAAD/////AABuL1TV/////5DQVNX/////bi9U1f//AACQ0FTV4uHi4eLh4uHi4eLh4uHi4aHLocuhy6HLocuhy6HLoctdNF00XTRdNF00XTRdNF00HB4cHhweHB4cHhweHB4cHkQE3X03AG2AAAD/fxoCM4QgA0GG5APJh9QJFXsbFDeoVNVU1VTVVNVU1VTVVNVU1f////////////////////8TgXW/CYL6viaNa7mLwBgBTcGbAhuA8b+fgS+//3//v/+//7//v/+//7//v/+//7+qKqoqqiqqKqoqqiqqKqoq")
+}]
+blend_shape_mode = 0
+shadow_mesh = SubResource("ArrayMesh_iuo3k")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ug6ae"]
+size = Vector3(13.210489, 0.35471624, 9.712905)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_2owsr"]
+render_priority = 0
+shader = ExtResource("4_uo6t8")
+shader_parameter/poster_texture = ExtResource("5_p5twg")
+shader_parameter/rotation_degrees = 90.0
+shader_parameter/texture_scale = Vector2(1, 1)
+shader_parameter/texture_offset = Vector2(0, 0)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_w30uv"]
+material = SubResource("ShaderMaterial_2owsr")
+size = Vector2(8.5, 12)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jsm5p"]
+albedo_color = Color(0, 0, 0, 1)
+
+[node name="BluePrint" type="Node3D" unique_id=1297902222]
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=917511275]
+transform = Transform3D(-4.371139e-08, -1, -4.371139e-08, 0, -4.371139e-08, 1, -1, 4.371139e-08, 1.9106855e-15, 0, 2.1318243, 0)
+
+[node name="MonitorScreen" parent="." unique_id=1298850349 node_paths=PackedStringArray("alien_language_screen", "human_language_screen", "lightning_off", "main_screen", "monitor_alien_screen", "monitor_human_screen", "monitor_power_off_screen", "object_ref") instance=ExtResource("1_2owsr")]
+transform = Transform3D(0.25000006, 0, 0, 0, 0.25000006, 0, 0, 0, 0.25000003, 0, 0, 0)
+script = ExtResource("2_1cy7b")
+alien_language_screen = NodePath("Screen Alien Language")
+human_language_screen = NodePath("Screen Human Language")
+lightning_off = NodePath("Red lightning bolt")
+main_screen = NodePath("Screen Alien Language")
+monitor_alien_screen = NodePath("Screen Alien Language")
+monitor_human_screen = NodePath("Screen Human Language")
+monitor_power_off_screen = NodePath("Power Off Screen")
+object_ref = NodePath(".")
+interaction_type = 1
+
+[node name="Cube_001" parent="MonitorScreen" index="1" unique_id=1601771833]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.011656, 0.31008077, 0)
+
+[node name="Cube_003" parent="MonitorScreen" index="3" unique_id=1335169314]
+visible = false
+mesh = SubResource("ArrayMesh_uu1y1")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="MonitorScreen" unique_id=950851593]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="MonitorScreen/StaticBody3D" unique_id=685519749]
+transform = Transform3D(0.9999999, 2.9802322e-08, 2.9802322e-08, 0, 0.99999994, 2.2351742e-08, 0, 7.450581e-09, 0.99999994, -0.011657715, 0.34646416, 0)
+shape = SubResource("BoxShape3D_ug6ae")
+
+[node name="Screen Alien Language" type="MeshInstance3D" parent="MonitorScreen" unique_id=254015004]
+transform = Transform3D(-4.3711385e-08, 0, 0.99999994, 0, 1, 0, -0.99999994, 0, -4.3711385e-08, -0.0026003686, 0.5383232, -7.2759576e-11)
+visible = false
+mesh = SubResource("PlaneMesh_w30uv")
+
+[node name="Comms" type="Label3D" parent="MonitorScreen/Screen Alien Language" unique_id=41057304]
+transform = Transform3D(-8.742279e-09, 0.2, 3.8823515e-23, 8.742278e-09, 3.821371e-16, 0.2, 0.2, 8.742279e-09, -8.742278e-09, -1.86235, 0.027777309, -1.7140073)
+text = "communications"
+font = ExtResource("6_i1qbs")
+font_size = 250
+outline_size = 5
+
+[node name="Lab" type="Label3D" parent="MonitorScreen/Screen Alien Language" unique_id=242071055]
+transform = Transform3D(-8.742279e-09, 0.2, 3.8823515e-23, 8.742278e-09, 3.821371e-16, 0.2, 0.2, 8.742279e-09, -8.742278e-09, 1.9027863, 0.027777411, 0.64058894)
+text = "laboratory"
+font = ExtResource("6_i1qbs")
+font_size = 250
+outline_size = 5
+
+[node name="Engine" type="Label3D" parent="MonitorScreen/Screen Alien Language" unique_id=1809699419]
+transform = Transform3D(-8.742279e-09, 0.2, 3.8823515e-23, 8.742278e-09, 3.821371e-16, 0.2, 0.2, 8.742279e-09, -8.742278e-09, 1.3657873, 0.027777502, 2.736461)
+text = "engine
+"
+font = ExtResource("6_i1qbs")
+font_size = 250
+outline_size = 5
+
+[node name="Telescope" type="Label3D" parent="MonitorScreen/Screen Alien Language" unique_id=668304112]
+transform = Transform3D(-8.742279e-09, 0.2, 3.8823515e-23, 8.742278e-09, 3.821371e-16, 0.2, 0.2, 8.742279e-09, -8.742278e-09, 1.4272642, 0.02777733, -1.2295861)
+text = "telescope
+"
+font = ExtResource("6_i1qbs")
+font_size = 250
+outline_size = 5
+
+[node name="Hibernation" type="Label3D" parent="MonitorScreen/Screen Alien Language" unique_id=1127561179]
+transform = Transform3D(-8.742279e-09, 0.2, 3.8823515e-23, 8.742278e-09, 3.821371e-16, 0.2, 0.2, 8.742279e-09, -8.742278e-09, 0.8060849, 0.027777264, -2.7582436)
+text = "hibernation"
+font = ExtResource("6_i1qbs")
+font_size = 200
+outline_size = 5
+
+[node name="Cockpit" type="Label3D" parent="MonitorScreen/Screen Alien Language" unique_id=1311081815]
+transform = Transform3D(-8.742279e-09, 0.2, 3.8823515e-23, 8.742278e-09, 3.821371e-16, 0.2, 0.2, 8.742279e-09, -8.742278e-09, 1.3492212, 0.02777721, -3.999257)
+text = "cockpit"
+font = ExtResource("6_i1qbs")
+font_size = 230
+outline_size = 5
+
+[node name="Cargo" type="Label3D" parent="MonitorScreen/Screen Alien Language" unique_id=949357415]
+transform = Transform3D(-8.742279e-09, 0.2, 3.8823515e-23, 8.742278e-09, 3.821371e-16, 0.2, 0.2, 8.742279e-09, -8.742278e-09, -2.0757267, 0.027777541, 3.6278706)
+text = "carggo"
+font = ExtResource("6_i1qbs")
+font_size = 250
+outline_size = 5
+
+[node name="Elevator" type="Label3D" parent="MonitorScreen/Screen Alien Language" unique_id=743906394]
+transform = Transform3D(-8.742279e-09, 0.2, 3.8823515e-23, 8.742278e-09, 3.821371e-16, 0.2, 0.2, 8.742279e-09, -8.742278e-09, -3.6438012, 0.027777378, -0.114592195)
+text = "elevator"
+font = ExtResource("6_i1qbs")
+font_size = 250
+outline_size = 5
+
+[node name="Elevator2" type="Label3D" parent="MonitorScreen/Screen Alien Language" unique_id=610826160]
+transform = Transform3D(-8.742279e-09, 0.2, 3.8823515e-23, 8.742278e-09, 3.821371e-16, 0.2, 0.2, 8.742279e-09, -8.742278e-09, -0.31535086, 0.027777387, 0.09654773)
+text = "elevator
+"
+font = ExtResource("6_i1qbs")
+font_size = 250
+outline_size = 5
+
+[node name="Screen Human Language" type="MeshInstance3D" parent="MonitorScreen" unique_id=918026190]
+transform = Transform3D(-4.3711385e-08, 0, 0.9999999, 0, 1, 0, -0.9999999, 0, -4.3711385e-08, -0.0026004314, 0.5383229, 0)
+mesh = SubResource("PlaneMesh_w30uv")
+
+[node name="Comms" type="Label3D" parent="MonitorScreen/Screen Human Language" unique_id=1495739989]
+transform = Transform3D(-8.742279e-09, 0.2, 3.8823515e-23, 8.742278e-09, 3.821371e-16, 0.2, 0.2, 8.742279e-09, -8.742278e-09, -1.86235, 0.027777309, -1.7140073)
+text = "Communications"
+font_size = 200
+outline_size = 5
+
+[node name="Lab" type="Label3D" parent="MonitorScreen/Screen Human Language" unique_id=854640640]
+transform = Transform3D(-8.742279e-09, 0.2, 3.8823515e-23, 8.742278e-09, 3.821371e-16, 0.2, 0.2, 8.742279e-09, -8.742278e-09, 1.9027863, 0.027777411, 0.64058894)
+text = "Laboratory"
+font_size = 200
+outline_size = 5
+
+[node name="Engine" type="Label3D" parent="MonitorScreen/Screen Human Language" unique_id=1036100316]
+transform = Transform3D(-8.742279e-09, 0.2, 3.8823515e-23, 8.742278e-09, 3.821371e-16, 0.2, 0.2, 8.742279e-09, -8.742278e-09, 1.3657873, 0.027777502, 2.736461)
+text = "Engine
+"
+font_size = 200
+outline_size = 5
+
+[node name="Telescope" type="Label3D" parent="MonitorScreen/Screen Human Language" unique_id=1817272065]
+transform = Transform3D(-8.742279e-09, 0.2, 3.8823515e-23, 8.742278e-09, 3.821371e-16, 0.2, 0.2, 8.742279e-09, -8.742278e-09, 1.4272642, 0.02777733, -1.2295861)
+text = "Telescope
+"
+font_size = 200
+outline_size = 5
+
+[node name="Hibernation" type="Label3D" parent="MonitorScreen/Screen Human Language" unique_id=2122217340]
+transform = Transform3D(-8.742279e-09, 0.2, 3.8823515e-23, 8.742278e-09, 3.821371e-16, 0.2, 0.2, 8.742279e-09, -8.742278e-09, 0.8060849, 0.027777264, -2.7582436)
+text = "Hibernation"
+font_size = 200
+outline_size = 5
+
+[node name="Cockpit" type="Label3D" parent="MonitorScreen/Screen Human Language" unique_id=2134288786]
+transform = Transform3D(-8.742279e-09, 0.2, 3.8823515e-23, 8.742278e-09, 3.821371e-16, 0.2, 0.2, 8.742279e-09, -8.742278e-09, 1.3492212, 0.02777721, -3.999257)
+text = "Cockpit"
+font_size = 200
+outline_size = 5
+
+[node name="Cargo" type="Label3D" parent="MonitorScreen/Screen Human Language" unique_id=1016952533]
+transform = Transform3D(-8.742279e-09, 0.2, 3.8823515e-23, 8.742278e-09, 3.821371e-16, 0.2, 0.2, 8.742279e-09, -8.742278e-09, -2.0757267, 0.027777541, 3.6278706)
+text = "Cargo"
+font_size = 200
+outline_size = 5
+
+[node name="Elevator" type="Label3D" parent="MonitorScreen/Screen Human Language" unique_id=311033696]
+transform = Transform3D(-8.742279e-09, 0.2, 3.8823515e-23, 8.742278e-09, 3.821371e-16, 0.2, 0.2, 8.742279e-09, -8.742278e-09, -3.6438012, 0.027777378, -0.114592195)
+text = "Elevator"
+font_size = 200
+outline_size = 5
+
+[node name="Elevator2" type="Label3D" parent="MonitorScreen/Screen Human Language" unique_id=114341296]
+transform = Transform3D(-8.742279e-09, 0.2, 3.8823515e-23, 8.742278e-09, 3.821371e-16, 0.2, 0.2, 8.742279e-09, -8.742278e-09, -0.31535086, 0.027777387, 0.09654773)
+text = "Elevator
+"
+font_size = 200
+outline_size = 5
+
+[node name="Power Off Screen" type="MeshInstance3D" parent="MonitorScreen" unique_id=2027361676]
+transform = Transform3D(-2.9802322e-08, 0, 0.99999994, 2.9802322e-08, 0.99999994, -8.195639e-08, -0.9999999, 2.9802322e-08, 0, -0.0026006699, 0.5295298, 0)
+visible = false
+mesh = SubResource("PlaneMesh_w30uv")
+surface_material_override/0 = SubResource("StandardMaterial3D_jsm5p")
+
+[node name="Red lightning bolt" parent="MonitorScreen" unique_id=291967040 instance=ExtResource("7_0qnvs")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 7.4360287e-09, 0.5019079, 2.2351742e-08)
+visible = false
+
+[editable path="MonitorScreen"]
