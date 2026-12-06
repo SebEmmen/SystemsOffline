@@ -638,6 +638,11 @@ func change_room(
 		player.velocity = Vector3.ZERO
 		player.enable_controls()
 
+	# Record successful arrival in the engine room.
+	if spawn == Spawn.ROOM2_ENGINE:
+		QuestManager.record_event("gravity_route_used")
+		QuestManager.record_event("engine_room_reached")
+
 	# Save the destination room and restored progression.
 	save_game()
 

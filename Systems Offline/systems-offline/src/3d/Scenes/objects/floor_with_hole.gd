@@ -81,3 +81,4 @@ func _try_transition(body: Node3D) -> void:
 		destination,
 		false
 	)
+	

@@ -2229,6 +2229,7 @@ transform = Transform3D(-0.0026689472, 0.0006467276, -0.14997485, -0.13574311, 0
 [node name="Final_Power up device" parent="Lab/UpgradeScreen" index="1" unique_id=2121979830 node_paths=PackedStringArray("monitor_puzzle", "monitor_spotlight", "player", "player_camera", "transition_camera")]
 inspection_quest_event = "lab_terminal_discovered"
 powered_inspection_quest_event = "lab_terminal_inspected"
+completion_quest_event = "lab_puzzle_completed"
 puzzle_dependent = "lab"
 monitor_puzzle = NodePath("MainScreen/LaboratoryUpgradePuzzle2")
 monitor_spotlight = NodePath("OmniLight3D")
