@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://b2mrb6lfrjppc" path="res://src/2d/Scripts/lore_viewer.gd" id="1_script"]
 [ext_resource type="Texture2D" uid="uid://chpb1qoldr2mc" path="res://src/2d/Assets/Lore_box_layout_4.png" id="2_bg"]
+[ext_resource type="FontFile" uid="uid://bb2octp1dlvtc" path="res://src/2d/Fonts/Systems-Offline (2).ttf" id="2_eb827"]
 [ext_resource type="FontFile" uid="uid://bu7d0fwnhl5n4" path="res://src/2d/Fonts/MatixType/MatrixType-Bold.ttf" id="3_bold_font"]
 [ext_resource type="FontFile" uid="uid://bgplak0qonsrb" path="res://src/2d/Fonts/MatixType/MatrixType-Regular.ttf" id="4_reg_font"]
 
@@ -42,6 +43,7 @@ process_mode = 3
 layer = 20
 visible = false
 script = ExtResource("1_script")
+default_alien_font = ExtResource("2_eb827")
 
 [node name="Backdrop" type="ColorRect" parent="." unique_id=1439710868]
 anchors_preset = 15
@@ -89,7 +91,7 @@ theme_override_font_sizes/font_size = 20
 text = "LORE TITLE"
 horizontal_alignment = 1
 vertical_alignment = 1
-autowrap_mode = 3
+autowrap_mode = 1
 
 [node name="SubtitleLabel" type="Label" parent="MarginContainer/AspectRatioContainer/Background" unique_id=643193008]
 unique_name_in_owner = true
@@ -107,7 +109,7 @@ theme_override_font_sizes/font_size = 18
 text = "SUBTITLE"
 horizontal_alignment = 1
 vertical_alignment = 1
-autowrap_mode = 3
+autowrap_mode = 1
 
 [node name="BodyText" type="RichTextLabel" parent="MarginContainer/AspectRatioContainer/Background" unique_id=1352517614]
 unique_name_in_owner = true
@@ -126,6 +128,7 @@ theme_override_font_sizes/normal_font_size = 19
 theme_override_font_sizes/bold_font_size = 19
 bbcode_enabled = true
 text = "Lore body text..."
+autowrap_mode = 1
 
 [node name="CloseButton" type="Button" parent="MarginContainer/AspectRatioContainer/Background" unique_id=168755875]
 unique_name_in_owner = true

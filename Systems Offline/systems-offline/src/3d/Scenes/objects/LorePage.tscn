@@ -16,7 +16,7 @@ material = SubResource("StandardMaterial3D_lorepage")
 size = Vector2(0.5, 0.707)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_lorepage"]
-size = Vector3(0.5, 0.04, 0.707)
+size = Vector3(0.6, 0.1, 0.8)
 
 [node name="LorePage" type="StaticBody3D" unique_id=1842980881 node_paths=PackedStringArray("object_ref")]
 script = ExtResource("1_script")
@@ -26,4 +26,14 @@ object_ref = NodePath(".")
 mesh = SubResource("PlaneMesh_lorepage")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=595842058]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.031461835, 0)
 shape = SubResource("BoxShape3D_lorepage")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=1833585486]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.07106751, 0)
+light_color = Color(0.15291622, 0.34357452, 0.8246456, 1)
+light_volumetric_fog_energy = 100.0
+light_specular = 0.01
+light_bake_mode = 1
+omni_range = 0.4690419
+omni_attenuation = 0.5

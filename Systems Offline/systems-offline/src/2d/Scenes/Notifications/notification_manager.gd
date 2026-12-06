@@ -11,8 +11,14 @@ signal hide_requested
 signal subtitle(text: String, speaker: String, duration: float)
 signal dialogue_finished
 
+@export_group("Debug")
+@export var debug_skip_dialogue: bool = true
+
 var queue: Array = []
 var busy := false
+
+var _skip_dialogue_requested: bool = false
+var _dialogue_active: bool = false
 
 var dialogue_audio_player := AudioStreamPlayer.new()
 var _first_dialogue_pending := false
@@ -143,6 +149,10 @@ func dialogue_sequence(
 		process_queue()
 
 
+# ==========================================
+# QUEUE PROCESSING
+# ==========================================
+
 func process_queue() -> void:
 	if busy:
 		return
@@ -151,6 +161,10 @@ func process_queue() -> void:
 
 	while not queue.is_empty():
 		var entry: Dictionary = queue.pop_front()
+
+		# Reset skipping for every new entry.
+		_skip_dialogue_requested = false
+		_dialogue_active = true
 
 		match entry["type"]:
 
@@ -161,31 +175,47 @@ func process_queue() -> void:
 					entry["duration"]
 				)
 
-				await get_tree().create_timer(
-					entry["duration"], false
-				).timeout
+				await _wait_dialogue(
+					entry["duration"]
+				)
+
+				if _skip_dialogue_requested:
+					_clear_subtitle()
 
 			"dialogue":
 				await _play_dialogue(entry)
 
+		_dialogue_active = false
+		_skip_dialogue_requested = false
+
 	busy = false
 
+
+# ==========================================
+# PLAY DIALOGUE
+# ==========================================
 
 func _play_dialogue(entry: Dictionary) -> void:
 
 	var delay: float = entry["delay"]
 
+	# Initial dialogue delay can also be skipped.
 	if delay > 0.0:
-		await get_tree().create_timer(
-			delay, false
-		).timeout
+		await _wait_dialogue(delay)
 
-	dialogue_audio_player.stream = entry["audio"]
+	# Only start audio if the dialogue hasn't been skipped.
+	if not _skip_dialogue_requested:
 
-	if dialogue_audio_player.stream != null:
-		dialogue_audio_player.play()
+		dialogue_audio_player.stream = entry["audio"]
 
+		if dialogue_audio_player.stream != null:
+			dialogue_audio_player.play()
+
+	# Play each subtitle.
 	for line in entry["messages"]:
+
+		if _skip_dialogue_requested:
+			break
 
 		subtitle.emit(
 			line[0],
@@ -193,13 +223,24 @@ func _play_dialogue(entry: Dictionary) -> void:
 			line[2]
 		)
 
-		await get_tree().create_timer(
-			line[2], false
-		).timeout
+		await _wait_dialogue(line[2])
 
-	if dialogue_audio_player.playing:
-		await dialogue_audio_player.finished
+	# Wait for the remaining audio, but allow skipping.
+	while (
+		dialogue_audio_player.playing
+		and not _skip_dialogue_requested
+	):
+		await get_tree().process_frame
 
+	# Stop audio and clear subtitles if skipped.
+	if _skip_dialogue_requested:
+		dialogue_audio_player.stop()
+		_clear_subtitle()
+
+		print("[Dialogue] Dialogue skipped")
+
+	# ALWAYS execute completion logic,
+	# even if the dialogue was skipped.
 	var completion_event: String = entry["completion_event"]
 
 	if not completion_event.is_empty():
@@ -211,4 +252,62 @@ func _play_dialogue(entry: Dictionary) -> void:
 
 		SaveManager.save_game()
 
+		print(
+			"[Dialogue] Completion event: ",
+			completion_event
+		)
+
 	dialogue_finished.emit()
+
+
+# ==========================================
+# SKIPPABLE DIALOGUE TIMER
+# ==========================================
+
+func _wait_dialogue(duration: float) -> void:
+	var elapsed: float = 0.0
+
+	while elapsed < duration:
+
+		if _skip_dialogue_requested:
+			return
+
+		await get_tree().process_frame
+
+		# Keep subtitles synchronized with paused audio.
+		if not get_tree().paused:
+			elapsed += get_process_delta_time()
+
+
+# ==========================================
+# CLEAR SUBTITLES
+# ==========================================
+
+func _clear_subtitle() -> void:
+	subtitle.emit("", "", 0.0)
+
+
+# ==========================================
+# DEBUG DIALOGUE SKIPPING
+# ==========================================
+
+func _input(event: InputEvent) -> void:
+	if not OS.is_debug_build():
+		return
+
+	if not debug_skip_dialogue:
+		return
+
+	if not _dialogue_active:
+		return
+
+	if event is InputEventKey:
+		if event.pressed and not event.echo:
+			if event.keycode == KEY_K:
+				_skip_dialogue_requested = true
+
+				dialogue_audio_player.stop()
+
+				get_viewport().set_input_as_handled()
+
+				print("[Dialogue] Skip requested")

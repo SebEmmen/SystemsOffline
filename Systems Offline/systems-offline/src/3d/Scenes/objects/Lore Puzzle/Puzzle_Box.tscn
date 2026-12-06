@@ -13,6 +13,8 @@
 [ext_resource type="Shader" uid="uid://cfm4qwo6s8kq1" path="res://src/3d/Scenes/objects/Lore Puzzle/Puzzle_Box.gdshader" id="8_la8vx"]
 [ext_resource type="Texture2D" uid="uid://fc8w4hnkuwhl" path="res://src/3d/Assets/Multitool/Futuristic Rotated Multitool HUD Emblem.png" id="10_8gup0"]
 [ext_resource type="PackedScene" uid="uid://ye12hn63pwuw" path="res://src/3d/Scenes/objects/Lore Puzzle/math_puzzle.tscn" id="10_la8vx"]
+[ext_resource type="PackedScene" uid="uid://db1xjg0oxsqld" path="res://src/3d/Scenes/objects/LorePage.tscn" id="14_0mgil"]
+[ext_resource type="Resource" uid="uid://cipsiku5a51ph" path="res://src/3d/Resources/Lore/Expedition report.tres" id="15_c7c5s"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_omtde"]
 resource_name = "Cube"
@@ -1136,3 +1138,19 @@ use_2d_override_scale = true
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Lore puzzle model box/StaticBody3D" unique_id=285856149]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 10.59817, 0)
 shape = SubResource("BoxShape3D_r5iys")
+
+[node name="LoreStart" type="Marker3D" parent="Lore puzzle model box" unique_id=374067341]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.4726205, 0, 0)
+
+[node name="LoreEnd" type="Marker3D" parent="Lore puzzle model box" unique_id=780253931]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.7153635, -5.1717706, 0)
+
+[node name="LorePage" parent="Lore puzzle model box" unique_id=1842980881 instance=ExtResource("14_0mgil")]
+transform = Transform3D(-9.846456e-08, 19.87274, 2.2526064, 8.686651e-07, 2.2526064, -19.87274, -20, 0, -8.7422785e-07, 2.6807303, 0, -0.2639339)
+collision_mask = 0
+lore_data = ExtResource("15_c7c5s")
+
+[node name="MeshInstance3D" parent="Lore puzzle model box/LorePage" index="0" unique_id=1467722977]
+layers = 0
+
+[editable path="Lore puzzle model box/LorePage"]

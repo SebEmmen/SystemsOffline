@@ -1,6 +1,7 @@
 [gd_resource type="Resource" script_class="LoreData" format=3 uid="uid://cpcqyswocnq06"]
 
 [ext_resource type="Script" uid="uid://dv2k514wa2e5i" path="res://src/2d/Scripts/lore_data.gd" id="1_dqrrc"]
+[ext_resource type="FontFile" uid="uid://bb2octp1dlvtc" path="res://src/2d/Fonts/Systems-Offline (2).ttf" id="1_x84s1"]
 
 [resource]
 script = ExtResource("1_dqrrc")
@@ -10,4 +11,5 @@ body = "CAN SOMEONE PLEASE FIX THE ELEVATOR!!!!! I was stuck in there AGAIN and 
 Please make sure the elevator is fixed, PROPERLY this time
 Regards: Luwak
 "
+alien_font = ExtResource("1_x84s1")
 metadata/_custom_type_script = "uid://dv2k514wa2e5i"

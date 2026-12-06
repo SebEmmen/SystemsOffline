@@ -140,6 +140,17 @@ func interact() -> void:
 	if not can_interact:
 		return
 
+	if is_in_group("locked_lore_reward"):
+		return
+
+	# Lore pages always open the LoreViewer.
+	# They should never be picked up.
+	if lore_data:
+		play_primary_se()
+		record_quest_event()
+		_open_lore_viewer()
+		return
+
 	match interaction_type:
 
 		InteractionType.PICKUP:
@@ -149,15 +160,10 @@ func interact() -> void:
 					"pickup_multitool_key"
 				)
 
-				if not lore_data:
+				if object_ref:
 					object_ref.visible = false
 
 			play_primary_se()
-
-			if lore_data:
-				record_quest_event()
-				_open_lore_viewer()
-				return
 
 			if item_data:
 				Notification.show_pickup_notification(
