@@ -449,8 +449,6 @@ func _try_connect_to_socket() -> bool:
 			closest_distance = distance
 	if closest == null:
 		return false
-	closest.play_primary_se()
-	closest.play_secondary_se()
 	connect_to_socket(closest)
 	return true
 
@@ -462,6 +460,8 @@ func connect_to_socket(socket: WireSocket) -> void:
 	is_plugged = true
 	is_dragging = false
 	is_returning = false
+	socket.play_primary_se()
+	socket.play_secondary_se()
 	socket.connect_wire()
 	_set_endpoint(socket.get_snap_position())
 	wire_end.global_basis = socket.snap_point.global_basis

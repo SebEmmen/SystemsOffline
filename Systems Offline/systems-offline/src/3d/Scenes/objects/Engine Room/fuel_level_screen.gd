@@ -214,6 +214,8 @@ func _complete_puzzle() -> void:
 		return
 	is_solved = true
 	_deselect()
+	
+	Notification.dialogue_sequence(DialogueLines.Fixing_Engine, DialogueLines.Fixing_Engine_Audio, 1.0)
 
 	if puzzle_id != "":
 		SaveManager.complete_puzzle(puzzle_id)
