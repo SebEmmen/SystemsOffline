@@ -212,16 +212,29 @@ func _pour(from: int, to: int) -> void:
 func _complete_puzzle() -> void:
 	if is_solved:
 		return
+
 	is_solved = true
 	_deselect()
-	
-	Notification.dialogue_sequence(DialogueLines.Fixing_Engine, DialogueLines.Fixing_Engine_Audio, 1.0)
 
-	if puzzle_id != "":
+	# Complete the fuel level puzzle.
+	if not puzzle_id.is_empty():
 		SaveManager.complete_puzzle(puzzle_id)
-		if auto_save_on_complete:
-			SaveManager.save_game()
+
+	# Notify FuelPuzzleComponent that the boiler is solved.
 	solved.emit()
+
+	# Save after both puzzle completion events.
+	if auto_save_on_complete:
+		SaveManager.save_game()
+
+	# Unlock the next story objective after the dialogue.
+	Notification.dialogue_sequence(
+		DialogueLines.Fixing_Engine,
+		DialogueLines.Fixing_Engine_Audio,
+		1.0,
+		"telescope_room_instructed"
+	)
+
 	print("Completed puzzle id: '", puzzle_id, "'")
 
 

@@ -16,6 +16,9 @@ const QUEST_ORDER: Array[String] = [
 	"tutorial",
 	"elevator",
 	"communications",
+	"laboratory",
+	"engine_repair",
+	"engine_terminal",
 	"multitool"
 ]
 
@@ -26,6 +29,10 @@ const QUESTS := {
 			"escape_room": "tutorial_room_escaped",
 			"explore_ship": "engine_room_instructed",
 			"reach_engine": "engine_room_reached",
+			"alternate_route": "engine_room_reached",
+			"gravity_pads": "gravity_route_used",
+			"repair_engine": "boiler_completed",
+			"reach_telescope": "telescope_room_reached",
 			"escape_spaceship": "spaceship_escaped"
 		}
 	},
@@ -55,6 +62,33 @@ const QUESTS := {
 		}
 	},
 
+	"laboratory": {
+		"title": "Investigate the Laboratory",
+		"objectives": {
+			"explore": "lab_terminal_discovered",
+			"power": "lab_power_on",
+			"puzzle": "lab_puzzle_completed"
+		}
+	},
+
+	"engine_terminal": {
+		"title": "Investigate the Engine Terminal",
+		"objectives": {
+			"power": "engine_terminal_power_on",
+			"puzzle": "engine_upgrade_puzzle_completed",
+			"door": "engine_door_opened"
+		}
+	},
+
+	"engine_repair": {
+		"title": "Restore the Engine",
+		"objectives": {
+			"fuel": "engine_fuel_added",
+			"pipes": "engine_pipes_connected",
+			"levels": "engine_levels_corrected"
+		}
+	},
+
 	"multitool": {
 		"title": "Complete the Multitool",
 		"objectives": {
@@ -74,6 +108,10 @@ const OBJECTIVE_ORDER := {
 		"escape_room",
 		"explore_ship",
 		"reach_engine",
+		"alternate_route",
+		"gravity_pads",
+		"repair_engine",
+		"reach_telescope",
 		"escape_spaceship"
 	],
 
@@ -93,6 +131,24 @@ const OBJECTIVE_ORDER := {
 		"puzzle"
 	],
 
+	"laboratory": [
+		"explore",
+		"power",
+		"puzzle"
+	],
+
+	"engine_terminal": [
+		"power",
+		"puzzle",
+		"door"
+	],
+
+	"engine_repair": [
+		"fuel",
+		"pipes",
+		"levels"
+	],
+
 	"multitool": [
 		"key",
 		"body",
@@ -108,6 +164,10 @@ const OBJECTIVE_NAMES := {
 		"escape_room": "Find a way out of this room",
 		"explore_ship": "Explore the ship for a way out",
 		"reach_engine": "Reach the engine room",
+		"alternate_route": "Find another way into the engine room",
+		"gravity_pads": "Investigate the gravity pads around the ship",
+		"repair_engine": "Restore the engine",
+		"reach_telescope": "Reach the telescope room",
 		"escape_spaceship": "Escape the spaceship"
 	},
 
@@ -125,6 +185,24 @@ const OBJECTIVE_NAMES := {
 	"communications": {
 		"power": "Restore power to the screens",
 		"puzzle": "Decipher the communications panel"
+	},
+
+	"laboratory": {
+		"explore": "Search the laboratory for anything useful",
+		"power": "Restore power to the laboratory terminal",
+		"puzzle": "Solve the laboratory terminal puzzle"
+	},
+
+	"engine_terminal": {
+		"power": "Restore power to the engine room terminal",
+		"puzzle": "Solve the engine room terminal puzzle",
+		"door": "Open the jammed door between the laboratory and engine room"
+	},
+
+	"engine_repair": {
+		"fuel": "Fill the tank with engine fuel",
+		"pipes": "Reconnect the pipes",
+		"levels": "Adjust the fuel tank levels"
 	},
 
 	"multitool": {
@@ -188,6 +266,32 @@ func _on_puzzle_completed(id: String) -> void:
 
 		"reboot_elevator":
 			record_event("elevator_rebooted")
+
+		"lab", "wires_puzzle_lab":
+			record_event("lab_power_on")
+
+		"lab_upgrade", "gravity_upgrade":
+			record_event("lab_puzzle_completed")
+
+		"engine", "wires_puzzle_engine":
+			record_event("engine_terminal_power_on")
+
+		"engine_upgrade", "strength_upgrade":
+			record_event("engine_upgrade_puzzle_completed")
+
+		"fuel_adding_puzzle":
+			record_event("engine_fuel_added")
+
+		"Pipes":
+			record_event("engine_pipes_connected")
+
+		"fuel_fill_puzzle":
+			record_event("engine_levels_corrected")
+			record_event("boiler_completed")
+
+		"boiler":
+			record_event("boiler_completed")
+
 # --------------------------------------------------
 # RESET
 # --------------------------------------------------
@@ -226,6 +330,16 @@ func _evaluate_progression() -> void:
 
 		if not has_event("elevator_controls_understood"):
 			record_event("elevator_controls_understood")
+
+	# Infer only gameplay prerequisites, never dialogue completion.
+	if has_event("lab_power_on") or has_event("lab_puzzle_completed") or has_event("gravity_upgrade_acquired"):
+		record_event("lab_terminal_discovered")
+		record_event("gravity_upgrade_discovered")
+	if has_event("engine_terminal_power_on") or has_event("engine_upgrade_puzzle_completed") or has_event("strength_upgrade_acquired"):
+		record_event("engine_terminal_discovered")
+		record_event("strength_upgrade_discovered")
+	if has_event("engine_room_reached"):
+		record_event("gravity_route_used")
 
 	_evaluating_progression = false
 # --------------------------------------------------
@@ -273,7 +387,7 @@ func record_event(event_id: String) -> void:
 		var objectives: Dictionary = QUESTS[quest_id]["objectives"]
 
 		for objective_id in objectives.keys():
-			if objectives[objective_id] == event_id:
+			if objectives[objective_id] == event_id and is_objective_visible(quest_id, str(objective_id)):
 				objective_completed.emit(
 					quest_id,
 					str(objective_id)
@@ -304,7 +418,7 @@ func record_event(event_id: String) -> void:
 		for objective_id in get_objective_ids(quest_id):
 			var key: String = quest_id + ":" + objective_id
 			var newly_visible := not bool(previous_visible[key]) and is_objective_visible(quest_id, objective_id)
-			var just_completed := str(objectives[objective_id]) == event_id
+			var just_completed := str(objectives[objective_id]) == event_id and is_objective_visible(quest_id, objective_id)
 			if newly_visible or just_completed:
 				changed = true
 				if not updated.has(objective_id):
@@ -321,6 +435,24 @@ func record_event(event_id: String) -> void:
 # --------------------------------------------------
 # JOURNAL NOTIFICATIONS
 # --------------------------------------------------
+
+
+# --------------------------------------------------
+# LAB / ENGINE INTERACTION HOOKS
+# --------------------------------------------------
+
+func discover_upgrade_terminal(terminal: String, inspect_screen: bool = false) -> void:
+	match terminal:
+		"lab":
+			record_event("lab_terminal_discovered")
+			record_event("gravity_upgrade_discovered")
+			if inspect_screen and has_event("lab_power_on"):
+				record_event("lab_terminal_inspected")
+		"engine":
+			record_event("engine_terminal_discovered")
+			record_event("strength_upgrade_discovered")
+			if inspect_screen and has_event("engine_terminal_power_on"):
+				record_event("engine_terminal_inspected")
 
 
 func mark_quest_unread(quest_id: String) -> void:
@@ -418,6 +550,15 @@ func is_quest_unlocked(quest_id: String) -> bool:
 				or has_event("comms_puzzle_completed")
 			)
 
+		"laboratory":
+			return has_event("engine_door_jammed") or has_event("lab_terminal_discovered") or has_event("lab_power_on") or has_event("lab_puzzle_completed")
+
+		"engine_terminal":
+			return has_event("engine_terminal_discovered") or has_event("engine_terminal_power_on") or has_event("engine_upgrade_puzzle_completed") or has_event("strength_upgrade_acquired")
+
+		"engine_repair":
+			return has_event("boiler_inspected") or has_event("boiler_completed")
+
 		"multitool":
 			return (
 				has_event("multitool_container_discovered")
@@ -432,8 +573,22 @@ func get_main_quest_description() -> String:
 	if has_event("spaceship_escaped"):
 		return "Escape successful."
 
+	if has_event("telescope_room_reached"):
+		return "Investigate the telescope room."
+	if has_event("telescope_room_instructed"):
+		return "Find the telescope room."
+	if has_event("boiler_completed"):
+		return "The engine is operational again."
+	if has_event("engine_repair_instructed"):
+		return "Find out what is wrong with the engine and repair it."
 	if has_event("engine_room_reached"):
 		return "Investigate the engine room."
+	if has_event("gravity_use_instructed"):
+		return "Those unusual pads might help me reach the engine room."
+	if has_event("engine_door_jammed"):
+		return "The door is jammed. Search for another way into the engine room."
+	if has_event("lab_entered"):
+		return "Find the door to the engine room."
 
 	if has_event("engine_room_instructed"):
 		if has_event("elevator_rebooted"):
@@ -456,6 +611,13 @@ func is_objective_visible(
 	if _debug_all_quests_unlocked:
 		return objective_id in get_objective_ids(quest_id)
 
+	# Route hints are only relevant if the player received them.
+	if quest_id == "main":
+		if objective_id == "alternate_route" and not has_event("engine_door_jammed"):
+			return false
+		if objective_id == "gravity_pads" and not has_event("gravity_use_instructed"):
+			return false
+
 	# Never hide an objective already completed.
 	if is_objective_completed(quest_id, objective_id):
 		return true
@@ -472,6 +634,18 @@ func is_objective_visible(
 
 				"reach_engine":
 					return has_event("engine_room_instructed")
+
+				"alternate_route":
+					return has_event("engine_door_jammed")
+
+				"gravity_pads":
+					return has_event("gravity_use_instructed")
+
+				"repair_engine":
+					return has_event("engine_repair_instructed")
+
+				"reach_telescope":
+					return has_event("telescope_room_instructed")
 
 				"escape_spaceship":
 					return false
@@ -511,6 +685,39 @@ func is_objective_visible(
 						has_event("comms_power_on")
 						and has_event("comms_panel_inspected")
 					)
+
+		"laboratory":
+			match objective_id:
+				"explore":
+					return has_event("engine_door_jammed")
+
+				"power":
+					return has_event("lab_terminal_discovered")
+
+				"puzzle":
+					return has_event("lab_power_on") and has_event("lab_terminal_inspected")
+
+		"engine_terminal":
+			match objective_id:
+				"power":
+					return has_event("engine_terminal_discovered")
+
+				"puzzle":
+					return has_event("engine_terminal_power_on") and has_event("engine_terminal_inspected")
+
+				"door":
+					return has_event("strength_upgrade_acquired")
+
+		"engine_repair":
+			match objective_id:
+				"fuel":
+					return has_event("boiler_inspected")
+
+				"pipes":
+					return has_event("boiler_inspected")
+
+				"levels":
+					return has_event("boiler_inspected")
 
 		"multitool":
 			match objective_id:
@@ -567,6 +774,8 @@ func is_quest_completed(quest_id: String) -> bool:
 	var objectives: Dictionary = QUESTS[quest_id]["objectives"]
 
 	for objective_id in objectives.keys():
+		if quest_id == "main" and objective_id in ["alternate_route", "gravity_pads"]:
+			continue
 		var event_id: String = objectives[objective_id]
 
 		if not has_event(event_id):
@@ -634,7 +843,9 @@ func get_active_quest() -> String:
 
 		if is_quest_unlocked(quest_id) \
 		and not is_quest_completed(quest_id):
-			return quest_id
+			for objective_id in get_objective_ids(quest_id):
+				if is_objective_visible(quest_id, objective_id) and not is_objective_completed(quest_id, objective_id):
+					return quest_id
 
 	if not is_quest_completed("main"):
 		return "main"
@@ -725,6 +936,33 @@ func get_quest_description(quest_id: String) -> String:
 				return "The screens are working. I should investigate them."
 
 			return "None of these screens seem to be working."
+
+		"laboratory":
+			if has_event("lab_puzzle_completed"):
+				return "The terminal is working. There is a new multitool component."
+			if has_event("lab_power_on"):
+				return "The terminal has power. I should investigate its screen."
+			if has_event("lab_terminal_discovered"):
+				return "The terminal has no power. Perhaps I can restore it."
+			return "There might be something in the laboratory that can help me."
+
+		"engine_terminal":
+			if has_event("engine_door_opened"):
+				return "The passage between the laboratory and engine room is open."
+			if has_event("strength_upgrade_acquired"):
+				return "The new upgrade might help me open that jammed door."
+			if has_event("engine_upgrade_puzzle_completed"):
+				return "The terminal has released another multitool component."
+			if has_event("engine_terminal_power_on"):
+				return "The terminal is powered. I should investigate the screen."
+			return "I need to restore power to this terminal."
+
+		"engine_repair":
+			if is_quest_completed("engine_repair"):
+				return "All three boiler checks are complete."
+			if has_event("engine_fuel_added") and has_event("engine_pipes_connected"):
+				return "The fuel and pipes are ready. I can now adjust the tank levels."
+			return "The boiler needs fuel, connected pipes and correct tank levels."
 
 		"multitool":
 			if is_quest_completed("multitool"):
@@ -831,7 +1069,19 @@ func synchronize_saved_progress() -> void:
 		"comms",
 		"wires_puzzle_elevator",
 		"wires_puzzle_comms",
-		"reboot_elevator"
+		"reboot_elevator",
+		"lab",
+		"wires_puzzle_lab",
+		"lab_upgrade",
+		"gravity_upgrade",
+		"engine",
+		"wires_puzzle_engine",
+		"engine_upgrade",
+		"strength_upgrade",
+		"fuel_adding_puzzle",
+		"Pipes",
+		"fuel_fill_puzzle",
+		"boiler"
 	]
 
 	for id in puzzle_ids:
@@ -842,7 +1092,9 @@ func synchronize_saved_progress() -> void:
 		record_event("comms_puzzle_completed")
 
 	_evaluate_progression()
-
+	if has_translation_capability():
+		if not has_event("engine_room_instructed"):
+			translation_available.emit()
 
 
 
@@ -865,7 +1117,32 @@ const DEBUG_QUEST_EVENTS: Array[String] = [
 	"engine_room_instructed",
 	"elevator_reboot_screen_inspected",
 	"elevator_rebooted",
-	"engine_room_reached"
+	"lab_entered",
+	"engine_door_jammed",
+	"lab_terminal_discovered",
+	"gravity_upgrade_discovered",
+	"lab_power_on",
+	"lab_terminal_inspected",
+	"lab_puzzle_completed",
+	"gravity_upgrade_acquired",
+	"gravity_use_instructed",
+	"gravity_route_used",
+	"engine_room_reached",
+	"engine_repair_instructed",
+	"boiler_inspected",
+	"engine_terminal_discovered",
+	"strength_upgrade_discovered",
+	"engine_terminal_power_on",
+	"engine_terminal_inspected",
+	"engine_upgrade_puzzle_completed",
+	"strength_upgrade_acquired",
+	"engine_door_opened",
+	"engine_fuel_added",
+	"engine_pipes_connected",
+	"engine_levels_corrected",
+	"boiler_completed",
+	"telescope_room_instructed",
+	"telescope_room_reached"
 ]
 
 
@@ -906,6 +1183,10 @@ func debug_next_quest_step() -> void:
 				"comms_upgrade"
 			)
 
+		"gravity_upgrade_acquired":
+			SaveManager.complete_multitool_part("gravity_upgrade")
+		"strength_upgrade_acquired":
+			SaveManager.complete_multitool_part("strength_upgrade")
 		_:
 			record_event(event_id)
 

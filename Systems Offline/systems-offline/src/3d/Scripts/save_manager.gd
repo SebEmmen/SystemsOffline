@@ -215,7 +215,6 @@ func load_game() -> void:
 			"SaveManager: Invalid quest data. Resetting quests."
 		)
 		QuestManager.reset_progress()
-	QuestManager.synchronize_saved_progress()
 	# ----------------------------------------------
 	# LOAD SCENE
 	# ----------------------------------------------
@@ -237,7 +236,7 @@ func load_game() -> void:
 		return
 
 	player.load_save_data(save_data["player"])
-
+	QuestManager.synchronize_saved_progress()
 	print("Game loaded!")
 	print(
 		"Loaded tutorial flag: ",

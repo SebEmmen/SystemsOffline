@@ -174,6 +174,47 @@ func ready_door() -> void:
 	left_handle_original_position = left_handle.position
 	right_handle_original_position = right_handle.position
 
+	# Restore a permanently opened door.
+	if not door_opened_quest_event.is_empty():
+		if QuestManager.has_event(
+			door_opened_quest_event
+		) and jammed_door:
+
+			permanently_open = true
+			jammed_door = false
+			locked = false
+			is_open = true
+			open = true
+			first_time = false
+			want_open = true
+			can_interact = false
+
+			left_door.position = (
+				left_closed_position
+				+ Vector3.LEFT * slide_distance
+			)
+
+			right_door.position = (
+				right_closed_position
+				+ Vector3.RIGHT * slide_distance
+			)
+
+			if is_instance_valid(jammed_crate) \
+			and is_instance_valid(crate_target):
+				jammed_crate.global_position.x = (
+					crate_target.global_position.x
+				)
+				jammed_crate.global_position.z = (
+					crate_target.global_position.z
+				)
+
+			stop_jammed_sparks()
+			toggle_handle_light(true, false)
+
+			left_handle.hide()
+			right_handle.hide()
+
+			return
 	toggle_handle_light(!locked, locked)
 
 	if jammed_door:
@@ -191,7 +232,8 @@ func interact_door() -> void:
 
 			if not SaveManager.has_played_dialogue("Locked_Engine"):
 				SaveManager.mark_dialogue_played("Locked_Engine")
-				Notification.dialogue_sequence(DialogueLines.Locked_Engine, DialogueLines.Locked_Engine_Audio)
+				Notification.dialogue_sequence(DialogueLines.Locked_Engine, DialogueLines.Locked_Engine_Audio, 0.0, "engine_door_jammed")
+				
 			else:
 				Notification.say("It's jammed. I need more strength to force it open.",
 					"PLAYER",
@@ -300,6 +342,13 @@ func force_open_door() -> void:
 
 	toggle_handle_light(true, false)
 	hide_handles_after_delay()
+
+	# Record successful door opening.
+	record_specific_quest_event(
+		door_opened_quest_event
+	)
+
+	SaveManager.save_game()
 
 	#player.enable_controls()
 

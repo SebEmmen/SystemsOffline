@@ -145,8 +145,6 @@ func interact() -> void:
 				print("[MULTITOOL] Dial puzzle not completed")
 				return
 			
-			if SaveManager.is_multitool_part_complete("pickup_multitool"):
-				Notification.dialogue_sequence(DialogueLines.First_Dialogue, DialogueLines.First_Dialogue_Audio, 2.1)
 
 			interact_upgrade()
 
@@ -196,9 +194,6 @@ func body_interact() -> void:
 		true,
 		2.1
 	)
-	
-	if SaveManager.is_multitool_part_complete("comms_upgrade"):
-		Notification.dialogue_sequence(DialogueLines.First_Dialogue, DialogueLines.First_Dialogue_Audio, 4.2)
 
 	Inventory.add_item(item_data)
 
