@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="LoreData" format=3 uid="uid://b80frc5nuslvg"]
+
+[ext_resource type="Script" uid="uid://dv2k514wa2e5i" path="res://src/2d/Scripts/lore_data.gd" id="1_y17e4"]
+
+[resource]
+script = ExtResource("1_y17e4")
+title = "We made a mistake!"
+subtitle = "Entry 3"
+body = "We discovered that we might have overestimated the capabilities of the Birds. They appear not be the dominant species despite of their biological advantage. 
+
+Instead the dominant species are a type of hairless monkey that seems to be highly intelligent and in control of the majority of local resources. 
+
+Our plan to infiltrate bird society with a disguise seems to be a bust"

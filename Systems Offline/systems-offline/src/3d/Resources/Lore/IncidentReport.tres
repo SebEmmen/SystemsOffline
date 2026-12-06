@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="LoreData" format=3 uid="uid://e0ohw0t0emol"]
+
+[ext_resource type="Script" uid="uid://dv2k514wa2e5i" path="res://src/2d/Scripts/lore_data.gd" id="1_findh"]
+
+[resource]
+script = ExtResource("1_findh")
+title = "Incident report"
+body = "We had an incident during a biological examination on the species called dove. Carmon tried to see if our subject was able to operate complex machinery. 
+
+During the test the dove managed to slip through an open vent. 
+
+We immediately started a search and rescue operation but as of yet our efforts have been ineffective."

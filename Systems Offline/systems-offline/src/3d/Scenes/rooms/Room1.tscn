@@ -69,6 +69,7 @@
 [ext_resource type="Texture2D" uid="uid://b3egusddibcfm" path="res://src/3d/Assets/General reuseable assets/Lore puzzle model box_Cube.png" id="55_rtr2j"]
 [ext_resource type="PackedScene" uid="uid://drasxyj2nmf0a" path="res://src/3d/Scenes/objects/Chair.tscn" id="57_nvpkd"]
 [ext_resource type="Texture2D" uid="uid://cevbfy6gikdpn" path="res://src/3d/Scenes/objects/Screens/human png.png" id="64_27ann"]
+[ext_resource type="Resource" uid="uid://cipsiku5a51ph" path="res://src/3d/Resources/Lore/Expedition report.tres" id="64_log47"]
 [ext_resource type="Resource" uid="uid://brb71d7y77g0x" path="res://src/3d/Resources/Multitool.tres" id="65_8iy1x"]
 [ext_resource type="PackedScene" uid="uid://c72sbmldtcaei" path="res://src/3d/Scenes/objects/Multitool/multitool_piece_1.tscn" id="65_i6svr"]
 [ext_resource type="PackedScene" uid="uid://duifu2far73vl" path="res://src/3d/Scenes/objects/Monitor.tscn" id="65_rwc1x"]
@@ -158,6 +159,7 @@
 [ext_resource type="Texture2D" uid="uid://bdtorhsmsbrfe" path="res://src/3d/Assets/General room floor_Ucupaint Plane Color.png" id="133_bhvvr"]
 [ext_resource type="PackedScene" uid="uid://co0mntaamx60w" path="res://src/3d/Scenes/objects/wire puzzles/BridgeControls.tscn" id="135_clegn"]
 [ext_resource type="Resource" uid="uid://cpcqyswocnq06" path="res://src/3d/Resources/Lore/Fix the elevator complaint.tres" id="144_201cp"]
+[ext_resource type="Resource" uid="uid://q1b5t4gwnuyx" path="res://src/3d/Resources/Lore/Coffee machine malfunction complaint.tres" id="146_log47"]
 [ext_resource type="PackedScene" uid="uid://pwcg50qs0s36" path="res://src/3d/Scenes/objects/3d 2d scenes/Outside world.scn" id="155_l81bq"]
 [ext_resource type="PackedScene" uid="uid://chko3o1y8kqgt" path="res://src/3d/Scenes/objects/3d 2d scenes/Sky.scn" id="156_vhosf"]
 [ext_resource type="PackedScene" uid="uid://ncgvxl6bbemd" path="res://src/3d/Scenes/objects/3d 2d scenes/Ground.scn" id="157_al12k"]
@@ -2341,8 +2343,12 @@ transform = Transform3D(0.23961195, 0, -0.18051626, 0, 0.3, 0, 0.18051626, 0, 0.
 [node name="PuzzleBox2" parent="CommsRoom" unique_id=849263199 instance=ExtResource("111_we7eg")]
 transform = Transform3D(-2.1855695e-09, 0, 0.05, 0, 0.05, 0, -0.05, 0, -2.1855695e-09, 14.6457, 1.6912704, -74.39977)
 
-[node name="Lore puzzle model box" parent="CommsRoom/PuzzleBox2" index="1" unique_id=823798465 node_paths=PackedStringArray("player", "player_camera", "transition_camera")]
+[node name="Lore puzzle model box" parent="CommsRoom/PuzzleBox2" index="1" unique_id=823798465 node_paths=PackedStringArray("lore_reward", "lore_reward_interactable", "lore_start", "lore_end", "player", "player_camera", "transition_camera")]
 lore_puzzle_id = "lore_puzzle_comms"
+lore_reward = NodePath("../../Lore Snippets/PuzzleBoxLore")
+lore_reward_interactable = NodePath("../../Lore Snippets/PuzzleBoxLore")
+lore_start = NodePath("LoreStart")
+lore_end = NodePath("LoreEnd")
 player = NodePath("../../../ProtoController")
 player_camera = NodePath("../../../ProtoController/Head/Camera3D")
 transition_camera = NodePath("../../../TransitionCamera")
@@ -2353,6 +2359,9 @@ mesh = SubResource("ArrayMesh_log47")
 [node name="MathPuzzle" parent="CommsRoom/PuzzleBox2/Lore puzzle model box/SubViewport" parent_id_path=PackedInt32Array(849263199, 825438630) index="0" unique_id=2080747034]
 equations = ["■ + ⬤ = 11", "▲ * ⬤ = 12", "◆ - ■ = 2", "⬤ + ⬤ + ⬤ = 12"]
 solution = Array[int]([7, 4, 3, 9])
+
+[node name="LoreEnd" parent="CommsRoom/PuzzleBox2/Lore puzzle model box" index="36" unique_id=780253931]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.45733547, -25.557817, 0)
 
 [node name="Multitool key" parent="CommsRoom" unique_id=551226247 node_paths=PackedStringArray("object_ref", "player") instance=ExtResource("67_nvpkd")]
 transform = Transform3D(-0.06757629, 0, -0.07371189, -0.009402253, 0.09918315, 0.008619632, 0.073109776, 0.01275541, -0.0670243, 13.833286, 1.3810412, -64.80668)
@@ -3258,6 +3267,14 @@ omni_attenuation = 0.5
 
 [node name="Lore Snippets" type="Node" parent="CommsRoom" unique_id=1566346886]
 
+[node name="PuzzleBoxLore" parent="CommsRoom/Lore Snippets" unique_id=1842980881 node_paths=PackedStringArray("player", "player_camera", "transition_camera") instance=ExtResource("18_87jhk")]
+transform = Transform3D(-0.99999994, 8.742277e-08, -3.8213705e-15, 0, -4.3711385e-08, -0.9999999, -8.742277e-08, -0.99999994, 4.3711385e-08, 14.609691, 2.225778, -74.34573)
+visible = false
+player = NodePath("../../../ProtoController")
+player_camera = NodePath("../../../ProtoController/Head/Camera3D")
+transition_camera = NodePath("../../../TransitionCamera")
+lore_data = ExtResource("64_log47")
+
 [node name="Low quality wires" parent="CommsRoom/Lore Snippets" unique_id=1946715055 node_paths=PackedStringArray("player", "player_camera", "transition_camera") instance=ExtResource("18_87jhk")]
 transform = Transform3D(0.3516247, 0, 0.9361411, 0, 1, 0, -0.9361411, 0, 0.3516247, -5.5931525, 1.8964123, -62.09414)
 player = NodePath("../../../ProtoController")
@@ -3630,13 +3647,20 @@ omni_attenuation = -0.5
 [node name="PuzzleBox" parent="Elevator Room" unique_id=1592141933 instance=ExtResource("111_we7eg")]
 transform = Transform3D(-1.8156361e-09, -0.041536905, -0.027833167, 0.05, -2.1855697e-09, 1.4512716e-16, -1.2166267e-09, -0.027833167, 0.041536905, 7.745135, 0.13483247, -44.44093)
 
-[node name="Lore puzzle model box" parent="Elevator Room/PuzzleBox" index="1" unique_id=823798465 node_paths=PackedStringArray("player", "player_camera", "transition_camera")]
+[node name="Lore puzzle model box" parent="Elevator Room/PuzzleBox" index="1" unique_id=823798465 node_paths=PackedStringArray("lore_reward", "lore_reward_interactable", "lore_start", "lore_end", "player", "player_camera", "transition_camera")]
+lore_reward = NodePath("../../Lore Snippets/PuzzleBoxLore")
+lore_reward_interactable = NodePath("../../Lore Snippets/PuzzleBoxLore")
+lore_start = NodePath("LoreStart")
+lore_end = NodePath("LoreEnd")
 player = NodePath("../../../ProtoController")
 player_camera = NodePath("../../../ProtoController/Head/Camera3D")
 transition_camera = NodePath("../../../TransitionCamera")
 
 [node name="Screen" parent="Elevator Room/PuzzleBox/Lore puzzle model box" index="11" unique_id=1255419613]
 mesh = SubResource("ArrayMesh_47txd")
+
+[node name="LoreEnd" parent="Elevator Room/PuzzleBox/Lore puzzle model box" index="36" unique_id=780253931]
+transform = Transform3D(0.99999994, -2.6645353e-15, 0, 5.3290705e-15, 0.99999994, -2.9802322e-08, 1.7763568e-15, 2.9802322e-08, 0.99999994, -2.59665, -19.136658, 6.1035156e-05)
 
 [node name="ScreenLayout2" parent="Elevator Room" unique_id=1881964027 instance=ExtResource("118_10sme")]
 transform = Transform3D(3.0746357e-08, -0.7033948, 0.7107993, -0.9999998, -4.371139e-08, 0, 3.1070023e-08, -0.7107994, -0.70339465, 3.8706, 3.1017485, -30.071686)
@@ -3701,6 +3725,14 @@ omni_range = 0.47161943
 omni_attenuation = 0.5
 
 [node name="Lore Snippets" type="Node" parent="Elevator Room" unique_id=853165256]
+
+[node name="PuzzleBoxLore" parent="Elevator Room/Lore Snippets" unique_id=209105486 node_paths=PackedStringArray("player", "player_camera", "transition_camera") instance=ExtResource("18_87jhk")]
+transform = Transform3D(0.5220683, 0, 0.85290366, 0, 1, 0, -0.85290366, 0, 0.5220683, 7.340083, 0.0968864, -44.685303)
+visible = false
+player = NodePath("../../../ProtoController")
+player_camera = NodePath("../../../ProtoController/Head/Camera3D")
+transition_camera = NodePath("../../../TransitionCamera")
+lore_data = ExtResource("146_log47")
 
 [node name="LorePage" parent="Elevator Room/Lore Snippets" unique_id=1386946081 node_paths=PackedStringArray("player", "player_camera", "transition_camera") instance=ExtResource("18_87jhk")]
 transform = Transform3D(-0.9756416, 0, 0.21937068, 0, 1, 0, -0.21937068, 0, -0.9756416, -9.554555, 1.2958655, -33.373615)
@@ -4245,7 +4277,6 @@ transform = Transform3D(-0.22868973, 0, 0.3034815, 0, 0.38, 0, -0.3034815, 0, -0
 [editable path="Tutorial Room/Crates/CrateCode(7)/Final_Crate base"]
 [editable path="Tutorial Room/Crates/Fallen Crate With Key"]
 [editable path="CommsRoom/PuzzleBox2"]
-[editable path="CommsRoom/PuzzleBox2/Lore puzzle model box/LorePage"]
 [editable path="CommsRoom/WirePuzzleTest"]
 [editable path="CommsRoom/WirePuzzleTest/Wire Puzzle Comms"]
 [editable path="CommsRoom/WirePuzzleTest/Wire Puzzle Comms/Wire space small"]
@@ -4329,7 +4360,6 @@ transform = Transform3D(-0.22868973, 0, 0.3034815, 0, 0.38, 0, -0.3034815, 0, -0
 [editable path="Elevator Room/WirePuzzleElevator/ElevatorPuzzle/Draggable part/WireSocketBeginning/wire connection part"]
 [editable path="Elevator Room/WirePuzzleElevator/ElevatorPuzzle/Lid Wire space small"]
 [editable path="Elevator Room/PuzzleBox"]
-[editable path="Elevator Room/PuzzleBox/Lore puzzle model box/LorePage"]
 [editable path="Elevator Room/ScreenLayout2"]
 [editable path="Elevator Room/ScreenLayout2/MonitorScreen"]
 [editable path="Elevator Room/ScreenLayout3"]
