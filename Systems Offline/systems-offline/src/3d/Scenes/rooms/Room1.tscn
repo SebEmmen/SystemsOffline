@@ -162,7 +162,7 @@
 [ext_resource type="PackedScene" uid="uid://chko3o1y8kqgt" path="res://src/3d/Scenes/objects/3d 2d scenes/Sky.scn" id="156_vhosf"]
 [ext_resource type="PackedScene" uid="uid://ncgvxl6bbemd" path="res://src/3d/Scenes/objects/3d 2d scenes/Ground.scn" id="157_al12k"]
 [ext_resource type="PackedScene" uid="uid://b4xq8kkt6ndnu" path="res://src/3d/Scenes/objects/Crates/Crate big.tscn" id="157_bp6am"]
-[ext_resource type="PackedScene" uid="uid://b22pe64udlduo" path="res://src/3d/Scenes/objects/Screens/BluePrint.tscn" id="158_bp6am"]
+[ext_resource type="PackedScene" uid="uid://dxdcxggdnn04l" path="res://src/3d/Scenes/objects/Screens/BluePrint.tscn" id="158_bp6am"]
 [ext_resource type="PackedScene" uid="uid://bhl5syfh0gvvu" path="res://src/3d/Scenes/objects/Crates/Crate small.tscn" id="158_egvy2"]
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_0mhof"]
@@ -1814,6 +1814,7 @@ metadata/_editor_floor_ = Vector3(0, 1, 0)
 
 [node name="ProtoController" parent="." unique_id=1779789665 node_paths=PackedStringArray("hand_marker", "my_crosshairs", "my_HUD_labels") groups=["player"] instance=ExtResource("1_alw4e")]
 transform = Transform3D(0.99999976, 0, 0, 0, 0.9999999, 0, 0, 0, 0.99999994, -1.7957416, 0.016897082, -30.467205)
+collision_layer = 1
 can_gravity_invert = false
 hand_marker = NodePath("Head/HandMarker")
 sprint_speed = 10.0
@@ -1827,6 +1828,7 @@ transform = Transform3D(1, 1.7507773e-09, 0, -4.5474735e-12, 1, 2.2351742e-07, 0
 transform = Transform3D(1.0000002, 0, 0, 0, 1.0000001, 0, 0, 0, 1.0000002, 0, 0, 0)
 
 [node name="RayCast3D" parent="ProtoController/Head/Camera3D" index="0" unique_id=428450941 node_paths=PackedStringArray("interaction_label", "crosshair", "crosshair_view", "crosshair_hand", "view_label")]
+collision_mask = 1
 interaction_label = NodePath("../../../../HUD/InteractionLabel")
 crosshair = NodePath("../../../../HUD/Crosshair")
 crosshair_view = NodePath("../../../../HUD/ViewCrosshair")
@@ -1841,8 +1843,19 @@ upgrade_inputs = Array[StringName]([&"gravity_upgrade"])
 
 [node name="Multitool" parent="ProtoController/Head/Camera3D/MultitoolHolder" index="0" unique_id=51961434]
 visible = false
+multitool_part = 0
+multitool_id = ""
+
+[node name="Circle Piece" parent="ProtoController/Head/Camera3D/MultitoolHolder/Multitool/Circle Piece 1" parent_id_path=PackedInt32Array(1779789665, 51961434, 961166787) index="0" unique_id=412834913]
+visible = false
 
 [node name="eye left" parent="ProtoController/Head/Camera3D/MultitoolHolder/Multitool/Eye piece 2" parent_id_path=PackedInt32Array(1779789665, 51961434, 1195316989) index="0" unique_id=782421204]
+visible = false
+
+[node name="eye middle" parent="ProtoController/Head/Camera3D/MultitoolHolder/Multitool/Eye piece 3" parent_id_path=PackedInt32Array(1779789665, 51961434, 1442694302) index="0" unique_id=1103352389]
+visible = false
+
+[node name="eye right" parent="ProtoController/Head/Camera3D/MultitoolHolder/Multitool/Eye piece 4" parent_id_path=PackedInt32Array(1779789665, 51961434, 747606435) index="0" unique_id=1669369717]
 visible = false
 
 [node name="HUD" parent="." unique_id=1615179516 instance=ExtResource("6_1v5mr")]
@@ -2327,13 +2340,8 @@ transform = Transform3D(0.23961195, 0, -0.18051626, 0, 0.3, 0, 0.18051626, 0, 0.
 [node name="PuzzleBox2" parent="CommsRoom" unique_id=849263199 instance=ExtResource("111_we7eg")]
 transform = Transform3D(-2.1855695e-09, 0, 0.05, 0, 0.05, 0, -0.05, 0, -2.1855695e-09, 14.6457, 1.6912704, -74.39977)
 
-[node name="Lore puzzle model box" parent="CommsRoom/PuzzleBox2" index="1" unique_id=823798465 node_paths=PackedStringArray("lore_reward", "lore_reward_interactable", "lore_start", "lore_end", "lore_reward_light", "player", "player_camera", "transition_camera")]
+[node name="Lore puzzle model box" parent="CommsRoom/PuzzleBox2" index="1" unique_id=823798465 node_paths=PackedStringArray("player", "player_camera", "transition_camera")]
 lore_puzzle_id = "lore_puzzle_comms"
-lore_reward = NodePath("../../../Elevator Room/PuzzleBox/Lore puzzle model box/LorePage")
-lore_reward_interactable = NodePath("../../../Elevator Room/PuzzleBox/Lore puzzle model box/LorePage")
-lore_start = NodePath("LoreStart")
-lore_end = NodePath("LoreEnd")
-lore_reward_light = NodePath("LorePage/OmniLight3D")
 player = NodePath("../../../ProtoController")
 player_camera = NodePath("../../../ProtoController/Head/Camera3D")
 transition_camera = NodePath("../../../TransitionCamera")
@@ -2344,17 +2352,6 @@ mesh = SubResource("ArrayMesh_log47")
 [node name="MathPuzzle" parent="CommsRoom/PuzzleBox2/Lore puzzle model box/SubViewport" parent_id_path=PackedInt32Array(849263199, 825438630) index="0" unique_id=2080747034]
 equations = ["■ + ⬤ = 11", "▲ * ⬤ = 12", "◆ - ■ = 2", "⬤ + ⬤ + ⬤ = 12"]
 solution = Array[int]([7, 4, 3, 9])
-
-[node name="LoreEnd" parent="CommsRoom/PuzzleBox2/Lore puzzle model box" index="36" unique_id=780253931]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.114502, -33.72541, 0)
-
-[node name="LorePage" parent="CommsRoom/PuzzleBox2/Lore puzzle model box" index="37" unique_id=1842980881 node_paths=PackedStringArray("player", "player_camera", "transition_camera")]
-player = NodePath("../../../../ProtoController")
-player_camera = NodePath("../../../../ProtoController/Head/Camera3D")
-transition_camera = NodePath("../../../../TransitionCamera")
-
-[node name="MeshInstance3D" parent="CommsRoom/PuzzleBox2/Lore puzzle model box/LorePage" index="0" unique_id=1467722977]
-layers = 1
 
 [node name="Multitool key" parent="CommsRoom" unique_id=551226247 node_paths=PackedStringArray("object_ref", "player") instance=ExtResource("67_nvpkd")]
 transform = Transform3D(-0.06757629, 0, -0.07371189, -0.009402253, 0.09918315, 0.008619632, 0.073109776, 0.01275541, -0.0670243, 13.833286, 1.3810412, -64.80668)
@@ -3046,19 +3043,27 @@ quest_event_id = "multitool_acquired"
 [node name="Circle Piece 1" parent="CommsRoom/Final_Multitoolcase body/Multitool" index="0" unique_id=961166787]
 visible = false
 
+[node name="Circle Piece" parent="CommsRoom/Final_Multitoolcase body/Multitool/Circle Piece 1" index="0" unique_id=412834913]
+visible = false
+
 [node name="Eye piece 2" parent="CommsRoom/Final_Multitoolcase body/Multitool" index="1" unique_id=1195316989]
 visible = false
 
 [node name="eye left" parent="CommsRoom/Final_Multitoolcase body/Multitool/Eye piece 2" index="0" unique_id=782421204]
+visible = false
 surface_material_override/0 = null
 
 [node name="Eye piece 3" parent="CommsRoom/Final_Multitoolcase body/Multitool" index="2" unique_id=1442694302]
 visible = false
 
 [node name="eye middle" parent="CommsRoom/Final_Multitoolcase body/Multitool/Eye piece 3" index="0" unique_id=1103352389]
+visible = false
 surface_material_override/0 = null
 
 [node name="Eye piece 4" parent="CommsRoom/Final_Multitoolcase body/Multitool" index="3" unique_id=747606435]
+visible = false
+
+[node name="eye right" parent="CommsRoom/Final_Multitoolcase body/Multitool/Eye piece 4" index="0" unique_id=1669369717]
 visible = false
 
 [node name="Cylinder_006" parent="CommsRoom/Final_Multitoolcase body/GlassLidPivot/Glass Lid" parent_id_path=PackedInt32Array(754739194, 717662518) index="1" unique_id=1432880282]

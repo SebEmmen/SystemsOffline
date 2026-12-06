@@ -59,6 +59,7 @@ portrait = ExtResource("2_8n6vt")
 speed = 3
 strength = 2
 eyesight = 2
+camouflage = 0
 Diet = "Algae, Shrimp, Insects"
 metadata/_custom_type_script = "uid://ydqn1ed0laaa"
 
@@ -67,14 +68,15 @@ script = ExtResource("3_55dgl")
 bird_name = "Mutated Chicken"
 portrait = ExtResource("7_66d8h")
 speed = 2
-eyesight = 1
-camouflage = 1
+strength = 4
+eyesight = 2
+camouflage = 2
 Diet = "Grains, Insects"
 metadata/_custom_type_script = "uid://ydqn1ed0laaa"
 
 [sub_resource type="Resource" id="Resource_b8pxm"]
 script = ExtResource("3_55dgl")
-bird_name = "Mutated Chicken"
+bird_name = "Mutated Crow"
 portrait = ExtResource("8_m4b0s")
 speed = 3
 eyesight = 4
