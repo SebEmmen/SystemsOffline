@@ -105,6 +105,7 @@ func start_cinematic() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
 	animation_player.play("Opening")
+	
 
 
 
@@ -186,6 +187,7 @@ func finish_cinematic() -> void:
 	SaveManager.play_opening_cinematic = false
 
 	player.enable_controls()
+	QuestManager.record_event("opening_cinematic_completed")
 	SaveManager.save_game()
 	
 

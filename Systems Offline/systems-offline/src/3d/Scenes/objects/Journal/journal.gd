@@ -365,7 +365,7 @@ func update_quest_checkboxes(
 ) -> void:
 
 	var objectives := quest_page.get_node(
-		"MarginContainer/VBoxContainer/Objectives"
+		"MarginContainer/ScrollContainer/VBoxContainer/Objectives"
 	) as VBoxContainer
 
 	for objective_id in QuestManager.get_objective_ids(quest_id):
@@ -406,7 +406,7 @@ func update_quest_checkboxes(
 		)
 
 		label.add_theme_font_size_override(
-			"normal_font_size", 24
+			"normal_font_size", 23
 		)
 
 		# Completed objectives.
@@ -434,6 +434,8 @@ func update_quest_checkboxes(
 				+ "[/color]"
 			)
 
+		label.add_theme_color_override("default_color", Color("#493526"))
+		label.add_theme_constant_override("line_separation", 0)
 		label.text = "- " + objective_text
 
 		objectives.add_child(label)
@@ -876,9 +878,10 @@ func _on_quest_progress_changed() -> void:
 func add_quest_to_page(quest_id: String, container: Control) -> void:
 	var quest_page := Control.new()
 	quest_page.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	quest_page.clip_contents = true
 	var page_theme := Theme.new()
 	page_theme.default_font = left_text.get_theme_font("font")
-	page_theme.default_font_size = 24
+	page_theme.default_font_size = 23
 	page_theme.set_color("font_color", "Label", Color("#493526"))
 	quest_page.theme = page_theme
 	container.add_child(quest_page)
@@ -888,25 +891,47 @@ func add_quest_to_page(quest_id: String, container: Control) -> void:
 	margin.name = "MarginContainer"
 	quest_page.add_child(margin)
 	margin.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	for side in ["left", "right", "top", "bottom"]:
-		margin.add_theme_constant_override("margin_" + side, 12)
+	margin.add_theme_constant_override("margin_left", 12)
+	margin.add_theme_constant_override("margin_right", 12)
+	margin.add_theme_constant_override("margin_top", 12)
+	margin.add_theme_constant_override("margin_bottom", 24)
+	margin.mouse_filter = Control.MOUSE_FILTER_IGNORE
+
+	# Keep long quest pages inside the physical book.
+	var scroll := ScrollContainer.new()
+	scroll.name = "ScrollContainer"
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	scroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_AUTO
+	scroll.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	margin.add_child(scroll)
+
 	var vbox := VBoxContainer.new()
 	vbox.name = "VBoxContainer"
-	vbox.add_theme_constant_override("separation", 12)
-	margin.add_child(vbox)
+	vbox.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	vbox.add_theme_constant_override("separation", 7)
+	vbox.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	scroll.add_child(vbox)
 
 	var title := Label.new()
 	title.text = QuestManager.get_quest_title(quest_id)
 	title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	title.add_theme_font_size_override("font_size", 32)
+	title.add_theme_font_size_override("font_size", 30)
 	vbox.add_child(title)
-	if is_open and QuestManager.is_quest_unread(quest_id):
+
+	var status := Label.new()
+	status.add_theme_font_size_override("font_size", 18)
+	if QuestManager.is_quest_completed(quest_id):
+		status.text = "Quest completed"
+		status.add_theme_color_override("font_color", Color("#65764B"))
+	elif is_open and QuestManager.is_quest_unread(quest_id):
 		title.add_theme_color_override("font_color", Color("#a05a20"))
-		var fresh := Label.new()
-		fresh.text = "New journal entry"
-		fresh.add_theme_font_size_override("font_size", 19)
-		fresh.add_theme_color_override("font_color", Color("#a05a20"))
-		vbox.add_child(fresh)
+		status.text = "New journal entry"
+		status.add_theme_color_override("font_color", Color("#a05a20"))
+	else:
+		status.text = "In progress"
+		status.add_theme_color_override("font_color", Color("#6B5943"))
+	vbox.add_child(status)
 	vbox.add_child(HSeparator.new())
 
 	var description := Label.new()
@@ -916,9 +941,39 @@ func add_quest_to_page(quest_id: String, container: Control) -> void:
 
 	var objectives := VBoxContainer.new()
 	objectives.name = "Objectives"
-	objectives.add_theme_constant_override("separation", 8)
+	objectives.add_theme_constant_override("separation", 4)
+	objectives.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	vbox.add_child(objectives)
 	update_quest_checkboxes(quest_page, quest_id)
+
+	_fit_quest_page.call_deferred(scroll, vbox, title, status, description, objectives)
+
+
+func _fit_quest_page(
+	scroll: ScrollContainer,
+	vbox: VBoxContainer,
+	title: Label,
+	status: Label,
+	description: Label,
+	objectives: VBoxContainer
+) -> void:
+	# Try progressively smaller fonts; keep scrolling as a fallback.
+	for body_size in range(23, 19, -1):
+		if not is_instance_valid(scroll) or not scroll.is_inside_tree() or not scroll.is_visible_in_tree():
+			return
+		title.add_theme_font_size_override("font_size", body_size + 7)
+		status.add_theme_font_size_override("font_size", body_size - 5)
+		description.add_theme_font_size_override("font_size", body_size)
+		for objective in objectives.get_children():
+			objective.add_theme_font_size_override("normal_font_size", body_size)
+
+		# Wait for wrapping and container minimum sizes to update.
+		await get_tree().process_frame
+		await get_tree().process_frame
+		if not is_instance_valid(scroll) or not scroll.is_inside_tree() or not scroll.is_visible_in_tree():
+			return
+		if vbox.get_combined_minimum_size().y <= scroll.size.y:
+			return
 
 
 # --------------------------------------------------

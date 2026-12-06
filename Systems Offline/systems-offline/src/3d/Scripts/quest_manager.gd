@@ -49,7 +49,7 @@ const QUESTS := {
 		"title": "Restore the Elevator",
 		"objectives": {
 			"power": "elevator_power_on",
-			"multitool": "elevator_controls_understood",
+			"multitool": "elevator_reboot_discovered",
 			"reboot": "elevator_rebooted"
 		}
 	},
@@ -323,13 +323,16 @@ func _evaluate_progression() -> void:
 			translation_available.emit()
 
 	# The player can now operate the elevator controls.
+	# The player has actually understood the reboot instructions.
 	if (
 		has_event("elevator_power_on")
 		and has_translation_capability()
-	):
-
-		if not has_event("elevator_controls_understood"):
-			record_event("elevator_controls_understood")
+		and (
+			has_event("elevator_reboot_screen_inspected")
+			or has_event("elevator_reboot_poster_inspected")
+		)
+	) or has_event("elevator_rebooted"):
+		record_event("elevator_reboot_discovered")
 
 	# Infer only gameplay prerequisites, never dialogue completion.
 	if has_event("lab_power_on") or has_event("lab_puzzle_completed") or has_event("gravity_upgrade_acquired"):
@@ -532,7 +535,8 @@ func is_quest_unlocked(quest_id: String) -> bool:
 
 		"tutorial":
 			return (
-				has_event("tutorial_keypad_locked")
+				has_event("tutorial_stuck")
+				or has_event("tutorial_keypad_locked")
 				or has_event("tutorial_key_found")
 				or has_event("tutorial_room_escaped")
 			)
@@ -598,7 +602,11 @@ func get_main_quest_description() -> String:
 	if has_event("tutorial_room_escaped"):
 		return "Explore the ship for a way out."
 
+	if has_event("opening_cinematic_completed"):
+		return "I don't know where I am. I need to find a way out."
+
 	return "Escape the spaceship."
+
 
 func is_objective_visible(
 	quest_id: String,
@@ -612,32 +620,46 @@ func is_objective_visible(
 		return objective_id in get_objective_ids(quest_id)
 
 	# Route hints are only relevant if the player received them.
+	# Main quest route progression.
 	if quest_id == "main":
-		if objective_id == "alternate_route" and not has_event("engine_door_jammed"):
-			return false
-		if objective_id == "gravity_pads" and not has_event("gravity_use_instructed"):
-			return false
 
-	# Never hide an objective already completed.
-	if is_objective_completed(quest_id, objective_id):
-		return true
+		if objective_id == "reach_engine":
+			if has_event("engine_door_jammed"):
+				return false
+
+		if objective_id == "alternate_route":
+			if not has_event("engine_door_jammed"):
+				return false
+
+		if objective_id == "gravity_pads":
+			if not has_event("gravity_use_instructed"):
+				return false
+
+		# Never hide an objective already completed.
+		if is_objective_completed(quest_id, objective_id):
+			return true
 
 	match quest_id:
 
 		"main":
 			match objective_id:
 				"escape_room":
-					return has_event("tutorial_keypad_locked")
+					return (
+						has_event("opening_cinematic_completed")
+						or has_event("tutorial_keypad_locked")
+					)
 
 				"explore_ship":
 					return has_event("tutorial_room_escaped")
-
 				"reach_engine":
-					return has_event("engine_room_instructed")
+					return (
+						has_event("engine_room_instructed")
+						and not has_event("engine_door_jammed")
+					)
 
 				"alternate_route":
 					return has_event("engine_door_jammed")
-
+					
 				"gravity_pads":
 					return has_event("gravity_use_instructed")
 
@@ -667,13 +689,7 @@ func is_objective_visible(
 					return has_event("elevator_power_on")
 
 				"reboot":
-					return (
-						has_event("elevator_power_on")
-						and has_event("translation_available")
-						and has_event(
-							"elevator_reboot_screen_inspected"
-						)
-					)
+					return has_event("elevator_reboot_discovered")
 
 		"communications":
 			match objective_id:
@@ -917,11 +933,14 @@ func get_quest_description(quest_id: String) -> String:
 			if has_event("elevator_rebooted"):
 				return "The elevator is operational again."
 
+			if has_event("elevator_reboot_discovered"):
+				return "It seems the elevator needs to be rebooted."
+
 			if (
 				has_event("elevator_power_on")
 				and has_translation_capability()
 			):
-				return "I should be able to understand the controls now."
+				return "I might be able to understand the elevator controls with this device."
 
 			if has_event("elevator_power_on"):
 				return "The screen displays a symbol I don't understand."

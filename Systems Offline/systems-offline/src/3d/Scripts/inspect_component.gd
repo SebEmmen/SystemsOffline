@@ -21,6 +21,7 @@ enum InspectType{
 @export var inspection_quest_event: String = ""
 @export var powered_inspection_quest_event: String = ""
 @export var translated_inspection_quest_event: String = ""
+@export var completion_quest_event: String = ""
 
 #region Poster Variable
 @export_group("Poster")
@@ -130,10 +131,71 @@ func _ready() -> void:
 					)
 
 			if translation_puzzle:
-				translation_puzzle.correct_attempt.connect(play_secondary_se)
-				translation_puzzle.wrong_attempt.connect(play_tertiary_se)
+				translation_puzzle.correct_attempt.connect(
+					play_secondary_se
+				)
+
+				translation_puzzle.wrong_attempt.connect(
+					play_tertiary_se
+				)
+
+				_connect_puzzle_completion(translation_puzzle)
+
+			if is_instance_valid(monitor_puzzle):
+				_connect_puzzle_completion(monitor_puzzle)
+
+			if is_instance_valid(engine_puzzle):
+				_connect_puzzle_completion(engine_puzzle)
 
 			update_monitor()
+
+func _connect_puzzle_completion(puzzle: Node) -> void:
+	if not is_instance_valid(puzzle):
+		return
+
+	if completion_quest_event.is_empty():
+		return
+
+	var completion_signals: Array[String] = [
+		"solved",
+		"puzzle_completed",
+		"puzzle_solved"
+	]
+
+	for signal_name in completion_signals:
+		if puzzle.has_signal(signal_name):
+
+			if not puzzle.is_connected(
+				signal_name,
+				_record_puzzle_completion_quest
+			):
+				puzzle.connect(
+					signal_name,
+					_record_puzzle_completion_quest
+				)
+
+			print(
+				"[QUEST] Connected ",
+				puzzle.name,
+				" to ",
+				completion_quest_event
+			)
+
+			return
+
+func _record_puzzle_completion_quest() -> void:
+	if Engine.is_editor_hint():
+		return
+
+	if completion_quest_event.is_empty():
+		return
+
+	record_specific_quest_event(completion_quest_event)
+
+	print("[QUEST] Puzzle completed: ", completion_quest_event)
+
+	SaveManager.save_game()
+
 
 func interact() -> void:
 	if not can_interact:
@@ -167,25 +229,30 @@ func _record_inspection_quest() -> void:
 		inspection_quest_event
 	)
 
-	if inspect_type != InspectType.MONITOR:
-		return
+	var powered := true
 
-	var powered := (
-		puzzle_dependent.is_empty()
-		or SaveManager.is_puzzle_completed(
-			puzzle_dependent
-		)
-	)
-
-	if powered:
-		record_specific_quest_event(
-			powered_inspection_quest_event
+	if inspect_type == InspectType.MONITOR:
+		powered = (
+			puzzle_dependent.is_empty()
+			or SaveManager.is_puzzle_completed(
+				puzzle_dependent
+			)
 		)
 
-	if powered and SaveManager.can_translate():
-		record_specific_quest_event(
-			translated_inspection_quest_event
-		)
+		if powered:
+			record_specific_quest_event(
+				powered_inspection_quest_event
+			)
+
+	# Support translated monitors AND posters.
+	if inspect_type in [
+		InspectType.MONITOR,
+		InspectType.POSTER
+	]:
+		if powered and SaveManager.can_translate():
+			record_specific_quest_event(
+				translated_inspection_quest_event
+			)
 
 func _on_multitool_part_completed(part_id: String) -> void:
 	if part_id != "pickup_multitool" and part_id != "comms_upgrade":
@@ -586,6 +653,7 @@ func _on_puzzle_completed() -> void:
 
 	exit_puzzle()
 	_return_cover()
+	_record_inspection_quest()
 
 
 #endregion
