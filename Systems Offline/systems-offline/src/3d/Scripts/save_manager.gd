@@ -89,6 +89,7 @@ var played_dialogues: Dictionary = {}
 
 
 var play_opening_cinematic: bool = false
+var opening_crate_state: Dictionary = {}
 
 var in_subscene = false
 
@@ -118,7 +119,7 @@ func save_game() -> void:
 	if player == null:
 		push_error("SaveManager: Player not found!")
 		return
-
+	store_opening_crate_state()
 	save_data = {
 		"scene": get_tree().current_scene.scene_file_path,
 		"player": player.get_save_data(),
@@ -129,7 +130,7 @@ func save_game() -> void:
 		"puzzles": _puzzles_to_json(),
 		"multitool": _multitool_to_json(),
 		"played_dialogues": played_dialogues,
-
+		"opening_crate_state": opening_crate_state,
 		# QUEST MANAGER: Save completed gameplay events.
 		"quest_progress": QuestManager.get_save_data()
 	}
@@ -178,7 +179,9 @@ func load_game() -> void:
 		return
 
 	save_data = loaded_data
-		
+	play_opening_cinematic = false
+	var crate_data = save_data.get("opening_crate_state", {})
+	opening_crate_state = crate_data.duplicate(true) if crate_data is Dictionary else {}
 	
 	print("--- [LOAD] Starting load_game() ---")
 	print("[LOAD] Raw loaded multitool data: ", save_data.get("multitool", {}))
@@ -355,6 +358,7 @@ func enter_subscene(
 	return_player_state = player.get_save_data()
 
 	in_subscene = true
+	store_opening_crate_state()
 
 	get_tree().change_scene_to_file(scene_path)
 
@@ -416,7 +420,7 @@ func reset_progress() -> void:
 	puzzles.clear()
 	multitool.clear()
 	played_dialogues.clear()
-
+	opening_crate_state.clear()
 	current_puzzle_id = ""
 	return_scene = ""
 	return_player_state = {}
@@ -811,6 +815,12 @@ func get_cover_transform(id: String) -> Transform3D:
 		Basis.from_euler(p["cover_rot"]),
 		p["cover_pos"]
 	)
+
+func store_opening_crate_state() -> void:
+	var crate := get_tree().get_first_node_in_group("opening_cinematic_crate")
+	if is_instance_valid(crate) and crate.has_method("get_crate_state"):
+		opening_crate_state = crate.get_crate_state()
+
 
 # --------------------------------------------------
 # DIALOGUE STATE

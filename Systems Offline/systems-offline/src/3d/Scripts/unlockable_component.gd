@@ -572,50 +572,55 @@ func _player_in_area() -> bool:
 
 
 func ready_cover() -> void:
-	# Prevent keypad interaction until the cover is unlocked.
-	keypad.can_interact = false
-
-	if not key:
-		push_error("Tutorial cover: Key reference is missing!")
+	if not is_instance_valid(keypad):
+		push_error("Tutorial cover: Keypad reference is missing!")
 		return
 
-	# Restore the cover if the tutorial key was already used.
-	if QuestManager.has_event("tutorial_cover_unlocked"):
+	# The child cover can become ready before the keypad parent.
+	# Read the saved completion flag rather than keypad.fixed.
+	var solved := SaveManager.tutorial_puzzle_completed
+	var unlocked := QuestManager.has_event("tutorial_cover_unlocked")
 
-		# Restore the opened cover rotations.
-		pivot_left.rotation.z = deg_to_rad(160.0)
-		pivot_right.rotation.z = deg_to_rad(-160.0)
+	is_interacting = false
+	keypad.can_interact = false
 
-		# Disable collision so the keypad is accessible.
-		cover_body.collision_layer = 0
-		cover_body.collision_mask = 0
-
-		# Position the key on its hanger.
-		key.global_transform = key_hanger_target.global_transform
-		key.show()
-
-		# Restore interaction state.
-		locked = false
-		open = true
-		is_interacting = false
-		can_interact = false
-
-		# Only allow keypad interaction if the code isn't solved.
-		keypad.can_interact = not keypad.fixed
-
-	else:
-		# The cover is still locked.
-		key.hide()
-
-		locked = true
-		open = false
-		is_interacting = false
-		can_interact = true
-
-		# Restore original cover collision.
+	if solved:
+		# Solved keypad: closed, unlocked and no longer interactable.
+		pivot_left.rotation.z = closed_left_rotation
+		pivot_right.rotation.z = closed_right_rotation
 		cover_body.collision_layer = original_collision_layer
 		cover_body.collision_mask = original_collision_mask
+		locked = false
+		open = false
+		can_interact = false
+	elif unlocked:
+		# Key used, but the code is not yet solved.
+		pivot_left.rotation.z = deg_to_rad(160.0)
+		pivot_right.rotation.z = deg_to_rad(-160.0)
+		cover_body.collision_layer = 0
+		cover_body.collision_mask = 0
+		locked = false
+		open = true
+		can_interact = false
+		keypad.can_interact = true
+	else:
+		# New or not yet unlocked tutorial.
+		pivot_left.rotation.z = closed_left_rotation
+		pivot_right.rotation.z = closed_right_rotation
+		cover_body.collision_layer = original_collision_layer
+		cover_body.collision_mask = original_collision_mask
+		locked = true
+		open = false
+		can_interact = true
 
+	if is_instance_valid(key):
+		if (solved or unlocked) and is_instance_valid(key_hanger_target):
+			key.global_transform = key_hanger_target.global_transform
+			key.show()
+		else:
+			key.hide()
+	else:
+		push_error("Tutorial cover: Key reference is missing!")
 
 
 func open_cover() -> void:
@@ -730,7 +735,7 @@ func close_cover() -> void:
 	can_interact = false
 	keypad.can_interact = false
 
-	tween_cover()
+	await tween_cover()
 
 	cover_body.set_deferred(
 		"collision_layer", original_collision_layer
@@ -739,7 +744,10 @@ func close_cover() -> void:
 		"collision_mask", original_collision_mask
 	)
 
+	open = false
+	locked = false
 	is_interacting = false
+
 
 func tween_cover():
 	var tween := create_tween()
