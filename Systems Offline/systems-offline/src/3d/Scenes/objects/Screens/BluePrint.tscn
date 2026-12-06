@@ -76,11 +76,12 @@ albedo_color = Color(0, 0, 0, 1)
 [node name="BluePrint" type="Node3D" unique_id=1297902222]
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=917511275]
-transform = Transform3D(-4.371139e-08, -1, -4.371139e-08, 0, -4.371139e-08, 1, -1, 4.371139e-08, 1.9106855e-15, 0, 2.1318243, 0)
+transform = Transform3D(1, 0, -4.371139e-08, 4.371139e-08, 1.9106855e-15, 1, 0, -1, 1.9106855e-15, 2.0835822e-08, 1.6551563, -9.107626e-16)
 
-[node name="MonitorScreen" parent="." unique_id=1298850349 node_paths=PackedStringArray("alien_language_screen", "human_language_screen", "lightning_off", "main_screen", "monitor_alien_screen", "monitor_human_screen", "monitor_power_off_screen", "object_ref") instance=ExtResource("1_2owsr")]
+[node name="MonitorScreen" parent="." unique_id=1298850349 node_paths=PackedStringArray("inspect_camera", "alien_language_screen", "human_language_screen", "lightning_off", "main_screen", "monitor_alien_screen", "monitor_human_screen", "monitor_power_off_screen", "object_ref") instance=ExtResource("1_2owsr")]
 transform = Transform3D(0.25000006, 0, 0, 0, 0.25000006, 0, 0, 0, 0.25000003, 0, 0, 0)
 script = ExtResource("2_1cy7b")
+inspect_camera = NodePath("../Camera3D")
 alien_language_screen = NodePath("Screen Alien Language")
 human_language_screen = NodePath("Screen Human Language")
 lightning_off = NodePath("Red lightning bolt")
@@ -106,7 +107,6 @@ shape = SubResource("BoxShape3D_ug6ae")
 
 [node name="Screen Alien Language" type="MeshInstance3D" parent="MonitorScreen" unique_id=254015004]
 transform = Transform3D(-4.3711385e-08, 0, 0.99999994, 0, 1, 0, -0.99999994, 0, -4.3711385e-08, -0.0026003686, 0.5383232, -7.2759576e-11)
-visible = false
 mesh = SubResource("PlaneMesh_w30uv")
 
 [node name="Comms" type="Label3D" parent="MonitorScreen/Screen Alien Language" unique_id=41057304]
@@ -177,6 +177,7 @@ outline_size = 5
 
 [node name="Screen Human Language" type="MeshInstance3D" parent="MonitorScreen" unique_id=918026190]
 transform = Transform3D(-4.3711385e-08, 0, 0.9999999, 0, 1, 0, -0.9999999, 0, -4.3711385e-08, -0.0026004314, 0.5383229, 0)
+visible = false
 mesh = SubResource("PlaneMesh_w30uv")
 
 [node name="Comms" type="Label3D" parent="MonitorScreen/Screen Human Language" unique_id=1495739989]

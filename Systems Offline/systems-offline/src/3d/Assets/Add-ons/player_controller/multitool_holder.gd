@@ -11,6 +11,11 @@ extends Node3D
 @export var upgrades_ids: Array[String]
 @export var upgrade_inputs: Array[StringName]
 
+@export_group("Upgrade Indicator Colors")
+@export var indicator_green: Color = Color(0.0, 1.0, 0.25)
+@export var indicator_red: Color = Color(1.0, 0.02, 0.02)
+@export var indicator_energy: float = 3.0
+
 var has_multitool: bool = false
 var is_equipped: bool = false
 
@@ -207,8 +212,12 @@ func _unhandled_input(event: InputEvent) -> void:
 		if not event.is_action_pressed(action_name):
 			continue
 
-		# First upgrade remains permanently active.
-		if i == 0:
+		# These upgrades are controlled automatically.
+		if upgrades_ids[i] in [
+			"comms_upgrade",
+			"gravity_upgrade",
+			"strength_upgrade"
+		]:
 			continue
 
 		# Automatically equip the multitool.
@@ -258,7 +267,10 @@ func _update_visibility() -> void:
 		has_multitool
 		and is_equipped
 		and camera.current
-		and player.get("controls_enabled") == true
+		and (
+			player.get("controls_enabled") == true
+			or player.get("gravity_flipping") == true
+		)
 	)
 
 	# Update the equipment container itself.
@@ -285,27 +297,38 @@ func _setup_upgrade_materials() -> void:
 	upgrade_unlocked_states.clear()
 
 	for upgrade in upgrades:
-
 		upgrade_active_states.append(false)
 		upgrade_unlocked_states.append(false)
 		upgrade_tweens.append(null)
 
 		var mat: ShaderMaterial = null
+		var mesh_inst: MeshInstance3D = null
 
 		if upgrade is MeshInstance3D:
-			var mesh_inst := upgrade as MeshInstance3D
+			mesh_inst = upgrade as MeshInstance3D
 
+		elif is_instance_valid(upgrade):
+			var meshes := upgrade.find_children(
+				"*", "MeshInstance3D", true, false
+			)
+
+			if not meshes.is_empty():
+				mesh_inst = meshes[0] as MeshInstance3D
+
+		if is_instance_valid(mesh_inst):
 			var active_mat := mesh_inst.get_active_material(0)
 
 			if active_mat is ShaderMaterial:
 				mat = active_mat.duplicate() as ShaderMaterial
-
-				mesh_inst.set_surface_override_material(
-					0,
-					mat
-				)
+				mesh_inst.set_surface_override_material(0, mat)
 
 		upgrade_materials.append(mat)
+
+		if mat == null:
+			push_warning(
+				"[MULTITOOL] Missing shader material for: "
+				+ str(upgrade)
+			)
 
 
 # ---------------------------------
@@ -317,7 +340,6 @@ func _update_upgrades() -> void:
 		return
 
 	for i in range(upgrades_ids.size()):
-
 		if i >= upgrades.size():
 			break
 
@@ -326,28 +348,92 @@ func _update_upgrades() -> void:
 		if not is_instance_valid(upgrade):
 			continue
 
+		var upgrade_id := upgrades_ids[i]
+
 		var unlocked := SaveManager.is_multitool_part_complete(
-			upgrades_ids[i]
+			upgrade_id
 		)
 
 		upgrade.visible = unlocked
 
-		# Only activate an upgrade when it is newly unlocked.
-		if unlocked and not upgrade_unlocked_states[i]:
+		# Upgrade not collected.
+		if not unlocked:
+			upgrade_unlocked_states[i] = false
+			_set_upgrade_active_if_needed(i, false)
+			continue
+
+		# Newly collected upgrade.
+		if not upgrade_unlocked_states[i]:
 			upgrade_unlocked_states[i] = true
 			_set_upgrade_active(i, true)
 
-		elif not unlocked:
-			upgrade_unlocked_states[i] = false
-			_set_upgrade_active_if_needed(i, false)
+		match upgrade_id:
 
-		# Keep passive upgrades permanently active.
-		if unlocked and upgrades_ids[i] in [
-			"comms_upgrade",
-			"strength_upgrade"
-		]:
-			_set_upgrade_active_if_needed(i, true)
+			"comms_upgrade":
+				_set_indicator_color(i, indicator_green)
 
+			"gravity_upgrade":
+				var gravity_available := _get_gravity_status()
+
+				var target_color := (
+					indicator_green
+					if gravity_available
+					else indicator_red
+				)
+
+				_set_indicator_color(i, target_color)
+
+			"strength_upgrade":
+				_set_indicator_color(i, indicator_green)
+
+func _get_gravity_status() -> bool:
+	if not is_instance_valid(player):
+		return false
+
+	if not SaveManager.is_multitool_part_complete(
+		"gravity_upgrade"
+	):
+		return false
+
+	# Player is currently upside down.
+	if player.get("gravity_invert") == true:
+		return true
+
+	# Player is transitioning between gravity states.
+	if player.get("gravity_flipping") == true:
+		return true
+
+	# Player is standing on a usable gravity pad.
+	if player.has_method("is_on_gravity_pad"):
+		if player.is_on_gravity_pad():
+			return true
+
+	return false
+
+func _set_indicator_color(
+	index: int,
+	color: Color
+) -> void:
+
+	if index >= upgrade_materials.size():
+		return
+
+	var mat := upgrade_materials[index]
+
+	if not is_instance_valid(mat):
+		return
+
+	var previous_tween := upgrade_tweens[index]
+
+	if previous_tween and previous_tween.is_valid():
+		previous_tween.kill()
+
+	upgrade_active_states[index] = true
+
+	mat.set_shader_parameter("glow_color", color)
+	mat.set_shader_parameter("base_color", color.darkened(0.7))
+	mat.set_shader_parameter("activation", 1.0)
+	mat.set_shader_parameter("emission_energy", indicator_energy)
 
 func _set_upgrade_active_if_needed(
 	index: int,
