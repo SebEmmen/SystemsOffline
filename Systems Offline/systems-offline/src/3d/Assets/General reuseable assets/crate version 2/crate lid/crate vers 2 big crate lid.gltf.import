@@ -4,12 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://dk4loxmwr41ee"
-path="res://.godot/imported/crate vers 2 big crate lid.gltf-2133e9a3a7a8a8d47cf2446967c15d6f.scn"
+path="res://.godot/imported/crate vers 2 big crate lid.gltf-4e68aae55265fab4225cc20ece8ed883.scn"
 
 [deps]
 
-source_file="res://src/3d/Assets/General reuseable assets/crate version 2/crate lid/crate vers 2 big crate lid.gltf"
-dest_files=["res://.godot/imported/crate vers 2 big crate lid.gltf-2133e9a3a7a8a8d47cf2446967c15d6f.scn"]
+source_file="res://src/3d/Assets/General reuseable assets/Crate version 2/crate lid/crate vers 2 big crate lid.gltf"
+dest_files=["res://.godot/imported/crate vers 2 big crate lid.gltf-4e68aae55265fab4225cc20ece8ed883.scn"]
 
 [params]
 
