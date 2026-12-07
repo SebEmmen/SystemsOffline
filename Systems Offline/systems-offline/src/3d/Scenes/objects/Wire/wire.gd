@@ -1,4 +1,3 @@
-
 @tool
 extends Path3D
 
@@ -19,6 +18,8 @@ extends Path3D
 	set(value):
 		wire_shader = value
 		update_wire()
+		
+		
 
 var wire_material: ShaderMaterial
 var unlock_tween: Tween
@@ -26,6 +27,8 @@ var is_unlocked: bool = false
 
 @onready var wire_mesh: MeshInstance3D = $WireMesh
 
+@export_category("Puzzle Connection")
+@export var puzzle_id: String = ""
 
 func _ready() -> void:
 	if curve != null:
@@ -34,6 +37,26 @@ func _ready() -> void:
 
 	update_wire()
 
+	if Engine.is_editor_hint():
+		return
+
+	if puzzle_id.is_empty():
+		return
+
+	if not SaveManager.puzzle_completed.is_connected(_on_puzzle_completed):
+		SaveManager.puzzle_completed.connect(_on_puzzle_completed)
+
+	if SaveManager.is_puzzle_completed(puzzle_id):
+		set_unlocked(true)
+
+func _on_puzzle_completed(id: String) -> void:
+	if id != puzzle_id:
+		return
+
+	if is_unlocked:
+		return
+
+	set_unlocked(false)
 
 func update_wire() -> void:
 	if not is_node_ready():
@@ -67,15 +90,32 @@ func update_wire() -> void:
 			current_length += points[i - 1].distance_to(points[i])
 
 		var direction: Vector3
+		var corner_scale: float = 1.0
 
-		if i < points.size() - 1:
-			direction = (
-				points[i + 1] - points[i]
-			).normalized()
+		if i == 0:
+			direction = (points[i + 1] - points[i]).normalized()
+
+		elif i == points.size() - 1:
+			direction = (points[i] - points[i - 1]).normalized()
+
 		else:
-			direction = (
+			var incoming: Vector3 = (
 				points[i] - points[i - 1]
 			).normalized()
+
+			var outgoing: Vector3 = (
+				points[i + 1] - points[i]
+			).normalized()
+
+			direction = (incoming + outgoing).normalized()
+
+			if direction.length_squared() < 0.0001:
+				direction = outgoing
+
+			corner_scale = 1.0 / maxf(
+				direction.dot(incoming),
+				0.5
+			)
 
 		var axis := direction.cross(Vector3.UP)
 
