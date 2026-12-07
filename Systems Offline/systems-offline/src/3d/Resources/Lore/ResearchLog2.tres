@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="LoreData" format=3 uid="uid://biwxh51xxbejd"]
+
+[ext_resource type="Script" uid="uid://dv2k514wa2e5i" path="res://src/2d/Scripts/lore_data.gd" id="1_88p5n"]
+
+[resource]
+script = ExtResource("1_88p5n")
+title = "Dominant Species discovered"
+subtitle = "Entry 2"
+body = "After further observations and research we have discovered a species that appears to inhabit every biome of the planet. 
+
+They are known locally as birds, 
+
+These birds possess the ability to fly walk and swim. This gives them a huge advantage over every other species on the planet which can only do two of those things. 
+
+We have captured some members of the population for further investigation and appear to be capable of coordinated group behavior, and they use an advanced communication system.  
+
+Classification: Highly intelligent life-form "

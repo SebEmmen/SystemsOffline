@@ -1,10 +1,9 @@
 [gd_scene format=4 uid="uid://c35qrqo7ajmic"]
 
 [ext_resource type="PackedScene" uid="uid://bs72ogkvdd7d6" path="res://src/3d/Assets/Add-ons/player_controller/player_controller.tscn" id="1_alw4e"]
-[ext_resource type="PackedScene" uid="uid://cossgg28qbjrp" path="res://src/3d/Scenes/objects/Screens/Screen_Layout_1.tscn" id="1_loyml"]
+[ext_resource type="Texture2D" uid="uid://bjqtl7ce25hqq" path="res://src/3d/Resources/bROKEN wALL.png" id="1_vhosf"]
 [ext_resource type="MeshLibrary" uid="uid://d2es736ms1v62" path="res://src/3d/Mesh/FloorMeshLibrary.meshlib" id="2_1ds61"]
 [ext_resource type="Texture2D" uid="uid://c06w3hoy7742p" path="res://src/3d/Scenes/objects/Screens/Layout_1.png" id="2_lghuq"]
-[ext_resource type="Texture2D" uid="uid://cm33wn28mivar" path="res://icon.svg" id="2_we7eg"]
 [ext_resource type="MeshLibrary" uid="uid://decvpluk7ag4r" path="res://src/3d/Mesh/WallMeshLibraryDiag.meshlib" id="3_nvpkd"]
 [ext_resource type="MeshLibrary" uid="uid://ci4v8oty26w6d" path="res://src/3d/Mesh/WallLibrary.meshlib" id="4_6lvv6"]
 [ext_resource type="PackedScene" uid="uid://cd8d230r2wpe4" path="res://src/2d/Scenes/Inventory/InventoryUI.tscn" id="5_7flw8"]
@@ -18,7 +17,6 @@
 [ext_resource type="PackedScene" uid="uid://twh75xaqo6qx" path="res://src/3d/Scenes/transition_camera.tscn" id="10_8wb82"]
 [ext_resource type="PackedScene" uid="uid://bblku5gj5b1j" path="res://src/3d/Scenes/objects/Hand/key_hand_ui.tscn" id="12_6lvv6"]
 [ext_resource type="Script" uid="uid://dnmhios77bumb" path="res://src/3d/Scripts/keypad_component.gd" id="15_71ovv"]
-[ext_resource type="Script" uid="uid://d234nlqwa7cm0" path="res://src/3d/Scenes/objects/Journal/journal.gd" id="15_lghuq"]
 [ext_resource type="PackedScene" uid="uid://6rxnmyusiek6" path="res://src/3d/Scenes/objects/OpenableCrate.scn" id="16_2pe5o"]
 [ext_resource type="Script" uid="uid://d1gkt6n4y2q1o" path="res://src/3d/Scenes/rooms/quest_notifications.gd" id="16_5buxd"]
 [ext_resource type="AudioStream" uid="uid://dvt1g3jjdoo5d" path="res://src/3d/Sound/big button press.mp3" id="16_i6svr"]
@@ -26,10 +24,12 @@
 [ext_resource type="AudioStream" uid="uid://bty5575j4ueu3" path="res://src/3d/Sound/door(open).mp3" id="17_nvpkd"]
 [ext_resource type="Script" uid="uid://bxnaijtt63euh" path="res://src/3d/Scripts/inspect_component.gd" id="17_wvn26"]
 [ext_resource type="AudioStream" uid="uid://bwthc5dy7ajr6" path="res://src/3d/Sound/correct.mp3" id="18_3h5nh"]
+[ext_resource type="PackedScene" uid="uid://db1xjg0oxsqld" path="res://src/3d/Scenes/objects/LorePage.tscn" id="18_87jhk"]
 [ext_resource type="AudioStream" uid="uid://u45mvuipq8v1" path="res://src/3d/Sound/error.mp3" id="18_io4pa"]
+[ext_resource type="Resource" uid="uid://dtuy7hvwsi4ho" path="res://src/3d/Resources/Lore/Please Cleanup Complaint.tres" id="19_201cp"]
 [ext_resource type="Script" uid="uid://bvkruhslyqthc" path="res://src/3d/Scenes/objects/floor_with_hole.gd" id="20_eu8bf"]
 [ext_resource type="AudioStream" uid="uid://g2o2wcjmubqo" path="res://src/3d/Sound/keypad button press.mp3" id="20_fs8bd"]
-[ext_resource type="AudioStream" uid="uid://crtn1kyqdb6p" path="res://src/3d/Sound/wire successfully connected.mp3" id="20_s5xlb"]
+[ext_resource type="AudioStream" uid="uid://crtn1kyqdb6p" path="res://src/3d/Sound/Wire puzzle/wire successfully connected.mp3" id="20_s5xlb"]
 [ext_resource type="Material" uid="uid://c2iccg118yex7" path="res://src/3d/Materials/Plane.tres" id="21_0mhof"]
 [ext_resource type="AudioStream" uid="uid://b47cisj106gl4" path="res://src/3d/Sound/random phrases/Its locked/Its locked_3.wav" id="21_cok2s"]
 [ext_resource type="AudioStream" uid="uid://c1ydfekgg24uw" path="res://src/3d/Sound/random phrases/It needs a key/It needs a key_1.wav" id="21_sr45x"]
@@ -68,8 +68,8 @@
 [ext_resource type="PackedScene" uid="uid://cayonv0y01ra5" path="res://src/3d/Scenes/cinematics/OpeningCinematic.tscn" id="54_58ftc"]
 [ext_resource type="Texture2D" uid="uid://b3egusddibcfm" path="res://src/3d/Assets/General reuseable assets/Lore puzzle model box_Cube.png" id="55_rtr2j"]
 [ext_resource type="PackedScene" uid="uid://drasxyj2nmf0a" path="res://src/3d/Scenes/objects/Chair.tscn" id="57_nvpkd"]
-[ext_resource type="Resource" uid="uid://dh1di115fpr3x" path="res://src/3d/Resources/Multitool_Piece_1.tres" id="62_i6svr"]
 [ext_resource type="Texture2D" uid="uid://cevbfy6gikdpn" path="res://src/3d/Scenes/objects/Screens/human png.png" id="64_27ann"]
+[ext_resource type="Resource" uid="uid://cipsiku5a51ph" path="res://src/3d/Resources/Lore/Expedition report.tres" id="64_log47"]
 [ext_resource type="Resource" uid="uid://brb71d7y77g0x" path="res://src/3d/Resources/Multitool.tres" id="65_8iy1x"]
 [ext_resource type="PackedScene" uid="uid://c72sbmldtcaei" path="res://src/3d/Scenes/objects/Multitool/multitool_piece_1.tscn" id="65_i6svr"]
 [ext_resource type="PackedScene" uid="uid://duifu2far73vl" path="res://src/3d/Scenes/objects/Monitor.tscn" id="65_rwc1x"]
@@ -77,6 +77,7 @@
 [ext_resource type="AudioStream" uid="uid://bhgvx7fltko41" path="res://src/3d/Sound/random phrases/Its locked/Its locked_2.wav" id="66_fs8bd"]
 [ext_resource type="PackedScene" uid="uid://1njvtejaktv4" path="res://src/3d/Scenes/objects/Door/Door.tscn" id="67_gav43"]
 [ext_resource type="PackedScene" uid="uid://c7ghe4578584d" path="res://src/3d/Scenes/objects/Multitool/Multitool Key.tscn" id="67_nvpkd"]
+[ext_resource type="PackedScene" uid="uid://yah0n582ruos" path="res://src/3d/Scenes/objects/Gravity Pad/GravityPad.tscn" id="68_vhosf"]
 [ext_resource type="PackedScene" uid="uid://b57ass78xstv1" path="res://src/3d/Scenes/objects/Hints/shape_1_pedestal.glb" id="70_04e8d"]
 [ext_resource type="Texture2D" uid="uid://cscpqw1rxsdk4" path="res://src/3d/Scenes/objects/Screens/worm png.png" id="70_eu8bf"]
 [ext_resource type="Texture2D" uid="uid://bgyhfnbfxreig" path="res://src/3d/Scenes/objects/Screens/coin png.png" id="71_0mhof"]
@@ -110,11 +111,13 @@
 [ext_resource type="Texture2D" uid="uid://bdy0tc4ln8flm" path="res://src/3d/Assets/Elevator/textures/Ucupaint Sphere Color.png" id="100_u1tyb"]
 [ext_resource type="Texture2D" uid="uid://cwtjnatr6d05t" path="res://src/3d/Assets/Elevator/textures/Ucupaint Sphere.003 Color.png" id="101_2xwvb"]
 [ext_resource type="PackedScene" uid="uid://b556ih5fr7tk0" path="res://src/3d/Scenes/objects/Pipes/Pipe 4 no end.tscn" id="101_27ann"]
+[ext_resource type="PackedScene" uid="uid://cpb1xpotppwc5" path="res://src/3d/Scenes/objects/Screens/MultitoolScreen.tscn" id="102_al12k"]
 [ext_resource type="Texture2D" uid="uid://bgaciiw37pku" path="res://src/3d/Assets/Elevator/textures/Ucupaint Material.010 1 Color.002.png" id="102_raa8r"]
 [ext_resource type="PackedScene" uid="uid://gtpp6ob1e7vt" path="res://src/3d/Scenes/objects/Pipes/Pipe 4.tscn" id="102_rtr2j"]
 [ext_resource type="Texture2D" uid="uid://h14v5l55grsf" path="res://src/3d/Scenes/objects/Screens/Layout_2.png" id="103_3emgi"]
 [ext_resource type="PackedScene" uid="uid://bwqiop8qhnj21" path="res://src/3d/Scenes/objects/Pipes/Pipe curve 1 no end.tscn" id="103_10sme"]
 [ext_resource type="Texture2D" uid="uid://g772fbai2fq2" path="res://src/3d/Assets/Elevator/textures/Ucupaint Material.010 1 Roughness.002.png" id="103_bi06f"]
+[ext_resource type="Texture2D" uid="uid://bpb672yd0cbve" path="res://src/3d/Assets/Multitool/MultitoolImage.png" id="103_bp6am"]
 [ext_resource type="PackedScene" uid="uid://booes10bss8xg" path="res://src/3d/Scenes/objects/Screens/Screen_Layout_3.tscn" id="103_dwbo7"]
 [ext_resource type="Texture2D" uid="uid://v0aaobc1n84b" path="res://src/3d/Assets/Elevator/textures/Ucupaint Plane.019 Color.003.png" id="104_djg0c"]
 [ext_resource type="PackedScene" uid="uid://k4qc47tf0cpj" path="res://src/3d/Scenes/objects/Pipes/Pipe curve 1.tscn" id="104_dwbo7"]
@@ -124,6 +127,7 @@
 [ext_resource type="PackedScene" uid="uid://rwbj22vdgqfm" path="res://src/3d/Scenes/objects/Pipes/Pipe curve 2.tscn" id="106_3emgi"]
 [ext_resource type="PackedScene" uid="uid://bq2u65hl7rbw7" path="res://src/3d/Scenes/objects/elevator/Reboot.tscn" id="106_bm7ry"]
 [ext_resource type="Texture2D" uid="uid://bvbwwjvpbrwau" path="res://src/3d/Assets/Elevator/textures/Ucupaint Material.010 1 Color.png" id="106_rr6aj"]
+[ext_resource type="Resource" uid="uid://btqynmv2m32j1" path="res://src/3d/Resources/Lore/Low Quality wires complaint.tres" id="106_uic78"]
 [ext_resource type="Texture2D" uid="uid://cwocy2gfrcbys" path="res://src/3d/Assets/Elevator/textures/Ucupaint Material.010 1 Roughness.png" id="107_bhvvr"]
 [ext_resource type="PackedScene" uid="uid://162u8vpgyrxa" path="res://src/3d/Scenes/objects/Pipes/Pipe curve 3 no end.tscn" id="107_bm7ry"]
 [ext_resource type="Texture2D" uid="uid://b37gw8oo8gcki" path="res://src/3d/Assets/Elevator/textures/Ucupaint Material.010 1 Color.001.png" id="108_clegn"]
@@ -154,9 +158,14 @@
 [ext_resource type="Texture2D" uid="uid://dagolq4xlwrpp" path="res://src/3d/Assets/Elevator/textures/Ucupaint Plane.019 Roughness.002.png" id="123_0a7v6"]
 [ext_resource type="Texture2D" uid="uid://bdtorhsmsbrfe" path="res://src/3d/Assets/General room floor_Ucupaint Plane Color.png" id="133_bhvvr"]
 [ext_resource type="PackedScene" uid="uid://co0mntaamx60w" path="res://src/3d/Scenes/objects/wire puzzles/BridgeControls.tscn" id="135_clegn"]
+[ext_resource type="Resource" uid="uid://cpcqyswocnq06" path="res://src/3d/Resources/Lore/Fix the elevator complaint.tres" id="144_201cp"]
+[ext_resource type="Resource" uid="uid://q1b5t4gwnuyx" path="res://src/3d/Resources/Lore/Coffee machine malfunction complaint.tres" id="146_log47"]
 [ext_resource type="PackedScene" uid="uid://pwcg50qs0s36" path="res://src/3d/Scenes/objects/3d 2d scenes/Outside world.scn" id="155_l81bq"]
 [ext_resource type="PackedScene" uid="uid://chko3o1y8kqgt" path="res://src/3d/Scenes/objects/3d 2d scenes/Sky.scn" id="156_vhosf"]
 [ext_resource type="PackedScene" uid="uid://ncgvxl6bbemd" path="res://src/3d/Scenes/objects/3d 2d scenes/Ground.scn" id="157_al12k"]
+[ext_resource type="PackedScene" uid="uid://b4xq8kkt6ndnu" path="res://src/3d/Scenes/objects/Crates/Crate big.tscn" id="157_bp6am"]
+[ext_resource type="PackedScene" uid="uid://dxdcxggdnn04l" path="res://src/3d/Scenes/objects/Screens/BluePrint.tscn" id="158_bp6am"]
+[ext_resource type="PackedScene" uid="uid://bhl5syfh0gvvu" path="res://src/3d/Scenes/objects/Crates/Crate small.tscn" id="158_egvy2"]
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_0mhof"]
 load_path = "res://.godot/imported/story_studio_05_1k.hdr-005ee03c479c9696ea44ff2f8bfa27dc.bptc.ctex"
@@ -203,6 +212,10 @@ emission_energy_multiplier = 3.0
 [sub_resource type="QuadMesh" id="QuadMesh_1cg0m"]
 material = SubResource("StandardMaterial3D_3q4rn")
 size = Vector2(6.145, 5.865)
+
+[sub_resource type="ORMMaterial3D" id="ORMMaterial3D_log47"]
+resource_local_to_scene = true
+albedo_texture = ExtResource("103_3emgi")
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_37yvu"]
 _surfaces = [{
@@ -258,7 +271,7 @@ _surfaces = [{
 }]
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_r5iys"]
-height = 0.4
+height = 1.0
 radius = 1.5
 
 [sub_resource type="Curve3D" id="Curve3D_4qo6h"]
@@ -312,7 +325,7 @@ shading_mode = 0
 albedo_texture = ExtResource("55_rtr2j")
 metadata/_gltf_primary_texture_coord = 0
 
-[sub_resource type="ArrayMesh" id="ArrayMesh_vhosf"]
+[sub_resource type="ArrayMesh" id="ArrayMesh_1ee5a"]
 resource_local_to_scene = true
 _surfaces = [{
 "aabb": AABB(1, -0.9615378, -0.9615378, 0.6852896, 1.9230756, 1.9230756),
@@ -328,7 +341,7 @@ _surfaces = [{
 }]
 blend_shape_mode = 0
 
-[sub_resource type="ArrayMesh" id="ArrayMesh_al12k"]
+[sub_resource type="ArrayMesh" id="ArrayMesh_0a7v6"]
 resource_local_to_scene = true
 resource_name = "Lore puzzle model box_Cube_008"
 _surfaces = [{
@@ -346,34 +359,34 @@ _surfaces = [{
 "vertex_data": PackedByteArray("AAAAAAAAqioAAP//AACqKgAA/////6oqAAAAAP//qir/////AABU1f//qqr//1TV////////VNX//wAAAABU1f//AAD//1TVAAAAAAAA////////AAD//wAA//8AAP////8AAAAA//8AAP/////+f/////////5///+qqv///n///wAA///+fwAAAAD///5/AAD//wAA/7//////////vwAA//////+//////wAA/78AAAAA////v///AAAAAP+/AAAAAAAA/7///wAA////vwAAqqoAAKoqAACqqv//qioAAFVVAACqKgAAVVX//6oq//+qqgAAVNX//1VVAABU1f//VVX//1TVAACqqgAA/////6qqAAD//wAAVVUAAP////9VVQAA//8AAKqq///+f///VVX///5/AABVVf///n9U1VTVVNVU1VTVVNVU1VTVqqpUVaqqVVWqqlRVqqpUVaqqVFX///9/////f////3////9//3////9/////f////3////9///////9/////f////3////9/AAD/fwAA/38AAP9/AAD/f1TVVNVU1VTVVNVU1VTVVNWqqlVVqqpVVaqqVVX///9/////f////3////9//3////9/////f///")
 }]
 blend_shape_mode = 0
-shadow_mesh = SubResource("ArrayMesh_vhosf")
+shadow_mesh = SubResource("ArrayMesh_1ee5a")
 
-[sub_resource type="ORMMaterial3D" id="ORMMaterial3D_bp6am"]
+[sub_resource type="ORMMaterial3D" id="ORMMaterial3D_nokos"]
 resource_local_to_scene = true
 albedo_texture = ExtResource("2_lghuq")
 
-[sub_resource type="ViewportTexture" id="ViewportTexture_egvy2"]
+[sub_resource type="ViewportTexture" id="ViewportTexture_n20q0"]
 viewport_path = NodePath("MainScreen")
 
-[sub_resource type="ORMMaterial3D" id="ORMMaterial3D_r7gdo"]
+[sub_resource type="ORMMaterial3D" id="ORMMaterial3D_lab7y"]
 resource_local_to_scene = true
-albedo_texture = SubResource("ViewportTexture_egvy2")
+albedo_texture = SubResource("ViewportTexture_n20q0")
 
-[sub_resource type="PlaneMesh" id="PlaneMesh_x0204"]
+[sub_resource type="PlaneMesh" id="PlaneMesh_2f6cm"]
 resource_local_to_scene = true
-material = SubResource("ORMMaterial3D_r7gdo")
+material = SubResource("ORMMaterial3D_lab7y")
 size = Vector2(5.1, 4.3)
 
-[sub_resource type="ViewportTexture" id="ViewportTexture_87jhk"]
+[sub_resource type="ViewportTexture" id="ViewportTexture_tmkd5"]
 viewport_path = NodePath("SideScreen")
 
-[sub_resource type="ORMMaterial3D" id="ORMMaterial3D_201cp"]
+[sub_resource type="ORMMaterial3D" id="ORMMaterial3D_hce31"]
 resource_local_to_scene = true
-albedo_texture = SubResource("ViewportTexture_87jhk")
+albedo_texture = SubResource("ViewportTexture_tmkd5")
 
-[sub_resource type="PlaneMesh" id="PlaneMesh_67twj"]
+[sub_resource type="PlaneMesh" id="PlaneMesh_ppg2b"]
 resource_local_to_scene = true
-material = SubResource("ORMMaterial3D_201cp")
+material = SubResource("ORMMaterial3D_hce31")
 size = Vector2(2.7, 4.2)
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_fophp"]
@@ -391,7 +404,7 @@ shader_parameter/core_width = 0.75
 shader_parameter/fresnel_core = true
 shader_parameter/edge_darkness = 0.08
 
-[sub_resource type="ORMMaterial3D" id="ORMMaterial3D_uic78"]
+[sub_resource type="ORMMaterial3D" id="ORMMaterial3D_5jrtf"]
 resource_local_to_scene = true
 albedo_texture = ExtResource("2_lghuq")
 
@@ -410,7 +423,7 @@ shader_parameter/core_width = 0.75
 shader_parameter/fresnel_core = true
 shader_parameter/edge_darkness = 0.08
 
-[sub_resource type="ORMMaterial3D" id="ORMMaterial3D_log47"]
+[sub_resource type="ORMMaterial3D" id="ORMMaterial3D_acmv7"]
 resource_local_to_scene = true
 albedo_texture = ExtResource("2_lghuq")
 
@@ -429,7 +442,7 @@ shader_parameter/core_width = 0.75
 shader_parameter/fresnel_core = true
 shader_parameter/edge_darkness = 0.08
 
-[sub_resource type="ORMMaterial3D" id="ORMMaterial3D_1ee5a"]
+[sub_resource type="ORMMaterial3D" id="ORMMaterial3D_m0jop"]
 resource_local_to_scene = true
 albedo_texture = ExtResource("2_lghuq")
 
@@ -448,13 +461,13 @@ shader_parameter/core_width = 0.75
 shader_parameter/fresnel_core = true
 shader_parameter/edge_darkness = 0.08
 
-[sub_resource type="ORMMaterial3D" id="ORMMaterial3D_0a7v6"]
+[sub_resource type="ORMMaterial3D" id="ORMMaterial3D_okx5f"]
 resource_local_to_scene = true
 albedo_texture = ExtResource("2_lghuq")
 
-[sub_resource type="ORMMaterial3D" id="ORMMaterial3D_nokos"]
+[sub_resource type="ORMMaterial3D" id="ORMMaterial3D_47txd"]
 resource_local_to_scene = true
-albedo_texture = ExtResource("2_lghuq")
+albedo_texture = ExtResource("103_bp6am")
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8k1us"]
 resource_name = "Material.034"
@@ -1660,7 +1673,7 @@ uv2_triplanar = true
 uv2_triplanar_sharpness = 5.4641557
 metadata/_gltf_primary_texture_coord = 0
 
-[sub_resource type="ArrayMesh" id="ArrayMesh_n20q0"]
+[sub_resource type="ArrayMesh" id="ArrayMesh_k40y7"]
 resource_local_to_scene = true
 _surfaces = [{
 "aabb": AABB(1, -0.9615378, -0.9615378, 0.6852896, 1.9230756, 1.9230756),
@@ -1676,7 +1689,7 @@ _surfaces = [{
 }]
 blend_shape_mode = 0
 
-[sub_resource type="ArrayMesh" id="ArrayMesh_lab7y"]
+[sub_resource type="ArrayMesh" id="ArrayMesh_6thq4"]
 resource_local_to_scene = true
 resource_name = "Lore puzzle model box_Cube_008"
 _surfaces = [{
@@ -1694,26 +1707,26 @@ _surfaces = [{
 "vertex_data": PackedByteArray("AAAAAAAAqioAAP//AACqKgAA/////6oqAAAAAP//qir/////AABU1f//qqr//1TV////////VNX//wAAAABU1f//AAD//1TVAAAAAAAA////////AAD//wAA//8AAP////8AAAAA//8AAP/////+f/////////5///+qqv///n///wAA///+fwAAAAD///5/AAD//wAA/7//////////vwAA//////+//////wAA/78AAAAA////v///AAAAAP+/AAAAAAAA/7///wAA////vwAAqqoAAKoqAACqqv//qioAAFVVAACqKgAAVVX//6oq//+qqgAAVNX//1VVAABU1f//VVX//1TVAACqqgAA/////6qqAAD//wAAVVUAAP////9VVQAA//8AAKqq///+f///VVX///5/AABVVf///n9U1VTVVNVU1VTVVNVU1VTVqqpUVaqqVVWqqlRVqqpUVaqqVFX///9/////f////3////9//3////9/////f////3////9///////9/////f////3////9/AAD/fwAA/38AAP9/AAD/f1TVVNVU1VTVVNVU1VTVVNWqqlVVqqpVVaqqVVX///9/////f////3////9//3////9/////f///")
 }]
 blend_shape_mode = 0
-shadow_mesh = SubResource("ArrayMesh_n20q0")
+shadow_mesh = SubResource("ArrayMesh_k40y7")
 
-[sub_resource type="ORMMaterial3D" id="ORMMaterial3D_2f6cm"]
+[sub_resource type="ORMMaterial3D" id="ORMMaterial3D_r1bth"]
 resource_local_to_scene = true
 albedo_texture = ExtResource("103_3emgi")
 
-[sub_resource type="ORMMaterial3D" id="ORMMaterial3D_tmkd5"]
+[sub_resource type="ORMMaterial3D" id="ORMMaterial3D_0887r"]
 resource_local_to_scene = true
 albedo_texture = ExtResource("105_bm7ry")
 
-[sub_resource type="ViewportTexture" id="ViewportTexture_hce31"]
+[sub_resource type="ViewportTexture" id="ViewportTexture_ymtfj"]
 viewport_path = NodePath("MonitorScreen/SubViewport")
 
-[sub_resource type="ORMMaterial3D" id="ORMMaterial3D_ppg2b"]
+[sub_resource type="ORMMaterial3D" id="ORMMaterial3D_5h8th"]
 resource_local_to_scene = true
-albedo_texture = SubResource("ViewportTexture_hce31")
+albedo_texture = SubResource("ViewportTexture_ymtfj")
 
-[sub_resource type="PlaneMesh" id="PlaneMesh_5jrtf"]
+[sub_resource type="PlaneMesh" id="PlaneMesh_pv3vf"]
 resource_local_to_scene = true
-material = SubResource("ORMMaterial3D_ppg2b")
+material = SubResource("ORMMaterial3D_5h8th")
 size = Vector2(12, 9)
 
 [node name="Room1" type="Node3D" unique_id=1585455230]
@@ -1739,6 +1752,7 @@ box_projection = true
 [node name="CommsReflectionProbe3" type="ReflectionProbe" parent="Enviroment" unique_id=526259782]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6831055, 2.980885, -65.55941)
 intensity = 0.7
+blend_distance = 1.2
 max_distance = 50.0
 size = Vector3(40.98291, 8.230736, 40.757977)
 origin_offset = Vector3(0, 1.43, 3.205)
@@ -1754,14 +1768,14 @@ mesh = SubResource("QuadMesh_1cg0m")
 [node name="Tutorial" type="Node" parent="OmniLights" unique_id=269795429]
 
 [node name="SpotLight3D" type="SpotLight3D" parent="OmniLights/Tutorial" unique_id=1218091133]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.0190754, 2.4753315, -2.7868764)
-light_energy = 0.208
-light_indirect_energy = 2.0
-light_projector = ExtResource("2_we7eg")
+transform = Transform3D(0.9995467, 0, -0.030104866, 0, 0.99999994, 0, 0.030104864, 0, 0.99954677, 4.6369643, 2.5016549, -2.5279443)
+light_color = Color(0.7058824, 0.6117647, 0.4117647, 1)
+light_energy = 0.1
+light_projector = ExtResource("1_vhosf")
 light_specular = 16.0
 shadow_enabled = true
-spot_range = 6.088815
-spot_attenuation = -0.53
+spot_range = 8.0
+spot_attenuation = 0.0
 spot_angle = 26.217869
 
 [node name="Elevator" type="Node" parent="OmniLights" unique_id=1932884222]
@@ -1781,7 +1795,7 @@ mesh_library = ExtResource("2_1ds61")
 cell_size = Vector3(2, 6, 2)
 cell_center_y = false
 data = {
-"cells": PackedInt32Array(65534, 65526, 655360, 65534, 65527, 1441792, 65535, 65527, 1179648, 65535, 65526, 1179648, 65535, 65525, 1179648, 65535, 65524, 1179648, 65535, 65523, 1179648, 65534, 65524, 1179648, 65534, 65525, 1179648, 65534, 65523, 1179648, 65534, 65522, 1179648, 65535, 65522, 1179648, 65534, 65521, 1179648, 65535, 65521, 1441792, 65534, 65520, 1179648, 65535, 65520, 1441792, 65534, 65519, 1179648, 65535, 65519, 1179648, 65534, 65518, 1179648, 65535, 65518, 1179648, 65535, 65517, 1179648, 65534, 65517, 1179648, 65533, 65517, 1179648, 65532, 65517, 1179648, 65531, 65517, 1310720, 65530, 65517, 1441792, 0, 65517, 1179648, 1, 65517, 1179648, 2, 65517, 1179648, 3, 65517, 1441792, 65533, 65520, 1441792, 65533, 65519, 1310720, 65533, 65518, 1179648, 65532, 65518, 1441792, 65531, 65518, 1441792, 65532, 65519, 1441792, 0, 65520, 1441792, 0, 65519, 1179648, 1, 65518, 1179648, 2, 65518, 1441792, 0, 65518, 1179648, 65529, 65516, 1441792, 65530, 65516, 1310720, 65531, 65516, 1179648, 65532, 65516, 1179648, 65533, 65516, 1179648, 65534, 65516, 1179648, 65535, 65516, 1179648, 0, 65516, 1179648, 1, 65516, 1179648, 2, 65516, 1179648, 3, 65516, 1179648, 4, 65516, 1441792, 1, 65519, 1441792, 65534, 65515, 1179648, 65535, 65515, 1179648, 5, 65515, 1441792, 65528, 65515, 1441792, 65529, 65515, 1310720, 65530, 65515, 0, 65531, 65515, 0, 65532, 65515, 0, 65533, 65515, 0, 0, 65515, 0, 1, 65515, 0, 2, 65515, 0, 3, 65515, 0, 4, 65515, 0, 65528, 65514, 1310720, 65527, 65514, 1441792, 6, 65514, 1441792, 5, 65514, 1310720, 4, 65514, 1310720, 3, 65514, 1310720, 2, 65514, 1310720, 1, 65514, 1310720, 0, 65514, 1310720, 65535, 65514, 1310720, 65534, 65514, 1441792, 65533, 65514, 1441792, 65532, 65514, 1441792, 65531, 65514, 1441792, 65530, 65514, 1441792, 65529, 65514, 1310720, 65527, 65513, 1441792, 65528, 65513, 1441792, 65529, 65513, 1441792, 65530, 65513, 1441792, 65534, 65513, 1441792, 65531, 65513, 1441792, 65532, 65513, 1441792, 65533, 65513, 1441792, 65535, 65513, 1441792, 0, 65513, 1441792, 1, 65513, 1441792, 2, 65513, 1441792, 3, 65513, 1441792, 4, 65513, 1441792, 5, 65513, 1441792, 6, 65513, 1441792, 65526, 65513, 1441792, 7, 65513, 1441792, 65535, 65512, 0, 65534, 65511, 0, 65534, 65512, 0, 65535, 65511, 0, 65533, 65512, 0, 65532, 65512, 0, 65531, 65512, 0, 65530, 65512, 0, 65529, 65512, 0, 0, 65512, 0, 1, 65512, 0, 2, 65512, 0, 3, 65512, 0, 4, 65512, 0, 65533, 65511, 0, 65532, 65511, 0, 65531, 65511, 0, 65530, 65511, 0, 65529, 65511, 0, 0, 65511, 0, 1, 65511, 0, 2, 65511, 0, 3, 65511, 0, 4, 65511, 0, 65526, 65512, 0, 65526, 65511, 0, 65526, 65510, 0, 65526, 65509, 0, 65527, 65508, 0, 65527, 65509, 0, 65527, 65510, 0, 65527, 65511, 0, 65527, 65512, 0, 65528, 65512, 0, 65528, 65511, 0, 65528, 65510, 0, 65528, 65509, 0, 65528, 65508, 0, 65526, 65508, 0, 5, 65512, 0, 6, 65512, 0, 7, 65512, 0, 7, 65511, 0, 7, 65510, 0, 7, 65509, 0, 6, 65509, 0, 6, 65510, 0, 6, 65511, 0, 5, 65511, 0, 5, 65510, 0, 4, 65510, 0, 3, 65510, 0, 2, 65510, 0, 1, 65510, 0, 0, 65510, 0, 65535, 65510, 0, 65534, 65510, 0, 65533, 65510, 0, 65532, 65510, 0, 65531, 65510, 0, 65530, 65510, 0, 65529, 65510, 0, 65529, 65509, 0, 65529, 65508, 0, 65530, 65508, 0, 65531, 65508, 0, 65532, 65508, 0, 65533, 65508, 0, 65534, 65508, 0, 65535, 65508, 0, 0, 65508, 0, 1, 65508, 0, 2, 65508, 0, 3, 65508, 0, 3, 65509, 0, 4, 65509, 0, 5, 65509, 0, 6, 65508, 0, 7, 65508, 0, 5, 65508, 0, 4, 65508, 0, 2, 65509, 0, 1, 65509, 0, 0, 65509, 0, 65535, 65509, 0, 65534, 65509, 0, 65533, 65509, 0, 65532, 65509, 0, 65531, 65509, 0, 65530, 65509, 0, 65526, 65507, 0, 65526, 65506, 0, 65526, 65505, 0, 65526, 65504, 0, 65526, 65503, 0, 65526, 65502, 0, 65526, 65501, 0, 65527, 65502, 0, 65527, 65503, 0, 65527, 65504, 0, 65527, 65505, 0, 65527, 65506, 0, 65527, 65507, 0, 65528, 65507, 0, 65529, 65507, 0, 65530, 65507, 0, 65531, 65507, 0, 65532, 65507, 0, 65533, 65507, 0, 65534, 65507, 0, 65535, 65507, 0, 0, 65507, 0, 1, 65507, 0, 2, 65507, 0, 3, 65507, 0, 4, 65507, 0, 5, 65507, 0, 6, 65507, 0, 7, 65507, 0, 7, 65506, 0, 7, 65505, 0, 7, 65504, 0, 7, 65503, 0, 7, 65502, 0, 7, 65501, 0, 6, 65501, 0, 5, 65501, 0, 4, 65501, 0, 3, 65501, 0, 2, 65501, 0, 1, 65501, 0, 0, 65501, 0, 65535, 65501, 0, 65534, 65501, 0, 65533, 65501, 0, 65532, 65501, 0, 65531, 65501, 0, 65530, 65501, 0, 65529, 65501, 0, 65528, 65501, 0, 65527, 65501, 0, 65530, 65502, 0, 65531, 65502, 0, 65532, 65502, 0, 65533, 65502, 0, 65534, 65502, 0, 65535, 65502, 0, 0, 65502, 0, 1, 65502, 0, 65529, 65502, 0, 65528, 65502, 0, 65528, 65503, 0, 65528, 65504, 0, 65528, 65505, 0, 65528, 65506, 0, 65529, 65505, 0, 65529, 65504, 0, 65529, 65503, 0, 65530, 65503, 0, 65530, 65504, 0, 65530, 65505, 0, 65530, 65506, 0, 65529, 65506, 0, 65531, 65504, 0, 65532, 65503, 0, 65532, 65504, 0, 65531, 65505, 0, 65531, 65506, 0, 65531, 65503, 0, 65533, 65503, 0, 65533, 65504, 0, 65533, 65505, 0, 65533, 65506, 0, 65532, 65506, 0, 65534, 65504, 0, 65534, 65503, 0, 65532, 65505, 0, 65535, 65504, 0, 65535, 65503, 0, 0, 65503, 0, 1, 65503, 0, 2, 65503, 0, 2, 65502, 0, 1, 65504, 0, 0, 65505, 0, 65535, 65505, 0, 65535, 65506, 0, 65534, 65506, 0, 65534, 65505, 0, 0, 65504, 0, 0, 65506, 0, 1, 65506, 0, 2, 65505, 0, 3, 65505, 0, 4, 65505, 0, 5, 65505, 0, 5, 65506, 0, 4, 65506, 0, 3, 65506, 0, 2, 65506, 0, 6, 65506, 0, 6, 65505, 0, 6, 65504, 0, 6, 65503, 0, 6, 65502, 0, 5, 65502, 0, 4, 65502, 0, 3, 65502, 0, 3, 65503, 0, 4, 65503, 0, 5, 65503, 0, 5, 65504, 0, 4, 65504, 0, 3, 65504, 0, 2, 65504, 0, 1, 65505, 0, 65526, 65500, 0, 65526, 65498, 0, 65526, 65499, 0, 65526, 65497, 0, 65526, 65496, 0, 65526, 65495, 0, 7, 65500, 0, 7, 65499, 0, 7, 65498, 0, 7, 65497, 0, 7, 65496, 0, 7, 65495, 0, 65527, 65490, 0, 65527, 65491, 0, 65527, 65492, 0, 65527, 65493, 0, 65527, 65500, 0, 65527, 65499, 0, 65527, 65498, 0, 65527, 65497, 0, 65527, 65496, 0, 65528, 65495, 0, 65528, 65494, 0, 65528, 65493, 0, 65528, 65492, 0, 65528, 65496, 0, 65527, 65495, 0, 65527, 65494, 0, 65528, 65497, 0, 65528, 65498, 0, 65528, 65499, 0, 65528, 65500, 0, 65528, 65491, 0, 65528, 65490, 0, 65529, 65490, 0, 65529, 65489, 0, 65529, 65488, 655360, 65528, 65488, 0, 65528, 65489, 0, 65529, 65496, 0, 65529, 65497, 0, 65529, 65495, 0, 65529, 65494, 0, 65529, 65493, 0, 65529, 65492, 0, 65529, 65491, 0, 65529, 65498, 0, 65529, 65499, 0, 65530, 65500, 0, 65529, 65500, 0, 65530, 65494, 0, 65530, 65493, 0, 65530, 65495, 0, 65530, 65496, 0, 65531, 65497, 0, 65531, 65498, 0, 65531, 65499, 0, 65531, 65500, 0, 65530, 65499, 0, 65530, 65498, 0, 65530, 65497, 0, 65531, 65496, 0, 65531, 65495, 0, 65532, 65497, 0, 65532, 65496, 0, 65532, 65498, 0, 65532, 65499, 0, 65532, 65500, 0, 65533, 65495, 0, 65532, 65495, 0, 65533, 65496, 0, 65533, 65497, 0, 65533, 65498, 0, 65533, 65499, 0, 65533, 65500, 0, 65534, 65496, 0, 65534, 65497, 0, 65534, 65498, 0, 65534, 65499, 0, 65534, 65500, 0, 65535, 65496, 0, 65535, 65497, 0, 65535, 65498, 0, 65535, 65499, 0, 65535, 65500, 0, 0, 65498, 0, 0, 65497, 0, 0, 65496, 0, 0, 65495, 0, 1, 65496, 0, 1, 65497, 0, 2, 65498, 0, 2, 65499, 0, 2, 65500, 0, 1, 65500, 0, 0, 65499, 0, 0, 65500, 0, 1, 65498, 0, 1, 65499, 0, 2, 65497, 0, 3, 65497, 0, 3, 65498, 0, 4, 65499, 0, 4, 65500, 0, 3, 65499, 0, 4, 65498, 0, 5, 65499, 0, 5, 65500, 0, 3, 65500, 0, 3, 65496, 0, 4, 65497, 0, 4, 65496, 0, 5, 65496, 0, 5, 65497, 0, 5, 65498, 0, 6, 65498, 0, 6, 65497, 0, 6, 65499, 0, 6, 65500, 0, 5, 65495, 0, 4, 65495, 0, 5, 65494, 0, 5, 65493, 0, 4, 65493, 0, 4, 65492, 0, 5, 65492, 0, 6, 65495, 0, 6, 65496, 0, 6, 65494, 0, 6, 65490, 0, 6, 65491, 0, 6, 65492, 0, 6, 65493, 0, 4, 65494, 0, 4, 65491, 0, 5, 65490, 0, 5, 65489, 0, 5, 65488, 0, 0, 65488, 0, 1, 65488, 0, 2, 65488, 0, 3, 65488, 0, 4, 65488, 0, 1, 65489, 0, 0, 65489, 0, 65535, 65489, 0, 65534, 65489, 0, 65533, 65489, 0, 65532, 65489, 0, 65531, 65489, 0, 65532, 65488, 0, 65533, 65488, 0, 65534, 65488, 0, 65535, 65488, 0, 65531, 65488, 0, 65530, 65488, 0, 65530, 65489, 0, 65531, 65490, 0, 65532, 65490, 0, 65532, 65491, 0, 65531, 65491, 0, 65531, 65492, 0, 65531, 65493, 0, 65530, 65490, 0, 65530, 65491, 0, 65530, 65492, 0, 65532, 65493, 0, 65532, 65494, 0, 65531, 65494, 0, 65532, 65492, 0, 65533, 65490, 0, 65533, 65491, 0, 65533, 65492, 0, 65533, 65493, 0, 65533, 65494, 0, 65534, 65492, 0, 65535, 65493, 0, 65535, 65494, 0, 65535, 65495, 0, 65534, 65494, 0, 65534, 65493, 0, 65534, 65491, 0, 65534, 65495, 0, 65534, 65490, 0, 65535, 65491, 0, 65535, 65492, 0, 0, 65494, 0, 65535, 65490, 0, 0, 65490, 0, 0, 65491, 0, 0, 65492, 0, 0, 65493, 0, 1, 65493, 0, 1, 65492, 0, 1, 65491, 0, 1, 65490, 0, 2, 65492, 0, 2, 65493, 0, 2, 65494, 0, 2, 65495, 0, 2, 65496, 0, 1, 65495, 0, 1, 65494, 0, 3, 65494, 0, 3, 65495, 0, 2, 65491, 0, 3, 65491, 0, 3, 65493, 0, 3, 65492, 0, 2, 65490, 0, 3, 65490, 0, 3, 65489, 0, 4, 65490, 0, 2, 65489, 0, 4, 65489, 0, 5, 65491, 0, 65526, 65514, 1441792, 65526, 65515, 1441792, 65527, 65515, 1441792, 65527, 65516, 1441792, 65528, 65516, 1441792, 65528, 65517, 1441792, 65529, 65517, 1441792, 65529, 65518, 1441792, 65529, 65519, 1441792, 65530, 65519, 1441792, 65530, 65520, 1441792, 65530, 65518, 1441792, 65531, 65519, 1441792, 65531, 65520, 1441792, 65532, 65520, 1441792, 65532, 65521, 1441792, 65532, 65522, 1441792, 65533, 65521, 1441792, 65533, 65522, 1441792, 65533, 65523, 1441792, 7, 65514, 1441792, 7, 65515, 1441792, 6, 65515, 1441792, 6, 65516, 1441792, 5, 65516, 1441792, 5, 65517, 1441792, 4, 65517, 1441792, 3, 65518, 1441792, 2, 65519, 1441792, 1, 65520, 1441792, 0, 65521, 1441792, 4, 65518, 1441792, 3, 65519, 1441792, 2, 65520, 1441792, 1, 65521, 1441792, 0, 65522, 1441792, 65526, 65516, 1441792, 65526, 65517, 1441792, 65526, 65518, 1441792, 65527, 65518, 1441792, 65527, 65517, 1441792, 65528, 65518, 1441792, 65528, 65519, 1441792, 65528, 65520, 1441792, 65529, 65520, 1441792, 65529, 65521, 1441792, 65530, 65522, 1441792, 65531, 65522, 1441792, 65531, 65523, 1441792, 65531, 65521, 1441792, 65530, 65521, 1441792, 65530, 65523, 1441792, 65532, 65524, 1441792, 65533, 65524, 1441792, 65533, 65525, 1441792, 65533, 65526, 1441792, 65533, 65527, 1441792, 65529, 65532, 0, 65530, 65532, 0, 65530, 65533, 0, 65530, 65534, 1441792, 65531, 65532, 1179648, 65531, 65533, 1179648, 65531, 65534, 0, 65531, 65535, 1441792, 65532, 65532, 1179648, 65532, 65533, 1179648, 65532, 65534, 1179648, 65532, 65535, 0, 65532, 0, 1441792, 65533, 65532, 1179648, 65533, 65533, 1179648, 65533, 65534, 1179648, 65533, 65535, 1179648, 65533, 0, 1441792, 65533, 1, 1441792, 65534, 65532, 1179648, 65534, 65533, 1179648, 65534, 65534, 1179648, 65534, 65535, 1179648, 65534, 0, 1179648, 65534, 1, 0, 65534, 2, 1441792, 65535, 65532, 1179648, 65535, 65533, 1179648, 65535, 65534, 1179648, 65535, 65535, 0, 65535, 0, 0, 65535, 1, 0, 65535, 2, 1441792, 0, 65532, 1179648, 0, 65533, 1179648, 0, 65534, 1179648, 0, 65535, 1179648, 0, 0, 1179648, 0, 1, 1441792, 1, 65532, 1179648, 1, 65533, 1179648, 1, 65534, 1179648, 1, 65535, 1441792, 1, 0, 1441792, 2, 65532, 1179648, 2, 65533, 1179648, 2, 65534, 1441792, 2, 65535, 1441792, 3, 65532, 0, 3, 65533, 0, 3, 65534, 1441792, 4, 65532, 0, 4, 65533, 1441792, 5, 65532, 0, 65534, 65531, 1441792, 65534, 65530, 1441792, 65534, 65529, 1441792, 65534, 65528, 1441792, 65535, 65528, 1441792, 65535, 65529, 1441792, 65535, 65530, 1441792, 65535, 65531, 1441792, 65532, 65523, 1441792, 65532, 65525, 1441792, 65532, 65526, 1441792, 65532, 65527, 1441792, 65533, 65528, 1441792, 65533, 65529, 1441792, 65533, 65530, 1441792, 65533, 65531, 1441792, 65532, 65531, 1441792, 65531, 65531, 1441792, 65531, 65530, 1441792, 65532, 65530, 1441792, 65532, 65529, 1441792, 65532, 65528, 1441792, 65531, 65529, 1441792, 65531, 65528, 1441792, 65530, 65530, 1441792, 65530, 65529, 1441792, 65531, 65527, 1441792, 65531, 65526, 1441792, 65531, 65525, 1441792, 65531, 65524, 1441792, 65530, 65524, 1441792, 65530, 65525, 1441792, 65530, 65526, 1441792, 65530, 65527, 1441792, 65530, 65528, 1441792, 65530, 65531, 1441792, 65529, 65531, 1441792, 65528, 65530, 1441792, 65529, 65530, 1441792, 65529, 65529, 1441792, 65529, 65528, 1441792, 65529, 65527, 1441792, 65529, 65526, 1441792, 65529, 65525, 1441792, 65529, 65524, 1441792, 65529, 65523, 1441792, 65529, 65522, 1441792, 65528, 65521, 1441792, 65528, 65522, 1441792, 65528, 65523, 1441792, 65528, 65524, 1441792, 65528, 65525, 1441792, 65528, 65526, 1441792, 65528, 65527, 1441792, 65528, 65528, 1441792, 65528, 65529, 1441792, 65526, 65519, 1441792, 65526, 65520, 1441792, 65527, 65519, 1441792, 65527, 65520, 1441792, 65527, 65521, 1441792, 65527, 65522, 1441792, 65527, 65523, 1441792, 65527, 65524, 1441792, 65527, 65525, 1441792, 65527, 65526, 1441792, 65527, 65527, 1441792, 65526, 65521, 1441792, 65526, 65522, 393217, 65527, 65528, 1441792, 7, 65516, 1441792, 7, 65517, 1441792, 7, 65518, 1441792, 6, 65518, 1441792, 6, 65517, 1441792, 5, 65518, 1441792, 5, 65519, 1441792, 5, 65520, 1441792, 5, 65521, 1441792, 6, 65519, 1441792, 7, 65519, 1441792, 7, 65520, 1441792, 7, 65521, 1441792, 7, 65522, 1376257, 6, 65522, 1441792, 5, 65522, 1441792, 4, 65522, 1441792, 4, 65521, 1441792, 6, 65521, 1441792, 6, 65520, 1441792, 3, 65521, 1441792, 2, 65521, 1441792, 3, 65520, 1441792, 4, 65519, 1441792, 2, 65522, 1441792, 2, 65523, 1441792, 1, 65523, 1441792, 4, 65520, 1441792, 1, 65522, 1441792, 1, 65524, 1441792, 1, 65525, 1441792, 1, 65526, 1441792, 1, 65527, 1441792, 0, 65523, 1441792, 0, 65524, 1441792, 0, 65525, 1441792, 0, 65526, 1441792, 0, 65527, 1441792, 0, 65528, 1441792, 0, 65529, 1441792, 0, 65530, 1441792, 0, 65531, 1441792, 1, 65531, 1441792, 1, 65530, 1441792, 1, 65529, 1441792, 2, 65529, 1441792, 2, 65528, 1441792, 2, 65527, 1441792, 2, 65526, 1441792, 2, 65525, 1441792, 2, 65524, 1441792, 1, 65528, 1441792, 3, 65527, 1441792, 3, 65526, 1441792, 3, 65525, 1441792, 3, 65524, 1441792, 4, 65524, 1441792, 4, 65523, 1441792, 3, 65523, 1441792, 3, 65522, 1441792, 4, 65526, 1441792, 4, 65525, 1441792, 5, 65523, 1441792, 4, 65527, 1441792, 4, 65528, 1441792, 4, 65529, 1441792, 3, 65529, 1441792, 2, 65530, 1441792, 3, 65528, 1441792, 2, 65531, 1441792, 3, 65531, 1441792, 3, 65530, 1441792, 6, 65523, 1441792, 6, 65524, 1441792, 6, 65525, 1441792, 5, 65525, 1441792, 5, 65526, 1441792, 5, 65527, 1441792, 5, 65524, 1441792, 6, 65527, 1441792, 6, 65526, 1441792, 6, 65528, 1441792, 5, 65528, 1441792, 5, 65529, 1441792, 6, 65529, 1376257, 5, 65530, 1441792, 5, 65531, 1441792, 4, 65531, 1441792, 4, 65530, 1441792, 1, 4, 0, 2, 2, 0, 3, 0, 0, 4, 65534, 0, 65531, 0, 1441792, 65532, 1, 1441792, 65532, 2, 1441792, 65533, 4, 1441792, 65533, 5, 1441792, 65534, 4, 1441792, 65534, 3, 1441792, 65534, 5, 1441792, 65535, 5, 1441792, 65535, 4, 1441792, 65535, 3, 1441792, 0, 5, 1441792, 0, 4, 1441792, 0, 3, 1441792, 0, 2, 1441792, 1, 3, 1441792, 1, 2, 1441792, 1, 1, 1441792, 2, 1, 1441792, 3, 65535, 1441792, 6, 65489, 1048578, 7, 65494, 1048578, 65527, 65489, 1048580, 65526, 65494, 1048580, 4, 65487, 655360, 3, 65487, 655360, 2, 65487, 655360, 1, 65487, 655360, 0, 65487, 655360, 65535, 65487, 655360, 65534, 65487, 655360, 65533, 65487, 655360, 65532, 65487, 655360, 65531, 65487, 655360, 65530, 65487, 655360, 65529, 65487, 655360, 65531, 65486, 655360, 65533, 65485, 655360, 65535, 65485, 655360, 65534, 65485, 655360, 65534, 65486, 655360, 65533, 65486, 655360, 65532, 65486, 655360, 65535, 65486, 655360, 0, 65486, 655360, 0, 65485, 655360, 1, 65486, 655360, 65528, 65487, 1114113, 5, 65487, 786433, 2, 65486, 1441792, 65534, 65484, 655360, 65532, 65485, 1114113, 65530, 65486, 655360, 65535, 65484, 655360, 1, 65485, 786433, 3, 65486, 655360, 65529, 65486, 1114113, 65533, 65484, 1114113, 65534, 65483, 1114113, 65535, 65483, 786433, 0, 65484, 786433, 4, 65486, 786433, 131069, 4, 0, 131069, 3, 0, 131069, 2, 0, 131069, 1, 0, 131069, 0, 0, 131069, 65535, 0, 131069, 65532, 0, 65536, 4, 0, 65536, 3, 0, 131071, 3, 0, 131071, 4, 0, 131070, 4, 0, 131071, 2, 1441792, 131070, 2, 0, 131070, 3, 0, 131071, 1, 1441792, 65536, 2, 1441792, 65536, 1, 1441792, 131070, 1, 0, 131071, 0, 0, 65536, 0, 1441792, 65536, 65535, 0, 131071, 65535, 0, 131070, 65535, 0, 131070, 0, 0, 131071, 65534, 0, 131070, 65534, 0, 65536, 65534, 0, 65536, 65533, 0, 131071, 65533, 0, 131070, 65533, 0, 131070, 65532, 655360, 131071, 65532, 655360, 65536, 65532, 655360, 131068, 65532, 655360, 131065, 65532, 655360, 131065, 65533, 1441792, 131067, 65534, 655360, 131066, 65534, 655360, 131066, 65535, 655360, 131067, 65535, 655360, 131068, 65535, 655360, 131068, 0, 655360, 131067, 0, 655360, 131067, 1, 1441792, 131068, 1, 655360, 131068, 2, 655360, 131068, 3, 655360, 65537, 3, 655360, 65537, 2, 1441792, 65537, 1, 1441792, 65538, 1, 1441792, 65538, 0, 1441792, 65537, 0, 1441792, 65537, 65535, 655360, 65538, 65535, 655360, 65539, 65535, 1441792, 65537, 65534, 655360, 65537, 65533, 655360, 65540, 65533, 1441792, 65540, 65532, 1441792, 65539, 65532, 655360, 65537, 65532, 655360, 65537, 4, 1441792, 131068, 4, 1441792, 131067, 2, 1441792, 65538, 2, 1441792, 65539, 0, 1441792, 65540, 65534, 1441792, 65541, 65532, 1441792, 131064, 65532, 1441792, 131065, 65534, 1441792, 131066, 0, 1441792, 65538, 65532, 655360, 65533, 3, 1441792, 65533, 2, 1441792, 65528, 65531, 1441792, 65529, 65533, 1441792, 65529, 65534, 1441792, 65530, 65535, 1441792, 65530, 0, 1441792, 65531, 1, 1441792, 65532, 3, 1441792, 65531, 2, 1441792, 65527, 65529, 393217, 65528, 65532, 1441792, 65532, 4, 1441792, 5, 65533, 0, 5, 65534, 0, 4, 65535, 0, 3, 1, 0, 3, 2, 0, 2, 3, 0, 1, 5, 0, 2, 0, 1441792, 5, 65535, 1441792, 5, 0, 1441792, 4, 0, 1441792, 4, 1, 1441792, 5, 1, 1441792, 4, 2, 1441792, 3, 3, 1441792, 2, 4, 1441792, 65538, 4, 0, 65538, 3, 1441792, 65539, 3, 0, 65539, 2, 1441792, 65539, 1, 1441792, 65540, 1, 1441792, 65540, 2, 0, 65540, 0, 1441792, 65540, 65535, 1441792, 65541, 65535, 1441792, 65541, 0, 1441792, 65541, 65534, 1441792, 65541, 65533, 1441792, 65532, 5, 1441792, 65531, 4, 1441792, 65531, 3, 1441792, 65530, 3, 1441792, 65530, 2, 1441792, 65529, 2, 0, 65530, 1, 1441792, 65529, 1, 1441792, 65528, 1, 1441792, 65529, 0, 1441792, 65528, 0, 1441792, 65528, 65535, 1441792, 65528, 65534, 1441792, 65528, 65533, 1441792, 65529, 65535, 1441792, 131067, 3, 1441792, 131066, 2, 1441792, 131065, 1, 1441792, 131066, 1, 1441792, 131065, 0, 1441792, 131064, 0, 1441792, 131064, 65535, 1441792, 131065, 65535, 1441792, 131064, 65534, 1441792, 131064, 65533, 1441792, 131063, 65489, 1048576, 131063, 65488, 1048576, 65542, 65488, 1048576, 65542, 65489, 1048576, 131064, 1, 1048576, 65541, 1, 0, 131070, 5, 1048576, 131071, 5, 1048576, 131065, 2, 0, 131066, 3, 0, 131067, 4, 0, 131068, 5, 0, 131069, 5, 0, 65536, 5, 0, 65537, 5, 0, 65542, 65510, 0, 65543, 65510, 0, 65543, 65511, 0, 65543, 65512, 0, 65542, 65512, 0, 65542, 65511, 0, 65541, 65511, 0, 65541, 65512, 0, 65541, 65510, 0, 65540, 65511, 0, 65540, 65512, 0, 65540, 65510, 0, 65539, 65511, 0, 65539, 65512, 0, 65539, 65510, 0, 65538, 65511, 0, 65538, 65512, 0, 65538, 65510, 0, 65537, 65511, 0, 65537, 65510, 0, 65537, 65512, 0, 65536, 65512, 0, 65536, 65511, 0, 65536, 65510, 0, 65543, 65509, 0, 65543, 65508, 0, 65543, 65507, 0, 65543, 65506, 0, 65543, 65505, 0, 65543, 65504, 0, 65543, 65503, 0, 65543, 65502, 0, 65543, 65501, 0, 65543, 65500, 0, 65543, 65499, 0, 65543, 65498, 0, 65543, 65497, 0, 65543, 65496, 0, 65542, 65496, 0, 65541, 65496, 0, 65541, 65495, 0, 65541, 65494, 0, 65542, 65495, 0, 65543, 65495, 0, 65542, 65494, 0, 65540, 65494, 0, 65540, 65495, 0, 65539, 65495, 0, 65539, 65494, 0, 65539, 65496, 0, 65540, 65496, 0, 65538, 65494, 0, 65538, 65495, 0, 65538, 65496, 0, 65537, 65496, 0, 65537, 65497, 0, 65538, 65497, 0, 65537, 65498, 0, 65537, 65499, 0, 65537, 65500, 0, 65537, 65501, 0, 65537, 65502, 0, 65537, 65503, 0, 65537, 65504, 0, 65537, 65505, 0, 65537, 65506, 0, 65538, 65506, 0, 65538, 65505, 0, 65539, 65504, 0, 65539, 65503, 0, 65539, 65502, 0, 65539, 65501, 0, 65538, 65500, 0, 65538, 65501, 0, 65538, 65502, 0, 65538, 65503, 0, 65538, 65507, 0, 65538, 65508, 0, 65539, 65508, 0, 65539, 65507, 0, 65539, 65506, 0, 65539, 65505, 0, 65538, 65504, 0, 65538, 65509, 0, 65539, 65509, 0, 65540, 65507, 0, 65540, 65506, 0, 65540, 65505, 0, 65540, 65504, 0, 65540, 65503, 0, 65540, 65508, 0, 65541, 65508, 0, 65541, 65507, 0, 65541, 65506, 0, 65541, 65505, 0, 65540, 65509, 0, 65541, 65509, 0, 65542, 65508, 0, 65542, 65509, 0, 65542, 65507, 0, 65542, 65506, 0, 65542, 65505, 0, 65542, 65504, 0, 65542, 65503, 0, 65542, 65502, 0, 65542, 65501, 0, 65542, 65500, 0, 65542, 65497, 0, 65542, 65498, 0, 65542, 65499, 0, 65541, 65498, 0, 65541, 65497, 0, 65541, 65499, 0, 65541, 65500, 0, 65541, 65501, 0, 65540, 65497, 0, 65540, 65498, 0, 65540, 65499, 0, 65540, 65500, 0, 65540, 65501, 0, 65540, 65502, 0, 65539, 65500, 0, 65539, 65499, 0, 65539, 65498, 0, 65539, 65497, 0, 65538, 65498, 0, 65538, 65499, 0, 65541, 65504, 0, 65541, 65503, 0, 65541, 65502, 0, 65537, 65508, 0, 65537, 65507, 0, 65536, 65506, 0, 65536, 65507, 0, 65536, 65508, 0, 65536, 65509, 0, 131071, 65509, 0, 131071, 65508, 0, 131071, 65507, 0, 131071, 65506, 0, 131071, 65505, 0, 131071, 65510, 0, 131070, 65511, 0, 131070, 65512, 0, 131070, 65513, 0, 131071, 65512, 0, 131071, 65511, 0, 65537, 65509, 0, 131070, 65507, 0, 131070, 65508, 0, 131070, 65509, 0, 131070, 65510, 0, 131070, 65506, 0, 131070, 65505, 0, 131069, 65511, 0, 131069, 65512, 0, 131069, 65510, 0, 131069, 65509, 0, 131069, 65508, 0, 131069, 65507, 0, 131069, 65506, 0, 131069, 65505, 0, 131069, 65504, 0, 131069, 65503, 0, 131068, 65507, 0, 131068, 65508, 0, 131068, 65509, 0, 131068, 65510, 0, 131068, 65506, 0, 131068, 65505, 0, 131068, 65504, 0, 131069, 65502, 0, 131067, 65509, 0, 131067, 65510, 0, 131069, 65501, 0, 131069, 65500, 0, 131069, 65499, 0, 131070, 65499, 0, 131070, 65498, 0, 131070, 65500, 0, 131070, 65501, 0, 131070, 65502, 0, 131070, 65503, 0, 131070, 65504, 0, 131071, 65500, 0, 131071, 65499, 0, 131071, 65498, 0, 131071, 65501, 0, 131071, 65503, 0, 131071, 65502, 0, 65536, 65499, 0, 65536, 65500, 0, 65536, 65501, 0, 65536, 65502, 0, 65536, 65503, 0, 65536, 65504, 0, 65536, 65505, 0, 131071, 65504, 0, 65536, 65498, 0, 65536, 65497, 0, 65536, 65496, 0, 65536, 65495, 0, 65536, 65494, 0, 65536, 65493, 0, 65536, 65492, 0, 65536, 65491, 0, 65536, 65490, 0, 65536, 65489, 0, 65536, 65488, 0, 65536, 65487, 0, 65537, 65494, 0, 65537, 65493, 0, 65537, 65492, 0, 65537, 65495, 0, 65537, 65491, 0, 65537, 65490, 0, 65537, 65489, 0, 65537, 65488, 0, 65537, 65487, 0, 65537, 65486, 0, 65537, 65485, 0, 65538, 65493, 0, 65538, 65492, 0, 65538, 65491, 0, 65538, 65490, 0, 65538, 65489, 0, 65539, 65490, 0, 65539, 65491, 0, 65539, 65492, 0, 65539, 65493, 0, 65538, 65488, 0, 65538, 65487, 0, 65538, 65486, 0, 65538, 65485, 0, 65538, 65484, 0, 65539, 65488, 0, 65539, 65489, 0, 65540, 65487, 0, 65540, 65488, 0, 65540, 65489, 0, 65540, 65490, 0, 65540, 65491, 0, 65540, 65492, 0, 65540, 65493, 0, 65541, 65491, 0, 65541, 65490, 0, 65541, 65492, 0, 65541, 65493, 0, 65541, 65489, 0, 65542, 65490, 0, 65539, 65487, 0, 65542, 65491, 0, 65542, 65492, 0, 65542, 65493, 0, 65543, 65494, 0, 131071, 65493, 0, 131070, 65493, 0, 131070, 65494, 0, 131069, 65494, 0, 131068, 65494, 0, 131071, 65494, 0, 131071, 65495, 0, 131070, 65495, 0, 131069, 65495, 0, 131069, 65496, 0, 131068, 65496, 0, 131067, 65496, 0, 131068, 65495, 0, 131071, 65497, 0, 131071, 65496, 0, 131070, 65496, 0, 131070, 65497, 0, 131069, 65497, 0, 131068, 65498, 0, 131069, 65498, 0, 131068, 65497, 0, 131067, 65498, 0, 131067, 65497, 0, 131066, 65497, 0, 131066, 65498, 0, 131065, 65498, 0, 131064, 65498, 0, 131065, 65499, 0, 131066, 65499, 0, 131067, 65499, 0, 131067, 65500, 0, 131068, 65500, 0, 131068, 65499, 0, 131066, 65500, 0, 131066, 65501, 0, 131067, 65502, 0, 131068, 65501, 0, 131065, 65501, 0, 131065, 65502, 0, 131066, 65502, 0, 131067, 65501, 0, 131064, 65501, 0, 131064, 65502, 0, 131065, 65500, 0, 131064, 65500, 0, 131066, 65503, 0, 131067, 65503, 0, 131068, 65503, 0, 131068, 65502, 0, 131065, 65503, 0, 131065, 65504, 0, 131066, 65504, 0, 131064, 65503, 0, 131064, 65504, 0, 131067, 65504, 0, 131064, 65505, 0, 131064, 65506, 0, 131064, 65507, 0, 131064, 65508, 0, 131064, 65509, 0, 131064, 65510, 0, 131064, 65511, 0, 131064, 65512, 0, 131064, 65513, 0, 131065, 65513, 0, 131065, 65512, 0, 131066, 65512, 0, 131067, 65512, 0, 131068, 65512, 0, 131068, 65511, 0, 131067, 65511, 0, 131066, 65511, 0, 131065, 65511, 0, 131065, 65510, 0, 131066, 65510, 0, 131066, 65509, 0, 131065, 65509, 0, 131065, 65508, 0, 131066, 65508, 0, 131067, 65508, 0, 131067, 65507, 0, 131066, 65507, 0, 131065, 65507, 0, 131065, 65506, 0, 131066, 65506, 0, 131067, 65506, 0, 131067, 65505, 0, 131066, 65505, 0, 131065, 65505, 0, 131067, 65495, 0, 131066, 65495, 0, 131065, 65495, 0, 131064, 65495, 0, 131066, 65496, 0, 131065, 65496, 0, 131064, 65496, 0, 131064, 65497, 0, 131065, 65497, 0, 131063, 65495, 0, 131063, 65496, 0, 131068, 65521, 0, 131069, 65521, 0, 131070, 65521, 0, 131071, 65521, 0, 131071, 65522, 0, 131071, 65523, 0, 131071, 65524, 0, 131071, 65525, 0, 131071, 65526, 0, 131071, 65527, 0, 131071, 65528, 0, 131071, 65529, 0, 131071, 65530, 0, 131071, 65531, 0, 65536, 65531, 0, 65536, 65530, 0, 65536, 65529, 0, 65536, 65528, 0, 65536, 65527, 0, 65536, 65526, 0, 65536, 65525, 0, 65536, 65524, 0, 65536, 65523, 0, 65536, 65522, 0, 131070, 65522, 0, 131069, 65522, 0, 131069, 65523, 0, 131069, 65524, 0, 131069, 65525, 0, 131069, 65526, 0, 131069, 65527, 0, 131069, 65528, 0, 131069, 65529, 0, 131069, 65530, 0, 131069, 65531, 0, 131070, 65531, 0, 131070, 65530, 0, 131070, 65529, 0, 131070, 65528, 0, 131070, 65527, 0, 131070, 65526, 0, 131070, 65525, 0, 131070, 65524, 0, 131070, 65523, 0, 65537, 65522, 0, 65537, 65521, 0, 65536, 65521, 0, 65536, 65520, 0, 131071, 65520, 0, 131070, 65520, 0, 131069, 65520, 0, 131068, 65520, 0, 131068, 65519, 0, 131067, 65519, 0, 131067, 65520, 0, 131066, 65519, 0, 131066, 65518, 0, 131067, 65518, 0, 131065, 65518, 0, 131065, 65517, 0, 131066, 65517, 0, 131067, 65517, 0, 131068, 65518, 0, 131069, 65518, 0, 131069, 65519, 0, 131070, 65519, 0, 131071, 65519, 0, 131069, 65517, 0, 131064, 65517, 0, 131064, 65518, 0, 131063, 65518, 0, 131063, 65517, 0, 131063, 65516, 0, 131062, 65516, 0, 131062, 65515, 0, 131062, 65514, 0, 131062, 65513, 0, 131063, 65513, 0, 131063, 65514, 0, 131063, 65515, 0, 131064, 65516, 0, 131064, 65515, 0, 131064, 65514, 0, 131065, 65514, 0, 131065, 65515, 0, 131065, 65516, 0, 131066, 65516, 0, 131066, 65515, 0, 131066, 65514, 0, 131066, 65513, 0, 131067, 65513, 0, 131067, 65514, 0, 131067, 65515, 0, 131067, 65516, 0, 131068, 65515, 0, 131068, 65514, 0, 131068, 65513, 0, 131069, 65514, 0, 131069, 65515, 0, 131069, 65516, 0, 131069, 65513, 0, 131070, 65514, 0, 131070, 65515, 0, 131070, 65516, 0, 131071, 65516, 0, 131071, 65515, 0, 131071, 65514, 0, 131071, 65513, 0, 65536, 65513, 0, 65536, 65514, 0, 65536, 65515, 0, 65536, 65516, 0, 65536, 65517, 0, 65536, 65518, 0, 65536, 65519, 0, 65537, 65520, 0, 65538, 65520, 0, 65538, 65521, 0, 65538, 65522, 0, 65538, 65523, 0, 65537, 65523, 0, 65538, 65519, 0, 65538, 65518, 0, 65537, 65518, 0, 65537, 65519, 0, 65538, 65517, 0, 65538, 65516, 0, 65538, 65515, 0, 65538, 65514, 0, 65537, 65514, 0, 65537, 65515, 0, 65537, 65516, 0, 65537, 65513, 0, 65538, 65513, 0, 65539, 65513, 0, 65540, 65513, 0, 65543, 65513, 0, 65543, 65514, 0, 65543, 65515, 0, 65542, 65515, 0, 65542, 65516, 0, 65541, 65516, 0, 65541, 65517, 0, 65543, 65516, 0, 65542, 65517, 0, 65540, 65518, 0, 65541, 65518, 0, 65539, 65520, 0, 65539, 65519, 0, 65540, 65519, 0, 65539, 65518, 0, 65539, 65517, 0, 65539, 65516, 0, 65539, 65515, 0, 65540, 65515, 0, 65540, 65514, 0, 65540, 65516, 0, 65540, 65517, 0, 65539, 65514, 0, 65541, 65514, 0, 65541, 65513, 0, 65542, 65513, 0, 65542, 65514, 0, 65541, 65515, 0, 131065, 65519, 0, 131068, 65516, 0, 131068, 65517, 0, 65537, 65517, 0, 131066, 65520, 0, 131065, 65520, 0, 131065, 65521, 0, 131064, 65521, 0, 131064, 65520, 0, 131064, 65519, 0, 131063, 65519, 0, 131062, 65517, 0, 131063, 65520, 0, 131062, 65518, 0, 131062, 65519, 0, 131063, 65521, 0, 131065, 65522, 0, 131066, 65522, 0, 131067, 65522, 0, 131068, 65522, 0, 65539, 65523, 0, 65539, 65522, 0, 65539, 65521, 0, 65540, 65520, 0, 65540, 65521, 0, 65541, 65519, 0, 65542, 65519, 0, 65542, 65518, 0, 65543, 65518, 0, 65543, 65517, 0, 65543, 65519, 0, 65543, 65520, 0, 65543, 65521, 0, 65542, 65521, 0, 65542, 65522, 0, 65542, 65520, 0, 65541, 65520, 0, 65541, 65521, 0, 65541, 65522, 0, 65541, 65523, 0, 65540, 65523, 0, 65540, 65522, 0, 65542, 65523, 0, 65543, 65522, 0, 65542, 65524, 0, 65542, 65525, 0, 65542, 65526, 0, 65542, 65527, 0, 65542, 65528, 0, 65542, 65529, 0, 65541, 65529, 0, 65541, 65530, 0, 65541, 65531, 0, 65540, 65531, 0, 65539, 65530, 0, 65539, 65529, 0, 65539, 65528, 0, 65539, 65527, 0, 65540, 65527, 0, 65540, 65528, 0, 65540, 65529, 0, 65540, 65530, 0, 65540, 65526, 0, 65540, 65525, 0, 65541, 65527, 0, 65541, 65526, 0, 65541, 65525, 0, 65541, 65524, 0, 65541, 65528, 0, 65540, 65524, 0, 65539, 65524, 0, 65539, 65525, 0, 65539, 65526, 0, 65539, 65531, 0, 65538, 65531, 0, 65538, 65530, 0, 65538, 65529, 0, 65538, 65528, 0, 65538, 65527, 0, 65538, 65526, 0, 65538, 65525, 0, 65538, 65524, 0, 65537, 65524, 0, 65537, 65525, 0, 65537, 65526, 0, 65537, 65527, 0, 65537, 65528, 0, 65537, 65529, 0, 65537, 65530, 0, 65537, 65531, 0, 131062, 65520, 0, 131062, 65521, 0, 131062, 65522, 0, 131063, 65522, 0, 131064, 65522, 0, 131067, 65521, 0, 131066, 65521, 0, 131067, 65523, 0, 131068, 65523, 0, 131068, 65524, 0, 131066, 65523, 0, 131065, 65523, 0, 131064, 65523, 0, 131063, 65523, 0, 131063, 65524, 0, 131063, 65525, 0, 131063, 65526, 0, 131063, 65527, 0, 131063, 65528, 0, 131063, 65529, 0, 131063, 65530, 0, 131064, 65530, 0, 131064, 65531, 0, 131065, 65531, 0, 131066, 65531, 0, 131067, 65531, 0, 131068, 65531, 0, 131068, 65530, 0, 131067, 65530, 0, 131066, 65530, 0, 131066, 65529, 0, 131065, 65530, 0, 131064, 65529, 0, 131065, 65529, 0, 131067, 65529, 0, 131068, 65529, 0, 131067, 65528, 0, 131066, 65528, 0, 131065, 65528, 0, 131064, 65528, 0, 131068, 65528, 0, 131068, 65527, 0, 131067, 65527, 0, 131066, 65527, 0, 131066, 65526, 0, 131065, 65526, 0, 131064, 65526, 0, 131067, 65526, 0, 131065, 65527, 0, 131064, 65527, 0, 131065, 65525, 0, 131064, 65525, 0, 131066, 65525, 0, 131067, 65525, 0, 131068, 65526, 0, 131068, 65525, 0, 131065, 65524, 0, 131064, 65524, 0, 131066, 65524, 0, 131067, 65524, 0, 131074, 2, 0, 131075, 2, 0, 131077, 65532, 0, 131077, 65533, 0, 131077, 65534, 0, 131077, 65535, 0, 131077, 0, 0, 131077, 1, 0, 131076, 1, 0, 131076, 0, 0, 131076, 65535, 0, 131076, 65534, 0, 131076, 65533, 0, 131076, 65532, 0, 131075, 65532, 0, 131075, 65533, 0, 131075, 65534, 0, 131075, 65535, 0, 131075, 0, 0, 131075, 1, 0, 131074, 1, 0, 131074, 0, 0, 131074, 65535, 0, 131074, 65534, 0, 131074, 65533, 0, 131074, 65532, 0, 131073, 65532, 0, 131073, 65533, 0, 131073, 65534, 0, 131073, 65535, 0, 131073, 0, 0, 131073, 1, 0, 131073, 2, 0, 131073, 3, 0, 131072, 3, 0, 131072, 2, 0, 131072, 1, 0, 131072, 0, 0, 131072, 65535, 0, 131072, 65534, 0, 131072, 65533, 0, 196607, 65533, 0, 196607, 65532, 0, 131072, 65532, 0, 196607, 65534, 0, 196607, 65535, 0, 196607, 0, 0, 196607, 1, 0, 196607, 2, 0, 196607, 3, 0, 196606, 3, 0, 196605, 3, 0, 196606, 2, 0, 196606, 1, 0, 196606, 0, 0, 196606, 65535, 0, 196606, 65534, 0, 196605, 65534, 0, 196605, 65533, 0, 196606, 65533, 0, 196606, 65532, 0, 196605, 65532, 0, 196605, 65535, 0, 196605, 0, 0, 196605, 1, 0, 196605, 2, 0, 196604, 3, 0, 196604, 2, 0, 196604, 1, 0, 196604, 0, 0, 196604, 65535, 0, 196604, 65534, 0, 196604, 65533, 0, 196604, 65532, 0, 196603, 65532, 0, 196602, 65532, 0, 196602, 65533, 0, 196602, 65534, 0, 196602, 65535, 0, 196602, 0, 0, 196602, 1, 0, 196603, 1, 0, 196603, 2, 0, 196603, 0, 0, 196603, 65535, 0, 196603, 65534, 0, 196603, 65533, 0, 196600, 65532, 0, 196601, 65532, 0, 196601, 65533, 0, 196600, 65533, 0, 196600, 65534, 0, 196601, 65534, 0, 196600, 65535, 0, 196600, 0, 0, 196601, 0, 0, 196601, 1, 0, 196601, 65535, 0, 65538, 65534, 1441792, 65538, 65533, 1441792, 65539, 65533, 1441792, 65539, 65534, 1441792, 131068, 65533, 655360, 131068, 65534, 655360, 131069, 65534, 655360, 131069, 65533, 655360)
+"cells": PackedInt32Array(65534, 65526, 655360, 65534, 65527, 1441792, 65535, 65527, 1179648, 65535, 65526, 1179648, 65535, 65525, 1179648, 65535, 65524, 1179648, 65535, 65523, 1179648, 65534, 65524, 1179648, 65534, 65525, 1179648, 65534, 65523, 1179648, 65534, 65522, 1179648, 65535, 65522, 1179648, 65534, 65521, 1179648, 65535, 65521, 1441792, 65534, 65520, 1179648, 65535, 65520, 1441792, 65534, 65519, 1179648, 65535, 65519, 1179648, 65534, 65518, 1179648, 65535, 65518, 1179648, 65535, 65517, 1179648, 65534, 65517, 1179648, 65533, 65517, 1179648, 65532, 65517, 1179648, 65531, 65517, 1310720, 65530, 65517, 1441792, 0, 65517, 1179648, 1, 65517, 1179648, 2, 65517, 1179648, 3, 65517, 1441792, 65533, 65520, 1441792, 65533, 65519, 1310720, 65533, 65518, 1179648, 65532, 65518, 1441792, 65531, 65518, 1441792, 65532, 65519, 1441792, 0, 65520, 1441792, 0, 65519, 1179648, 1, 65518, 1179648, 2, 65518, 1441792, 0, 65518, 1179648, 65529, 65516, 1441792, 65530, 65516, 1310720, 65531, 65516, 1179648, 65532, 65516, 1179648, 65533, 65516, 1179648, 65534, 65516, 1179648, 65535, 65516, 1179648, 0, 65516, 1179648, 1, 65516, 1179648, 2, 65516, 1179648, 3, 65516, 1179648, 4, 65516, 1441792, 1, 65519, 1441792, 65534, 65515, 1179648, 65535, 65515, 1179648, 5, 65515, 1441792, 65528, 65515, 1441792, 65529, 65515, 1310720, 65530, 65515, 0, 65531, 65515, 0, 65532, 65515, 0, 65533, 65515, 0, 0, 65515, 0, 1, 65515, 0, 2, 65515, 0, 3, 65515, 0, 4, 65515, 0, 65528, 65514, 1310720, 65527, 65514, 1441792, 6, 65514, 1441792, 5, 65514, 1310720, 4, 65514, 1310720, 3, 65514, 1310720, 2, 65514, 1310720, 1, 65514, 1310720, 0, 65514, 1310720, 65535, 65514, 1310720, 65534, 65514, 1441792, 65533, 65514, 1441792, 65532, 65514, 1441792, 65531, 65514, 1441792, 65530, 65514, 1441792, 65529, 65514, 1310720, 65527, 65513, 1441792, 65528, 65513, 1441792, 65529, 65513, 1441792, 65530, 65513, 1441792, 65534, 65513, 1441792, 65531, 65513, 1441792, 65532, 65513, 1441792, 65533, 65513, 1441792, 65535, 65513, 1441792, 0, 65513, 1441792, 1, 65513, 1441792, 2, 65513, 1441792, 3, 65513, 1441792, 4, 65513, 1441792, 5, 65513, 1441792, 6, 65513, 1441792, 65526, 65513, 1441792, 7, 65513, 1441792, 65535, 65512, 0, 65534, 65511, 0, 65534, 65512, 0, 65535, 65511, 0, 65533, 65512, 0, 65532, 65512, 0, 65531, 65512, 0, 65530, 65512, 0, 65529, 65512, 0, 0, 65512, 0, 1, 65512, 0, 2, 65512, 0, 3, 65512, 0, 4, 65512, 0, 65533, 65511, 0, 65532, 65511, 0, 65531, 65511, 0, 65530, 65511, 0, 65529, 65511, 0, 0, 65511, 0, 1, 65511, 0, 2, 65511, 0, 3, 65511, 0, 4, 65511, 0, 65526, 65512, 0, 65526, 65511, 0, 65526, 65510, 0, 65526, 65509, 0, 65527, 65508, 0, 65527, 65509, 0, 65527, 65510, 0, 65527, 65511, 0, 65527, 65512, 0, 65528, 65512, 0, 65528, 65511, 0, 65528, 65510, 0, 65528, 65509, 0, 65528, 65508, 0, 65526, 65508, 0, 5, 65512, 0, 6, 65512, 0, 7, 65512, 0, 7, 65511, 0, 7, 65510, 0, 7, 65509, 0, 6, 65509, 0, 6, 65510, 0, 6, 65511, 0, 5, 65511, 0, 5, 65510, 0, 4, 65510, 0, 3, 65510, 0, 2, 65510, 0, 1, 65510, 0, 0, 65510, 0, 65535, 65510, 0, 65534, 65510, 0, 65533, 65510, 0, 65532, 65510, 0, 65531, 65510, 0, 65530, 65510, 0, 65529, 65510, 0, 65529, 65509, 0, 65529, 65508, 0, 65530, 65508, 0, 65531, 65508, 0, 65532, 65508, 0, 65533, 65508, 0, 65534, 65508, 0, 65535, 65508, 0, 0, 65508, 0, 1, 65508, 0, 2, 65508, 0, 3, 65508, 0, 3, 65509, 0, 4, 65509, 0, 5, 65509, 0, 6, 65508, 0, 7, 65508, 0, 5, 65508, 0, 4, 65508, 0, 2, 65509, 0, 1, 65509, 0, 0, 65509, 0, 65535, 65509, 0, 65534, 65509, 0, 65533, 65509, 0, 65532, 65509, 0, 65531, 65509, 0, 65530, 65509, 0, 65526, 65507, 0, 65526, 65506, 0, 65526, 65505, 0, 65526, 65504, 0, 65526, 65503, 0, 65526, 65502, 0, 65526, 65501, 0, 65527, 65502, 0, 65527, 65503, 0, 65527, 65504, 0, 65527, 65505, 0, 65527, 65506, 0, 65527, 65507, 0, 65528, 65507, 0, 65529, 65507, 0, 65530, 65507, 0, 65531, 65507, 0, 65532, 65507, 0, 65533, 65507, 0, 65534, 65507, 0, 65535, 65507, 0, 0, 65507, 0, 1, 65507, 0, 2, 65507, 0, 3, 65507, 0, 4, 65507, 0, 5, 65507, 0, 6, 65507, 0, 7, 65507, 0, 7, 65506, 0, 7, 65505, 0, 7, 65504, 0, 7, 65503, 0, 7, 65502, 0, 7, 65501, 0, 6, 65501, 0, 5, 65501, 0, 4, 65501, 0, 3, 65501, 0, 2, 65501, 0, 1, 65501, 0, 0, 65501, 0, 65535, 65501, 0, 65534, 65501, 0, 65533, 65501, 0, 65532, 65501, 0, 65531, 65501, 0, 65530, 65501, 0, 65529, 65501, 0, 65528, 65501, 0, 65527, 65501, 0, 65530, 65502, 0, 65531, 65502, 0, 65532, 65502, 0, 65533, 65502, 0, 65534, 65502, 0, 65535, 65502, 0, 0, 65502, 0, 1, 65502, 0, 65529, 65502, 0, 65528, 65502, 0, 65528, 65503, 0, 65528, 65504, 0, 65528, 65505, 0, 65528, 65506, 0, 65529, 65505, 0, 65529, 65504, 0, 65529, 65503, 0, 65530, 65503, 0, 65530, 65504, 0, 65530, 65505, 0, 65530, 65506, 0, 65529, 65506, 0, 65531, 65504, 0, 65532, 65503, 0, 65532, 65504, 0, 65531, 65505, 0, 65531, 65506, 0, 65531, 65503, 0, 65533, 65503, 0, 65533, 65504, 0, 65533, 65505, 0, 65533, 65506, 0, 65532, 65506, 0, 65534, 65504, 0, 65534, 65503, 0, 65532, 65505, 0, 65535, 65504, 0, 65535, 65503, 0, 0, 65503, 0, 1, 65503, 0, 2, 65503, 0, 2, 65502, 0, 1, 65504, 0, 0, 65505, 0, 65535, 65505, 0, 65535, 65506, 0, 65534, 65506, 0, 65534, 65505, 0, 0, 65504, 0, 0, 65506, 0, 1, 65506, 0, 2, 65505, 0, 3, 65505, 0, 4, 65505, 0, 5, 65505, 0, 5, 65506, 0, 4, 65506, 0, 3, 65506, 0, 2, 65506, 0, 6, 65506, 0, 6, 65505, 0, 6, 65504, 0, 6, 65503, 0, 6, 65502, 0, 5, 65502, 0, 4, 65502, 0, 3, 65502, 0, 3, 65503, 0, 4, 65503, 0, 5, 65503, 0, 5, 65504, 0, 4, 65504, 0, 3, 65504, 0, 2, 65504, 0, 1, 65505, 0, 65526, 65500, 0, 65526, 65498, 0, 65526, 65499, 0, 65526, 65497, 0, 65526, 65496, 0, 65526, 65495, 0, 7, 65500, 0, 7, 65499, 0, 7, 65498, 0, 7, 65497, 0, 7, 65496, 0, 7, 65495, 0, 65527, 65490, 0, 65527, 65491, 0, 65527, 65492, 0, 65527, 65493, 0, 65527, 65500, 0, 65527, 65499, 0, 65527, 65498, 0, 65527, 65497, 0, 65527, 65496, 0, 65528, 65495, 0, 65528, 65494, 0, 65528, 65493, 0, 65528, 65492, 0, 65528, 65496, 0, 65527, 65495, 0, 65527, 65494, 0, 65528, 65497, 0, 65528, 65498, 0, 65528, 65499, 0, 65528, 65500, 0, 65528, 65491, 0, 65528, 65490, 0, 65529, 65490, 0, 65529, 65489, 0, 65529, 65488, 655360, 65528, 65488, 0, 65528, 65489, 0, 65529, 65496, 0, 65529, 65497, 0, 65529, 65495, 0, 65529, 65494, 0, 65529, 65493, 0, 65529, 65492, 0, 65529, 65491, 0, 65529, 65498, 0, 65529, 65499, 0, 65530, 65500, 0, 65529, 65500, 0, 65530, 65494, 0, 65530, 65493, 0, 65530, 65495, 0, 65530, 65496, 0, 65531, 65497, 0, 65531, 65498, 0, 65531, 65499, 0, 65531, 65500, 0, 65530, 65499, 0, 65530, 65498, 0, 65530, 65497, 0, 65531, 65496, 0, 65531, 65495, 0, 65532, 65497, 0, 65532, 65496, 0, 65532, 65498, 0, 65532, 65499, 0, 65532, 65500, 0, 65533, 65495, 0, 65532, 65495, 0, 65533, 65496, 0, 65533, 65497, 0, 65533, 65498, 0, 65533, 65499, 0, 65533, 65500, 0, 65534, 65496, 0, 65534, 65497, 0, 65534, 65498, 0, 65534, 65499, 0, 65534, 65500, 0, 65535, 65496, 0, 65535, 65497, 0, 65535, 65498, 0, 65535, 65499, 0, 65535, 65500, 0, 0, 65498, 0, 0, 65497, 0, 0, 65496, 0, 0, 65495, 0, 1, 65496, 0, 1, 65497, 0, 2, 65498, 0, 2, 65499, 0, 2, 65500, 0, 1, 65500, 0, 0, 65499, 0, 0, 65500, 0, 1, 65498, 0, 1, 65499, 0, 2, 65497, 0, 3, 65497, 0, 3, 65498, 0, 4, 65499, 0, 4, 65500, 0, 3, 65499, 0, 4, 65498, 0, 5, 65499, 0, 5, 65500, 0, 3, 65500, 0, 3, 65496, 0, 4, 65497, 0, 4, 65496, 0, 5, 65496, 0, 5, 65497, 0, 5, 65498, 0, 6, 65498, 0, 6, 65497, 0, 6, 65499, 0, 6, 65500, 0, 5, 65495, 0, 4, 65495, 0, 5, 65494, 0, 5, 65493, 0, 4, 65493, 0, 4, 65492, 0, 5, 65492, 0, 6, 65495, 0, 6, 65496, 0, 6, 65494, 0, 6, 65490, 0, 6, 65491, 0, 6, 65492, 0, 6, 65493, 0, 4, 65494, 0, 4, 65491, 0, 5, 65490, 0, 5, 65489, 0, 5, 65488, 0, 0, 65488, 0, 1, 65488, 0, 2, 65488, 0, 3, 65488, 0, 4, 65488, 0, 1, 65489, 0, 0, 65489, 0, 65535, 65489, 0, 65534, 65489, 0, 65533, 65489, 0, 65532, 65489, 0, 65531, 65489, 0, 65532, 65488, 0, 65533, 65488, 0, 65534, 65488, 0, 65535, 65488, 0, 65531, 65488, 0, 65530, 65488, 0, 65530, 65489, 0, 65531, 65490, 0, 65532, 65490, 0, 65532, 65491, 0, 65531, 65491, 0, 65531, 65492, 0, 65531, 65493, 0, 65530, 65490, 0, 65530, 65491, 0, 65530, 65492, 0, 65532, 65493, 0, 65532, 65494, 0, 65531, 65494, 0, 65532, 65492, 0, 65533, 65490, 0, 65533, 65491, 0, 65533, 65492, 0, 65533, 65493, 0, 65533, 65494, 0, 65534, 65492, 0, 65535, 65493, 0, 65535, 65494, 0, 65535, 65495, 0, 65534, 65494, 0, 65534, 65493, 0, 65534, 65491, 0, 65534, 65495, 0, 65534, 65490, 0, 65535, 65491, 0, 65535, 65492, 0, 0, 65494, 0, 65535, 65490, 0, 0, 65490, 0, 0, 65491, 0, 0, 65492, 0, 0, 65493, 0, 1, 65493, 0, 1, 65492, 0, 1, 65491, 0, 1, 65490, 0, 2, 65492, 0, 2, 65493, 0, 2, 65494, 0, 2, 65495, 0, 2, 65496, 0, 1, 65495, 0, 1, 65494, 0, 3, 65494, 0, 3, 65495, 0, 2, 65491, 0, 3, 65491, 0, 3, 65493, 0, 3, 65492, 0, 2, 65490, 0, 3, 65490, 0, 3, 65489, 0, 4, 65490, 0, 2, 65489, 0, 4, 65489, 0, 5, 65491, 0, 65526, 65514, 1441792, 65526, 65515, 1441792, 65527, 65515, 1441792, 65527, 65516, 1441792, 65528, 65516, 1441792, 65528, 65517, 1441792, 65529, 65517, 1441792, 65529, 65518, 1441792, 65529, 65519, 1441792, 65530, 65519, 1441792, 65530, 65520, 1441792, 65530, 65518, 1441792, 65531, 65519, 1441792, 65531, 65520, 1441792, 65532, 65520, 1441792, 65532, 65521, 1441792, 65532, 65522, 1441792, 65533, 65521, 1441792, 65533, 65522, 1441792, 65533, 65523, 1441792, 7, 65514, 1441792, 7, 65515, 1441792, 6, 65515, 1441792, 6, 65516, 1441792, 5, 65516, 1441792, 5, 65517, 1441792, 4, 65517, 1441792, 3, 65518, 1441792, 2, 65519, 1441792, 1, 65520, 1441792, 0, 65521, 1441792, 4, 65518, 1441792, 3, 65519, 1441792, 2, 65520, 1441792, 1, 65521, 1441792, 0, 65522, 1441792, 65526, 65516, 1441792, 65526, 65517, 1441792, 65526, 65518, 1441792, 65527, 65518, 1441792, 65527, 65517, 1441792, 65528, 65518, 1441792, 65528, 65519, 1441792, 65528, 65520, 1441792, 65529, 65520, 1441792, 65529, 65521, 1441792, 65530, 65522, 1441792, 65531, 65522, 1441792, 65531, 65523, 1441792, 65531, 65521, 1441792, 65530, 65521, 1441792, 65530, 65523, 1441792, 65532, 65524, 1441792, 65533, 65524, 1441792, 65533, 65525, 1441792, 65533, 65526, 1441792, 65533, 65527, 1441792, 65529, 65532, 0, 65530, 65532, 0, 65530, 65533, 0, 65530, 65534, 1441792, 65531, 65532, 1179648, 65531, 65533, 1179648, 65531, 65534, 0, 65531, 65535, 1441792, 65532, 65532, 1179648, 65532, 65533, 1179648, 65532, 65534, 1179648, 65532, 65535, 0, 65532, 0, 1441792, 65533, 65532, 1179648, 65533, 65533, 1179648, 65533, 65534, 1179648, 65533, 65535, 1179648, 65533, 0, 1441792, 65533, 1, 1441792, 65534, 65532, 1179648, 65534, 65533, 1179648, 65534, 65534, 1179648, 65534, 65535, 1179648, 65534, 0, 1179648, 65534, 1, 0, 65534, 2, 1441792, 65535, 65532, 1179648, 65535, 65533, 1179648, 65535, 65534, 1179648, 65535, 65535, 0, 65535, 0, 0, 65535, 1, 0, 65535, 2, 1441792, 0, 65532, 1179648, 0, 65533, 1179648, 0, 65534, 1179648, 0, 65535, 1179648, 0, 0, 1179648, 0, 1, 1441792, 1, 65532, 1179648, 1, 65533, 1179648, 1, 65534, 1179648, 1, 65535, 1441792, 1, 0, 1441792, 2, 65532, 1179648, 2, 65533, 1179648, 2, 65534, 1441792, 2, 65535, 1441792, 3, 65532, 0, 3, 65533, 0, 3, 65534, 1441792, 4, 65532, 0, 4, 65533, 1441792, 5, 65532, 0, 65534, 65531, 1441792, 65534, 65530, 1441792, 65534, 65529, 1441792, 65534, 65528, 1441792, 65535, 65528, 1441792, 65535, 65529, 1441792, 65535, 65530, 1441792, 65535, 65531, 1441792, 65532, 65523, 1441792, 65532, 65525, 1441792, 65532, 65526, 1441792, 65532, 65527, 1441792, 65533, 65528, 1441792, 65533, 65529, 1441792, 65533, 65530, 1441792, 65533, 65531, 1441792, 65532, 65531, 1441792, 65531, 65531, 1441792, 65531, 65530, 1441792, 65532, 65530, 1441792, 65532, 65529, 1441792, 65532, 65528, 1441792, 65531, 65529, 1441792, 65531, 65528, 1441792, 65530, 65530, 1441792, 65530, 65529, 1441792, 65531, 65527, 1441792, 65531, 65526, 1441792, 65531, 65525, 1441792, 65531, 65524, 1441792, 65530, 65524, 1441792, 65530, 65525, 1441792, 65530, 65526, 1441792, 65530, 65527, 1441792, 65530, 65528, 1441792, 65530, 65531, 1441792, 65529, 65531, 1441792, 65528, 65530, 1441792, 65529, 65530, 1441792, 65529, 65529, 1441792, 65529, 65528, 1441792, 65529, 65527, 1441792, 65529, 65526, 1441792, 65529, 65525, 1441792, 65529, 65524, 1441792, 65529, 65523, 1441792, 65529, 65522, 1441792, 65528, 65521, 1441792, 65528, 65522, 1441792, 65528, 65523, 1441792, 65528, 65524, 1441792, 65528, 65525, 1441792, 65528, 65526, 1441792, 65528, 65527, 1441792, 65528, 65528, 1441792, 65528, 65529, 1441792, 65526, 65519, 1441792, 65526, 65520, 1441792, 65527, 65519, 1441792, 65527, 65520, 1441792, 65527, 65521, 1441792, 65527, 65522, 1441792, 65527, 65523, 1441792, 65527, 65524, 1441792, 65527, 65525, 1441792, 65527, 65526, 1441792, 65527, 65527, 1441792, 65526, 65521, 1441792, 65526, 65522, 393217, 65527, 65528, 1441792, 7, 65516, 1441792, 7, 65517, 1441792, 7, 65518, 1441792, 6, 65518, 1441792, 6, 65517, 1441792, 5, 65518, 1441792, 5, 65519, 1441792, 5, 65520, 1441792, 5, 65521, 1441792, 6, 65519, 1441792, 7, 65519, 1441792, 7, 65520, 1441792, 7, 65521, 1441792, 7, 65522, 1376257, 6, 65522, 1441792, 5, 65522, 1441792, 4, 65522, 1441792, 4, 65521, 1441792, 6, 65521, 1441792, 6, 65520, 1441792, 3, 65521, 1441792, 2, 65521, 1441792, 3, 65520, 1441792, 4, 65519, 1441792, 2, 65522, 1441792, 2, 65523, 1441792, 1, 65523, 1441792, 4, 65520, 1441792, 1, 65522, 1441792, 1, 65524, 1441792, 1, 65525, 1441792, 1, 65526, 1441792, 1, 65527, 1441792, 0, 65523, 1441792, 0, 65524, 1441792, 0, 65525, 1441792, 0, 65526, 1441792, 0, 65527, 1441792, 0, 65528, 1441792, 0, 65529, 1441792, 0, 65530, 1441792, 0, 65531, 1441792, 1, 65531, 1441792, 1, 65530, 1441792, 1, 65529, 1441792, 2, 65529, 1441792, 2, 65528, 1441792, 2, 65527, 1441792, 2, 65526, 1441792, 2, 65525, 1441792, 2, 65524, 1441792, 1, 65528, 1441792, 3, 65527, 1441792, 3, 65526, 1441792, 3, 65525, 1441792, 3, 65524, 1441792, 4, 65524, 1441792, 4, 65523, 1441792, 3, 65523, 1441792, 3, 65522, 1441792, 4, 65526, 1441792, 4, 65525, 1441792, 5, 65523, 1441792, 4, 65527, 1441792, 4, 65528, 1441792, 4, 65529, 1441792, 3, 65529, 1441792, 2, 65530, 1441792, 3, 65528, 1441792, 2, 65531, 1441792, 3, 65531, 1441792, 3, 65530, 1441792, 6, 65523, 1441792, 6, 65524, 1441792, 6, 65525, 1441792, 5, 65525, 1441792, 5, 65526, 1441792, 5, 65527, 1441792, 5, 65524, 1441792, 6, 65527, 1441792, 6, 65526, 1441792, 6, 65528, 1441792, 5, 65528, 1441792, 5, 65529, 1441792, 6, 65529, 1376257, 5, 65530, 1441792, 5, 65531, 1441792, 4, 65531, 1441792, 4, 65530, 1441792, 1, 4, 0, 2, 2, 0, 3, 0, 0, 4, 65534, 0, 65531, 0, 1441792, 65532, 1, 1441792, 65532, 2, 1441792, 65533, 4, 1441792, 65533, 5, 1441792, 65534, 4, 1441792, 65534, 3, 1441792, 65534, 5, 1441792, 65535, 5, 1441792, 65535, 4, 1441792, 65535, 3, 1441792, 0, 5, 1441792, 0, 4, 1441792, 0, 3, 1441792, 0, 2, 1441792, 1, 3, 1441792, 1, 2, 1441792, 1, 1, 1441792, 2, 1, 1441792, 3, 65535, 1441792, 6, 65489, 1048578, 7, 65494, 1048578, 65527, 65489, 1048580, 65526, 65494, 1048580, 4, 65487, 655360, 3, 65487, 655360, 2, 65487, 655360, 1, 65487, 655360, 0, 65487, 655360, 65535, 65487, 655360, 65534, 65487, 655360, 65533, 65487, 655360, 65532, 65487, 655360, 65531, 65487, 655360, 65530, 65487, 655360, 65529, 65487, 655360, 65531, 65486, 655360, 65533, 65485, 655360, 65535, 65485, 655360, 65534, 65485, 655360, 65534, 65486, 655360, 65533, 65486, 655360, 65532, 65486, 655360, 65535, 65486, 655360, 0, 65486, 655360, 0, 65485, 655360, 1, 65486, 655360, 65528, 65487, 1114113, 5, 65487, 786433, 2, 65486, 1441792, 65534, 65484, 655360, 65532, 65485, 1114113, 65530, 65486, 655360, 65535, 65484, 655360, 1, 65485, 786433, 3, 65486, 655360, 65529, 65486, 1114113, 65533, 65484, 1114113, 65534, 65483, 1114113, 65535, 65483, 786433, 0, 65484, 786433, 4, 65486, 786433, 131069, 4, 0, 131069, 3, 0, 131069, 2, 0, 131069, 1, 0, 131069, 0, 0, 131069, 65535, 0, 131069, 65532, 0, 65536, 4, 0, 65536, 3, 0, 131071, 3, 0, 131071, 4, 0, 131070, 4, 0, 131071, 2, 1441792, 131070, 2, 0, 131070, 3, 0, 131071, 1, 1441792, 65536, 2, 1441792, 65536, 1, 1441792, 131070, 1, 0, 131071, 0, 0, 65536, 0, 1441792, 65536, 65535, 0, 131071, 65535, 0, 131070, 65535, 0, 131070, 0, 0, 131071, 65534, 0, 131070, 65534, 0, 65536, 65534, 0, 65536, 65533, 0, 131071, 65533, 0, 131070, 65533, 0, 131070, 65532, 655360, 131071, 65532, 655360, 65536, 65532, 655360, 131068, 65532, 655360, 131065, 65532, 655360, 131065, 65533, 1441792, 131067, 65534, 655360, 131066, 65534, 655360, 131066, 65535, 655360, 131067, 65535, 655360, 131068, 65535, 655360, 131068, 0, 655360, 131067, 0, 655360, 131067, 1, 1441792, 131068, 1, 655360, 131068, 2, 655360, 131068, 3, 655360, 65537, 3, 655360, 65537, 2, 1441792, 65537, 1, 1441792, 65538, 1, 1441792, 65538, 0, 1441792, 65537, 0, 1441792, 65537, 65535, 655360, 65538, 65535, 655360, 65539, 65535, 1441792, 65537, 65534, 655360, 65537, 65533, 655360, 65540, 65533, 1441792, 65540, 65532, 1441792, 65539, 65532, 655360, 65537, 65532, 655360, 65537, 4, 1441792, 131068, 4, 1441792, 131067, 2, 1441792, 65538, 2, 1441792, 65539, 0, 1441792, 65540, 65534, 1441792, 65541, 65532, 1441792, 131064, 65532, 1441792, 131065, 65534, 1441792, 131066, 0, 1441792, 65538, 65532, 655360, 65533, 3, 1441792, 65533, 2, 1441792, 65528, 65531, 1441792, 65529, 65533, 1441792, 65529, 65534, 1441792, 65530, 65535, 1441792, 65530, 0, 1441792, 65531, 1, 1441792, 65532, 3, 1441792, 65531, 2, 1441792, 65527, 65529, 393217, 65528, 65532, 1441792, 65532, 4, 1441792, 5, 65533, 0, 5, 65534, 0, 4, 65535, 0, 3, 1, 0, 3, 2, 0, 2, 3, 0, 1, 5, 0, 2, 0, 1441792, 5, 65535, 1441792, 5, 0, 1441792, 4, 0, 1441792, 4, 1, 1441792, 5, 1, 1441792, 4, 2, 1441792, 3, 3, 1441792, 2, 4, 1441792, 65538, 4, 0, 65538, 3, 1441792, 65539, 3, 0, 65539, 2, 1441792, 65539, 1, 1441792, 65540, 1, 1441792, 65540, 2, 0, 65540, 0, 1441792, 65540, 65535, 1441792, 65541, 65535, 1441792, 65541, 0, 1441792, 65541, 65534, 1441792, 65541, 65533, 1441792, 65532, 5, 1441792, 65531, 4, 1441792, 65531, 3, 1441792, 65530, 3, 1441792, 65530, 2, 1441792, 65529, 2, 0, 65530, 1, 1441792, 65529, 1, 1441792, 65528, 1, 1441792, 65529, 0, 1441792, 65528, 0, 1441792, 65528, 65535, 1441792, 65528, 65534, 1441792, 65528, 65533, 1441792, 65529, 65535, 1441792, 131067, 3, 1441792, 131066, 2, 1441792, 131065, 1, 1441792, 131066, 1, 1441792, 131065, 0, 1441792, 131064, 0, 1441792, 131064, 65535, 1441792, 131065, 65535, 1441792, 131064, 65534, 1441792, 131064, 65533, 1441792, 131063, 65489, 1048576, 131063, 65488, 1048576, 65542, 65488, 1048576, 65542, 65489, 1048576, 131064, 1, 1048576, 65541, 1, 0, 131070, 5, 1048576, 131071, 5, 1048576, 131065, 2, 0, 131066, 3, 0, 131067, 4, 0, 131068, 5, 0, 131069, 5, 0, 65536, 5, 0, 65537, 5, 0, 65542, 65510, 0, 65543, 65510, 0, 65543, 65511, 0, 65543, 65512, 0, 65542, 65512, 0, 65542, 65511, 0, 65541, 65511, 0, 65541, 65512, 0, 65541, 65510, 0, 65540, 65511, 0, 65540, 65512, 0, 65540, 65510, 0, 65539, 65511, 0, 65539, 65512, 0, 65539, 65510, 0, 65538, 65511, 0, 65538, 65512, 0, 65538, 65510, 0, 65537, 65511, 0, 65537, 65510, 0, 65537, 65512, 0, 65536, 65512, 0, 65536, 65511, 0, 65536, 65510, 0, 65543, 65509, 0, 65543, 65508, 0, 65543, 65507, 0, 65543, 65506, 0, 65543, 65505, 0, 65543, 65504, 0, 65543, 65503, 0, 65543, 65502, 0, 65543, 65501, 0, 65543, 65500, 0, 65543, 65499, 0, 65543, 65498, 0, 65543, 65497, 0, 65543, 65496, 0, 65542, 65496, 0, 65541, 65496, 0, 65541, 65495, 0, 65541, 65494, 0, 65542, 65495, 0, 65543, 65495, 0, 65542, 65494, 0, 65540, 65494, 0, 65540, 65495, 0, 65539, 65495, 0, 65539, 65494, 0, 65539, 65496, 0, 65540, 65496, 0, 65538, 65494, 0, 65538, 65495, 0, 65538, 65496, 0, 65537, 65496, 0, 65537, 65497, 0, 65538, 65497, 0, 65537, 65498, 0, 65537, 65499, 0, 65537, 65500, 0, 65537, 65501, 0, 65537, 65502, 0, 65537, 65503, 0, 65537, 65504, 0, 65537, 65505, 0, 65537, 65506, 0, 65538, 65506, 0, 65538, 65505, 0, 65539, 65504, 0, 65539, 65503, 0, 65539, 65502, 0, 65539, 65501, 0, 65538, 65500, 0, 65538, 65501, 0, 65538, 65502, 0, 65538, 65503, 0, 65538, 65507, 0, 65538, 65508, 0, 65539, 65508, 0, 65539, 65507, 0, 65539, 65506, 0, 65539, 65505, 0, 65538, 65504, 0, 65538, 65509, 0, 65539, 65509, 0, 65540, 65507, 0, 65540, 65506, 0, 65540, 65505, 0, 65540, 65504, 0, 65540, 65503, 0, 65540, 65508, 0, 65541, 65508, 0, 65541, 65507, 0, 65541, 65506, 0, 65541, 65505, 0, 65540, 65509, 0, 65541, 65509, 0, 65542, 65508, 0, 65542, 65509, 0, 65542, 65507, 0, 65542, 65506, 0, 65542, 65505, 0, 65542, 65504, 0, 65542, 65503, 0, 65542, 65502, 0, 65542, 65501, 0, 65542, 65500, 0, 65542, 65497, 0, 65542, 65498, 0, 65542, 65499, 0, 65541, 65498, 0, 65541, 65497, 0, 65541, 65499, 0, 65541, 65500, 0, 65541, 65501, 0, 65540, 65497, 0, 65540, 65498, 0, 65540, 65499, 0, 65540, 65500, 0, 65540, 65501, 0, 65540, 65502, 0, 65539, 65500, 0, 65539, 65499, 0, 65539, 65498, 0, 65539, 65497, 0, 65538, 65498, 0, 65538, 65499, 0, 65541, 65504, 0, 65541, 65503, 0, 65541, 65502, 0, 65537, 65508, 0, 65537, 65507, 0, 65536, 65506, 0, 65536, 65507, 0, 65536, 65508, 0, 65536, 65509, 0, 131071, 65509, 0, 131071, 65508, 0, 131071, 65507, 0, 131071, 65506, 0, 131071, 65505, 0, 131071, 65510, 0, 131070, 65511, 0, 131070, 65512, 0, 131070, 65513, 0, 131071, 65512, 0, 131071, 65511, 0, 65537, 65509, 0, 131070, 65507, 0, 131070, 65508, 0, 131070, 65509, 0, 131070, 65510, 0, 131070, 65506, 0, 131070, 65505, 0, 131069, 65511, 0, 131069, 65512, 0, 131069, 65510, 0, 131069, 65509, 0, 131069, 65508, 0, 131069, 65507, 0, 131069, 65506, 0, 131069, 65505, 0, 131069, 65504, 0, 131069, 65503, 0, 131068, 65507, 0, 131068, 65508, 0, 131068, 65509, 0, 131068, 65510, 0, 131068, 65506, 0, 131068, 65505, 0, 131068, 65504, 0, 131069, 65502, 0, 131067, 65509, 0, 131067, 65510, 0, 131069, 65501, 0, 131069, 65500, 0, 131069, 65499, 0, 131070, 65499, 0, 131070, 65498, 0, 131070, 65500, 0, 131070, 65501, 0, 131070, 65502, 0, 131070, 65503, 0, 131070, 65504, 0, 131071, 65500, 0, 131071, 65499, 0, 131071, 65498, 0, 131071, 65501, 0, 131071, 65503, 0, 131071, 65502, 0, 65536, 65499, 0, 65536, 65500, 0, 65536, 65501, 0, 65536, 65502, 0, 65536, 65503, 0, 65536, 65504, 0, 65536, 65505, 0, 131071, 65504, 0, 65536, 65498, 0, 65536, 65497, 0, 65536, 65496, 0, 65536, 65495, 0, 65536, 65494, 0, 65536, 65493, 0, 65536, 65492, 0, 65536, 65491, 0, 65536, 65490, 0, 65536, 65489, 0, 65536, 65488, 0, 65536, 65487, 0, 65537, 65494, 0, 65537, 65493, 0, 65537, 65492, 0, 65537, 65495, 0, 65537, 65491, 0, 65537, 65490, 0, 65537, 65489, 0, 65537, 65488, 0, 65537, 65487, 0, 65537, 65486, 0, 65537, 65485, 0, 65538, 65493, 0, 65538, 65492, 0, 65538, 65491, 0, 65538, 65490, 0, 65538, 65489, 0, 65539, 65490, 0, 65539, 65491, 0, 65539, 65492, 0, 65539, 65493, 0, 65538, 65488, 0, 65538, 65487, 0, 65538, 65486, 0, 65538, 65485, 0, 65538, 65484, 0, 65539, 65488, 0, 65539, 65489, 0, 65540, 65487, 0, 65540, 65488, 0, 65540, 65489, 0, 65540, 65490, 0, 65540, 65491, 0, 65540, 65492, 0, 65540, 65493, 0, 65541, 65491, 0, 65541, 65490, 0, 65541, 65492, 0, 65541, 65493, 0, 65541, 65489, 0, 65542, 65490, 0, 65539, 65487, 0, 65542, 65491, 0, 65542, 65492, 0, 65542, 65493, 0, 65543, 65494, 0, 131071, 65493, 0, 131070, 65493, 0, 131070, 65494, 0, 131069, 65494, 0, 131068, 65494, 0, 131071, 65494, 0, 131071, 65495, 0, 131070, 65495, 0, 131069, 65495, 0, 131069, 65496, 0, 131068, 65496, 0, 131067, 65496, 0, 131068, 65495, 0, 131071, 65497, 0, 131071, 65496, 0, 131070, 65496, 0, 131070, 65497, 0, 131069, 65497, 0, 131068, 65498, 0, 131069, 65498, 0, 131068, 65497, 0, 131067, 65498, 0, 131067, 65497, 0, 131066, 65497, 0, 131066, 65498, 0, 131065, 65498, 0, 131064, 65498, 0, 131065, 65499, 0, 131066, 65499, 0, 131067, 65499, 0, 131067, 65500, 0, 131068, 65500, 0, 131068, 65499, 0, 131066, 65500, 0, 131066, 65501, 0, 131067, 65502, 0, 131068, 65501, 0, 131065, 65501, 0, 131065, 65502, 0, 131066, 65502, 0, 131067, 65501, 0, 131064, 65501, 0, 131064, 65502, 0, 131065, 65500, 0, 131064, 65500, 0, 131066, 65503, 0, 131067, 65503, 0, 131068, 65503, 0, 131068, 65502, 0, 131065, 65503, 0, 131065, 65504, 0, 131066, 65504, 0, 131064, 65503, 0, 131064, 65504, 0, 131067, 65504, 0, 131064, 65505, 0, 131064, 65506, 0, 131064, 65507, 0, 131064, 65508, 0, 131064, 65509, 0, 131064, 65510, 0, 131064, 65511, 0, 131064, 65512, 0, 131064, 65513, 0, 131065, 65513, 0, 131065, 65512, 0, 131066, 65512, 0, 131067, 65512, 0, 131068, 65512, 0, 131068, 65511, 0, 131067, 65511, 0, 131066, 65511, 0, 131065, 65511, 0, 131065, 65510, 0, 131066, 65510, 0, 131066, 65509, 0, 131065, 65509, 0, 131065, 65508, 0, 131066, 65508, 0, 131067, 65508, 0, 131067, 65507, 0, 131066, 65507, 0, 131065, 65507, 0, 131065, 65506, 0, 131066, 65506, 0, 131067, 65506, 0, 131067, 65505, 0, 131066, 65505, 0, 131065, 65505, 0, 131067, 65495, 0, 131066, 65495, 0, 131065, 65495, 0, 131064, 65495, 0, 131066, 65496, 0, 131065, 65496, 0, 131064, 65496, 0, 131064, 65497, 0, 131065, 65497, 0, 131063, 65495, 0, 131063, 65496, 0, 131068, 65521, 0, 131069, 65521, 0, 131070, 65521, 0, 131071, 65521, 0, 131071, 65522, 0, 131071, 65523, 0, 131071, 65524, 0, 131071, 65525, 0, 131071, 65526, 0, 131071, 65527, 0, 131071, 65528, 0, 131071, 65529, 0, 131071, 65530, 0, 131071, 65531, 0, 65536, 65531, 0, 65536, 65530, 0, 65536, 65529, 0, 65536, 65528, 0, 65536, 65527, 0, 65536, 65526, 0, 65536, 65525, 0, 65536, 65524, 0, 65536, 65523, 0, 65536, 65522, 0, 131070, 65522, 0, 131069, 65522, 0, 131069, 65523, 0, 131069, 65524, 0, 131069, 65525, 0, 131069, 65526, 0, 131069, 65527, 0, 131069, 65528, 0, 131069, 65529, 0, 131069, 65530, 0, 131069, 65531, 0, 131070, 65531, 0, 131070, 65530, 0, 131070, 65529, 0, 131070, 65528, 0, 131070, 65527, 0, 131070, 65526, 0, 131070, 65525, 0, 131070, 65524, 0, 131070, 65523, 0, 65537, 65522, 0, 65537, 65521, 0, 65536, 65521, 0, 65536, 65520, 0, 131071, 65520, 0, 131070, 65520, 0, 131069, 65520, 0, 131068, 65520, 0, 131068, 65519, 0, 131067, 65519, 0, 131067, 65520, 0, 131066, 65519, 0, 131066, 65518, 0, 131067, 65518, 0, 131065, 65518, 0, 131065, 65517, 0, 131066, 65517, 0, 131067, 65517, 0, 131068, 65518, 0, 131069, 65518, 0, 131069, 65519, 0, 131070, 65519, 0, 131071, 65519, 0, 131069, 65517, 0, 131064, 65517, 0, 131064, 65518, 0, 131063, 65518, 0, 131063, 65517, 0, 131063, 65516, 0, 131062, 65516, 0, 131062, 65515, 0, 131062, 65514, 0, 131062, 65513, 0, 131063, 65513, 0, 131063, 65514, 0, 131063, 65515, 0, 131064, 65516, 0, 131064, 65515, 0, 131064, 65514, 0, 131065, 65514, 0, 131065, 65515, 0, 131065, 65516, 0, 131066, 65516, 0, 131066, 65515, 0, 131066, 65514, 0, 131066, 65513, 0, 131067, 65513, 0, 131067, 65514, 0, 131067, 65515, 0, 131067, 65516, 0, 131068, 65515, 0, 131068, 65514, 0, 131068, 65513, 0, 131069, 65514, 0, 131069, 65515, 0, 131069, 65516, 0, 131069, 65513, 0, 131070, 65514, 0, 131070, 65515, 0, 131070, 65516, 0, 131071, 65516, 0, 131071, 65515, 0, 131071, 65514, 0, 131071, 65513, 0, 65536, 65513, 0, 65536, 65514, 0, 65536, 65515, 0, 65536, 65516, 0, 65536, 65517, 0, 65536, 65518, 0, 65536, 65519, 0, 65537, 65520, 0, 65538, 65520, 0, 65538, 65521, 0, 65538, 65522, 0, 65538, 65523, 0, 65537, 65523, 0, 65538, 65519, 0, 65538, 65518, 0, 65537, 65518, 0, 65537, 65519, 0, 65538, 65517, 0, 65538, 65516, 0, 65538, 65515, 0, 65538, 65514, 0, 65537, 65514, 0, 65537, 65515, 0, 65537, 65516, 0, 65537, 65513, 0, 65538, 65513, 0, 65539, 65513, 0, 65540, 65513, 0, 65543, 65513, 0, 65543, 65514, 0, 65543, 65515, 0, 65542, 65515, 0, 65542, 65516, 0, 65541, 65516, 0, 65541, 65517, 0, 65543, 65516, 0, 65542, 65517, 0, 65540, 65518, 0, 65541, 65518, 0, 65539, 65520, 0, 65539, 65519, 0, 65540, 65519, 0, 65539, 65518, 0, 65539, 65517, 0, 65539, 65516, 0, 65539, 65515, 0, 65540, 65515, 0, 65540, 65514, 0, 65540, 65516, 0, 65540, 65517, 0, 65539, 65514, 0, 65541, 65514, 0, 65541, 65513, 0, 65542, 65513, 0, 65542, 65514, 0, 65541, 65515, 0, 131065, 65519, 0, 131068, 65516, 0, 131068, 65517, 0, 65537, 65517, 0, 131066, 65520, 0, 131065, 65520, 0, 131065, 65521, 0, 131064, 65521, 0, 131064, 65520, 0, 131064, 65519, 0, 131063, 65519, 0, 131062, 65517, 0, 131063, 65520, 0, 131062, 65518, 0, 131062, 65519, 0, 131063, 65521, 0, 131065, 65522, 0, 131066, 65522, 0, 131067, 65522, 0, 131068, 65522, 0, 65539, 65523, 0, 65539, 65522, 0, 65539, 65521, 0, 65540, 65520, 0, 65540, 65521, 0, 65541, 65519, 0, 65542, 65519, 0, 65542, 65518, 0, 65543, 65518, 0, 65543, 65517, 0, 65543, 65519, 0, 65543, 65520, 0, 65543, 65521, 0, 65542, 65521, 0, 65542, 65522, 0, 65542, 65520, 0, 65541, 65520, 0, 65541, 65521, 0, 65541, 65522, 0, 65541, 65523, 0, 65540, 65523, 0, 65540, 65522, 0, 65542, 65523, 0, 65543, 65522, 0, 65542, 65524, 0, 65542, 65525, 0, 65542, 65526, 0, 65542, 65527, 0, 65542, 65528, 0, 65542, 65529, 0, 65541, 65529, 0, 65541, 65530, 0, 65541, 65531, 0, 65540, 65531, 0, 65539, 65530, 0, 65539, 65529, 0, 65539, 65528, 0, 65539, 65527, 0, 65540, 65527, 0, 65540, 65528, 0, 65540, 65529, 0, 65540, 65530, 0, 65540, 65526, 0, 65540, 65525, 0, 65541, 65527, 0, 65541, 65526, 0, 65541, 65525, 0, 65541, 65524, 0, 65541, 65528, 0, 65540, 65524, 0, 65539, 65524, 0, 65539, 65525, 0, 65539, 65526, 0, 65539, 65531, 0, 65538, 65531, 0, 65538, 65530, 0, 65538, 65529, 0, 65538, 65528, 0, 65538, 65527, 0, 65538, 65526, 0, 65538, 65525, 0, 65538, 65524, 0, 65537, 65524, 0, 65537, 65525, 0, 65537, 65526, 0, 65537, 65527, 0, 65537, 65528, 0, 65537, 65529, 0, 65537, 65530, 0, 65537, 65531, 0, 131062, 65520, 0, 131062, 65521, 0, 131062, 65522, 0, 131063, 65522, 0, 131064, 65522, 0, 131067, 65521, 0, 131066, 65521, 0, 131067, 65523, 0, 131068, 65523, 0, 131068, 65524, 0, 131066, 65523, 0, 131065, 65523, 0, 131064, 65523, 0, 131063, 65523, 0, 131063, 65524, 0, 131063, 65525, 0, 131063, 65526, 0, 131063, 65527, 0, 131063, 65528, 0, 131063, 65529, 0, 131063, 65530, 0, 131064, 65530, 0, 131064, 65531, 0, 131065, 65531, 0, 131066, 65531, 0, 131067, 65531, 0, 131068, 65531, 0, 131068, 65530, 0, 131067, 65530, 0, 131066, 65530, 0, 131066, 65529, 0, 131065, 65530, 0, 131064, 65529, 0, 131065, 65529, 0, 131067, 65529, 0, 131068, 65529, 0, 131067, 65528, 0, 131066, 65528, 0, 131065, 65528, 0, 131064, 65528, 0, 131068, 65528, 0, 131068, 65527, 0, 131067, 65527, 0, 131066, 65527, 0, 131066, 65526, 0, 131065, 65526, 0, 131064, 65526, 0, 131067, 65526, 0, 131065, 65527, 0, 131064, 65527, 0, 131065, 65525, 0, 131064, 65525, 0, 131066, 65525, 0, 131067, 65525, 0, 131068, 65526, 0, 131068, 65525, 0, 131065, 65524, 0, 131064, 65524, 0, 131066, 65524, 0, 131067, 65524, 0, 131074, 2, 0, 131075, 2, 0, 131077, 65532, 0, 131077, 65533, 0, 131077, 65534, 0, 131077, 65535, 0, 131077, 0, 0, 131077, 1, 0, 131076, 1, 0, 131076, 0, 0, 131076, 65535, 0, 131076, 65534, 0, 131076, 65533, 0, 131076, 65532, 0, 131075, 65532, 0, 131075, 65533, 0, 131075, 65534, 0, 131075, 65535, 0, 131075, 0, 0, 131075, 1, 0, 131074, 1, 0, 131074, 0, 0, 131074, 65535, 0, 131074, 65534, 0, 131074, 65533, 0, 131074, 65532, 0, 131073, 65532, 0, 131073, 65533, 0, 131073, 65534, 0, 131073, 65535, 0, 131073, 0, 0, 131073, 1, 0, 131073, 2, 0, 131073, 3, 0, 131072, 3, 0, 131072, 2, 0, 131072, 1, 0, 131072, 0, 0, 131072, 65535, 0, 131072, 65534, 0, 131072, 65533, 0, 196607, 65533, 0, 196607, 65532, 0, 131072, 65532, 0, 196607, 65534, 0, 196607, 65535, 0, 196607, 0, 0, 196607, 1, 0, 196607, 2, 0, 196607, 3, 0, 196606, 3, 0, 196605, 3, 0, 196606, 2, 0, 196606, 1, 0, 196606, 0, 0, 196606, 65535, 0, 196606, 65534, 0, 196605, 65534, 0, 196605, 65533, 0, 196606, 65533, 0, 196606, 65532, 0, 196605, 65532, 0, 196605, 65535, 0, 196605, 0, 0, 196605, 1, 0, 196605, 2, 0, 196604, 3, 0, 196604, 2, 0, 196604, 1, 0, 196604, 0, 0, 196604, 65535, 0, 196604, 65534, 0, 196604, 65533, 0, 196604, 65532, 0, 196603, 65532, 0, 196602, 65532, 0, 196602, 65533, 0, 196602, 65534, 0, 196602, 65535, 0, 196602, 0, 0, 196602, 1, 0, 196603, 1, 0, 196603, 2, 0, 196603, 0, 0, 196603, 65535, 0, 196603, 65534, 0, 196603, 65533, 0, 196600, 65532, 0, 196601, 65532, 0, 196601, 65533, 0, 196600, 65533, 0, 196600, 65534, 0, 196601, 65534, 0, 196600, 65535, 0, 196600, 0, 0, 196601, 0, 0, 196601, 1, 0, 196601, 65535, 0, 65538, 65534, 1441792, 65538, 65533, 1441792, 65539, 65533, 1441792, 65539, 65534, 1441792, 131068, 65533, 655360, 131068, 65534, 655360, 131069, 65534, 655360, 131069, 65533, 655360, 131064, 65499, 0)
 }
 metadata/_editor_floor_ = Vector3(0, 1, 0)
 
@@ -1801,10 +1815,8 @@ data = {
 }
 metadata/_editor_floor_ = Vector3(0, 1, 0)
 
-[node name="ProtoController" parent="." unique_id=1779789665 node_paths=PackedStringArray("camera", "ray", "hand_marker", "my_crosshairs", "my_HUD_labels") groups=["player"] instance=ExtResource("1_alw4e")]
+[node name="ProtoController" parent="." unique_id=1779789665 node_paths=PackedStringArray("hand_marker", "my_crosshairs", "my_HUD_labels") groups=["player"] instance=ExtResource("1_alw4e")]
 transform = Transform3D(0.99999976, 0, 0, 0, 0.9999999, 0, 0, 0, 0.99999994, -1.7957416, 0.016897082, -30.467205)
-camera = NodePath("Head/Camera3D")
-ray = NodePath("Head/Camera3D/RayCast3D")
 can_gravity_invert = false
 hand_marker = NodePath("Head/HandMarker")
 sprint_speed = 10.0
@@ -1818,6 +1830,7 @@ transform = Transform3D(1, 1.7507773e-09, 0, -4.5474735e-12, 1, 2.2351742e-07, 0
 transform = Transform3D(1.0000002, 0, 0, 0, 1.0000001, 0, 0, 0, 1.0000002, 0, 0, 0)
 
 [node name="RayCast3D" parent="ProtoController/Head/Camera3D" index="0" unique_id=428450941 node_paths=PackedStringArray("interaction_label", "crosshair", "crosshair_view", "crosshair_hand", "view_label")]
+collision_mask = 1
 interaction_label = NodePath("../../../../HUD/InteractionLabel")
 crosshair = NodePath("../../../../HUD/Crosshair")
 crosshair_view = NodePath("../../../../HUD/ViewCrosshair")
@@ -1830,18 +1843,28 @@ visible = false
 [node name="MultitoolHolder" parent="ProtoController/Head/Camera3D" index="2" unique_id=1661896159]
 upgrade_inputs = Array[StringName]([&"gravity_upgrade"])
 
-[node name="Multitool" parent="ProtoController/Head/Camera3D/MultitoolHolder" index="0" unique_id=51961434 node_paths=PackedStringArray("object_ref")]
+[node name="Multitool" parent="ProtoController/Head/Camera3D/MultitoolHolder" index="0" unique_id=51961434]
 visible = false
-multitool_part = 5
-multitool_id = "multitool"
-object_ref = NodePath(".")
+multitool_part = 0
+multitool_id = ""
+
+[node name="Circle Piece" parent="ProtoController/Head/Camera3D/MultitoolHolder/Multitool/Circle Piece 1" parent_id_path=PackedInt32Array(1779789665, 51961434, 961166787) index="0" unique_id=412834913]
+visible = false
 
 [node name="eye left" parent="ProtoController/Head/Camera3D/MultitoolHolder/Multitool/Eye piece 2" parent_id_path=PackedInt32Array(1779789665, 51961434, 1195316989) index="0" unique_id=782421204]
-surface_material_override/0 = null
+visible = false
+
+[node name="eye middle" parent="ProtoController/Head/Camera3D/MultitoolHolder/Multitool/Eye piece 3" parent_id_path=PackedInt32Array(1779789665, 51961434, 1442694302) index="0" unique_id=1103352389]
+visible = false
+
+[node name="eye right" parent="ProtoController/Head/Camera3D/MultitoolHolder/Multitool/Eye piece 4" parent_id_path=PackedInt32Array(1779789665, 51961434, 747606435) index="0" unique_id=1669369717]
+visible = false
 
 [node name="HUD" parent="." unique_id=1615179516 instance=ExtResource("6_1v5mr")]
 
 [node name="JournalNotification" parent="HUD" unique_id=1336883950 instance=ExtResource("8_o48g7")]
+notification_text_offset = Vector2(-200, 50)
+notification_duration = 4.0
 
 [node name="UI_Manger" type="CanvasLayer" parent="." unique_id=623705313 node_paths=PackedStringArray("player")]
 process_mode = 3
@@ -1879,7 +1902,6 @@ top_level = true
 wait_time = 2.0
 
 [node name="Journal" parent="UI_Manger" unique_id=459650727 instance=ExtResource("82_lghuq")]
-script = ExtResource("15_lghuq")
 
 [node name="QuestNotifications" type="Node" parent="UI_Manger" unique_id=1073870801 node_paths=PackedStringArray("notification_ui")]
 script = ExtResource("16_5buxd")
@@ -1892,9 +1914,56 @@ visible = false
 
 [node name="Tutorial Room" type="Node" parent="." unique_id=238724803]
 
+[node name="Lore Snippets" type="Node" parent="Tutorial Room" unique_id=2121770422]
+
+[node name="Please clean up" parent="Tutorial Room/Lore Snippets" unique_id=1891792993 node_paths=PackedStringArray("player", "player_camera", "transition_camera") instance=ExtResource("18_87jhk")]
+transform = Transform3D(0.52752954, 0, 0.8495367, 0, 1, 0, -0.8495367, 0, 0.52752954, -12.510748, 0.023538157, -1.1887139)
+player = NodePath("../../../ProtoController")
+player_camera = NodePath("../../../ProtoController/Head/Camera3D")
+transition_camera = NodePath("../../../TransitionCamera")
+lore_data = ExtResource("19_201cp")
+
+[node name="Engine Poster" parent="Tutorial Room" unique_id=1694533578 instance=ExtResource("118_10sme")]
+transform = Transform3D(9.553427e-16, 2.1855692e-08, 0.5, 0.5, -2.1855692e-08, 0, 2.1855694e-08, 0.49999997, -2.1855694e-08, -10.10439, 1.945609, -7.887608)
+
+[node name="Camera3D" parent="Tutorial Room/Engine Poster" index="0" unique_id=248372155]
+transform = Transform3D(-4.371139e-08, 1, 4.371139e-08, 0, -4.371139e-08, 1, 1, 4.371139e-08, 1.9106855e-15, 0, 2.1318243, 0)
+
+[node name="MonitorScreen" parent="Tutorial Room/Engine Poster" index="1" unique_id=1106340316 node_paths=PackedStringArray("inspect_camera", "alien_language_screen", "human_language_screen", "player", "player_camera", "transition_camera")]
+transform = Transform3D(-0.25000006, 0, 2.1855696e-08, 0, 0.25000006, 0, -2.18557e-08, 0, -0.25000003, 0, 0, 0)
+inspect_type = 0
+inspect_camera = NodePath("../Camera3D")
+alien_language_screen = NodePath("Screen Alien Language")
+human_language_screen = NodePath("Screen Human Language")
+player = NodePath("../../../ProtoController")
+player_camera = NodePath("../../../ProtoController/Head/Camera3D")
+transition_camera = NodePath("../../../TransitionCamera")
+
+[node name="Screen Alien Language" parent="Tutorial Room/Engine Poster/MonitorScreen" index="9" unique_id=990645296]
+surface_material_override/0 = SubResource("ORMMaterial3D_log47")
+
+[node name="Text" parent="Tutorial Room/Engine Poster/MonitorScreen/Screen Alien Language" index="0" unique_id=844057748]
+text = "whenusingthegravitypads 
+pleaseremembertoposition
+yourselfinthemiddleofthe
+padotherwisethe
+gravityswitchwill
+notwork"
+
+[node name="Text" parent="Tutorial Room/Engine Poster/MonitorScreen/Screen Human Language" parent_id_path=PackedInt32Array(1694533578, 1234496618) index="0" unique_id=1379146087]
+text = "When using the Gravity Pads please
+remember to position yourself
+in the middle of the pad. 
+Otherwise the gravity switch will
+not work"
+
+[node name="GravityPad" parent="Tutorial Room" unique_id=2113192005 instance=ExtResource("68_vhosf")]
+transform = Transform3D(-1.3113417e-08, 0, -0.3, 0, 0.29999998, 0, 0.3, 0, -1.3113417e-08, -10, 0.028526425, -6)
+
 [node name="FloorWithHole" type="Node3D" parent="Tutorial Room" unique_id=2103590163]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 6, -6)
 script = ExtResource("20_eu8bf")
+goes_to_engine_room = true
 
 [node name="CSGBakedMeshInstance3D" type="MeshInstance3D" parent="Tutorial Room/FloorWithHole" unique_id=1785698063]
 mesh = SubResource("ArrayMesh_37yvu")
@@ -1935,11 +2004,14 @@ light_specular = 0.05
 omni_range = 1.79
 omni_attenuation = 0.0
 
-[node name="Tutorial Door" parent="Tutorial Room" unique_id=2000211477 instance=ExtResource("67_gav43")]
+[node name="Tutorial Door" parent="Tutorial Room" unique_id=2000211477 node_paths=PackedStringArray("player") instance=ExtResource("67_gav43")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.057, 2.479, -7.607)
+door_opened_quest_event = "tutorial_room_escaped"
+player = NodePath("../../ProtoController")
 primary_se = ExtResource("16_i6svr")
 secondary_se = ExtResource("17_nvpkd")
 array_sounds = Array[AudioStream]([ExtResource("65_x8cbg"), ExtResource("66_fs8bd"), ExtResource("21_cok2s"), ExtResource("22_gav43"), ExtResource("23_hd0mg")])
+quest_event_id = "tutorial_keypad_locked"
 
 [node name="Hint Tutorial Room" type="Node" parent="Tutorial Room" unique_id=1831487568]
 
@@ -1991,6 +2063,7 @@ transition_camera = NodePath("../../TransitionCamera")
 primary_se = ExtResource("18_3h5nh")
 secondary_se = ExtResource("18_io4pa")
 tertiary_se = ExtResource("20_s5xlb")
+quest_event_id = "tutorial_keypad_locked"
 
 [node name="StaticBody3D" parent="Tutorial Room/KeypadTouchscreen/Key no 0/key no 0" parent_id_path=PackedInt32Array(720174509, 423433996) index="0" unique_id=1969453950]
 primary_se = ExtResource("20_fs8bd")
@@ -2032,7 +2105,7 @@ transform = Transform3D(1.0077368, -0.012971202, 0.4678314, -0.4676403, -0.07211
 script = ExtResource("50_u2kds")
 unlockable_type = 1
 keypad = NodePath("..")
-key = NodePath("../KeyHanger/KeyCinematic")
+key = NodePath("../../Crates/Fallen Crate With Key/Tutorial Key")
 pivot_left = NodePath("PivotLeft")
 pivot_right = NodePath("PivotRight")
 cover_body = NodePath("StaticBody3D")
@@ -2079,6 +2152,10 @@ transform = Transform3D(-0.45346525, 0, 1.1110216, 0, 1.1999999, 0, -1.1110216, 
 script = ExtResource("17_wvn26")
 inspect_type = 1
 inspect_camera = NodePath("CrateCamera")
+inspection_quest_event = ""
+powered_inspection_quest_event = ""
+translated_inspection_quest_event = ""
+completion_quest_event = ""
 number_label = NodePath("Label3D")
 number = "4"
 crate_lid = NodePath("Plane_002")
@@ -2100,6 +2177,10 @@ transform = Transform3D(0.2749278, 0, 0.7512755, 0, 0.8, 0, -0.7512755, 0, 0.274
 script = ExtResource("17_wvn26")
 inspect_type = 1
 inspect_camera = NodePath("CrateCamera")
+inspection_quest_event = ""
+powered_inspection_quest_event = ""
+translated_inspection_quest_event = ""
+completion_quest_event = ""
 number_label = NodePath("Label3D")
 number = "2"
 crate_lid = NodePath("Plane_002")
@@ -2121,6 +2202,10 @@ transform = Transform3D(0.5255426, 0, -0.85076725, 0, 1, 0, 0.85076725, 0, 0.525
 script = ExtResource("17_wvn26")
 inspect_type = 1
 inspect_camera = NodePath("CrateCamera")
+inspection_quest_event = ""
+powered_inspection_quest_event = ""
+translated_inspection_quest_event = ""
+completion_quest_event = ""
 number_label = NodePath("Label3D")
 number = "9"
 crate_lid = NodePath("Plane_002")
@@ -2142,6 +2227,10 @@ transform = Transform3D(-0.39433628, 0, -0.45221552, 0, 0.59999996, 0, 0.4522155
 script = ExtResource("17_wvn26")
 inspect_type = 1
 inspect_camera = NodePath("CrateCamera")
+inspection_quest_event = ""
+powered_inspection_quest_event = ""
+translated_inspection_quest_event = ""
+completion_quest_event = ""
 number_label = NodePath("Label3D")
 number = "7"
 crate_lid = NodePath("Plane_002")
@@ -2162,6 +2251,8 @@ primary_se = ExtResource("24_6lvv6")
 transform = Transform3D(1.4399979, 0.0024134517, 0, -0.0024134517, 1.4399979, 0, 0, 0, 1.4400003, 9.756282, 4.1350527, -4.6955924)
 
 [node name="Tutorial Key" parent="Tutorial Room/Crates/Fallen Crate With Key" index="2" unique_id=1624140816 node_paths=PackedStringArray("player")]
+transform = Transform3D(0.18234873, 0.009659481, 0.67576295, 0.07599905, 0.6951958, -0.030444942, -0.6715452, 0.08129849, 0.18004853, -0.03664595, 0.3910892, 0.041513197)
+glow_energy = 6.0
 player = NodePath("../../../../ProtoController")
 
 [node name="Shelves" type="Node" parent="Tutorial Room" unique_id=763259974]
@@ -2246,26 +2337,42 @@ forcefield_hum = NodePath("../Tutorial Room/EntranceWall/Forcefield/ForcefieldHu
 
 [node name="CommsRoom" type="Node" parent="." unique_id=1510878533]
 
+[node name="GravityPad" parent="CommsRoom" unique_id=79442467 instance=ExtResource("68_vhosf")]
+transform = Transform3D(0.23961195, 0, -0.18051626, 0, 0.3, 0, 0.18051626, 0, 0.23961195, -14.04609, 0, -75.82887)
+
 [node name="PuzzleBox2" parent="CommsRoom" unique_id=849263199 instance=ExtResource("111_we7eg")]
 transform = Transform3D(-2.1855695e-09, 0, 0.05, 0, 0.05, 0, -0.05, 0, -2.1855695e-09, 14.6457, 1.6912704, -74.39977)
 
-[node name="Lore puzzle model box" parent="CommsRoom/PuzzleBox2" index="1" unique_id=823798465 node_paths=PackedStringArray("player", "player_camera", "transition_camera")]
+[node name="Lore puzzle model box" parent="CommsRoom/PuzzleBox2" index="1" unique_id=823798465 node_paths=PackedStringArray("lore_reward", "lore_reward_interactable", "lore_start", "lore_end", "player", "player_camera", "transition_camera")]
 lore_puzzle_id = "lore_puzzle_comms"
+lore_reward = NodePath("../../Lore Snippets/PuzzleBoxLore")
+lore_reward_interactable = NodePath("../../Lore Snippets/PuzzleBoxLore")
+lore_start = NodePath("LoreStart")
+lore_end = NodePath("LoreEnd")
 player = NodePath("../../../ProtoController")
 player_camera = NodePath("../../../ProtoController/Head/Camera3D")
 transition_camera = NodePath("../../../TransitionCamera")
 
 [node name="Screen" parent="CommsRoom/PuzzleBox2/Lore puzzle model box" index="11" unique_id=1255419613]
-mesh = SubResource("ArrayMesh_al12k")
+mesh = SubResource("ArrayMesh_0a7v6")
+
+[node name="MathPuzzle" parent="CommsRoom/PuzzleBox2/Lore puzzle model box/SubViewport" parent_id_path=PackedInt32Array(849263199, 825438630) index="0" unique_id=2080747034]
+equations = ["■ + ⬤ = 11", "▲ * ⬤ = 12", "◆ - ■ = 2", "⬤ + ⬤ + ⬤ = 12"]
+solution = Array[int]([7, 4, 3, 9])
+
+[node name="LoreEnd" parent="CommsRoom/PuzzleBox2/Lore puzzle model box" index="36" unique_id=780253931]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.45733547, -25.557817, 0)
 
 [node name="Multitool key" parent="CommsRoom" unique_id=551226247 node_paths=PackedStringArray("object_ref", "player") instance=ExtResource("67_nvpkd")]
 transform = Transform3D(-0.06757629, 0, -0.07371189, -0.009402253, 0.09918315, 0.008619632, 0.073109776, 0.01275541, -0.0670243, 13.833286, 1.3810412, -64.80668)
 script = ExtResource("47_lghuq")
+glow_energy = 6.0
 object_ref = NodePath(".")
 player = NodePath("../../ProtoController")
 is_multitool_key = true
 item_data = ExtResource("45_nnjxg")
 primary_se = ExtResource("24_gav43")
+quest_event_id = "multitool_key_found"
 
 [node name="WirePuzzleTest" parent="CommsRoom" unique_id=2100949581 node_paths=PackedStringArray("inspect_camera", "object_ref", "player", "player_camera", "transition_camera") instance=ExtResource("40_qbvi1")]
 transform = Transform3D(3.2385863e-09, -0.07409022, 0.030176796, -0.08, -3.496911e-09, 8.8817804e-17, 1.3190695e-09, -0.030176796, -0.07409022, -7.5541897, 1.4380639, -68.33988)
@@ -2284,11 +2391,20 @@ visible = false
 [node name="Camera3D" parent="CommsRoom/WirePuzzleTest" index="1" unique_id=1855915035]
 transform = Transform3D(-1.4210855e-14, -12.499999, -5.4639236e-07, 4.7683716e-07, -5.463923e-07, 12.500001, -12.500001, 1.3552527e-14, 4.7683716e-07, 0, 5.496002, -6.1035156e-05)
 
+[node name="SpotLight3D" type="SpotLight3D" parent="CommsRoom/WirePuzzleTest/Camera3D" index="0" unique_id=852213163]
+light_color = Color(0.5372549, 0.8, 0.8117647, 1)
+light_energy = 5.0
+light_specular = 0.01
+spot_range = 0.78340155
+spot_attenuation = -0.1
+spot_angle = 52.390747
+
 [node name="Wire Puzzle Comms" parent="CommsRoom/WirePuzzleTest" index="2" unique_id=918281047]
 script = null
 
 [node name="WireCover" parent="CommsRoom/WirePuzzleTest/Wire Puzzle Comms" index="4" unique_id=396484773]
 visible = true
+removal_quest_event = "comms_discovered"
 
 [node name="Delivery Tubes" parent="CommsRoom" unique_id=1631719345 instance=ExtResource("32_io4pa")]
 transform = Transform3D(0.71447104, 0, -0.69966507, 0, 1, 0, 0.69966507, 0, 0.71447104, 11.919254, 0.06365895, -80.75128)
@@ -2302,19 +2418,21 @@ transform = Transform3D(0.6, 0, 0, 0, 0.5, 0, 0, 0, 0.6, -8.25, -0.03, -72.3)
 [node name="Camera3D" parent="CommsRoom/Platform/Monitor" parent_id_path=PackedInt32Array(831807862, 607349523) index="2" unique_id=1798643876]
 transform = Transform3D(-0.6378046, -1.0393207, 1.136132, 0, 1.475688, 1.3499428, -1.5397997, 0.43049985, -0.47060028, 2.248128, 3.3041801, 1.9894943)
 
-[node name="MonitorScreen" parent="CommsRoom/Platform/Monitor/ScreenLayout1" parent_id_path=PackedInt32Array(831807862, 607349523, 616831271) index="1" unique_id=1106340316 node_paths=PackedStringArray("player", "player_camera", "transition_camera")]
+[node name="MonitorScreen" parent="CommsRoom/Platform/Monitor/ScreenLayout1" parent_id_path=PackedInt32Array(831807862, 607349523, 616831271) index="1" unique_id=1106340316 node_paths=PackedStringArray("monitor_spotlight", "player", "player_camera", "transition_camera")]
+inspection_quest_event = "comms_discovered"
+monitor_spotlight = NodePath("OmniLight3D")
 player = NodePath("../../../../../ProtoController")
 player_camera = NodePath("../../../../../ProtoController/Head/Camera3D")
 transition_camera = NodePath("../../../../../TransitionCamera")
 
 [node name="Screen Alien Language" parent="CommsRoom/Platform/Monitor/ScreenLayout1/MonitorScreen" index="9" unique_id=1030977213]
-surface_material_override/0 = SubResource("ORMMaterial3D_bp6am")
+surface_material_override/0 = SubResource("ORMMaterial3D_nokos")
 
 [node name="Title" parent="CommsRoom/Platform/Monitor/ScreenLayout1/MonitorScreen/Screen Alien Language" index="0" unique_id=813992008]
 text = "h□□□□ "
 
 [node name="Text" parent="CommsRoom/Platform/Monitor/ScreenLayout1/MonitorScreen/Screen Alien Language" index="1" unique_id=883142222]
-text = "humansliveonearththey
+text = "theyliveonearththey
 liveinhousesineither
 citiesorvillagesthey
 aresmartwethinkso
@@ -2323,15 +2441,15 @@ wewanttolearnfromthem"
 [node name="Text2" parent="CommsRoom/Platform/Monitor/ScreenLayout1/MonitorScreen/Screen Alien Language" index="2" unique_id=840369248]
 transform = Transform3D(0.05, 0, 0, 0, -2.1855695e-09, 0.05, 1.110223e-15, -0.05, -2.1855695e-09, -1.8862716, 0.004638201, -0.97959626)
 text = "reasonswhywewant
-human
+them
 •	ourplanetisboringwe
-wanthumanstuff
+wanttheirstuff
 •	theylookweirdbut
 funny
 "
 
 [node name="Screen Human Language" parent="CommsRoom/Platform/Monitor/ScreenLayout1/MonitorScreen" index="10" unique_id=1357154903]
-surface_material_override/0 = SubResource("ORMMaterial3D_bp6am")
+surface_material_override/0 = SubResource("ORMMaterial3D_nokos")
 
 [node name="Title" parent="CommsRoom/Platform/Monitor/ScreenLayout1/MonitorScreen/Screen Human Language" index="0" unique_id=675065266]
 text = "Human"
@@ -2354,24 +2472,39 @@ want human stuff
 transform = Transform3D(-6.5567085e-09, -0.15, -6.5567085e-09, 0, -6.5567085e-09, 0.15, -0.15, 6.5567085e-09, 2.8660284e-16, -2.251844, 0.91897917, -1.6868156)
 texture = ExtResource("64_27ann")
 
+[node name="OmniLight3D" type="OmniLight3D" parent="CommsRoom/Platform/Monitor/ScreenLayout1/MonitorScreen" index="14" unique_id=1972640470]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.1909516e-09, 1.5850143, -0.2716852)
+light_color = Color(0.68396026, 0.7890422, 1, 1)
+light_energy = 2.0
+light_volumetric_fog_energy = 5.0
+light_specular = 0.1
+light_bake_mode = 1
+omni_range = 1.2
+omni_attenuation = 0.5
+
 [node name="Camera3D" parent="CommsRoom/Platform/PowerUp Device" parent_id_path=PackedInt32Array(831807862, 1147756009) index="2" unique_id=78234944]
 transform = Transform3D(-0.64451575, -1.0896553, 1.0839876, 0, 1.4105213, 1.4178963, -1.5370028, 0.45692816, -0.4545516, 1.5009689, 2.6826806, 2.0238419)
 
-[node name="PowerUp device" parent="CommsRoom/Platform/PowerUp Device" parent_id_path=PackedInt32Array(831807862, 1147756009) index="3" unique_id=1235112676 node_paths=PackedStringArray("inspect_camera", "player", "player_camera", "transition_camera")]
+[node name="PowerUp device" parent="CommsRoom/Platform/PowerUp Device" parent_id_path=PackedInt32Array(831807862, 1147756009) index="3" unique_id=1235112676 node_paths=PackedStringArray("inspect_camera", "monitor_spotlight", "player", "player_camera", "transition_camera")]
 inspect_camera = NodePath("../Camera3D")
+inspection_quest_event = "comms_discovered"
+powered_inspection_quest_event = "comms_panel_inspected"
+completion_quest_event = "comms_puzzle_completed"
 puzzle_dependent = "comms"
+monitor_spotlight = NodePath("OmniLight3D")
 player = NodePath("../../../../ProtoController")
 player_camera = NodePath("../../../../ProtoController/Head/Camera3D")
 transition_camera = NodePath("../../../../TransitionCamera")
+quest_event_id = "comms_discovered"
 
 [node name="Cube_003" parent="CommsRoom/Platform/PowerUp Device/PowerUp device" index="4" unique_id=1376057407]
 transform = Transform3D(1.522376, -8.483976e-05, 0.012492627, -0.00012911856, 0.99992454, 0.011106938, -0.021036148, -0.012284011, 0.9040227, -3.9006805, 0.71328735, -6.031952)
 
 [node name="Main Screen" parent="CommsRoom/Platform/PowerUp Device/PowerUp device" index="13" unique_id=1813707322]
-mesh = SubResource("PlaneMesh_x0204")
+mesh = SubResource("PlaneMesh_2f6cm")
 
 [node name="Side Screen" parent="CommsRoom/Platform/PowerUp Device/PowerUp device" index="14" unique_id=778415305]
-mesh = SubResource("PlaneMesh_67twj")
+mesh = SubResource("PlaneMesh_ppg2b")
 
 [node name="CommsPuzzle" parent="CommsRoom/Platform/PowerUp Device/PowerUp device/MainScreen" parent_id_path=PackedInt32Array(831807862, 1235112676, 1045470847) index="0" unique_id=252066882 node_paths=PackedStringArray("multitool_piece", "transition_camera")]
 multitool_piece = NodePath("../../multitool piece 1 lit ")
@@ -2383,10 +2516,22 @@ screen_mesh = NodePath("../Main Screen")
 inspect = NodePath("..")
 puzzle = NodePath("../MainScreen/CommsPuzzle")
 
-[node name="multitool piece 1 lit " parent="CommsRoom/Platform/PowerUp Device/PowerUp device" index="19" unique_id=1999110288 instance=ExtResource("65_i6svr")]
+[node name="multitool piece 1 lit " parent="CommsRoom/Platform/PowerUp Device/PowerUp device" index="19" unique_id=1999110288 node_paths=PackedStringArray("player") instance=ExtResource("65_i6svr")]
 transform = Transform3D(-1.6392764, 0.7772039, -0.16152981, 1.0765462, 1.5129477, 0.111570835, 0.16554993, 0.0045007467, -1.6584178, -3.4201355, 0.59304047, -6.0436096)
 visible = false
-item_data = ExtResource("62_i6svr")
+required_puzzle_id = ""
+player = NodePath("../../../../../ProtoController")
+quest_event_id = "translation_upgrade_acquired"
+
+[node name="OmniLight3D" type="OmniLight3D" parent="CommsRoom/Platform/PowerUp Device/PowerUp device" index="22" unique_id=205476783]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.1909516e-09, 1.5850143, -0.2716852)
+light_color = Color(0.68396026, 0.7890422, 1, 1)
+light_energy = 2.0
+light_volumetric_fog_energy = 5.0
+light_specular = 0.1
+light_bake_mode = 1
+omni_range = 1.2
+omni_attenuation = 0.5
 
 [node name="TransitionCameraAfterGame" type="Camera3D" parent="CommsRoom/Platform/PowerUp Device" parent_id_path=PackedInt32Array(831807862, 1147756009) index="4" unique_id=1599651723]
 transform = Transform3D(0.3394029, 0.28334936, 1.6069527, 0, 1.9696155, -0.34729666, -1.6317425, 0.058936752, 0.33424664, 0.9916458, 2.8670936, 1.2472229)
@@ -2394,7 +2539,7 @@ transform = Transform3D(0.3394029, 0.28334936, 1.6069527, 0, 1.9696155, -0.34729
 [node name="Cubicle Sphere" parent="CommsRoom" unique_id=1899239903 instance=ExtResource("50_eueio")]
 transform = Transform3D(-0.2, 0, -3.019916e-08, 0, 0.2, 0, 3.019916e-08, 0, -0.2, 14.154125, 0.9567821, -52.770706)
 
-[node name="Circle_010" parent="CommsRoom/Cubicle Sphere/Final_Cubicle roof" parent_id_path=PackedInt32Array(1899239903, 1977459474) index="2" unique_id=840184369]
+[node name="Circle_010" parent="CommsRoom/Cubicle Sphere/Final_Cubicle roof" parent_id_path=PackedInt32Array(1899239903, 1977459474) index="10" unique_id=1305323279]
 surface_material_override/0 = SubResource("ShaderMaterial_fophp")
 
 [node name="Sphere" parent="CommsRoom/Cubicle Sphere" index="3" unique_id=1328355168]
@@ -2413,20 +2558,21 @@ transform = Transform3D(-0.9728843, 0, 0.23129225, 0, 1, 0, -0.23129225, 0, -0.9
 transform = Transform3D(1.859553, 0, -0.7362491, 0, 2, 0, 0.7362491, 0, 1.859553, 0.8016281, 1.6730895, -13.464584)
 
 [node name="MonitorScreen" parent="CommsRoom/Cubicle Sphere/Monitor/ScreenLayout1" parent_id_path=PackedInt32Array(607349523, 616831271) index="1" unique_id=1106340316 node_paths=PackedStringArray("player", "player_camera", "transition_camera")]
+inspection_quest_event = "comms_discovered"
 player = NodePath("../../../../../ProtoController")
 player_camera = NodePath("../../../../../ProtoController/Head/Camera3D")
 transition_camera = NodePath("../../../../../TransitionCamera")
 
 [node name="Screen Alien Language" parent="CommsRoom/Cubicle Sphere/Monitor/ScreenLayout1/MonitorScreen" index="9" unique_id=1030977213]
-surface_material_override/0 = SubResource("ORMMaterial3D_uic78")
+surface_material_override/0 = SubResource("ORMMaterial3D_5jrtf")
 
 [node name="Screen Human Language" parent="CommsRoom/Cubicle Sphere/Monitor/ScreenLayout1/MonitorScreen" index="10" unique_id=1357154903]
-surface_material_override/0 = SubResource("ORMMaterial3D_uic78")
+surface_material_override/0 = SubResource("ORMMaterial3D_5jrtf")
 
 [node name="Cubicle Prism" parent="CommsRoom" unique_id=2084082719 instance=ExtResource("50_eueio")]
 transform = Transform3D(-0.2, 0, -3.019916e-08, 0, 0.2, 0, 3.019916e-08, 0, -0.2, 14.154, 0.957, -60.288067)
 
-[node name="Circle_010" parent="CommsRoom/Cubicle Prism/Final_Cubicle roof" parent_id_path=PackedInt32Array(2084082719, 1977459474) index="2" unique_id=840184369]
+[node name="Circle_010" parent="CommsRoom/Cubicle Prism/Final_Cubicle roof" parent_id_path=PackedInt32Array(2084082719, 1977459474) index="10" unique_id=1305323279]
 surface_material_override/0 = SubResource("ShaderMaterial_nvwfr")
 
 [node name="Prism" parent="CommsRoom/Cubicle Prism" index="2" unique_id=233811967]
@@ -2442,12 +2588,13 @@ transform = Transform3D(-0.25863707, 0.96590406, -0.011672142, 0.051696237, 0.00
 transform = Transform3D(1.859553, 0, -0.7362491, 0, 2, 0, 0.7362491, 0, 1.859553, 0.801, 1.672, -12.304)
 
 [node name="MonitorScreen" parent="CommsRoom/Cubicle Prism/Monitor/ScreenLayout1" parent_id_path=PackedInt32Array(1701793208, 616831271) index="1" unique_id=1106340316 node_paths=PackedStringArray("player", "player_camera", "transition_camera")]
+inspection_quest_event = "comms_discovered"
 player = NodePath("../../../../../ProtoController")
 player_camera = NodePath("../../../../../ProtoController/Head/Camera3D")
 transition_camera = NodePath("../../../../../TransitionCamera")
 
 [node name="Screen Alien Language" parent="CommsRoom/Cubicle Prism/Monitor/ScreenLayout1/MonitorScreen" index="9" unique_id=1030977213]
-surface_material_override/0 = SubResource("ORMMaterial3D_log47")
+surface_material_override/0 = SubResource("ORMMaterial3D_acmv7")
 
 [node name="Title" parent="CommsRoom/Cubicle Prism/Monitor/ScreenLayout1/MonitorScreen/Screen Alien Language" index="0" unique_id=813992008]
 text = "worm"
@@ -2469,7 +2616,7 @@ tarewormsgoodfor
 "
 
 [node name="Screen Human Language" parent="CommsRoom/Cubicle Prism/Monitor/ScreenLayout1/MonitorScreen" index="10" unique_id=1357154903]
-surface_material_override/0 = SubResource("ORMMaterial3D_log47")
+surface_material_override/0 = SubResource("ORMMaterial3D_acmv7")
 
 [node name="Title" parent="CommsRoom/Cubicle Prism/Monitor/ScreenLayout1/MonitorScreen/Screen Human Language" index="0" unique_id=675065266]
 text = "Worm"
@@ -2495,7 +2642,7 @@ texture = ExtResource("70_eu8bf")
 [node name="Cubicle Donut" parent="CommsRoom" unique_id=1709922761 instance=ExtResource("50_eueio")]
 transform = Transform3D(-0.2, 0, -3.019916e-08, 0, 0.2, 0, 3.019916e-08, 0, -0.2, 14.154, 0.957, -74.158)
 
-[node name="Circle_010" parent="CommsRoom/Cubicle Donut/Final_Cubicle roof" parent_id_path=PackedInt32Array(1709922761, 1977459474) index="2" unique_id=840184369]
+[node name="Circle_010" parent="CommsRoom/Cubicle Donut/Final_Cubicle roof" parent_id_path=PackedInt32Array(1709922761, 1977459474) index="10" unique_id=1305323279]
 surface_material_override/0 = SubResource("ShaderMaterial_nbs5u")
 
 [node name="Donut" parent="CommsRoom/Cubicle Donut" index="4" unique_id=626885502]
@@ -2505,12 +2652,13 @@ visible = true
 transform = Transform3D(1.859553, 0, -0.7362491, 0, 2, 0, 0.7362491, 0, 1.859553, 0.8009949, 1.6720004, -12.479553)
 
 [node name="MonitorScreen" parent="CommsRoom/Cubicle Donut/Monitor/ScreenLayout1" parent_id_path=PackedInt32Array(1084550683, 616831271) index="1" unique_id=1106340316 node_paths=PackedStringArray("player", "player_camera", "transition_camera")]
+inspection_quest_event = "comms_discovered"
 player = NodePath("../../../../../ProtoController")
 player_camera = NodePath("../../../../../ProtoController/Head/Camera3D")
 transition_camera = NodePath("../../../../../TransitionCamera")
 
 [node name="Screen Alien Language" parent="CommsRoom/Cubicle Donut/Monitor/ScreenLayout1/MonitorScreen" index="9" unique_id=1030977213]
-surface_material_override/0 = SubResource("ORMMaterial3D_1ee5a")
+surface_material_override/0 = SubResource("ORMMaterial3D_m0jop")
 
 [node name="Title" parent="CommsRoom/Cubicle Donut/Monitor/ScreenLayout1/MonitorScreen/Screen Alien Language" index="0" unique_id=813992008]
 text = "flute"
@@ -2533,7 +2681,7 @@ birdshowtoflute
 "
 
 [node name="Screen Human Language" parent="CommsRoom/Cubicle Donut/Monitor/ScreenLayout1/MonitorScreen" index="10" unique_id=1357154903]
-surface_material_override/0 = SubResource("ORMMaterial3D_1ee5a")
+surface_material_override/0 = SubResource("ORMMaterial3D_m0jop")
 
 [node name="Title" parent="CommsRoom/Cubicle Donut/Monitor/ScreenLayout1/MonitorScreen/Screen Human Language" index="0" unique_id=675065266]
 text = "Flute"
@@ -2569,7 +2717,7 @@ transform = Transform3D(-0.91569835, 0, -0.40186635, 0, 1, 0, 0.40186635, 0, -0.
 [node name="Cubicle Hexagon" parent="CommsRoom" unique_id=841048580 instance=ExtResource("50_eueio")]
 transform = Transform3D(-0.2, 0, -3.019916e-08, 0, 0.2, 0, 3.019916e-08, 0, -0.2, 14.154, 0.957, -67.396)
 
-[node name="Circle_010" parent="CommsRoom/Cubicle Hexagon/Final_Cubicle roof" parent_id_path=PackedInt32Array(841048580, 1977459474) index="2" unique_id=840184369]
+[node name="Circle_010" parent="CommsRoom/Cubicle Hexagon/Final_Cubicle roof" parent_id_path=PackedInt32Array(841048580, 1977459474) index="10" unique_id=1305323279]
 surface_material_override/0 = SubResource("ShaderMaterial_2pegl")
 
 [node name="Hexagon" parent="CommsRoom/Cubicle Hexagon" index="5" unique_id=1147772406]
@@ -2585,12 +2733,13 @@ transform = Transform3D(0.6288409, -0.7769088, 0.031171784, 0.051696237, 0.00177
 transform = Transform3D(1.859553, 0, -0.7362491, 0, 2, 0, 0.7362491, 0, 1.859553, 0.801, 1.672, -12.304)
 
 [node name="MonitorScreen" parent="CommsRoom/Cubicle Hexagon/Monitor/ScreenLayout1" parent_id_path=PackedInt32Array(1360259474, 616831271) index="1" unique_id=1106340316 node_paths=PackedStringArray("player", "player_camera", "transition_camera")]
+inspection_quest_event = "comms_discovered"
 player = NodePath("../../../../../ProtoController")
 player_camera = NodePath("../../../../../ProtoController/Head/Camera3D")
 transition_camera = NodePath("../../../../../TransitionCamera")
 
 [node name="Screen Alien Language" parent="CommsRoom/Cubicle Hexagon/Monitor/ScreenLayout1/MonitorScreen" index="9" unique_id=1030977213]
-surface_material_override/0 = SubResource("ORMMaterial3D_0a7v6")
+surface_material_override/0 = SubResource("ORMMaterial3D_okx5f")
 
 [node name="Title" parent="CommsRoom/Cubicle Hexagon/Monitor/ScreenLayout1/MonitorScreen/Screen Alien Language" index="0" unique_id=813992008]
 text = "coin"
@@ -2614,7 +2763,7 @@ metal
 "
 
 [node name="Screen Human Language" parent="CommsRoom/Cubicle Hexagon/Monitor/ScreenLayout1/MonitorScreen" index="10" unique_id=1357154903]
-surface_material_override/0 = SubResource("ORMMaterial3D_0a7v6")
+surface_material_override/0 = SubResource("ORMMaterial3D_okx5f")
 
 [node name="Title" parent="CommsRoom/Cubicle Hexagon/Monitor/ScreenLayout1/MonitorScreen/Screen Human Language" index="0" unique_id=675065266]
 text = "Coin"
@@ -2764,11 +2913,10 @@ light_energy = 16.0
 light_volumetric_fog_energy = 1.504
 light_specular = 1.0
 light_bake_mode = 1
-spot_range = 5.619
-spot_attenuation = -0.1
-spot_angle = 83.82
+spot_range = 6.945
+spot_attenuation = -1.9
+spot_angle = 62.59
 script = ExtResource("84_nwoen")
-pulse_duration = 3.0
 min_energy = 0.6
 max_energy = 1.5
 min_fog_energy = 0.4
@@ -2874,7 +3022,7 @@ transform = Transform3D(1, 0, -1.7881396e-08, 0, 1, 0, 1.7881396e-08, 0, 1, 5.22
 light_color = Color(0, 1, 1, 1)
 light_energy = 0.5
 light_specular = 0.01
-omni_range = 3.557
+omni_range = 2.865847
 omni_attenuation = -0.5
 
 [node name="WallLight6" parent="CommsRoom/WallLights" unique_id=1450402420 instance=ExtResource("53_2pegl")]
@@ -2885,7 +3033,7 @@ transform = Transform3D(1, 0, -1.7881396e-08, 0, 1, 0, 1.7881396e-08, 0, 1, 5.22
 light_color = Color(0, 1, 1, 1)
 light_energy = 0.5
 light_specular = 0.01
-omni_range = 3.557
+omni_range = 3.2815459
 omni_attenuation = -0.5
 
 [node name="MulticaseSpotlight" type="SpotLight3D" parent="CommsRoom/WallLights" unique_id=1522076024]
@@ -2901,35 +3049,46 @@ spot_angle = 35.696636
 transform = Transform3D(-0.099874265, 0, 0.0050130957, 0, 0.1, 0, -0.0050130957, 0, -0.099874265, 3.644038, 2.1588106, -65.17566)
 player = NodePath("../../ProtoController")
 array_sounds = Array[AudioStream]([ExtResource("21_sr45x"), ExtResource("22_kc5sd")])
+quest_event_id = "multitool_container_discovered"
 
 [node name="Multitool" parent="CommsRoom/Final_Multitoolcase body" index="2" unique_id=51961434 node_paths=PackedStringArray("object_ref", "player")]
 object_ref = NodePath(".")
 player = NodePath("../../../ProtoController")
 item_data = ExtResource("65_8iy1x")
+quest_event_id = "multitool_acquired"
 
-[node name="eye left" parent="CommsRoom/Final_Multitoolcase body/Multitool/Eye piece 2" parent_id_path=PackedInt32Array(754739194, 51961434, 1195316989) index="0" unique_id=782421204]
+[node name="Circle Piece 1" parent="CommsRoom/Final_Multitoolcase body/Multitool" index="0" unique_id=961166787]
+visible = false
+
+[node name="Circle Piece" parent="CommsRoom/Final_Multitoolcase body/Multitool/Circle Piece 1" index="0" unique_id=412834913]
+visible = false
+
+[node name="Eye piece 2" parent="CommsRoom/Final_Multitoolcase body/Multitool" index="1" unique_id=1195316989]
+visible = false
+
+[node name="eye left" parent="CommsRoom/Final_Multitoolcase body/Multitool/Eye piece 2" index="0" unique_id=782421204]
+visible = false
 surface_material_override/0 = null
 
-[node name="Cylinder_006" parent="CommsRoom/Final_Multitoolcase body/GlassLidPivot/Glass Lid" parent_id_path=PackedInt32Array(754739194, 717662518) index="0" unique_id=1799270217]
+[node name="Eye piece 3" parent="CommsRoom/Final_Multitoolcase body/Multitool" index="2" unique_id=1442694302]
+visible = false
+
+[node name="eye middle" parent="CommsRoom/Final_Multitoolcase body/Multitool/Eye piece 3" index="0" unique_id=1103352389]
+visible = false
+surface_material_override/0 = null
+
+[node name="Eye piece 4" parent="CommsRoom/Final_Multitoolcase body/Multitool" index="3" unique_id=747606435]
+visible = false
+
+[node name="eye right" parent="CommsRoom/Final_Multitoolcase body/Multitool/Eye piece 4" index="0" unique_id=1669369717]
+visible = false
+
+[node name="Cylinder_006" parent="CommsRoom/Final_Multitoolcase body/GlassLidPivot/Glass Lid" parent_id_path=PackedInt32Array(754739194, 717662518) index="1" unique_id=1432880282]
 glow_color = Color(1, 0.5798276, 0.6813042, 1)
 min_glow = 4.525
 max_glow = 10.03
 pulse_duration = 13.86
 phase_offset = 9.14
-
-[node name="ScreenLayout1" parent="CommsRoom" unique_id=616831271 instance=ExtResource("1_loyml")]
-transform = Transform3D(1.9106855e-15, -4.371139e-08, 1, -1, -4.371139e-08, 0, 4.371139e-08, -1, -4.371139e-08, -8.799044, 2.6181636, -46.046516)
-
-[node name="MonitorScreen" parent="CommsRoom/ScreenLayout1" index="1" unique_id=1106340316 node_paths=PackedStringArray("player", "player_camera", "transition_camera")]
-player = NodePath("../../../ProtoController")
-player_camera = NodePath("../../../ProtoController/Head/Camera3D")
-transition_camera = NodePath("../../../TransitionCamera")
-
-[node name="Screen Alien Language" parent="CommsRoom/ScreenLayout1/MonitorScreen" index="9" unique_id=1030977213]
-surface_material_override/0 = SubResource("ORMMaterial3D_nokos")
-
-[node name="Screen Human Language" parent="CommsRoom/ScreenLayout1/MonitorScreen" index="10" unique_id=1357154903]
-surface_material_override/0 = SubResource("ORMMaterial3D_nokos")
 
 [node name="Props" type="Node" parent="CommsRoom" unique_id=248422852]
 
@@ -3074,7 +3233,64 @@ transform = Transform3D(0.675, 0, 0, 0, 0.675, 0, 0, 0, 0.675, -14.909069, 0.259
 [node name="BigMetalsheetroll" parent="CommsRoom/Props" unique_id=1190658552 instance=ExtResource("117_bm7ry")]
 transform = Transform3D(-0.38751543, -0.08034567, -0.9183552, 0, 0.9961947, -0.08715574, 0.9218632, -0.033774193, -0.3860408, -14.484267, 0.30970094, -58.96333)
 
+[node name="BigMetalsheetroll2" parent="CommsRoom/Props" unique_id=272495110 instance=ExtResource("117_bm7ry")]
+transform = Transform3D(0.27899107, -0.083695106, -0.9566395, 0, 0.9961947, -0.08715574, 0.9602937, 0.024315672, 0.27792943, -14.263342, 0.30970094, -60.146656)
+
+[node name="BigMetalsheetroll3" parent="CommsRoom/Props" unique_id=2075972702 instance=ExtResource("117_bm7ry")]
+transform = Transform3D(-0.9735789, -0.019902095, -0.227482, 0, 0.9961947, -0.08715574, 0.22835095, -0.084852986, -0.96987414, -14.484267, 0.8065965, -59.759327)
+
+[node name="GravityPad2" parent="CommsRoom" unique_id=1317946693 instance=ExtResource("68_vhosf")]
+transform = Transform3D(0.24132378, 1.8317223e-08, 0.17822134, 2.5885528e-08, -0.3, -4.2173762e-09, 0.17822134, 1.8770354e-08, -0.24132378, -14.046, 5.9938107, -75.829)
+
+[node name="MultitoolScreen" parent="CommsRoom" unique_id=1832214201 instance=ExtResource("102_al12k")]
+transform = Transform3D(1.9106855e-15, -4.371139e-08, 1, -1, -4.371139e-08, 0, 4.371139e-08, -1, -4.371139e-08, -9.572073, 2.5008376, -46.110558)
+
+[node name="MonitorScreen" parent="CommsRoom/MultitoolScreen" index="1" unique_id=1298850349 node_paths=PackedStringArray("player", "player_camera", "transition_camera")]
+player = NodePath("../../../ProtoController")
+player_camera = NodePath("../../../ProtoController/Head/Camera3D")
+transition_camera = NodePath("../../../TransitionCamera")
+
+[node name="Screen Alien Language" parent="CommsRoom/MultitoolScreen/MonitorScreen" index="9" unique_id=1608288188]
+surface_material_override/0 = SubResource("ORMMaterial3D_47txd")
+
+[node name="Screen Human Language" parent="CommsRoom/MultitoolScreen/MonitorScreen" index="10" unique_id=578833844]
+surface_material_override/0 = SubResource("ORMMaterial3D_47txd")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="CommsRoom/MultitoolScreen" unique_id=1411172440]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.07065976, 0.3010521, -1.323489e-23)
+light_color = Color(0.6130931, 0.74035007, 1, 1)
+light_energy = 2.429
+light_volumetric_fog_energy = 5.0
+light_specular = 0.05
+omni_range = 1.4405131
+omni_attenuation = 0.5
+
+[node name="Lore Snippets" type="Node" parent="CommsRoom" unique_id=1566346886]
+
+[node name="PuzzleBoxLore" parent="CommsRoom/Lore Snippets" unique_id=1842980881 node_paths=PackedStringArray("player", "player_camera", "transition_camera") instance=ExtResource("18_87jhk")]
+transform = Transform3D(-0.99999994, 8.742277e-08, -3.8213705e-15, 0, -4.3711385e-08, -0.9999999, -8.742277e-08, -0.99999994, 4.3711385e-08, 14.609691, 2.225778, -74.34573)
+visible = false
+player = NodePath("../../../ProtoController")
+player_camera = NodePath("../../../ProtoController/Head/Camera3D")
+transition_camera = NodePath("../../../TransitionCamera")
+lore_data = ExtResource("64_log47")
+
+[node name="Low quality wires" parent="CommsRoom/Lore Snippets" unique_id=1946715055 node_paths=PackedStringArray("player", "player_camera", "transition_camera") instance=ExtResource("18_87jhk")]
+transform = Transform3D(0.3516247, 0, 0.9361411, 0, 1, 0, -0.9361411, 0, 0.3516247, -5.5931525, 1.8964123, -62.09414)
+player = NodePath("../../../ProtoController")
+player_camera = NodePath("../../../ProtoController/Head/Camera3D")
+transition_camera = NodePath("../../../TransitionCamera")
+lore_data = ExtResource("106_uic78")
+
 [node name="Elevator Room" type="Node" parent="." unique_id=1900360743]
+
+[node name="BluePrint" parent="Elevator Room" unique_id=1297902222 instance=ExtResource("158_bp6am")]
+transform = Transform3D(-0.90414935, 0.9340845, -4.083013e-08, 0, -5.6824803e-08, -1.3, -0.9340845, -0.90414935, 3.9521623e-08, -9.487661, 3.404887, -31.616241)
+
+[node name="MonitorScreen" parent="Elevator Room/BluePrint" index="1" unique_id=1298850349 node_paths=PackedStringArray("player", "player_camera", "transition_camera")]
+player = NodePath("../../../ProtoController")
+player_camera = NodePath("../../../ProtoController/Head/Camera3D")
+transition_camera = NodePath("../../../TransitionCamera")
 
 [node name="Elevator 1st floor" type="Node3D" parent="Elevator Room" unique_id=1746680253]
 transform = Transform3D(-8.742278e-08, 0, -2, 0, 2, 0, 2, 0, -8.742278e-08, -2.1916537, 3.0480888, -36.62675)
@@ -3220,6 +3436,8 @@ shape = SubResource("ConcavePolygonShape3D_6q5ky")
 transform = Transform3D(-2.6226832e-08, -0.6, 2.6226834e-08, 0, -2.6226834e-08, -0.6, 0.6, -2.6226832e-08, 1.1464116e-15, -1.2670956, 1.2546262, 0.3145169)
 
 [node name="Area3D" type="Area3D" parent="Elevator Room/Elevator 1st floor/Moving Part" unique_id=1431071433]
+collision_layer = 8
+collision_mask = 2
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Elevator Room/Elevator 1st floor/Moving Part/Area3D" unique_id=69694819]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1933714, 0)
@@ -3376,15 +3594,31 @@ transform = Transform3D(1, -3.5527137e-15, -2.1175824e-22, 3.5527137e-15, 1, 3.5
 [node name="WireCover" parent="Elevator Room/WirePuzzleElevator/ElevatorPuzzle" index="5" unique_id=396484773]
 visible = true
 push_force = 4.0
+removal_quest_event = "elevator_discovered"
 
 [node name="Crate12" parent="Elevator Room" unique_id=392132124 instance=ExtResource("16_o4tcg")]
 transform = Transform3D(0.37166035, 0, -1.2978325, 0, 1.3500001, 0, 1.2978325, 0, 0.37166035, 5.4188557, 0.012974501, -44.63842)
 
+[node name="Crate17" parent="Elevator Room" unique_id=1868908388 instance=ExtResource("16_o4tcg")]
+transform = Transform3D(0.9628883, 0, -0.94622767, 0, 1.3500001, 0, 0.94622767, 0, 0.9628883, -8.190634, 0.012974501, -31.970247)
+
 [node name="Crate14" parent="Elevator Room" unique_id=1029753546 instance=ExtResource("16_o4tcg")]
 transform = Transform3D(0.50022006, 0, -1.0907704, 0, 1.2, 0, 1.0907704, 0, 0.50022006, 5.4188557, 1.6299623, -44.63842)
 
+[node name="Crate16" parent="Elevator Room" unique_id=42328647 instance=ExtResource("16_o4tcg")]
+transform = Transform3D(-1.1283458, 0, 0.40845534, 0, 1.2, 0, -0.40845534, 0, -1.1283458, -11.139126, -0.015978873, -42.555668)
+
+[node name="Crate21" parent="Elevator Room" unique_id=305390259 instance=ExtResource("16_o4tcg")]
+transform = Transform3D(-1.1569146, 0, 0.31866726, 0, 1.2, 0, -0.31866726, 0, -1.1569146, -12.707975, -0.015978873, -47.175446)
+
+[node name="Crate18" parent="Elevator Room" unique_id=1090958290 instance=ExtResource("16_o4tcg")]
+transform = Transform3D(-0.70766485, 0, -0.37310925, 0, 0.8, 0, 0.37310925, 0, -0.70766485, -12.986748, 2.1083572, -39.833202)
+
 [node name="Crate13" parent="Elevator Room" unique_id=1564789040 instance=ExtResource("16_o4tcg")]
 transform = Transform3D(-0.4730152, 0, -0.9430171, 0, 1.055, 0, 0.9430171, 0, -0.4730152, 5.2235546, 0.012974501, -42.458862)
+
+[node name="Crate15" parent="Elevator Room" unique_id=855999399 instance=ExtResource("16_o4tcg")]
+transform = Transform3D(-0.96077114, 0, -0.43582508, 0, 1.055, 0, 0.43582508, 0, -0.96077114, -9.52009, 0.012974501, -33.23114)
 
 [node name="WallLights" type="Node" parent="Elevator Room" unique_id=1641980900]
 
@@ -3413,20 +3647,28 @@ omni_attenuation = -0.5
 [node name="PuzzleBox" parent="Elevator Room" unique_id=1592141933 instance=ExtResource("111_we7eg")]
 transform = Transform3D(-1.8156361e-09, -0.041536905, -0.027833167, 0.05, -2.1855697e-09, 1.4512716e-16, -1.2166267e-09, -0.027833167, 0.041536905, 7.745135, 0.13483247, -44.44093)
 
-[node name="Lore puzzle model box" parent="Elevator Room/PuzzleBox" index="1" unique_id=823798465 node_paths=PackedStringArray("player", "player_camera", "transition_camera")]
+[node name="Lore puzzle model box" parent="Elevator Room/PuzzleBox" index="1" unique_id=823798465 node_paths=PackedStringArray("lore_reward", "lore_reward_interactable", "lore_start", "lore_end", "player", "player_camera", "transition_camera")]
+lore_reward = NodePath("../../Lore Snippets/PuzzleBoxLore")
+lore_reward_interactable = NodePath("../../Lore Snippets/PuzzleBoxLore")
+lore_start = NodePath("LoreStart")
+lore_end = NodePath("LoreEnd")
 player = NodePath("../../../ProtoController")
 player_camera = NodePath("../../../ProtoController/Head/Camera3D")
 transition_camera = NodePath("../../../TransitionCamera")
 
 [node name="Screen" parent="Elevator Room/PuzzleBox/Lore puzzle model box" index="11" unique_id=1255419613]
-mesh = SubResource("ArrayMesh_lab7y")
+mesh = SubResource("ArrayMesh_6thq4")
 
-[node name="ScreenLayout2" parent="Elevator Room" unique_id=1694533578 instance=ExtResource("118_10sme")]
+[node name="LoreEnd" parent="Elevator Room/PuzzleBox/Lore puzzle model box" index="36" unique_id=780253931]
+transform = Transform3D(0.99999994, -2.6645353e-15, 0, 5.3290705e-15, 0.99999994, -2.9802322e-08, 1.7763568e-15, 2.9802322e-08, 0.99999994, -1.6992781, -19.136658, 6.1035156e-05)
+
+[node name="ScreenLayout2" parent="Elevator Room" unique_id=1881964027 instance=ExtResource("118_10sme")]
 transform = Transform3D(3.0746357e-08, -0.7033948, 0.7107993, -0.9999998, -4.371139e-08, 0, 3.1070023e-08, -0.7107994, -0.70339465, 3.8706, 3.1017485, -30.071686)
 
 [node name="MonitorScreen" parent="Elevator Room/ScreenLayout2" index="1" unique_id=1106340316 node_paths=PackedStringArray("inspect_camera", "alien_language_screen", "human_language_screen", "player", "player_camera", "transition_camera")]
 inspect_type = 0
 inspect_camera = NodePath("../Camera3D")
+translated_inspection_quest_event = "elevator_reboot_screen_inspected"
 alien_language_screen = NodePath("Screen Alien Language")
 human_language_screen = NodePath("Screen Human Language")
 player = NodePath("../../../ProtoController")
@@ -3434,7 +3676,7 @@ player_camera = NodePath("../../../ProtoController/Head/Camera3D")
 transition_camera = NodePath("../../../TransitionCamera")
 
 [node name="Screen Alien Language" parent="Elevator Room/ScreenLayout2/MonitorScreen" index="9" unique_id=990645296]
-surface_material_override/0 = SubResource("ORMMaterial3D_2f6cm")
+surface_material_override/0 = SubResource("ORMMaterial3D_r1bth")
 
 [node name="ScreenLayout3" parent="Elevator Room" unique_id=922118994 instance=ExtResource("103_dwbo7")]
 transform = Transform3D(3.0746357e-08, -0.7033948, 0.7107993, -0.9999998, -4.371139e-08, 0, 3.1070023e-08, -0.7107994, -0.70339465, 6.713797, 3.1017485, -32.885265)
@@ -3449,22 +3691,55 @@ player_camera = NodePath("../../../ProtoController/Head/Camera3D")
 transition_camera = NodePath("../../../TransitionCamera")
 
 [node name="Screen Alien Language" parent="Elevator Room/ScreenLayout3/MonitorScreen" index="9" unique_id=603933829]
-surface_material_override/0 = SubResource("ORMMaterial3D_tmkd5")
+surface_material_override/0 = SubResource("ORMMaterial3D_0887r")
 
 [node name="Reboot" parent="Elevator Room" unique_id=1193194818 instance=ExtResource("106_bm7ry")]
 transform = Transform3D(0.2, 0, 0, 0, -8.742278e-09, -0.2, 0, 0.2, -8.742278e-09, 1.2097352, 1.3989519, -34.56787)
 
-[node name="MonitorScreen" parent="Elevator Room/Reboot" index="1" unique_id=1106340316 node_paths=PackedStringArray("object_ref", "player", "player_camera", "transition_camera")]
+[node name="MonitorScreen" parent="Elevator Room/Reboot" index="1" unique_id=1106340316 node_paths=PackedStringArray("monitor_spotlight", "object_ref", "player", "player_camera", "transition_camera")]
+inspection_quest_event = "elevator_discovered"
+translated_inspection_quest_event = "elevator_reboot_screen_inspected"
+completion_quest_event = "elevator_rebooted"
+puzzle_dependent = "elevator"
+monitor_spotlight = NodePath("OmniLight3D")
 object_ref = NodePath("..")
 player = NodePath("../../../ProtoController")
 player_camera = NodePath("../../../ProtoController/Head/Camera3D")
 transition_camera = NodePath("../../../TransitionCamera")
+quest_event_id = "elevator_discovered"
 
 [node name="RebootScreen" parent="Elevator Room/Reboot/MonitorScreen" index="9" unique_id=1604464448]
-mesh = SubResource("PlaneMesh_5jrtf")
+mesh = SubResource("PlaneMesh_pv3vf")
 
 [node name="StaticBody3D" parent="Elevator Room/Reboot/MonitorScreen" index="13" unique_id=1725811874]
 rotation_steps = 0
+
+[node name="OmniLight3D" type="OmniLight3D" parent="Elevator Room/Reboot/MonitorScreen" index="14" unique_id=1636956234]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.1909516e-09, 1.5850143, -0.2716852)
+light_color = Color(0.68396026, 0.7890422, 1, 1)
+light_energy = 2.0
+light_volumetric_fog_energy = 5.0
+light_specular = 0.1
+light_bake_mode = 1
+omni_range = 0.47161943
+omni_attenuation = 0.5
+
+[node name="Lore Snippets" type="Node" parent="Elevator Room" unique_id=853165256]
+
+[node name="PuzzleBoxLore" parent="Elevator Room/Lore Snippets" unique_id=209105486 node_paths=PackedStringArray("player", "player_camera", "transition_camera") instance=ExtResource("18_87jhk")]
+transform = Transform3D(0.5220683, 0, 0.85290366, 0, 1, 0, -0.85290366, 0, 0.5220683, 7.340083, 0.0968864, -44.685303)
+visible = false
+player = NodePath("../../../ProtoController")
+player_camera = NodePath("../../../ProtoController/Head/Camera3D")
+transition_camera = NodePath("../../../TransitionCamera")
+lore_data = ExtResource("146_log47")
+
+[node name="LorePage" parent="Elevator Room/Lore Snippets" unique_id=1386946081 node_paths=PackedStringArray("player", "player_camera", "transition_camera") instance=ExtResource("18_87jhk")]
+transform = Transform3D(-0.9756416, 0, 0.21937068, 0, 1, 0, -0.21937068, 0, -0.9756416, -9.554555, 1.2958655, -33.373615)
+player = NodePath("../../../ProtoController")
+player_camera = NodePath("../../../ProtoController/Head/Camera3D")
+transition_camera = NodePath("../../../TransitionCamera")
+lore_data = ExtResource("144_201cp")
 
 [node name="Pipes" type="Node" parent="." unique_id=1715746100]
 
@@ -3905,26 +4180,74 @@ transform = Transform3D(-3.3220655e-08, 0, 0.76, 0, 0.76, 0, -0.76, 0, -3.322065
 [node name="RoofDetail15" parent="Details" unique_id=992155784 instance=ExtResource("110_8yc56")]
 transform = Transform3D(0.76, 0, 0, 0, 0.76, 0, 0, 0, 0.76, 3.2303631, 0.0049996376, -70.25376)
 
-[node name="Node3D" parent="." unique_id=1888494373 instance=ExtResource("155_l81bq")]
+[node name="Node3D" parent="Details" unique_id=1888494373 instance=ExtResource("155_l81bq")]
 transform = Transform3D(-19.04, 0, -2.8749603e-06, 0, 19.04, 0, 2.8749603e-06, 0, -19.04, -2.231087, -55.48211, 61.908245)
 
-[node name="Node3D2" parent="." unique_id=683039213 instance=ExtResource("155_l81bq")]
+[node name="Node3D2" parent="Details" unique_id=683039213 instance=ExtResource("155_l81bq")]
 transform = Transform3D(-8.3226485e-07, 0, -19.04, 0, 19.04, 0, 19.04, 0, -8.3226485e-07, -126.508, -59.247, -48.298)
 
-[node name="Node3D3" parent="." unique_id=1936333165 instance=ExtResource("155_l81bq")]
+[node name="Node3D3" parent="Details" unique_id=1936333165 instance=ExtResource("155_l81bq")]
 transform = Transform3D(2.2704974e-07, 0, 19.04, 0, 19.04, 0, -19.04, 0, 2.2704974e-07, 88.822, -64.107, -53.847)
 
-[node name="Node3D4" parent="." unique_id=1798606767 instance=ExtResource("156_vhosf")]
+[node name="Node3D4" parent="Details" unique_id=1798606767 instance=ExtResource("156_vhosf")]
 transform = Transform3D(-15.295, 2.2143086e-06, 1.8595541e-06, 6.801579e-07, 12.31527, -9.070344, -2.8104253e-06, -9.070344, -12.31527, -17.376, 43.296, 49.388)
 
-[node name="Node3D5" parent="." unique_id=791676738 instance=ExtResource("156_vhosf")]
+[node name="Node3D5" parent="Details" unique_id=791676738 instance=ExtResource("156_vhosf")]
 transform = Transform3D(-6.685657e-07, 9.076342, 12.31085, 0, 12.31085, -9.076342, -15.295, -3.967395e-07, -5.381243e-07, -145.76773, 43.296, -3.8623047)
 
-[node name="Node3D6" parent="." unique_id=1571167045 instance=ExtResource("156_vhosf")]
+[node name="Node3D6" parent="Details" unique_id=1571167045 instance=ExtResource("156_vhosf")]
 transform = Transform3D(1.8239105e-07, -9.076342, -12.31085, 0, 12.31085, -9.076342, 15.295, 1.0823429e-07, 1.4680542e-07, 99.38806, 43.296, -3.8623047)
 
-[node name="Node3D7" parent="." unique_id=1585078952 instance=ExtResource("157_al12k")]
+[node name="Node3D7" parent="Details" unique_id=1585078952 instance=ExtResource("157_al12k")]
 transform = Transform3D(17.895, 0, 0, 0, -8.6111436e-07, -19.7, 0, 19.7, -8.6111436e-07, -3.589, -53.276, -71.125)
+
+[node name="Node3D8" parent="." unique_id=755634272 instance=ExtResource("30_4qo6h")]
+transform = Transform3D(-4.0651592e-08, 0, 0.93, 0, 0.93, 0, -0.93, 0, -4.0651592e-08, -12.991127, 0.0050001144, -41.647114)
+
+[node name="CrateBig" parent="." unique_id=825177163 instance=ExtResource("157_bp6am")]
+transform = Transform3D(-0.038239174, 0, 0.5085644, 0, 0.51, 0, -0.5085644, 0, -0.038239174, -13.13499, 1.408684, -39.60513)
+
+[node name="CrateBig2" parent="." unique_id=1948048712 instance=ExtResource("157_bp6am")]
+transform = Transform3D(0.059502102, 0, 0.506517, 0, 0.51, 0, -0.506517, 0, 0.059502102, -13.13499, 2.6604183, -43.652046)
+
+[node name="CrateBig3" parent="." unique_id=1907161178 instance=ExtResource("157_bp6am")]
+transform = Transform3D(0.014031425, 0, 0.66985303, 0, 0.67, 0, -0.66985303, 0, 0.014031425, -13.018711, 4.0782695, -41.507595)
+
+[node name="CrateBig4" parent="." unique_id=1078812876 instance=ExtResource("157_bp6am")]
+transform = Transform3D(-0.48600087, 0, 0.46119747, 0, 0.67, 0, -0.46119747, 0, -0.48600087, -11.6069355, 0.69975233, -35.016)
+
+[node name="CrateSmall" parent="." unique_id=1388825959 instance=ExtResource("158_egvy2")]
+transform = Transform3D(0.47589353, 0, -0.06265257, 0, 0.48, 0, 0.06265257, 0, 0.47589353, -13.066939, 1.3256973, -41.76199)
+
+[node name="CrateSmall5" parent="." unique_id=1385849186 instance=ExtResource("158_egvy2")]
+transform = Transform3D(0.4729958, 0, 0.081700556, 0, 0.48, 0, -0.081700556, 0, 0.4729958, -11.400451, 0.4515403, -39.2581)
+
+[node name="CrateSmall10" parent="." unique_id=127614728 instance=ExtResource("158_egvy2")]
+transform = Transform3D(0.4729958, 0, 0.081700556, 0, 0.48, 0, -0.081700556, 0, 0.4729958, -11.082219, 0.4515403, -46.836395)
+
+[node name="CrateSmall8" parent="." unique_id=31942757 instance=ExtResource("158_egvy2")]
+transform = Transform3D(0.30081937, 0, -0.57055473, 0, 0.645, 0, 0.57055473, 0, 0.30081937, 7.767609, 0.4515403, -35.70387)
+
+[node name="CrateSmall6" parent="." unique_id=490442922 instance=ExtResource("158_egvy2")]
+transform = Transform3D(-0.13620614, 0, -0.3440173, 0, 0.37, 0, 0.3440173, 0, -0.13620614, -11.223196, 1.7415123, -34.897877)
+
+[node name="CrateBig6" parent="." unique_id=1964178926 instance=ExtResource("157_bp6am")]
+transform = Transform3D(-0.65148777, 0, -0.15640835, 0, 0.67, 0, 0.15640835, 0, -0.65148777, -11.159053, 0.69975233, -78.62736)
+
+[node name="CrateSmall9" parent="." unique_id=1384922984 instance=ExtResource("158_egvy2")]
+transform = Transform3D(-0.30492672, 0, -0.20957038, 0, 0.37, 0, 0.20957038, 0, -0.30492672, -10.594778, 1.7415123, -78.78375)
+
+[node name="CrateBig5" parent="." unique_id=1333427243 instance=ExtResource("157_bp6am")]
+transform = Transform3D(0.1048111, 0, 0.66175115, 0, 0.67, 0, -0.66175115, 0, 0.1048111, 8.747617, 0.6922178, -38.17147)
+
+[node name="CrateSmall7" parent="." unique_id=565677961 instance=ExtResource("158_egvy2")]
+transform = Transform3D(-0.33451054, 0, 0.1581224, 0, 0.37, 0, -0.1581224, 0, -0.33451054, 8.61111, 1.7339778, -38.05335)
+
+[node name="CrateSmall4" parent="." unique_id=568863 instance=ExtResource("158_egvy2")]
+transform = Transform3D(0.6895797, 0, -0.024080655, 0, 0.69, 0, 0.024080655, 0, 0.6895797, -13.1391535, 4.021488, -43.939)
+
+[node name="CrateSmall2" parent="." unique_id=371624214 instance=ExtResource("158_egvy2")]
+transform = Transform3D(-0.22868973, 0, 0.3034815, 0, 0.38, 0, -0.3034815, 0, -0.22868973, -13.066939, 1.2635123, -44.07006)
 
 [connection signal="body_entered" from="Tutorial Room/FloorWithHole/Area3D" to="Tutorial Room/FloorWithHole" method="_on_area_3d_body_entered"]
 [connection signal="body_entered" from="Elevator Room/Elevator 1st floor/Moving Part/Area3D" to="Elevator Room/Elevator 1st floor/Final_monitor alien elevator/Elevator button" method="_on_area_3d_body_entered"]
@@ -3934,9 +4257,12 @@ transform = Transform3D(17.895, 0, 0, 0, -8.6111436e-07, -19.7, 0, 19.7, -8.6111
 [editable path="ProtoController/Head/Camera3D/MultitoolHolder/Multitool"]
 [editable path="ProtoController/Head/Camera3D/MultitoolHolder/Multitool/MULTITOOL MAIN BODY2"]
 [editable path="HUD"]
+[editable path="HUD/JournalNotification"]
 [editable path="UI_Manger/PauseMenu"]
 [editable path="UI_Manger/InventoryUI"]
 [editable path="UI_Manger/NotificationUI"]
+[editable path="Tutorial Room/Engine Poster"]
+[editable path="Tutorial Room/Engine Poster/MonitorScreen"]
 [editable path="Tutorial Room/BrokenWall"]
 [editable path="Tutorial Room/KeypadTouchscreen"]
 [editable path="Tutorial Room/KeypadTouchscreen/StaticBody3D/Keypad base"]
@@ -4015,8 +4341,10 @@ transform = Transform3D(17.895, 0, 0, 0, -8.6111436e-07, -19.7, 0, 19.7, -8.6111
 [editable path="CommsRoom/Final_Multitoolcase body/Multitool"]
 [editable path="CommsRoom/Final_Multitoolcase body/Multitool/MULTITOOL MAIN BODY2"]
 [editable path="CommsRoom/Final_Multitoolcase body/GlassLidPivot/Glass Lid"]
-[editable path="CommsRoom/ScreenLayout1"]
-[editable path="CommsRoom/ScreenLayout1/MonitorScreen"]
+[editable path="CommsRoom/MultitoolScreen"]
+[editable path="CommsRoom/MultitoolScreen/MonitorScreen"]
+[editable path="Elevator Room/BluePrint"]
+[editable path="Elevator Room/BluePrint/MonitorScreen"]
 [editable path="Elevator Room/WirePuzzleElevator"]
 [editable path="Elevator Room/WirePuzzleElevator/ElevatorPuzzle/Wire space small"]
 [editable path="Elevator Room/WirePuzzleElevator/ElevatorPuzzle/Broken part/WireBeginning"]

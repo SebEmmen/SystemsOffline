@@ -17,6 +17,8 @@ enum UnlockableType{
 #endregion
 
 #region Door Specific Variables
+@export_group("Door Quest Events")
+@export var door_opened_quest_event: String = ""
 @export_group("Door Panels")
 @export var requires_strength: bool = false
 @export var left_door: Node3D
@@ -76,7 +78,7 @@ var audiotimer: bool = false
 @export_group("Cover")
 @export var cover_fade_duration: float = 0.5
 @export var keypad: KeypadComponent
-@export var key: Node3D
+@export var key: RigidBody3D
 @export var pivot_left: Node3D
 @export var pivot_right: Node3D
 @export var cover_body: StaticBody3D
@@ -91,6 +93,8 @@ var audiotimer: bool = false
 @export var needskey_sounds: Array[AudioStream] = []
 #@onready var needskey_sound_player: AudioStreamPlayer3D = $NeedsKeySoundPlayer
 
+
+var cinematic_key_scale: Vector3 = Vector3.ONE
 
 var closed_left_rotation: float
 var closed_right_rotation: float
@@ -172,6 +176,47 @@ func ready_door() -> void:
 	left_handle_original_position = left_handle.position
 	right_handle_original_position = right_handle.position
 
+	# Restore a permanently opened door.
+	if not door_opened_quest_event.is_empty():
+		if QuestManager.has_event(
+			door_opened_quest_event
+		) and jammed_door:
+
+			permanently_open = true
+			jammed_door = false
+			locked = false
+			is_open = true
+			open = true
+			first_time = false
+			want_open = true
+			can_interact = false
+
+			left_door.position = (
+				left_closed_position
+				+ Vector3.LEFT * slide_distance
+			)
+
+			right_door.position = (
+				right_closed_position
+				+ Vector3.RIGHT * slide_distance
+			)
+
+			if is_instance_valid(jammed_crate) \
+			and is_instance_valid(crate_target):
+				jammed_crate.global_position.x = (
+					crate_target.global_position.x
+				)
+				jammed_crate.global_position.z = (
+					crate_target.global_position.z
+				)
+
+			stop_jammed_sparks()
+			toggle_handle_light(true, false)
+
+			left_handle.hide()
+			right_handle.hide()
+
+			return
 	toggle_handle_light(!locked, locked)
 
 	if jammed_door:
@@ -187,11 +232,14 @@ func interact_door() -> void:
 		if not player.has_strength:
 			play_spark_burst()
 
-			Notification.say(
-				"It's jammed. I need more strength to force it open.",
-				"PLAYER",
-				3.0
-			)
+			if not SaveManager.has_played_dialogue("Locked_Engine"):
+				SaveManager.mark_dialogue_played("Locked_Engine")
+				Notification.dialogue_sequence(DialogueLines.Locked_Engine, DialogueLines.Locked_Engine_Audio, 0.0, "engine_door_jammed")
+				
+			else:
+				Notification.say("It's jammed. I need more strength to force it open.",
+					"PLAYER",
+					3.0)
 
 			random_sound_selector()
 			can_interact = true
@@ -201,6 +249,8 @@ func interact_door() -> void:
 		return
 
 	if locked:
+		record_quest_event()
+
 		Notification.locked_notification()
 		random_sound_selector()
 		return
@@ -295,6 +345,13 @@ func force_open_door() -> void:
 	toggle_handle_light(true, false)
 	hide_handles_after_delay()
 
+	# Record successful door opening.
+	record_specific_quest_event(
+		door_opened_quest_event
+	)
+
+	SaveManager.save_game()
+
 	#player.enable_controls()
 
 func play_spark_burst() -> void:
@@ -329,7 +386,7 @@ func stop_jammed_sparks() -> void:
 func open_door() -> void:
 	if jammed_door or permanently_open:
 		return
-	
+
 	if is_open or is_moving or locked:
 		return
 
@@ -348,6 +405,9 @@ func open_door() -> void:
 
 	is_open = true
 	is_moving = false
+
+	# Record successful door opening.
+	record_specific_quest_event(door_opened_quest_event)
 
 	hide_handles_after_delay()
 	_update_door()
@@ -514,50 +574,82 @@ func _player_in_area() -> bool:
 
 
 func ready_cover() -> void:
-	# Prevent keypad interaction until the cover is unlocked.
-	keypad.can_interact = false
-
-	if not key:
-		push_error("Tutorial cover: Key reference is missing!")
+	if not is_instance_valid(keypad):
+		push_error("Tutorial cover: Keypad reference is missing!")
 		return
 
-	# Restore the cover if the tutorial key was already used.
-	if QuestManager.has_event("tutorial_cover_unlocked"):
+	# The child cover can become ready before the keypad parent.
+	# Read the saved completion flag rather than keypad.fixed.
+	var solved := SaveManager.tutorial_puzzle_completed
+	var unlocked := QuestManager.has_event("tutorial_cover_unlocked")
 
-		# Restore the opened cover rotations.
-		pivot_left.rotation.z = deg_to_rad(160.0)
-		pivot_right.rotation.z = deg_to_rad(-160.0)
+	is_interacting = false
+	keypad.can_interact = false
 
-		# Disable collision so the keypad is accessible.
-		cover_body.collision_layer = 0
-		cover_body.collision_mask = 0
-
-		# Position the key on its hanger.
-		key.global_transform = key_hanger_target.global_transform
-		key.show()
-
-		# Restore interaction state.
-		locked = false
-		open = true
-		is_interacting = false
-		can_interact = false
-
-		# Only allow keypad interaction if the code isn't solved.
-		keypad.can_interact = not keypad.fixed
-
-	else:
-		# The cover is still locked.
-		key.hide()
-
-		locked = true
-		open = false
-		is_interacting = false
-		can_interact = true
-
-		# Restore original cover collision.
+	if solved:
+		# Solved keypad: closed, unlocked and no longer interactable.
+		pivot_left.rotation.z = closed_left_rotation
+		pivot_right.rotation.z = closed_right_rotation
 		cover_body.collision_layer = original_collision_layer
 		cover_body.collision_mask = original_collision_mask
+		locked = false
+		open = false
+		can_interact = false
+	elif unlocked:
+		# Key used, but the code is not yet solved.
+		pivot_left.rotation.z = deg_to_rad(160.0)
+		pivot_right.rotation.z = deg_to_rad(-160.0)
+		cover_body.collision_layer = 0
+		cover_body.collision_mask = 0
+		locked = false
+		open = true
+		can_interact = false
+		keypad.can_interact = true
+	else:
+		# New or not yet unlocked tutorial.
+		pivot_left.rotation.z = closed_left_rotation
+		pivot_right.rotation.z = closed_right_rotation
+		cover_body.collision_layer = original_collision_layer
+		cover_body.collision_mask = original_collision_mask
+		locked = true
+		open = false
+		can_interact = true
 
+	# The room key stays visible and physical until the player picks it up.
+	if solved or unlocked:
+		_restore_used_key.call_deferred()
+
+
+func _key_marker_transform(marker: Marker3D) -> Transform3D:
+	var result := marker.global_transform
+	result.basis = result.basis.orthonormalized().scaled_local(cinematic_key_scale)
+	return result
+
+
+func _restore_used_key() -> void:
+	if not is_instance_valid(key) or not is_instance_valid(key_hanger_target):
+		push_warning("Tutorial cover: Assign the actual room key and hanger marker.")
+		return
+	cinematic_key_scale = key.global_transform.basis.get_scale()
+	# Disable the pickup component even when it is on a child node.
+	var root_node: Node = key
+	if root_node is HoldableInteractableComponent:
+		root_node.lock_for_cinematic()
+	for child in key.find_children("*", "", true, false):
+		if child is HoldableInteractableComponent:
+			child.lock_for_cinematic()
+	key.freeze = true
+	key.freeze_mode = RigidBody3D.FREEZE_MODE_STATIC
+	key.linear_velocity = Vector3.ZERO
+	key.angular_velocity = Vector3.ZERO
+	key.collision_layer = 0
+	key.collision_mask = 0
+	var animation_parent := key_hanger_target.get_parent() as Node3D
+	if is_instance_valid(animation_parent) and key.get_parent() != animation_parent:
+		key.reparent(animation_parent, true)
+	key.global_transform = _key_marker_transform(key_hanger_target)
+	key.show()
+	key.reset_physics_interpolation()
 
 
 func open_cover() -> void:
@@ -568,7 +660,7 @@ func open_cover() -> void:
 	print("[COVER] Held item ID: ", player.get_held_item_id())
 	print("[COVER] Current held item: ", player.current_held_item)
 
-	if is_interacting or open:
+	if not can_interact or is_interacting or open:
 		return
 	if keypad and keypad.fixed:
 		return
@@ -584,12 +676,24 @@ func open_cover() -> void:
 		random_sound_selector()
 		return
 	
-	if not key or not key_start or not key_insert \
+	if not key_start or not key_insert \
 	or not key_turn or not key_hanger_target:
 		push_error("Key cinematic references are missing!")
 		return
 
-	player.delete_held_item()
+	var held := player.current_held_item as HoldableInteractableComponent
+	if not is_instance_valid(held) or held.item_data == null or held.item_data.item_id != "tutorial_key":
+		return
+	var animation_parent := key_start.get_parent() as Node3D
+	if not is_instance_valid(animation_parent):
+		push_error("Key cinematic: Marker parent must be Node3D.")
+		return
+	var actual_key := held.take_for_cinematic(animation_parent)
+	if not is_instance_valid(actual_key):
+		push_error("Key cinematic: Held key must reference a RigidBody3D.")
+		return
+	key = actual_key
+	cinematic_key_scale = key.global_transform.basis.get_scale()
 
 	is_interacting = true
 	can_interact = false
@@ -597,7 +701,8 @@ func open_cover() -> void:
 	player.disable_controls()
 
 	# 1. Show key in front of keypad
-	key.global_transform = key_start.global_transform
+	key.global_transform = _key_marker_transform(key_start)
+	key.reset_physics_interpolation()
 	key.show()
 	play_tertiary_se()
 
@@ -650,15 +755,16 @@ func open_cover() -> void:
 	await fly_key_to_hanger()
 
 	# 6. Leave key hanging
-	key.global_transform = key_hanger_target.global_transform
+	key.global_transform = _key_marker_transform(key_hanger_target)
 
 	# 7. Restore gameplay
 	locked = false
 	open = true
 	is_interacting = false
-	can_interact = true
+	can_interact = false
 	keypad.can_interact = not keypad.fixed
 	player.enable_controls()
+	SaveManager.save_game()
 	
 	
 
@@ -672,7 +778,7 @@ func close_cover() -> void:
 	can_interact = false
 	keypad.can_interact = false
 
-	tween_cover()
+	await tween_cover()
 
 	cover_body.set_deferred(
 		"collision_layer", original_collision_layer
@@ -681,7 +787,10 @@ func close_cover() -> void:
 		"collision_mask", original_collision_mask
 	)
 
+	open = false
+	locked = false
 	is_interacting = false
+
 
 func tween_cover():
 	var tween := create_tween()
@@ -735,14 +844,14 @@ func whiplash() -> void:
 
 
 func move_key_to(target: Marker3D, duration: float) -> void:
-	var tween := create_tween()
+	var tween := create_tween().set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
 	tween.set_trans(Tween.TRANS_SINE)
 	tween.set_ease(Tween.EASE_IN_OUT)
 
 	tween.tween_property(
 		key,
 		"global_transform",
-		target.global_transform,
+		_key_marker_transform(target),
 		duration
 	)
 
@@ -763,18 +872,18 @@ func _update_key_flight(
 		4.0 * key_arc_height * progress * (1.0 - progress)
 	)
 
-	var rotation := start.basis.slerp(
-		target.basis, progress
-	)
+	var rotation := start.basis.orthonormalized().slerp(
+		target.basis.orthonormalized(), progress
+	).scaled_local(cinematic_key_scale)
 
 	key.global_transform = Transform3D(rotation, position)
 
 
 func fly_key_to_hanger() -> void:
 	var start := key.global_transform
-	var target := key_hanger_target.global_transform
+	var target := _key_marker_transform(key_hanger_target)
 
-	var tween := create_tween()
+	var tween := create_tween().set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
 	tween.set_trans(Tween.TRANS_SINE)
 	tween.set_ease(Tween.EASE_IN_OUT)
 
@@ -805,6 +914,19 @@ func open_lid() -> void:
 	if is_open or is_moving:
 		return
 
+	record_quest_event()
+
+	# Require the Multitool Case Key.
+	if player.get_held_item_id() != "multitool_key":
+		Notification.say(
+			"Hmm it's locked... Maybe there is a key lying around somewhere.",
+			"PLAYER",
+			3.0
+		)
+
+		random_sound_selector()
+		return
+
 	# Require the Multitool Case Key.
 	if not player.get_held_item_id() == "multitool_key":
 		Notification.say("Hmm it's locked... Maybe there is a key lying around somewhere.", "PLAYER", 3.0)
@@ -818,7 +940,7 @@ func open_lid() -> void:
 	or case_key_turn == null:
 		push_error("Multitool case: Missing animation references.")
 		return
-	SaveManager.complete_multitool_part("open_multitool")
+	
 	is_moving = true
 	can_interact = false
 	locked = false
@@ -880,7 +1002,7 @@ func open_lid() -> void:
 		lid_open_duration
 	)
 	await lid_tween.finished
-
+	SaveManager.complete_multitool_part("open_multitool")
 	# Remove the temporary key animation.
 	animated_key.queue_free()
 

@@ -13,6 +13,7 @@ enum Spawn {
 	ROOM2_ELEVATOR,
 	ROOM2_ENGINE,
 	ROOM1_COMMS,
+	ROOM1_GRAVITY_PAD
 }
 
 const SPAWNS := {
@@ -45,6 +46,12 @@ const SPAWNS := {
 		"position": Vector3(17.947350, 0.005000, 6.134831),
 		"yaw": 0,
 		"pitch": 0
+	},
+	Spawn.ROOM1_GRAVITY_PAD: {
+		"scene": "res://src/3d/Scenes/rooms/Room1.tscn",
+		"position": Vector3(-10.0, 0.005000, -6.0),
+		"yaw": 0,
+		"pitch": 0
 	}}
 
 var is_changing_room: bool = false
@@ -75,8 +82,14 @@ var tutorial_puzzle_completed: bool = false
 # Key
 #endregion
 
+#region Dialogue
+# dialogue name -> true, for every dialogue that has already played
+var played_dialogues: Dictionary = {}
+#endregion
+
 
 var play_opening_cinematic: bool = false
+var opening_crate_state: Dictionary = {}
 
 var in_subscene = false
 
@@ -106,7 +119,7 @@ func save_game() -> void:
 	if player == null:
 		push_error("SaveManager: Player not found!")
 		return
-
+	store_opening_crate_state()
 	save_data = {
 		"scene": get_tree().current_scene.scene_file_path,
 		"player": player.get_save_data(),
@@ -116,7 +129,8 @@ func save_game() -> void:
 
 		"puzzles": _puzzles_to_json(),
 		"multitool": _multitool_to_json(),
-
+		"played_dialogues": played_dialogues,
+		"opening_crate_state": opening_crate_state,
 		# QUEST MANAGER: Save completed gameplay events.
 		"quest_progress": QuestManager.get_save_data()
 	}
@@ -165,7 +179,10 @@ func load_game() -> void:
 		return
 
 	save_data = loaded_data
-
+	play_opening_cinematic = false
+	var crate_data = save_data.get("opening_crate_state", {})
+	opening_crate_state = crate_data.duplicate(true) if crate_data is Dictionary else {}
+	
 	print("--- [LOAD] Starting load_game() ---")
 	print("[LOAD] Raw loaded multitool data: ", save_data.get("multitool", {}))
 
@@ -173,6 +190,8 @@ func load_game() -> void:
 	dial_puzzle_completed = save_data.get("dial_puzzle_completed", false)
 	_puzzles_from_json(save_data.get("puzzles", {}))
 	_multitool_from_json(save_data.get("multitool", {}))
+	var dialogue_data = save_data.get("played_dialogues", {})
+	played_dialogues = dialogue_data if dialogue_data is Dictionary else {}
 
 	dial_puzzle_completed = save_data.get(
 		"dial_puzzle_completed", false
@@ -199,7 +218,6 @@ func load_game() -> void:
 			"SaveManager: Invalid quest data. Resetting quests."
 		)
 		QuestManager.reset_progress()
-
 	# ----------------------------------------------
 	# LOAD SCENE
 	# ----------------------------------------------
@@ -221,7 +239,7 @@ func load_game() -> void:
 		return
 
 	player.load_save_data(save_data["player"])
-
+	QuestManager.synchronize_saved_progress()
 	print("Game loaded!")
 	print(
 		"Loaded tutorial flag: ",
@@ -340,6 +358,7 @@ func enter_subscene(
 	return_player_state = player.get_save_data()
 
 	in_subscene = true
+	store_opening_crate_state()
 
 	get_tree().change_scene_to_file(scene_path)
 
@@ -377,6 +396,22 @@ func return_from_subscene() -> void:
 # --------------------------------------------------
 
 func reset_progress() -> void:
+	push_warning("[SaveManager] RESET PROGRESS CALLED!")
+
+	print("======= RESET PROGRESS =======")
+	print("Changing room: ", is_changing_room)
+	print("Multitool before reset: ", multitool)
+	print("Puzzles before reset: ", puzzles)
+
+	print_stack()
+
+	# Never reset progression during a room transition.
+	if is_changing_room:
+		push_error(
+			"[SaveManager] Blocked reset during room transition!"
+		)
+		return
+
 	save_data.clear()
 
 	tutorial_puzzle_completed = false
@@ -384,30 +419,28 @@ func reset_progress() -> void:
 
 	puzzles.clear()
 	multitool.clear()
-
+	played_dialogues.clear()
+	opening_crate_state.clear()
 	current_puzzle_id = ""
 	return_scene = ""
 	return_player_state = {}
 	in_subscene = false
 
-	# QUEST MANAGER: Reset all quests for a new game.
 	QuestManager.reset_progress()
 
-# --------------------------------------------------
-# SCENES
-# --------------------------------------------------
-
+	print("[SaveManager] Progress reset successfully")
 
 
 func change_room(
 	spawn: Spawn,
 	elevator_arrival: bool = false
 ) -> void:
+
 	if is_changing_room:
 		return
 
 	if not SPAWNS.has(spawn):
-		push_error("SaveManager: Invalid spawn point!")
+		push_error("[SaveManager] Invalid spawn point!")
 		return
 
 	is_changing_room = true
@@ -415,11 +448,50 @@ func change_room(
 	var data: Dictionary = SPAWNS[spawn]
 	var path: String = data["scene"]
 
+	# ==========================================
+	# PRESERVE GAME PROGRESSION
+	# ==========================================
+
+	var preserved_multitool := multitool.duplicate(true)
+	var preserved_puzzles := puzzles.duplicate(true)
+
+	var preserved_dial := dial_puzzle_completed
+	var preserved_tutorial := tutorial_puzzle_completed
+
+	var preserved_quests: Dictionary = (
+		QuestManager.get_save_data().duplicate(true)
+	)
+
+	print("======= BEFORE ROOM CHANGE =======")
+	print("Destination: ", path)
+	print("Multitool: ", preserved_multitool)
+	print("Puzzles: ", preserved_puzzles)
+	print("Dial completed: ", preserved_dial)
+	print("Tutorial completed: ", preserved_tutorial)
+	print("==================================")
+
+	# Preserve whether the multitool is equipped.
+	var was_equipped := false
+
+	var old_equipment := get_tree().get_first_node_in_group(
+		"multitool_equipment"
+	)
+
+	if is_instance_valid(old_equipment):
+		was_equipped = old_equipment.get("is_equipped") == true
+
+	# Save current progress before unloading the scene.
+	save_game()
+
+	# ==========================================
+	# LOAD DESTINATION
+	# ==========================================
+
 	var packed_scene := SceneLoader.get_loaded_scene(path)
 	var error: Error
 
 	var start_time := Time.get_ticks_msec()
-	
+
 	if elevator_arrival:
 		await SceneTransition.capture_frame()
 
@@ -435,7 +507,9 @@ func change_room(
 		error = get_tree().change_scene_to_file(path)
 
 	if error != OK:
-		push_error("SaveManager: Could not load room: " + path)
+		push_error(
+			"[SaveManager] Could not load room: " + path
+		)
 
 		SceneLoader.release_scene(path)
 
@@ -444,6 +518,9 @@ func change_room(
 		if is_instance_valid(current_player):
 			current_player.enable_controls()
 
+		if elevator_arrival:
+			await SceneTransition.release_frame()
+
 		is_changing_room = false
 		return
 
@@ -451,10 +528,49 @@ func change_room(
 
 	SceneLoader.release_scene(path)
 
+	# ==========================================
+	# VERIFY AND RESTORE PROGRESSION
+	# ==========================================
+
+	print("======= AFTER SCENE LOADING =======")
+	print("Multitool: ", multitool)
+	print("Puzzles: ", puzzles)
+	print("Dial completed: ", dial_puzzle_completed)
+	print("===================================")
+
+	if multitool != preserved_multitool:
+		push_warning(
+			"[SaveManager] Multitool progress changed during scene loading!"
+		)
+
+	if puzzles != preserved_puzzles:
+		push_warning(
+			"[SaveManager] Puzzle progress changed during scene loading!"
+		)
+
+	# Restore the progression snapshot.
+	multitool = preserved_multitool
+	puzzles = preserved_puzzles
+
+	dial_puzzle_completed = preserved_dial
+	tutorial_puzzle_completed = preserved_tutorial
+
+	QuestManager.load_save_data(preserved_quests)
+
+	# ==========================================
+	# RESTORE PLAYER
+	# ==========================================
+
 	var player := get_player()
 
 	if player == null:
-		push_error("SaveManager: Player not found after room change!")
+		push_error(
+			"[SaveManager] Player not found after room change!"
+		)
+
+		if elevator_arrival:
+			await SceneTransition.release_frame()
+
 		is_changing_room = false
 		return
 
@@ -464,12 +580,12 @@ func change_room(
 
 	var spawn_position: Vector3 = data["position"]
 
-	# Prepare the elevator before positioning the player.
+	# Prepare the elevator before spawning the player.
 	if elevator_arrival and is_instance_valid(elevator):
 		player.disable_controls()
 		elevator.call("prepare_arrival")
 
-	# Spawn the player.
+	# Position the player inside the elevator.
 	player.global_position = spawn_position
 	player.velocity = Vector3.ZERO
 
@@ -479,7 +595,35 @@ func change_room(
 	)
 
 	player.reset_physics_interpolation()
-	
+
+	# Restore unlocked abilities.
+	if player.has_method("restore_multitool_abilities"):
+		player.call("restore_multitool_abilities")
+
+	# Restore equipped multitool and upgrades.
+	var equipment := get_tree().get_first_node_in_group(
+		"multitool_equipment"
+	)
+
+	if is_instance_valid(equipment):
+		equipment.set("is_equipped", was_equipped)
+
+		if equipment.has_method("restore_multitool_state"):
+			equipment.call("restore_multitool_state")
+
+	# Notify listeners about restored progression.
+	for id in multitool.keys():
+		if is_multitool_part_complete(id):
+			multitool_part_completed.emit(id)
+
+	for id in puzzles.keys():
+		if is_puzzle_completed(id):
+			puzzle_completed.emit(id)
+
+	# ==========================================
+# FINISH ELEVATOR ARRIVAL
+# ==========================================
+
 	if elevator_arrival:
 		await SceneTransition.release_frame()
 
@@ -489,13 +633,29 @@ func change_room(
 		" seconds"
 	)
 
-	# Complete the elevator arrival.
+# Only play the elevator arrival animation once.
 	if elevator_arrival and is_instance_valid(elevator):
 		await elevator.call("play_arrival")
 
-		if is_instance_valid(player):
-			player.velocity = Vector3.ZERO
-			player.enable_controls()
+# Restore controls for both elevator and forcefield travel.
+	if is_instance_valid(player):
+		player.velocity = Vector3.ZERO
+		player.enable_controls()
+
+	# Record successful arrival in the engine room.
+	if spawn == Spawn.ROOM2_ENGINE:
+		QuestManager.record_event("gravity_route_used")
+		QuestManager.record_event("engine_room_reached")
+
+	# Save the destination room and restored progression.
+	save_game()
+
+	print("======= ROOM CHANGE COMPLETE =======")
+	print("Multitool: ", multitool)
+	print("Puzzles: ", puzzles)
+	print("Dial completed: ", dial_puzzle_completed)
+	print("Tutorial completed: ", tutorial_puzzle_completed)
+	print("====================================")
 
 	is_changing_room = false
 
@@ -537,6 +697,13 @@ func _reset_fov_setting() -> void:
 # --------------------------------------------------
 
 func initialize_new_game() -> void:
+	if is_changing_room:
+		push_error(
+			"[SaveManager] Cannot initialize a new game during room transition!"
+		)
+		print_stack()
+		return
+
 	reset_progress()
 	_reset_fov_setting()
 
@@ -562,6 +729,8 @@ func finish_cutscene() -> void:
 
 	await get_tree().scene_changed
 	await get_tree().process_frame
+	
+	
 
 
 # --------------------------------------------------
@@ -646,3 +815,20 @@ func get_cover_transform(id: String) -> Transform3D:
 		Basis.from_euler(p["cover_rot"]),
 		p["cover_pos"]
 	)
+
+func store_opening_crate_state() -> void:
+	var crate := get_tree().get_first_node_in_group("opening_cinematic_crate")
+	if is_instance_valid(crate) and crate.has_method("get_crate_state"):
+		opening_crate_state = crate.get_crate_state()
+
+
+# --------------------------------------------------
+# DIALOGUE STATE
+# --------------------------------------------------
+
+func has_played_dialogue(id: String) -> bool:
+	return played_dialogues.has(id)
+
+
+func mark_dialogue_played(id: String) -> void:
+	played_dialogues[id] = true

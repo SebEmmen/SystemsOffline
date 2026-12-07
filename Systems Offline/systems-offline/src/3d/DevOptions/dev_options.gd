@@ -1,5 +1,13 @@
 extends CanvasLayer
 
+@export_group("Developer Menu")
+@export var dev_menu_enabled: bool = true:
+	set(value):
+		dev_menu_enabled = value
+		if not value and is_node_ready():
+			_close_menu()
+@export var dev_menu_key: Key = KEY_QUOTELEFT
+
 const SECTOR_3 := "res://src/3d/Scenes/rooms/Sector3.tscn"
 const KEY_RESOURCES := [
 	"res://src/3d/Resources/Tutorial_Key.tres",
@@ -28,13 +36,16 @@ func _ready() -> void:
 
 
 func _input(event: InputEvent) -> void:
+	if not OS.is_debug_build() or not dev_menu_enabled:
+		return
+
 	var key := event as InputEventKey
 	if key == null or not key.pressed or _overlay == null:
 		return
 
-	var is_space := key.keycode == KEY_SPACE or key.physical_keycode == KEY_SPACE
+	var is_toggle := _is_menu_toggle(key)
 	var is_close := _overlay.visible and key.keycode == KEY_ESCAPE
-	if not is_space and not is_close:
+	if not is_toggle and not is_close:
 		return
 
 	get_viewport().set_input_as_handled()
@@ -53,6 +64,9 @@ func _on_search_changed(_text: String) -> void:
 
 
 func _open_menu() -> void:
+	if not OS.is_debug_build() or not dev_menu_enabled:
+		return
+
 	_was_paused = get_tree().paused
 	_previous_mouse_mode = Input.mouse_mode
 	get_tree().paused = true
@@ -109,9 +123,11 @@ func _refresh() -> void:
 	_add_dropdown(_utils, "Unlock Door", doors)
 
 	var items: Array[Dictionary] = [
-		{"label": "Grab All Keys", "action": _grab_all_keys},
-		{"label": "Get Multitool", "action": _give_multitool},
+	{"label": "Grab All Keys", "action": _grab_all_keys},
+	{"label": "Get Multitool", "action": _give_multitool},
+	{"label": "Get All Multitool Upgrades", "action": _give_all_multitool_upgrades},
 	]
+
 	_add_dropdown(_utils, "Items", items)
 	
 	var strength_enabled: bool = (
@@ -307,6 +323,51 @@ func _grab_all_keys() -> void:
 	_status.text = "Tutorial Key and Multitool Key added to inventory."
 
 
+func _give_all_multitool_upgrades() -> void:
+	var equipment := get_tree().get_first_node_in_group(
+		"multitool_equipment"
+	)
+
+	if not is_instance_valid(equipment):
+		_status.text = "The current player has no Multitool holder."
+		return
+
+	# Give the player the multitool itself.
+	equipment.call("collect_multitool")
+
+	# All currently implemented upgrades.
+	var upgrade_ids: Array[String] = [
+		"pickup_multitool",
+		"comms_upgrade",
+		"gravity_upgrade",
+		"strength_upgrade",
+		"shrink_upgrade"
+	]
+
+	# Unlock every upgrade.
+	for id in upgrade_ids:
+		if not SaveManager.is_multitool_part_complete(id):
+			SaveManager.complete_multitool_part(id)
+
+	# Refresh player abilities.
+	var player := _get_player()
+
+	if is_instance_valid(player):
+		if player.has_method("restore_multitool_abilities"):
+			player.call("restore_multitool_abilities")
+
+	# Refresh the equipped multitool model.
+	if equipment.has_method("restore_multitool_state"):
+		equipment.call("restore_multitool_state")
+
+	SaveManager.save_game()
+
+	_refresh()
+
+	_status.text = "All multitool upgrades unlocked!"
+
+	print("[DEV] All multitool upgrades granted.")
+
 func _give_multitool() -> void:
 	var equipment := get_tree().get_first_node_in_group("multitool_equipment")
 	if equipment == null or not equipment.has_method("collect_multitool"):
@@ -455,12 +516,15 @@ func _add_dropdown(
 
 
 func _on_dropdown_input(event: InputEvent, popup: PopupMenu) -> void:
+	if not OS.is_debug_build() or not dev_menu_enabled:
+		return
+
 	var key := event as InputEventKey
 	if key == null or not key.pressed or not is_menu_open():
 		return
 
-	var is_space := key.keycode == KEY_SPACE or key.physical_keycode == KEY_SPACE
-	if not is_space:
+	var is_toggle := _is_menu_toggle(key)
+	if not is_toggle:
 		return
 
 	popup.set_input_as_handled()
@@ -469,6 +533,13 @@ func _on_dropdown_input(event: InputEvent, popup: PopupMenu) -> void:
 
 	popup.hide()
 	_close_menu()
+
+
+func _is_menu_toggle(key: InputEventKey) -> bool:
+	return dev_menu_key != KEY_NONE and (
+		key.keycode == dev_menu_key
+		or key.physical_keycode == dev_menu_key
+	)
 
 
 func is_menu_open() -> bool:

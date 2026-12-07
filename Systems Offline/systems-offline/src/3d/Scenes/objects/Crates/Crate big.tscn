@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://b4xq8kkt6ndnu"]
+
+[ext_resource type="PackedScene" uid="uid://dj87sn71phrxi" path="res://src/3d/Assets/General reuseable assets/crate version 2/crate/crate vers 2 big crate.gltf" id="1_6xwcs"]
+[ext_resource type="PackedScene" uid="uid://dk4loxmwr41ee" path="res://src/3d/Assets/General reuseable assets/crate version 2/crate lid/crate vers 2 big crate lid.gltf" id="2_6l78h"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_re7et"]
+size = Vector3(2, 1.9263908, 2)
+
+[node name="CrateBig" type="Node3D" unique_id=825177163]
+
+[node name="crate vers 2 big crate" parent="." unique_id=1387629838 instance=ExtResource("1_6xwcs")]
+
+[node name="Cube_001" parent="crate vers 2 big crate" index="0" unique_id=710665765]
+transform = Transform3D(1.9406918, 0, 0, 0, 1.0666612, 0, 0, 0, 1.0666612, -0.0006747246, -0.03532827, 0.03397547)
+
+[node name="crate vers 2 big crate lid" parent="." unique_id=686012152 instance=ExtResource("2_6l78h")]
+
+[node name="Plane_001" parent="crate vers 2 big crate lid" index="0" unique_id=361659098]
+transform = Transform3D(2.0478055, 0, 0, 0, 1.125534, 0, 0, 0, 1.125534, -0.0066566467, 1.0582124, 0.03397547)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=749109123]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=1326531629]
+transform = Transform3D(2.0478055, 0, 0, 0, 1.125534, 0, 0, 0, 1.125534, -0.0066566467, 0.03657186, 0.03397547)
+shape = SubResource("BoxShape3D_re7et")
+
+[editable path="crate vers 2 big crate"]
+[editable path="crate vers 2 big crate lid"]

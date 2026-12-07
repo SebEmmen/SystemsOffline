@@ -4,25 +4,17 @@ extends CanvasLayer
 const SAVE_PATH := "user://journal.json"
 const TOTAL_PAGES := 20
 
+@export var birds: Array[JournalBird] = [
+	JournalBird.new(), JournalBird.new(), JournalBird.new(),
+	JournalBird.new(), JournalBird.new(), JournalBird.new()
+]
+
+var left_bird_page: VBoxContainer
+var right_bird_page: VBoxContainer
+
 # --------------------------------------------------
 # QUEST SCENES
 # --------------------------------------------------
-
-const MAIN_QUEST = preload(
-	"res://src/2d/Scenes/JournalPages/Quests/MainQuest.tscn"
-)
-
-const TUTORIAL_QUEST = preload(
-	"res://src/2d/Scenes/JournalPages/Quests/TutorialQuest.tscn"
-)
-
-const ELEVATOR_QUEST = preload(
-	"res://src/2d/Scenes/JournalPages/Quests/ElevatorQuest.tscn"
-)
-
-const COMMUNICATIONS_QUEST = preload(
-	"res://src/2d/Scenes/JournalPages/Quests/CommunicationsQuest.tscn"
-)
 
 # Keep the original enum values for save compatibility.
 enum JournalTab {
@@ -66,14 +58,7 @@ enum JournalTab {
 
 var pages: Array[String] = []
 
-var quest_scene_lookup: Dictionary = {
-	"main": MAIN_QUEST,
-	"tutorial": TUTORIAL_QUEST,
-	"elevator": ELEVATOR_QUEST,
-	"communications": COMMUNICATIONS_QUEST
-}
 
-var bird_pages: Array[String] = []
 var diary_pages: Array[String] = []
 
 var current_tab: JournalTab = JournalTab.NOTES
@@ -88,6 +73,8 @@ var tab_spreads := {
 
 var is_open: bool = false
 var updating_pages: bool = false
+var _previous_arrow_color: Color
+var _next_arrow_color: Color
 
 var previous_mouse_mode: Input.MouseMode
 var was_paused: bool = false
@@ -101,6 +88,8 @@ func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 
 	journal_ui.visible = false
+	_previous_arrow_color = previous_button.modulate
+	_next_arrow_color = next_button.modulate
 
 	# Create the 20 editable notes pages.
 	for i in range(TOTAL_PAGES):
@@ -141,6 +130,15 @@ func _ready() -> void:
 
 	style_handwriting(left_text)
 	style_handwriting(right_text)
+	align_quest_content(left_content, left_text)
+	align_quest_content(right_content, right_text)
+
+	birds.resize(6)
+	for index in range(birds.size()):
+		if birds[index] == null:
+			birds[index] = JournalBird.new()
+	left_bird_page = build_bird_page(left_text, 0)
+	right_bird_page = build_bird_page(right_text, 3)
 
 	update_tab_content()
 	
@@ -191,7 +189,7 @@ func open_journal() -> void:
 	# Open the Quests tab when there are unread updates.
 	if QuestManager.has_unread_quests():
 		current_tab = JournalTab.QUESTS
-		current_spread = 0
+		current_spread = get_latest_quest_spread()
 
 	update_tab_content()
 
@@ -226,13 +224,6 @@ func close_journal() -> void:
 # --------------------------------------------------
 
 func initialize_collections() -> void:
-	bird_pages = [
-		"Bird Encyclopedia\n\nDiscover birds to unlock information about them.",
-		"No birds discovered yet.",
-		"Forest Birds\n\nSpecies information will appear here.",
-		"Observations\n\nHabitat, behavior, and calls."
-	]
-
 	diary_pages = [
 		"Dialogue History\n\nPreviously heard conversations appear here.",
 		"No dialogue recorded yet.",
@@ -243,9 +234,6 @@ func initialize_collections() -> void:
 
 func get_active_pages() -> Array[String]:
 	match current_tab:
-		JournalTab.BIRDS:
-			return bird_pages
-
 		JournalTab.DIARY:
 			return diary_pages
 
@@ -258,18 +246,11 @@ func get_active_pages() -> Array[String]:
 
 
 func get_max_spread() -> int:
+	if current_tab == JournalTab.BIRDS:
+		return 0
 	if current_tab == JournalTab.QUESTS:
-		var completed_count: int = QuestManager.get_completed_quests().size()
-
-		# Spread 0 is Main + Active.
-		# Every additional spread contains two completed quests.
-		return ceili(float(completed_count) / 2.0)
-
-	return maxi(
-		0,
-		(get_active_pages().size() - 1) / 2
-	)
-
+		return maxi(0, ceili(float(get_quest_page_ids().size()) / 2.0) - 1)
+	return maxi(0, ceili(float(get_active_pages().size()) / 2.0) - 1)
 
 
 # --------------------------------------------------
@@ -290,7 +271,7 @@ func switch_tab(new_tab: JournalTab) -> void:
 	current_tab = new_tab
 
 	if current_tab == JournalTab.QUESTS:
-		current_spread = 0
+		current_spread = get_latest_quest_spread()
 	else:
 		current_spread = tab_spreads[current_tab]
 
@@ -334,105 +315,242 @@ func clear_content(container: Control) -> void:
 
 
 
+func get_quest_page_ids() -> Array[String]:
+	var result: Array[String] = ["main"]
+	var completed: Array[String] = []
+	for quest_id in QuestManager.get_visible_quests():
+		if quest_id == "main":
+			continue
+		if QuestManager.is_quest_completed(quest_id):
+			completed.append(quest_id)
+		else:
+			result.append(quest_id)
+	result.append_array(completed)
+	return result
+
+
+func align_quest_content(content: Control, reference: Control) -> void:
+	for side in [SIDE_LEFT, SIDE_TOP, SIDE_RIGHT, SIDE_BOTTOM]:
+		content.set_anchor(side, reference.get_anchor(side))
+		content.set_offset(side, reference.get_offset(side))
+
+
+func get_latest_quest_spread() -> int:
+	var ids := get_quest_page_ids()
+	var index := ids.find(QuestManager.get_latest_unread_quest())
+	return floori(float(index) / 2.0) if index >= 0 else 0
+
+
 func show_quest_page() -> void:
-	clear_content(left_content)
-	clear_content(right_content)
-
-	var completed_quests: Array[String] = QuestManager.get_completed_quests()
-
-	if current_spread == 0:
-		# Page 1: Main Quest (always visible).
-		add_quest_to_page("main", left_content)
-
-		# Page 2: Current active side quest.
-		var active_quest: String = QuestManager.get_active_quest()
-
-		if active_quest != "" and active_quest != "main":
-			if not QuestManager.is_quest_completed(active_quest):
-				add_quest_to_page(active_quest, right_content)
-
-	else:
-		# Pages 3 onward: Completed quests.
-		var first_index: int = (current_spread - 1) * 2
-		var second_index: int = first_index + 1
-
-		if first_index < completed_quests.size():
-			add_quest_to_page(
-				completed_quests[first_index],
-				left_content
-			)
-
-		if second_index < completed_quests.size():
-			add_quest_to_page(
-				completed_quests[second_index],
-				right_content
-			)
+	var ids := get_quest_page_ids()
+	var first := current_spread * 2
+	if first < ids.size():
+		add_quest_to_page(ids[first], left_content)
+	if first + 1 < ids.size():
+		add_quest_to_page(ids[first + 1], right_content)
 
 
 func mark_visible_quests_read() -> void:
 	if current_tab != JournalTab.QUESTS:
 		return
-
-	if current_spread == 0:
-		# Main quest is displayed on the left page.
-		QuestManager.mark_quest_read("main")
-
-		# Active quest is displayed on the right page.
-		var active_quest: String = QuestManager.get_active_quest()
-
-		if active_quest != "" and active_quest != "main":
-			QuestManager.mark_quest_read(active_quest)
-
-	else:
-		# Completed quests appear on later spreads.
-		var completed_quests: Array[String] = QuestManager.get_completed_quests()
-		var first_index: int = (current_spread - 1) * 2
-
-		for i in range(first_index, mini(first_index + 2, completed_quests.size())):
-			QuestManager.mark_quest_read(completed_quests[i])
-
+	var ids := get_quest_page_ids()
+	var first := current_spread * 2
+	for i in range(first, mini(first + 2, ids.size())):
+		QuestManager.mark_quest_read(ids[i])
 
 
 func update_quest_checkboxes(
 	quest_page: Control,
 	quest_id: String
 ) -> void:
-	var objectives_node := quest_page.get_node_or_null(
-		"MarginContainer/VBoxContainer/Objectives"
-	)
 
-	if objectives_node == null:
-		push_warning("Quest objectives container missing: " + quest_id)
-		return
+	var objectives := quest_page.get_node(
+		"MarginContainer/ScrollContainer/VBoxContainer/Objectives"
+	) as VBoxContainer
 
-	var objective_ids := QuestManager.get_objective_ids(quest_id)
+	for objective_id in QuestManager.get_objective_ids(quest_id):
 
-	for i in range(objective_ids.size()):
-		var checkbox := objectives_node.get_node_or_null(
-			"Objective" + str(i + 1)
-		) as CheckBox
-
-		if checkbox == null:
+		if not QuestManager.is_objective_visible(
+			quest_id, objective_id
+		):
 			continue
 
-		var objective_id := objective_ids[i]
-
-		# Decide whether the player can see this objective.
-		checkbox.visible = QuestManager.is_objective_visible(
-			quest_id,
-			objective_id
+		var completed := QuestManager.is_objective_completed(
+			quest_id, objective_id
 		)
 
-		# Display progress without allowing manual completion.
-		checkbox.button_pressed = QuestManager.is_objective_completed(
-			quest_id,
-			objective_id
+		var unread := (
+			is_open
+			and QuestManager.is_objective_unread(
+				quest_id, objective_id
+			)
 		)
 
-		checkbox.disabled = true
+		var objective_text := QuestManager.get_objective_text(
+			quest_id, objective_id
+		)
+
+		var label := RichTextLabel.new()
+
+		label.bbcode_enabled = true
+		label.fit_content = true
+		label.scroll_active = false
+		label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+
+		# Preserve handwriting font.
+		label.add_theme_font_override(
+			"normal_font",
+			left_text.get_theme_font("font")
+		)
+
+		label.add_theme_font_size_override(
+			"normal_font_size", 23
+		)
+
+		# Completed objectives.
+		if completed:
+			objective_text = "[s]" + objective_text + "[/s]"
+			objective_text = (
+				"[color=#95836c]"
+				+ objective_text
+				+ "[/color]"
+			)
+
+		# Newly updated objectives.
+		elif unread:
+			objective_text = (
+				"[color=#a05a20]"
+				+ objective_text
+				+ " *[/color]"
+			)
+
+		# Normal objectives.
+		else:
+			objective_text = (
+				"[color=#493526]"
+				+ objective_text
+				+ "[/color]"
+			)
+
+		label.add_theme_color_override("default_color", Color("#493526"))
+		label.add_theme_constant_override("line_separation", 0)
+		label.text = "- " + objective_text
+
+		objectives.add_child(label)
+
+
+func build_bird_page(text_field: TextEdit, first_index: int) -> VBoxContainer:
+	var page := VBoxContainer.new()
+	page.add_theme_constant_override("separation", 6)
+	var theme_style := Theme.new()
+	theme_style.default_font = text_field.get_theme_font("font")
+	theme_style.default_font_size = 16
+	theme_style.set_color("font_color", "Label", Color("#493526"))
+	page.theme = theme_style
+	text_field.get_parent().add_child(page)
+	for side in [SIDE_LEFT, SIDE_TOP, SIDE_RIGHT, SIDE_BOTTOM]:
+		page.set_anchor(side, text_field.get_anchor(side))
+		page.set_offset(side, text_field.get_offset(side))
+
+	for index in range(first_index, first_index + 3):
+		page.add_child(build_bird_entry(birds[index], index))
+	return page
+
+
+func build_bird_entry(bird: JournalBird, index: int) -> HBoxContainer:
+	var entry := HBoxContainer.new()
+	entry.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	entry.add_theme_constant_override("separation", 10)
+
+	var photo := CenterContainer.new()
+	photo.custom_minimum_size = Vector2(92, 82)
+	photo.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	entry.add_child(photo)
+
+	var portrait := TextureRect.new()
+	portrait.texture = bird.portrait
+	portrait.custom_minimum_size = Vector2(92, 82)
+	portrait.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	portrait.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	photo.add_child(portrait)
+
+	var details := VBoxContainer.new()
+	details.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	details.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	details.add_theme_constant_override("separation", 0)
+	entry.add_child(details)
+
+	var heading := Label.new()
+	heading.text = bird.bird_name if not bird.bird_name.is_empty() else "Bird %d" % (index + 1)
+	heading.add_theme_font_size_override("font_size", 20)
+	heading.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	heading.tooltip_text = heading.text
+	details.add_child(heading)
+
+	var columns := HBoxContainer.new()
+	columns.add_theme_constant_override("separation", 8)
+	details.add_child(columns)
+
+	var middle := GridContainer.new()
+	middle.columns = 2
+	middle.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	middle.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
+	middle.add_theme_constant_override("h_separation", 4)
+	middle.add_theme_constant_override("v_separation", 1)
+	columns.add_child(middle)
+	add_bird_rating(middle, "Speed", bird.speed)
+	add_bird_rating(middle, "Strength", bird.strength)
+	add_bird_rating(middle, "Eyesight", bird.eyesight)
+
+	var right := VBoxContainer.new()
+	right.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	right.add_theme_constant_override("separation", 1)
+	columns.add_child(right)
+
+	var right_ratings := GridContainer.new()
+	right_ratings.columns = 2
+	right_ratings.add_theme_constant_override("h_separation", 4)
+	right_ratings.add_theme_constant_override("v_separation", 1)
+	right.add_child(right_ratings)
+	add_bird_rating(right_ratings, "Camouflage", bird.camouflage)
+	add_bird_rating(right_ratings, "Wingspan", bird.Wingspan)
+
+	var food := Label.new()
+	food.text = "Diet: " + bird.Diet
+	food.add_theme_font_size_override("font_size", 14)
+	food.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	food.tooltip_text = food.text
+	right.add_child(food)
+
+	return entry
+
+
+func add_bird_rating(grid: GridContainer, caption: String, rating: int) -> void:
+	var label := Label.new()
+	label.text = caption
+	label.add_theme_font_size_override("font_size", 13)
+	grid.add_child(label)
+
+	var bar := HBoxContainer.new()
+	bar.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	bar.add_theme_constant_override("separation", 2)
+	bar.tooltip_text = "%s: %d / 5" % [caption, rating]
+	grid.add_child(bar)
+	for index in range(5):
+		var segment := ColorRect.new()
+		segment.custom_minimum_size = Vector2(6, 5)
+		segment.color = Color("#765333") if index < rating else Color("#c8b18f")
+		segment.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		bar.add_child(segment)
+
 
 func update_pages() -> void:
 	updating_pages = true
+	var show_birds := current_tab == JournalTab.BIRDS
+	left_bird_page.visible = show_birds
+	right_bird_page.visible = show_birds
 
 	# Remove content from the previous spread.
 	clear_content(left_content)
@@ -463,14 +581,22 @@ func update_pages() -> void:
 		return
 
 	# ----------------------------------------------
-	# BIRDS / DIARY / NOTES: Text-based pages
+	# BIRDS: Illustrated spread
 	# ----------------------------------------------
 
 	left_content.visible = false
 	right_content.visible = false
 
-	left_text.visible = true
-	right_text.visible = true
+	left_text.visible = not show_birds
+	right_text.visible = not show_birds
+	if show_birds:
+		left_number.text = "1"
+		right_number.text = "2"
+		update_navigation_buttons()
+		updating_pages = false
+		return
+
+	# DIARY / NOTES: Text-based pages.
 
 	var collection := get_active_pages()
 
@@ -715,6 +841,23 @@ func update_navigation_buttons() -> void:
 
 	next_button.visible = has_next
 	next_button.disabled = not has_next
+	previous_button.modulate = _previous_arrow_color
+	next_button.modulate = _next_arrow_color
+	previous_button.tooltip_text = "Previous pages"
+	next_button.tooltip_text = "Next pages"
+	if current_tab == JournalTab.QUESTS:
+		var ids := get_quest_page_ids()
+		for quest_id in QuestManager.get_unread_quests():
+			var index := ids.find(quest_id)
+			if index < 0:
+				continue
+			var spread := floori(float(index) / 2.0)
+			if spread < current_spread:
+				previous_button.modulate = Color("#e8ae55")
+				previous_button.tooltip_text = "Unread quest on previous pages"
+			elif spread > current_spread:
+				next_button.modulate = Color("#e8ae55")
+				next_button.tooltip_text = "Unread quest on later pages"
 	
 func _on_quest_progress_changed() -> void:
 	if current_tab != JournalTab.QUESTS:
@@ -732,25 +875,107 @@ func _on_quest_progress_changed() -> void:
 	
 	
 
-func add_quest_to_page(
-	quest_id: String,
-	container: Control
-) -> void:
-	if not quest_scene_lookup.has(quest_id):
-		push_warning("No quest scene found for: " + quest_id)
-		return
-
-	var quest_scene: PackedScene = quest_scene_lookup[quest_id]
-	var quest_page: Control = quest_scene.instantiate()
-
+func add_quest_to_page(quest_id: String, container: Control) -> void:
+	var quest_page := Control.new()
+	quest_page.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	quest_page.clip_contents = true
+	var page_theme := Theme.new()
+	page_theme.default_font = left_text.get_theme_font("font")
+	page_theme.default_font_size = 23
+	page_theme.set_color("font_color", "Label", Color("#493526"))
+	quest_page.theme = page_theme
 	container.add_child(quest_page)
+	quest_page.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 
-	quest_page.set_anchors_and_offsets_preset(
-		Control.PRESET_FULL_RECT
-	)
+	var margin := MarginContainer.new()
+	margin.name = "MarginContainer"
+	quest_page.add_child(margin)
+	margin.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	margin.add_theme_constant_override("margin_left", 12)
+	margin.add_theme_constant_override("margin_right", 12)
+	margin.add_theme_constant_override("margin_top", 12)
+	margin.add_theme_constant_override("margin_bottom", 24)
+	margin.mouse_filter = Control.MOUSE_FILTER_IGNORE
 
+	# Keep long quest pages inside the physical book.
+	var scroll := ScrollContainer.new()
+	scroll.name = "ScrollContainer"
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	scroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_AUTO
+	scroll.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	margin.add_child(scroll)
+
+	var vbox := VBoxContainer.new()
+	vbox.name = "VBoxContainer"
+	vbox.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	vbox.add_theme_constant_override("separation", 7)
+	vbox.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	scroll.add_child(vbox)
+
+	var title := Label.new()
+	title.text = QuestManager.get_quest_title(quest_id)
+	title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	title.add_theme_font_size_override("font_size", 30)
+	vbox.add_child(title)
+
+	var status := Label.new()
+	status.add_theme_font_size_override("font_size", 18)
+	if QuestManager.is_quest_completed(quest_id):
+		status.text = "Quest completed"
+		status.add_theme_color_override("font_color", Color("#65764B"))
+	elif is_open and QuestManager.is_quest_unread(quest_id):
+		title.add_theme_color_override("font_color", Color("#a05a20"))
+		status.text = "New journal entry"
+		status.add_theme_color_override("font_color", Color("#a05a20"))
+	else:
+		status.text = "In progress"
+		status.add_theme_color_override("font_color", Color("#6B5943"))
+	vbox.add_child(status)
+	vbox.add_child(HSeparator.new())
+
+	var description := Label.new()
+	description.text = QuestManager.get_quest_description(quest_id)
+	description.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	vbox.add_child(description)
+
+	var objectives := VBoxContainer.new()
+	objectives.name = "Objectives"
+	objectives.add_theme_constant_override("separation", 4)
+	objectives.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	vbox.add_child(objectives)
 	update_quest_checkboxes(quest_page, quest_id)
-	
+
+	_fit_quest_page.call_deferred(scroll, vbox, title, status, description, objectives)
+
+
+func _fit_quest_page(
+	scroll: ScrollContainer,
+	vbox: VBoxContainer,
+	title: Label,
+	status: Label,
+	description: Label,
+	objectives: VBoxContainer
+) -> void:
+	# Try progressively smaller fonts; keep scrolling as a fallback.
+	for body_size in range(23, 19, -1):
+		if not is_instance_valid(scroll) or not scroll.is_inside_tree() or not scroll.is_visible_in_tree():
+			return
+		title.add_theme_font_size_override("font_size", body_size + 7)
+		status.add_theme_font_size_override("font_size", body_size - 5)
+		description.add_theme_font_size_override("font_size", body_size)
+		for objective in objectives.get_children():
+			objective.add_theme_font_size_override("normal_font_size", body_size)
+
+		# Wait for wrapping and container minimum sizes to update.
+		await get_tree().process_frame
+		await get_tree().process_frame
+		if not is_instance_valid(scroll) or not scroll.is_inside_tree() or not scroll.is_visible_in_tree():
+			return
+		if vbox.get_combined_minimum_size().y <= scroll.size.y:
+			return
+
+
 # --------------------------------------------------
 # CLEANUP
 # --------------------------------------------------

@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="LoreData" format=3 uid="uid://spd5vcbl5wsq"]
+
+[ext_resource type="Script" uid="uid://dv2k514wa2e5i" path="res://src/2d/Scripts/lore_data.gd" id="1_twm3r"]
+
+[resource]
+script = ExtResource("1_twm3r")
+title = "Interesting Planet"
+subtitle = "Entry 1"
+body = "We have discovered a previously unknown planet in the sol system.  
+
+Initial scans show that this planet is a goldmine of natural resources. The planet contains large amounts of water, fertile soil, metals and a huge variety of organic life. 
+
+This planet could be tremendously valuable to us. 
+
+ Further research is required"

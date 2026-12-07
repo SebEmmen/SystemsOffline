@@ -9,7 +9,7 @@ const CAPACITIES := [6, 3, 4]
 const TARGETS    := [1, 3, 2]
 
 const LINE_CORRECT := Color(0.1, 0.9, 0.3)
-const SELECT_TINT  := Color(1.5, 1.5, 1.5)
+const SELECT_TINT  := Color(0.1, 0.9, 0.5)
 const POUR_TIME    := 0.4
 
 @export var puzzle_id: String = "fuel_fill_puzzle"
@@ -23,6 +23,8 @@ const POUR_TIME    := 0.4
 @export var blink_time: float = 0.12
 @export var hold_time: float = 0.6
 
+@export_group("Physical Fuel Tanks")
+@export var physical_tanks: Array[TankLiquidLevel] = []
 @onready var error: PanelContainer = $"MarginContainer/Pipes not connected error"
 var error_label: Label
 var pipes_error_text: String = ""
@@ -210,30 +212,60 @@ func _pour(from: int, to: int) -> void:
 func _complete_puzzle() -> void:
 	if is_solved:
 		return
+
 	is_solved = true
 	_deselect()
 
-	if puzzle_id != "":
+	# Complete the fuel level puzzle.
+	if not puzzle_id.is_empty():
 		SaveManager.complete_puzzle(puzzle_id)
-		if auto_save_on_complete:
-			SaveManager.save_game()
+
+	# Notify FuelPuzzleComponent that the boiler is solved.
 	solved.emit()
+
+	# Save after both puzzle completion events.
+	if auto_save_on_complete:
+		SaveManager.save_game()
+
+	# Unlock the next story objective after the dialogue.
+	Notification.dialogue_sequence(
+		DialogueLines.Fixing_Engine,
+		DialogueLines.Fixing_Engine_Audio,
+		1.0,
+		"telescope_room_instructed"
+	)
+
 	print("Completed puzzle id: '", puzzle_id, "'")
 
 
 func _set_level_instant(t: Tank, value: int) -> void:
 	if t.tween:
 		t.tween.kill()
+
 	t.level = value
 	t.bar.value = float(value)
 	t.bar.queue_redraw()
+
+	# Update the physical tank.
+	_update_physical_tank(t, true)
 
 
 func _animate(t: Tank) -> void:
 	if t.tween:
 		t.tween.kill()
+
 	t.tween = create_tween()
-	t.tween.tween_property(t.bar, "value", float(t.level), POUR_TIME)
+
+	t.tween.tween_property(
+		t.bar,
+		"value",
+		float(t.level),
+		POUR_TIME
+	)
+
+	# Animate the physical tank simultaneously.
+	_update_physical_tank(t)
+
 	t.tween.finished.connect(func() -> void:
 		t.bar.value = float(t.level)
 		t.bar.queue_redraw()
@@ -254,3 +286,29 @@ func _reset() -> void:
 		var lvl: int = tanks[i].capacity if (i == 0 and _is_fuel_added()) else 0
 		_set_level_instant(tanks[i], lvl)
 	_refresh()
+
+
+func _update_physical_tank(
+	t: Tank,
+	instant: bool = false
+) -> void:
+
+	var index := tanks.find(t)
+
+	if index < 0 or index >= physical_tanks.size():
+		return
+
+	var physical_tank := physical_tanks[index]
+
+	if not is_instance_valid(physical_tank):
+		return
+
+	var percentage := float(t.level) / float(t.capacity)
+
+	if instant:
+		physical_tank.set_level_instant(percentage)
+	else:
+		physical_tank.animate_to_level(
+			percentage,
+			POUR_TIME
+		)

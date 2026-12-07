@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://bn47xmj4bb7ad" path="res://src/3d/Assets/Wires puzzle/Wire space big.blend" id="1_witxg"]
 [ext_resource type="PackedScene" uid="uid://cac8kribmupud" path="res://src/3d/Scenes/objects/wire puzzles/wire_socket.scn" id="2_4m8aw"]
 [ext_resource type="PackedScene" uid="uid://bdiq02uhgsvgr" path="res://src/3d/Scenes/objects/wire puzzles/wire_puzzle_stationary.scn" id="3_7wumm"]
+[ext_resource type="AudioStream" uid="uid://cslcps5oineav" path="res://src/3d/Sound/Wire puzzle/Removing cover.wav" id="3_jldhj"]
 [ext_resource type="PackedScene" uid="uid://c0qqq0wg62igb" path="res://src/3d/Scenes/objects/wire puzzles/puzzle_bridge_long.scn" id="3_mmq57"]
 [ext_resource type="PackedScene" uid="uid://bph2hdbnppk6f" path="res://src/3d/Scenes/objects/wire puzzles/SingleStationarySocket.tscn" id="4_6nsb4"]
 [ext_resource type="PackedScene" uid="uid://dwj74bp66brsq" path="res://src/3d/Scenes/objects/wire puzzles/BentStationarySocket.scn" id="5_lpy10"]
@@ -24,6 +25,7 @@ data = PackedVector3Array(-2.2968, -0.52279997, 5.46, -3.6764, 0.52279997, 4.080
 [node name="WirePuzzleLab" type="Node3D" unique_id=1572411848]
 script = ExtResource("1_2mlpr")
 bridge_controls_scene = ExtResource("17_d3f16")
+primary_se = ExtResource("3_jldhj")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=945246277]
 transform = Transform3D(1, 0, 0, 0, 0.048892625, 0.99880403, 0, -0.99880403, 0.048892625, 0, 3.5692077, 0)
@@ -145,7 +147,7 @@ connected_wire_segment = NodePath("../End Wire")
 socket_id = 2
 has_connector = true
 
-[node name="Cylinder" parent="LabPuzzle/Connection 2/WireSocket6/wire connection part" parent_id_path=PackedInt32Array(2006913149, 1403742951) index="0" unique_id=327832130]
+[node name="Cylinder" parent="LabPuzzle/Connection 2/WireSocket6/wire connection part" parent_id_path=PackedInt32Array(2006913149, 1403742951) index="0" unique_id=447928554]
 transform = Transform3D(0.27047127, 0, 0, 0, 0, -0.27047127, 0, 0.27047127, 0, 0, -0.05170715, 0)
 
 [node name="SingleStationarySocket2" parent="LabPuzzle/Connection 2" unique_id=85638656 node_paths=PackedStringArray("connected_wire_segment") instance=ExtResource("4_6nsb4")]
@@ -281,7 +283,7 @@ visible = false
 [node name="Wire space big" parent="LabPuzzle" unique_id=230880919 instance=ExtResource("1_witxg")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.24953485, 0, -0.52334285)
 
-[node name="Cube_018" parent="LabPuzzle/Wire space big" index="0" unique_id=1363082597]
+[node name="Cube_018" parent="LabPuzzle/Wire space big" index="0" unique_id=153086344]
 transform = Transform3D(1.6266118, 0, 0, 0, 1, 0, 0, 0, 1.2482903, 0, 0, 0)
 
 [node name="StaticBody3D" type="StaticBody3D" parent="LabPuzzle/Wire space big" unique_id=183750685]

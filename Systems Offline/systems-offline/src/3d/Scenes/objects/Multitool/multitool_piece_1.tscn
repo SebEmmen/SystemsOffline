@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://bqcm0vibgnx7n" path="res://src/3d/Assets/Multitool/multitool piece 1 lit .blend" id="1_633p7"]
 [ext_resource type="Script" uid="uid://dlogf1myqa0jk" path="res://src/3d/Scripts/multitool.gd" id="2_2t1f2"]
 [ext_resource type="Shader" uid="uid://ddiylfp37bp8b" path="res://src/3d/Scenes/objects/Multitool/multitool_piece_1.gdshader" id="3_0he43"]
+[ext_resource type="Resource" uid="uid://dh1di115fpr3x" path="res://src/3d/Resources/Multitool_Piece_1.tres" id="3_7i35y"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_43byj"]
 render_priority = 0
@@ -17,9 +18,11 @@ data = PackedVector3Array(-0.1951, 0, -0.9808, 0, -0.08, -1, 0, 0, -1, -0.1951, 
 script = ExtResource("2_2t1f2")
 multitool_part = 1
 multitool_id = "comms_upgrade"
+required_puzzle_id = "dial_puzzle_completed"
 object_ref = NodePath(".")
+item_data = ExtResource("3_7i35y")
 
-[node name="Circle_006" parent="." index="0" unique_id=991686620]
+[node name="Circle_006" parent="." index="0" unique_id=848513796]
 transform = Transform3D(0.2685758, 0, 0, 0, 0.256522, 0, 0, 0, 0.288294, 0, 0, 0)
 material_overlay = SubResource("ShaderMaterial_43byj")
 

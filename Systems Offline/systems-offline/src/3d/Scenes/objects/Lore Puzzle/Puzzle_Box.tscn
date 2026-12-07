@@ -1136,3 +1136,9 @@ use_2d_override_scale = true
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Lore puzzle model box/StaticBody3D" unique_id=285856149]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 10.59817, 0)
 shape = SubResource("BoxShape3D_r5iys")
+
+[node name="LoreStart" type="Marker3D" parent="Lore puzzle model box" unique_id=374067341]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.4726205, 0, 0)
+
+[node name="LoreEnd" type="Marker3D" parent="Lore puzzle model box" unique_id=780253931]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.7153635, -5.1717706, 0)

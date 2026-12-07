@@ -17,6 +17,12 @@ enum InspectType{
 @export var inspect_camera : Camera3D
 #endregion
 
+@export_group("Quest Discovery")
+@export var inspection_quest_event: String = ""
+@export var powered_inspection_quest_event: String = ""
+@export var translated_inspection_quest_event: String = ""
+@export var completion_quest_event: String = ""
+
 #region Poster Variable
 @export_group("Poster")
 var default_font: Font = ThemeDB.fallback_font
@@ -52,6 +58,7 @@ var lid_animating: bool = false
 @export var movable_objects: Node3D
 @export var cover: MeshInstance3D
 @export var bridge_controls_scene: PackedScene
+@export var electrical_sparks: Node3D
 
 var cover_home: Transform3D
 var fixed: bool = false
@@ -72,12 +79,16 @@ var puzzle_instance: Node
 @export var puzzle_dependent: String
 @export var monitor_icon: Sprite3D
 @export var engine_puzzle: Node
+@export var monitor_puzzle: Node
+@export var monitor_spotlight: OmniLight3D
+
 
 
 @export_subgroup("Monitor Translation")
 @export var monitor_alien_screen: Node3D
 @export var monitor_human_screen: Node3D
 @export var monitor_power_off_screen: Node3D
+@export var translation_puzzle: DialPuzzle2D
 
 
 signal monitor_entered
@@ -87,6 +98,8 @@ var monitor_active := false
 #endregion
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	if Engine.is_editor_hint():
+		return
 	_setup_audio_players()
 
 	match inspect_type:
@@ -94,6 +107,7 @@ func _ready() -> void:
 			SaveManager.multitool_part_completed.connect(
 				_on_multitool_part_completed
 			)
+
 			translate()
 
 		InspectType.CRATE:
@@ -111,10 +125,86 @@ func _ready() -> void:
 				_on_multitool_part_completed
 			)
 
+			if is_instance_valid(monitor_puzzle):
+				if monitor_puzzle.has_signal("puzzle_exited"):
+					monitor_puzzle.connect(
+						"puzzle_exited",
+						exit_monitor
+					)
+
+			if translation_puzzle:
+				translation_puzzle.correct_attempt.connect(
+					play_secondary_se
+				)
+
+				translation_puzzle.wrong_attempt.connect(
+					play_tertiary_se
+				)
+
+				_connect_puzzle_completion(translation_puzzle)
+
+			if is_instance_valid(monitor_puzzle):
+				_connect_puzzle_completion(monitor_puzzle)
+
+			if is_instance_valid(engine_puzzle):
+				_connect_puzzle_completion(engine_puzzle)
+
 			update_monitor()
 
+func _connect_puzzle_completion(puzzle: Node) -> void:
+	if not is_instance_valid(puzzle):
+		return
+
+	if completion_quest_event.is_empty():
+		return
+
+	var completion_signals: Array[String] = [
+		"solved",
+		"puzzle_completed",
+		"puzzle_solved"
+	]
+
+	for signal_name in completion_signals:
+		if puzzle.has_signal(signal_name):
+
+			if not puzzle.is_connected(
+				signal_name,
+				_record_puzzle_completion_quest
+			):
+				puzzle.connect(
+					signal_name,
+					_record_puzzle_completion_quest
+				)
+
+			print(
+				"[QUEST] Connected ",
+				puzzle.name,
+				" to ",
+				completion_quest_event
+			)
+
+			return
+
+func _record_puzzle_completion_quest() -> void:
+	if Engine.is_editor_hint():
+		return
+
+	if completion_quest_event.is_empty():
+		return
+
+	record_specific_quest_event(completion_quest_event)
+
+	print("[QUEST] Puzzle completed: ", completion_quest_event)
+
+	SaveManager.save_game()
+
+
 func interact() -> void:
-	if not can_interact:
+	if Engine.is_editor_hint() or not can_interact or is_locked_lore_reward():
+		return
+
+	if lore_data != null:
+		super.interact()
 		return
 
 	match inspect_type:
@@ -134,6 +224,41 @@ func interact() -> void:
 			enter_puzzle()
 		InspectType.MONITOR:
 			enter_monitor()
+
+func _record_inspection_quest() -> void:
+	if Engine.is_editor_hint():
+		return
+
+	record_quest_event()
+
+	record_specific_quest_event(
+		inspection_quest_event
+	)
+
+	var powered := true
+
+	if inspect_type == InspectType.MONITOR:
+		powered = (
+			puzzle_dependent.is_empty()
+			or SaveManager.is_puzzle_completed(
+				puzzle_dependent
+			)
+		)
+
+		if powered:
+			record_specific_quest_event(
+				powered_inspection_quest_event
+			)
+
+	# Support translated monitors AND posters.
+	if inspect_type in [
+		InspectType.MONITOR,
+		InspectType.POSTER
+	]:
+		if powered and SaveManager.can_translate():
+			record_specific_quest_event(
+				translated_inspection_quest_event
+			)
 
 func _on_multitool_part_completed(part_id: String) -> void:
 	if part_id != "pickup_multitool" and part_id != "comms_upgrade":
@@ -249,7 +374,7 @@ func enter_crate() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_HIDDEN
 
 	await enter_inspect()
-
+	_record_inspection_quest()
 
 	
 
@@ -328,6 +453,7 @@ func inspect_poster() -> void:
 
 	await get_tree().process_frame
 	await transition(player_camera, inspect_camera)
+	_record_inspection_quest()
 	
 
 func exit_poster() -> void:
@@ -391,7 +517,9 @@ func ready_puzzle() -> void:
 
 	if elevator_on and elevator_off:
 		elevator_on.visible = fixed
-		elevator_off.visible = not fixed	
+		elevator_off.visible = not fixed
+	if is_instance_valid(electrical_sparks):
+		electrical_sparks.visible = not fixed
 
 func _return_cover() -> void:
 	if wire_cover == null:
@@ -451,21 +579,32 @@ func _find_puzzle_emitter(root: Node) -> Node:
 func enter_puzzle() -> void:
 	if is_interacting or is_transitioning:
 		return
+
 	if wire_cover and not cover_removed:
 		cover_removed = true
 		cover_drop_time = Time.get_ticks_msec() / 1000.0
+
 		wire_cover.fall_off()
 		play_primary_se()
+
+		_record_inspection_quest()
 		return
 
-	# Cover still falling: ignore the press
+	# Cover still falling: ignore the press.
 	if not _cover_is_settled():
 		return
 
+	_record_inspection_quest()
+
 	is_interacting = true
 	player.disable_controls()
+
 	if wire_cover:
-		SaveManager.set_cover_transform(puzzle_id, wire_cover.global_transform)
+		SaveManager.set_cover_transform(
+			puzzle_id,
+			wire_cover.global_transform
+		)
+
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	_open_puzzle_viewport()
 
@@ -494,20 +633,34 @@ func exit_puzzle() -> void:
 
 func _on_puzzle_completed() -> void:
 	SaveManager.complete_puzzle(puzzle_id)
+	record_specific_quest_event(completion_quest_event)
+
 	fixed = true
+
+	if is_instance_valid(electrical_sparks):
+		electrical_sparks.visible = false
+
 	can_interact = false
+
 	if movable_objects:
 		movable_objects.visible = true
+
+	if cover:
 		cover.visible = true
+
 	if power_on:
 		power_on.visible = true
+
 	if power_off:
 		power_off.visible = false
+
 	if elevator_on and elevator_off:
 		elevator_on.visible = true
 		elevator_off.visible = false
+
 	exit_puzzle()
 	_return_cover()
+	_record_inspection_quest()
 
 
 #endregion
@@ -529,6 +682,7 @@ func enter_monitor() -> void:
 	await transition(player_camera, inspect_camera)
 
 	monitor_active = true
+	_record_inspection_quest()
 	monitor_entered.emit()
 
 func update_monitor() -> void:
@@ -561,26 +715,42 @@ func update_monitor() -> void:
 	# Power off warning
 	if lightning_off:
 		lightning_off.visible = not powered
-		
+
+	# Monitor icon
 	if monitor_icon:
 		monitor_icon.visible = powered
+
+	# Monitor spotlight
+	if is_instance_valid(monitor_spotlight):
+		monitor_spotlight.visible = powered
 
 func exit_monitor() -> void:
 	if not monitor_active or is_transitioning:
 		return
-	if is_instance_valid(engine_puzzle) and engine_puzzle.call("is_completion_sequence_running"):
-		return
+
+	if is_instance_valid(engine_puzzle):
+		if engine_puzzle.has_method("is_completion_sequence_running"):
+			if engine_puzzle.call("is_completion_sequence_running"):
+				return
+
+	if is_instance_valid(monitor_puzzle):
+		if monitor_puzzle.has_method("is_completion_sequence_running"):
+			if monitor_puzzle.call("is_completion_sequence_running"):
+				return
 
 	monitor_active = false
 	monitor_exited.emit()
 
 	await transition(inspect_camera, player_camera)
+
 	player.visible = true
 	is_interacting = false
 
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+
 	await get_tree().process_frame
 	player.enable_controls()
+
 	if is_instance_valid(engine_puzzle) and engine_puzzle.get("completed"):
 		SaveManager.save_game()
 #endregion

@@ -120,6 +120,10 @@ func update_availability() -> void:
 	if lightning_off:
 		lightning_off.visible = not powered
 
+	# Monitor spotlight.
+	if is_instance_valid(monitor_spotlight):
+		monitor_spotlight.visible = powered
+
 	# Multitool required screen.
 	if multitool_screen:
 		multitool_screen.visible = powered and not translated

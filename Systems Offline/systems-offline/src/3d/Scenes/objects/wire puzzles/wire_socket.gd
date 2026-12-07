@@ -12,9 +12,9 @@ extends Area3D
 
 #region Sound Effects Variables
 @export_group("Sound Effects")
-var primary_audio_player: AudioStreamPlayer3D
-var secondary_audio_player: AudioStreamPlayer3D
-var tertiary_audio_player: AudioStreamPlayer3D
+var primary_audio_player: AudioStreamPlayer
+var secondary_audio_player: AudioStreamPlayer
+var tertiary_audio_player: AudioStreamPlayer
 
 @export var primary_se: AudioStream
 @export var secondary_se: AudioStream
@@ -42,17 +42,17 @@ func _ready() -> void:
 # Dynamically instantiates AudioStreamPlayer3D nodes for assigned streams
 func _setup_audio_players() -> void:
 	if primary_se:
-		primary_audio_player = AudioStreamPlayer3D.new()
+		primary_audio_player = AudioStreamPlayer.new()
 		primary_audio_player.stream = primary_se
 		add_child(primary_audio_player)
 
 	if secondary_se:
-		secondary_audio_player = AudioStreamPlayer3D.new()
+		secondary_audio_player = AudioStreamPlayer.new()
 		secondary_audio_player.stream = secondary_se
 		add_child(secondary_audio_player)
 
 	if tertiary_se:
-		tertiary_audio_player = AudioStreamPlayer3D.new()
+		tertiary_audio_player = AudioStreamPlayer.new()
 		tertiary_audio_player.stream = tertiary_se
 		add_child(tertiary_audio_player)
 

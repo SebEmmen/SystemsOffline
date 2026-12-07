@@ -1,6 +1,7 @@
 [gd_resource type="Resource" script_class="LoreData" format=3 uid="uid://btqynmv2m32j1"]
 
 [ext_resource type="Script" uid="uid://dv2k514wa2e5i" path="res://src/2d/Scripts/lore_data.gd" id="1_tih8o"]
+[ext_resource type="FontFile" uid="uid://bb2octp1dlvtc" path="res://src/2d/Fonts/Systems-Offline (2).ttf" id="1_x4j8q"]
 
 [resource]
 script = ExtResource("1_tih8o")
@@ -13,3 +14,4 @@ Perhaps we could consider purchasing from an actual manufacturer next time, inst
 I would appreciate it if this matter could be addressed before another maintenance worker has to spend 5 HOURS FIXING A WIRE PANEL!
 Regards: Luwak
 "
+alien_font = ExtResource("1_x4j8q")

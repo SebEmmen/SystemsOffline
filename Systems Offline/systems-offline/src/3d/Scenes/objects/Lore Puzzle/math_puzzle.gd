@@ -44,9 +44,6 @@ signal wrong(attempts_left: int)   # -1 when attempts are unlimited
 @export var operator_color: Color = Color("e0a526")
 @export var result_color: Color = Color.WHITE
 
-# Node names inside each equation row
-const ROW_PARTS := ["Glyph", "MathSymbol", "Glyph2", "Equal", "Result"]
-
 var values: Array[int] = []
 var attempts: int = 0
 var is_solved: bool = false
@@ -75,34 +72,68 @@ func _set_text(path: String, text: String) -> void:
 
 
 func _build_equations() -> void:
-	var rows: Array = %Rows.get_children().filter(func(n): return n is HBoxContainer)
+	var rows: Array = %Rows.get_children().filter(
+		func(n): return n is HBoxContainer
+	)
 
 	for i in rows.size():
-		var row: Node = rows[i]
+		var row := rows[i] as HBoxContainer
+
 		if i >= equations.size():
 			row.visible = false
 			continue
 
 		row.visible = true
+		row.alignment = BoxContainer.ALIGNMENT_CENTER
+
 		var parts := equations[i].split(" ", false)
 
-		for j in ROW_PARTS.size():
-			var label: Label = row.get_node_or_null(ROW_PARTS[j])
-			if label == null:
-				push_warning("Row '%s' is missing a node named '%s'" % [row.name, ROW_PARTS[j]])
-				continue
+		# Preserve the original label styling.
+		var template := row.get_node_or_null("Glyph") as Label
 
-			label.text = parts[j] if j < parts.size() else ""
+		if template == null:
+			push_warning("Missing Glyph template in " + str(row.name))
+			continue
 
-			var color := glyph_color
-			if j == 1 or j == 3:      # MathSymbol, Equal
+		var label_template := template.duplicate() as Label
+
+		# Remove the original fixed equation labels.
+		for child in row.get_children():
+			row.remove_child(child)
+			child.queue_free()
+
+		# Generate a label for every equation element.
+		for part in parts:
+			var label := label_template.duplicate() as Label
+
+			label.text = part
+			label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+			label.custom_minimum_size = Vector2.ZERO
+			label.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+
+			var color := result_color
+
+			if part in dial_glyphs:
+				color = glyph_color
+
+			elif part in [
+				"+", "-", "−", "*", "×",
+				"/", "÷", "=", "(", ")", "^"
+			]:
 				color = operator_color
-			elif j == 4:              # Result
-				color = result_color
-			label.add_theme_color_override("font_color", color)
 
-	# Hide separators that follow hidden rows
+			label.add_theme_color_override(
+				"font_color",
+				color
+			)
+
+			row.add_child(label)
+
+		label_template.free()
+
+	# Hide separators following hidden rows.
 	var children := %Rows.get_children()
+
 	for i in children.size():
 		if children[i] is HSeparator and i > 0:
 			children[i].visible = children[i - 1].visible

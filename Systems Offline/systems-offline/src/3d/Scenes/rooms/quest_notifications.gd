@@ -1,32 +1,6 @@
-
 extends Node
 
 @export var notification_ui: Node
-
-const OBJECTIVE_NAMES := {
-	
-	"main": {
-		"escape_spaceship": "Find a way to escape the spaceship"
-	},
-
-	"tutorial": {
-		"find_key": "Find the key",
-		"unlock_cover": "Unlock the keypad cover",
-		"discover_code": "Discover the access code",
-		"escape": "Escape the tutorial room"
-	},
-	"elevator": {
-		"power": "Turn on elevator power",
-		"multitool": "Grab the multitool",
-		"rewire": "Rewire the elevator"
-	},
-	"communications": {
-		"power": "Turn on communications power",
-		"puzzle": "Finish the communications puzzle",
-		"key": "Find the multitool key",
-		"multitool": "Acquire the multitool"
-	}
-}
 
 
 func _ready() -> void:
@@ -44,26 +18,29 @@ func _ready() -> void:
 
 
 func show_quest_notification(message: String) -> void:
+
 	if notification_ui == null:
-		push_warning("QuestNotifications: NotificationUI not assigned.")
 		return
 
-	if not notification_ui.has_method("show_message_top_center"):
-		push_warning("QuestNotifications: NotificationUI method missing.")
+	if not notification_ui.has_method(
+		"show_message_top_center"
+	):
 		return
 
-	notification_ui.show_message_top_center(message, true)
+	notification_ui.show_message_top_center(
+		message, true
+	)
 
 
 func _on_objective_completed(
 	quest_id: String,
 	objective_id: String
 ) -> void:
-	var objective_name := objective_id.replace("_", " ").capitalize()
 
-	if OBJECTIVE_NAMES.has(quest_id):
-		var names: Dictionary = OBJECTIVE_NAMES[quest_id]
-		objective_name = str(names.get(objective_id, objective_name))
+	var objective_name := QuestManager.get_objective_text(
+		quest_id,
+		objective_id
+	)
 
 	show_quest_notification(
 		"Objective completed: " + objective_name
@@ -71,6 +48,7 @@ func _on_objective_completed(
 
 
 func _on_quest_completed(quest_id: String) -> void:
+
 	show_quest_notification(
 		"Quest completed: " +
 		QuestManager.get_quest_title(quest_id)
@@ -78,13 +56,8 @@ func _on_quest_completed(quest_id: String) -> void:
 
 
 func _on_quest_unlocked(quest_id: String) -> void:
+
 	show_quest_notification(
 		"New quest: " +
 		QuestManager.get_quest_title(quest_id)
 	)
-
-func _unhandled_key_input(event: InputEvent) -> void:
-	if event is InputEventKey:
-		if event.pressed and not event.echo:
-			if event.keycode == KEY_F5:
-				QuestManager.record_event("tutorial_key_found")
