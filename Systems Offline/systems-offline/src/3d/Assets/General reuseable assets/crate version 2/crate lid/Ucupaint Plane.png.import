@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://b3cjr78dbl67e"
-path.s3tc="res://.godot/imported/Ucupaint Plane.png-53375bb608a918b78d9a2e0a3bcfb90a.s3tc.ctex"
+path.s3tc="res://.godot/imported/Ucupaint Plane.png-7cdcec7850d1ce511f7ef65eacc6557a.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://src/3d/Assets/General reuseable assets/Crate version 2/crate lid/Ucupaint Plane.png"
-dest_files=["res://.godot/imported/Ucupaint Plane.png-53375bb608a918b78d9a2e0a3bcfb90a.s3tc.ctex"]
+source_file="res://src/3d/Assets/General reuseable assets/crate version 2/crate lid/Ucupaint Plane.png"
+dest_files=["res://.godot/imported/Ucupaint Plane.png-7cdcec7850d1ce511f7ef65eacc6557a.s3tc.ctex"]
 
 [params]
 
