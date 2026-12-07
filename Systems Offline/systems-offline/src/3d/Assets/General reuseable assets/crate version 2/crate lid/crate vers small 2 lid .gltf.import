@@ -4,12 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://d26ot20au8jtp"
-path="res://.godot/imported/crate vers small 2 lid .gltf-682b5e48362219908718f1189e9321c5.scn"
+path="res://.godot/imported/crate vers small 2 lid .gltf-55b27d3f02775370a91aff994b1e1487.scn"
 
 [deps]
 
-source_file="res://src/3d/Assets/General reuseable assets/crate version 2/crate lid/crate vers small 2 lid .gltf"
-dest_files=["res://.godot/imported/crate vers small 2 lid .gltf-682b5e48362219908718f1189e9321c5.scn"]
+source_file="res://src/3d/Assets/General reuseable assets/Crate version 2/crate lid/crate vers small 2 lid .gltf"
+dest_files=["res://.godot/imported/crate vers small 2 lid .gltf-55b27d3f02775370a91aff994b1e1487.scn"]
 
 [params]
 
