@@ -1,4 +1,7 @@
+@tool
 extends CanvasLayer
+
+
 
 @export_group("Developer Menu")
 @export var dev_menu_enabled: bool = true:
@@ -7,6 +10,11 @@ extends CanvasLayer
 		if not value and is_node_ready():
 			_close_menu()
 @export var dev_menu_key: Key = KEY_QUOTELEFT
+@export var editor_preview: bool = true:
+	set(value):
+		editor_preview = value
+		if Engine.is_editor_hint() and is_node_ready():
+			_update_editor_preview()
 
 const SECTOR_3 := "res://src/3d/Scenes/rooms/Sector3.tscn"
 const KEY_RESOURCES := [
@@ -26,6 +34,9 @@ var _previous_mouse_mode := Input.MOUSE_MODE_VISIBLE
 
 
 func _ready() -> void:
+	if Engine.is_editor_hint():
+		_update_editor_preview()
+		return
 	_overlay.hide()
 	if not OS.is_debug_build():
 		set_process_input(false)
@@ -34,8 +45,52 @@ func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	get_tree().scene_changed.connect(_close_menu)
 
+func _update_editor_preview() -> void:
+	if not Engine.is_editor_hint():
+		return
 
+	_overlay.visible = editor_preview
+
+	for column in [_teleport, _utils, _animations]:
+		for child in column.get_children():
+			column.remove_child(child)
+			child.queue_free()
+
+	if not editor_preview:
+		return
+
+	_status.text = "Editor Preview | Player: (0, 0, 0)"
+
+	for label in [
+		"Tutorial",
+		"Elevator",
+		"Comms",
+		"Lab",
+		"Engine"
+	]:
+		_add_button(_teleport, label, func(): pass)
+
+	for label in [
+		"Solver ▾",
+		"Unlock Door ▾",
+		"Items ▾",
+		"Strength: OFF",
+		"Unlock All Quests",
+		"Copy Player Spawn Data",
+		"Restart Scene"
+	]:
+		_add_button(_utils, label, func(): pass)
+
+	for label in [
+		"Move Elevator Up",
+		"Move Elevator Down"
+	]:
+		_add_button(_animations, label, func(): pass)
+		
 func _input(event: InputEvent) -> void:
+	if Engine.is_editor_hint():
+		return
+		
 	if not OS.is_debug_build() or not dev_menu_enabled:
 		return
 
@@ -59,6 +114,8 @@ func _input(event: InputEvent) -> void:
 
 
 func _on_search_changed(_text: String) -> void:
+	if Engine.is_editor_hint():
+		return
 	if _overlay.visible:
 		_refresh()
 
@@ -99,10 +156,10 @@ func _refresh() -> void:
 	_status.text = "%s  |  Player: %s" % [scene_label, location]
 
 	_add_command(_teleport, "Tutorial", _jump_to_spawn.bind(SaveManager.Spawn.ROOM1_TUT))
-	_add_command(_teleport, "Room 1 Elevator", _jump_to_spawn.bind(SaveManager.Spawn.ROOM1_ELEVATOR))
-	_add_command(_teleport, "Communication Room", _jump_to_spawn.bind(SaveManager.Spawn.ROOM1_COMMS))
-	_add_command(_teleport, "Room 2 Elevator", _jump_to_spawn.bind(SaveManager.Spawn.ROOM2_ELEVATOR))
-	_add_command(_teleport, "Engine Room", _jump_to_spawn.bind(SaveManager.Spawn.ROOM2_ENGINE))
+	_add_command(_teleport, "Elevator", _jump_to_spawn.bind(SaveManager.Spawn.ROOM1_ELEVATOR))
+	_add_command(_teleport, "Comms", _jump_to_spawn.bind(SaveManager.Spawn.ROOM1_COMMS))
+	_add_command(_teleport, "Lab", _jump_to_spawn.bind(SaveManager.Spawn.ROOM2_ELEVATOR))
+	_add_command(_teleport, "Engine", _jump_to_spawn.bind(SaveManager.Spawn.ROOM2_ENGINE))
 	
 
 	for node in get_tree().get_nodes_in_group("dev_teleport"):
@@ -136,7 +193,7 @@ func _refresh() -> void:
 
 	_add_command(
 		_utils,
-		"Player Strength: " + ("ON" if strength_enabled else "OFF"),
+		"Strength: " + ("ON" if strength_enabled else "OFF"),
 		_toggle_player_strength
 	)
 
@@ -198,7 +255,7 @@ func _toggle_player_strength() -> void:
 
 	_refresh()
 
-	_status.text = "Player strength " + (
+	_status.text = "Strength " + (
 		"enabled." if enabled else "disabled."
 	)
 
