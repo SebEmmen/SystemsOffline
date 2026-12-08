@@ -1,4 +1,4 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://ds5oqhd431mlu"]
 
 [ext_resource type="Script" uid="uid://4r25cp88aqau" path="res://src/3d/Scripts/interaction_component.gd" id="1_script"]
 [ext_resource type="Texture2D" uid="uid://dtlrlnmmwvfkt" path="res://src/2d/Assets/Lore_box_layout_2.png" id="2_page_tex"]
@@ -18,12 +18,21 @@ size = Vector2(0.5, 0.707)
 [sub_resource type="BoxShape3D" id="BoxShape3D_recipepage"]
 size = Vector3(0.5, 0.04, 0.707)
 
-[node name="RecipePage" type="StaticBody3D" node_paths=PackedStringArray("object_ref")]
+[node name="RecipePage" type="StaticBody3D" unique_id=975951119 node_paths=PackedStringArray("object_ref")]
 script = ExtResource("1_script")
 object_ref = NodePath(".")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=437979602]
 mesh = SubResource("PlaneMesh_recipepage")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1175980867]
 shape = SubResource("BoxShape3D_recipepage")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=34218121]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.07106751, 0)
+light_color = Color(0.15291622, 0.34357452, 0.8246456, 1)
+light_volumetric_fog_energy = 100.0
+light_specular = 0.01
+light_bake_mode = 1
+omni_range = 0.4690419
+omni_attenuation = 0.5
