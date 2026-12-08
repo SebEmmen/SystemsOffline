@@ -506,19 +506,50 @@ layout_mode = 2
 theme_override_fonts/font = ExtResource("3_body_font")
 text = "FOV"
 
-[node name="FOVSlider" type="HSlider" parent="Modals/OptionsModal/Panel/VBox/TabContainer/Display/Grid" unique_id=1649305659]
+[node name="FOVHBox" type="HBoxContainer" parent="Modals/OptionsModal/Panel/VBox/TabContainer/Display/Grid" unique_id=177137276]
 layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 16
+
+[node name="FOVVal" type="Label" parent="Modals/OptionsModal/Panel/VBox/TabContainer/Display/Grid/FOVHBox" unique_id=1969376440]
+custom_minimum_size = Vector2(80, 0)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_body_font")
+vertical_alignment = 1
+
+[node name="FOVSlider" type="HSlider" parent="Modals/OptionsModal/Panel/VBox/TabContainer/Display/Grid/FOVHBox" unique_id=1649305659]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
 min_value = 60.0
 max_value = 110.0
 value = 60.0
 
-[node name="FOVVal" type="Label" parent="Modals/OptionsModal/Panel/VBox/TabContainer/Display/Grid/FOVSlider" unique_id=1969376440]
-layout_mode = 0
-offset_left = -32.0
-offset_top = -1.0
-offset_right = 115.0
-offset_bottom = 22.0
+[node name="BrightnessLabel" type="Label" parent="Modals/OptionsModal/Panel/VBox/TabContainer/Display/Grid" unique_id=1869613377]
+layout_mode = 2
 theme_override_fonts/font = ExtResource("3_body_font")
+text = "Brightness"
+
+[node name="BrightnessHBox" type="HBoxContainer" parent="Modals/OptionsModal/Panel/VBox/TabContainer/Display/Grid" unique_id=575199671]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 16
+
+[node name="BrightnessVal" type="Label" parent="Modals/OptionsModal/Panel/VBox/TabContainer/Display/Grid/BrightnessHBox" unique_id=1527354014]
+custom_minimum_size = Vector2(80, 0)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_body_font")
+text = "100%"
+vertical_alignment = 1
+
+[node name="BrightnessSlider" type="HSlider" parent="Modals/OptionsModal/Panel/VBox/TabContainer/Display/Grid/BrightnessHBox" unique_id=1590006265]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+min_value = 0.5
+max_value = 2.0
+step = 0.05
+value = 1.0
 
 [node name="Controls" type="MarginContainer" parent="Modals/OptionsModal/Panel/VBox/TabContainer" unique_id=1593539473]
 layout_mode = 2

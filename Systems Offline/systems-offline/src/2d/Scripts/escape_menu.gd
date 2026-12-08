@@ -44,8 +44,10 @@ extends Control
 @onready var window_mode_btn: OptionButton = $Modals/OptionsModal/Panel/VBox/TabContainer/Display/Grid/WindowModeBtn
 @onready var vsync_check: CheckBox = $Modals/OptionsModal/Panel/VBox/TabContainer/Display/Grid/VSyncCheck
 @onready var scanline_check: CheckBox = $Modals/OptionsModal/Panel/VBox/TabContainer/Display/Grid/ScanlineCheck
-@onready var fov_slider: HSlider = $Modals/OptionsModal/Panel/VBox/TabContainer/Display/Grid/FOVSlider
-@onready var fov_val_label: Label = $Modals/OptionsModal/Panel/VBox/TabContainer/Display/Grid/FOVSlider/FOVVal
+@onready var fov_slider: HSlider = $Modals/OptionsModal/Panel/VBox/TabContainer/Display/Grid/FOVHBox/FOVSlider
+@onready var fov_val_label: Label = $Modals/OptionsModal/Panel/VBox/TabContainer/Display/Grid/FOVHBox/FOVVal
+@onready var brightness_slider: HSlider = $Modals/OptionsModal/Panel/VBox/TabContainer/Display/Grid/BrightnessHBox/BrightnessSlider
+@onready var brightness_val_label: Label = $Modals/OptionsModal/Panel/VBox/TabContainer/Display/Grid/BrightnessHBox/BrightnessVal
 # State
 enum ConfirmAction { NONE, RETURN_TO_MAIN_MENU, QUIT_GAME }
 var pending_confirm_action: ConfirmAction = ConfirmAction.NONE
@@ -123,6 +125,7 @@ func _setup_connections() -> void:
 	vsync_check.toggled.connect(_on_vsync_toggled)
 	scanline_check.toggled.connect(_on_scanline_toggled)
 	fov_slider.value_changed.connect(_on_fov_changed)
+	brightness_slider.value_changed.connect(_on_brightness_changed)
 	$Modals/OptionsModal/Panel/VBox/Footer/SaveSettingsBtn.pressed.connect(_save_settings)
 
 func _attach_sound_feedback(node: Node) -> void:
@@ -316,7 +319,8 @@ func _save_settings() -> void:
 		"window_mode": window_mode_btn.selected,
 		"vsync": vsync_check.button_pressed,
 		"scanline": scanline_check.button_pressed,
-		"fov": fov_slider.value
+		"fov": fov_slider.value,
+		"brightness": brightness_slider.value
 	}
 	var file = FileAccess.open(SETTINGS_FILE, FileAccess.WRITE)
 	if file:
@@ -333,6 +337,9 @@ func _load_settings() -> void:
 	scanline_check.button_pressed = true
 	fov_slider.value = 75.0
 	_on_fov_changed(75.0)
+	brightness_slider.set_value_no_signal(1.0)
+	brightness_val_label.text = "100%"
+	_apply_brightness(1.0)
 
 	if not FileAccess.file_exists(SETTINGS_FILE):
 		return
@@ -359,8 +366,60 @@ func _load_settings() -> void:
 		if parsed.has("fov"):
 			fov_slider.value = parsed["fov"]
 			_on_fov_changed(parsed["fov"])
+		if parsed.has("brightness"):
+			var brightness := clampf(
+				float(parsed["brightness"]), 0.5, 2.0
+			)
+
+			brightness_slider.set_value_no_signal(brightness)
+			brightness_val_label.text = "%d%%" % roundi(brightness * 100.0)
+			_apply_brightness(brightness)
 
 func _get_player() -> CharacterBody3D:
 	if ui_manager and ui_manager.player:
 		return ui_manager.player
 	return get_tree().get_first_node_in_group("player") as CharacterBody3D
+	
+func _on_brightness_changed(value: float) -> void:
+	brightness_val_label.text = "%d%%" % roundi(value * 100.0)
+
+	_apply_brightness(value)
+	_save_brightness(value)
+
+func _apply_brightness(value: float) -> void:
+	var world := get_viewport().find_world_3d()
+
+	if world == null:
+		return
+
+	var environment := world.environment
+
+	if environment == null:
+		return
+
+	environment.adjustment_enabled = true
+	environment.adjustment_brightness = value
+
+
+func _save_brightness(value: float) -> void:
+	var data: Dictionary = {}
+
+	if FileAccess.file_exists(SETTINGS_FILE):
+		var file := FileAccess.open(SETTINGS_FILE, FileAccess.READ)
+
+		if file:
+			var parsed = JSON.parse_string(file.get_as_text())
+			file.close()
+
+			if parsed is Dictionary:
+				data = parsed
+
+	data["brightness"] = value
+
+	var file := FileAccess.open(SETTINGS_FILE, FileAccess.WRITE)
+
+	if file:
+		file.store_string(JSON.stringify(data, "\t"))
+		file.close()
+	else:
+		push_warning("Could not save brightness setting.")
