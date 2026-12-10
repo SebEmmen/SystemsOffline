@@ -16,14 +16,14 @@ func _enter_tree() -> void:
 func _process(_delta: float) -> void:
 	if not Engine.is_editor_hint():
 		return
-
+	var key: Node3D = get_node_or_null("AnimatedKey")
 	if not preview_enabled:
-		var key := get_node_or_null("AnimatedKey")
+		key = get_node_or_null("AnimatedKey")
 		if key:
 			key.hide()
 		return
 
-	var key: Node3D = get_node_or_null("AnimatedKey")
+	
 
 	if key == null:
 		return

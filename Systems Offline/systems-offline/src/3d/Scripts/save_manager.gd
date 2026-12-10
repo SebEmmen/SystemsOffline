@@ -193,17 +193,6 @@ func load_game() -> void:
 	var dialogue_data = save_data.get("played_dialogues", {})
 	played_dialogues = dialogue_data if dialogue_data is Dictionary else {}
 
-	dial_puzzle_completed = save_data.get(
-		"dial_puzzle_completed", false
-	)
-
-	_puzzles_from_json(
-		save_data.get("puzzles", {})
-	)
-
-	_multitool_from_json(
-		save_data.get("multitool", {})
-	)
 
 	# ----------------------------------------------
 	# QUEST MANAGER: Restore quest progress.
@@ -396,14 +385,7 @@ func return_from_subscene() -> void:
 # --------------------------------------------------
 
 func reset_progress() -> void:
-	push_warning("[SaveManager] RESET PROGRESS CALLED!")
-
-	print("======= RESET PROGRESS =======")
-	print("Changing room: ", is_changing_room)
-	print("Multitool before reset: ", multitool)
-	print("Puzzles before reset: ", puzzles)
-
-	print_stack()
+	print("[SaveManager] Resetting game progress...")
 
 	# Never reset progression during a room transition.
 	if is_changing_room:
@@ -696,25 +678,28 @@ func _reset_fov_setting() -> void:
 # NEW GAME
 # --------------------------------------------------
 
-func initialize_new_game() -> void:
+func initialize_new_game() -> bool:
 	if is_changing_room:
 		push_error(
 			"[SaveManager] Cannot initialize a new game during room transition!"
 		)
-		print_stack()
-		return
+		return false
 
 	reset_progress()
 	_reset_fov_setting()
 
+	return true
+
 
 func new_game() -> void:
-	initialize_new_game()
+	if not initialize_new_game():
+		return
 
 	play_opening_cinematic = true
-	print("SaveManager: Opening cinematic enabled!")
+	print("[SaveManager] Opening cinematic enabled!")
 
 	get_tree().change_scene_to_file(INTRO_CUTSCENE)
+
 
 
 func finish_cutscene() -> void:

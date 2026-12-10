@@ -769,7 +769,7 @@ func load_journal() -> void:
 	)
 
 	if saved_tab >= JournalTab.BIRDS and saved_tab <= JournalTab.NOTES:
-		current_tab = saved_tab
+		current_tab = saved_tab as JournalTab
 
 	current_spread = tab_spreads[current_tab]
 

@@ -45,22 +45,36 @@ func _ready() -> void:
 	set_viewpoint(0, true)
 
 func _load_room1() -> void:
-	var room_res = load("res://src/3d/Scenes/rooms/Room1.tscn") as PackedScene
+	var room_path := "res://src/3d/Scenes/rooms/Room1.tscn"
+
+	var room_res := load(room_path) as PackedScene
+
 	if not room_res:
-		push_error("Room1Panorama: Failed to load Room1.tscn")
+		push_error("[PANORAMA] Failed to load Room1")
 		return
 
-	var room_instance = room_res.instantiate()
+	var room_instance := room_res.instantiate()
 
-	# Remove player controller, HUD, UI managers, and inactive transition cameras
-	# so that Room 1 acts purely as a pristine 3D background world
-	for child_name in ["ProtoController", "HUD", "UI_Manger", "TransitionCamera"]:
+	# Remove unnecessary gameplay nodes.
+	for child_name in [
+		"ProtoController",
+		"HUD",
+		"UI_Manger",
+		"TransitionCamera"
+	]:
 		var node = room_instance.get_node_or_null(child_name)
+
 		if node:
 			room_instance.remove_child(node)
-			node.queue_free()
+			node.free()
+
+	# Disable physics before entering the scene tree.
+	_disable_collisions(room_instance)
 
 	add_child(room_instance)
+	camera.make_current()
+
+	print("[PANORAMA] Room successfully added")
 
 func _process(delta: float) -> void:
 	sweep_time += delta
@@ -117,3 +131,31 @@ func next_viewpoint() -> String:
 
 func get_current_view_name() -> String:
 	return VIEWPOINTS[current_view_index]["name"]
+
+
+func _disable_collisions(node: Node) -> void:
+	# Prevent physics objects from falling.
+	if node is RigidBody3D:
+		node.freeze = true
+		node.gravity_scale = 0.0
+		node.linear_velocity = Vector3.ZERO
+		node.angular_velocity = Vector3.ZERO
+
+	# Disable gameplay detection areas.
+	if node is Area3D:
+		node.monitoring = false
+		node.monitorable = false
+
+	# Disable collisions.
+	if node is CollisionShape3D:
+		node.disabled = true
+
+	elif node is CollisionPolygon3D:
+		node.disabled = true
+
+	if node is CollisionObject3D:
+		node.collision_layer = 0
+		node.collision_mask = 0
+
+	for child in node.get_children():
+		_disable_collisions(child)

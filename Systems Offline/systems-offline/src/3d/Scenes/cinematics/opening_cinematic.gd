@@ -89,14 +89,14 @@ func rotate_player(target_rotation: float, left: bool) -> void:
 	camera_tween.set_trans(Tween.TRANS_EXPO)
 	camera_tween.set_ease(Tween.EASE_IN_OUT)
 	var current_rotation: float = player.rotation.y
-	var angle_difference := wrapf(target_rotation - current_rotation, -PI, PI)
+	var ang_difference := wrapf(target_rotation - current_rotation, -PI, PI)
 	if left:
-		if angle_difference < 0.0:
-			angle_difference += TAU
+		if ang_difference < 0.0:
+			ang_difference += TAU
 	else:
-		if angle_difference > 0.0:
-			angle_difference -= TAU
-	camera_tween.tween_property(player, "rotation:y", current_rotation + angle_difference, turn_duration)
+		if ang_difference > 0.0:
+			ang_difference -= TAU
+	camera_tween.tween_property(player, "rotation:y", current_rotation + ang_difference, turn_duration)
 
 func finish_cinematic() -> void:
 	if camera_tween and camera_tween.is_valid():

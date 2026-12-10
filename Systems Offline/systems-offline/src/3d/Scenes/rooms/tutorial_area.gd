@@ -1,4 +1,3 @@
-
 extends Area3D
 
 @export_group("Tutorial Key")
@@ -13,11 +12,19 @@ var check_timer: float = 0.0
 
 
 func _ready() -> void:
+	# Do not initialize gameplay logic in the panorama.
+	if not monitoring:
+		set_physics_process(false)
+		return
+
 	body_entered.connect(_on_body_entered)
 	body_exited.connect(_on_body_exited)
 
 	# Detect the player if they spawn inside the area.
 	await get_tree().physics_frame
+
+	if not monitoring:
+		return
 
 	for body in get_overlapping_bodies():
 		if body.is_in_group("player"):
@@ -26,13 +33,14 @@ func _ready() -> void:
 
 
 func _physics_process(delta: float) -> void:
-	if tutorial_key == null:
+	# Disable key respawning when monitoring is disabled.
+	if not monitoring:
 		return
 
-	# Do not respawn a key that has been picked up.
 	if not is_instance_valid(tutorial_key):
 		return
 
+	# Do not respawn a key that has been picked up.
 	if tutorial_key.get("is_picked_up") == true:
 		return
 
@@ -66,6 +74,12 @@ func is_key_inside_area() -> bool:
 
 
 func respawn_key() -> void:
+	if not monitoring:
+		return
+
+	if not is_instance_valid(tutorial_key):
+		return
+
 	var box: BoxShape3D = collision_shape.shape
 
 	var respawn_position: Vector3 = collision_shape.to_global(
@@ -90,11 +104,17 @@ func respawn_key() -> void:
 
 
 func _on_body_entered(body: Node3D) -> void:
+	if not monitoring:
+		return
+
 	if body.is_in_group("player"):
 		player_was_inside = true
 
 
 func _on_body_exited(body: Node3D) -> void:
+	if not monitoring:
+		return
+
 	if not body.is_in_group("player"):
 		return
 

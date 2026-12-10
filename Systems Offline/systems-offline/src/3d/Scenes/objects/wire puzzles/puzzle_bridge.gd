@@ -92,6 +92,8 @@ func _on_end_input_event(
 	if not (event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed):
 		return
 	
+	var hit = _mouse_plane_hit()
+	
 	if is_bridged:
 		if not allow_unplug:
 			return
@@ -100,13 +102,13 @@ func _on_end_input_event(
 		unplug()
 		
 		# 2. Immediately grab and start dragging it!
-		var hit = _mouse_plane_hit()
+		hit = _mouse_plane_hit()
 		_grab_offset = (global_position - (hit as Vector3)) if hit != null else Vector3.ZERO
 		is_dragging = true
 		is_returning = false
 		return
 
-	var hit = _mouse_plane_hit()
+	hit = _mouse_plane_hit()
 	_grab_offset = (global_position - (hit as Vector3)) if hit != null else Vector3.ZERO
 
 	is_dragging = true

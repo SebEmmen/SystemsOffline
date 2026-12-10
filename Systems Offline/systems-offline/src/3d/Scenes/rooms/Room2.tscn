@@ -2606,13 +2606,6 @@ transition_camera = NodePath("../../TransitionCamera")
 [node name="DirectionalLight3D" parent="Lab/WirePuzzleLab" index="0" unique_id=945246277]
 visible = false
 
-[node name="SpotLight3D" type="SpotLight3D" parent="Lab/WirePuzzleLab/Camera3D" parent_id_path=PackedInt32Array(1572411848, 1949223603) index="0" unique_id=1538065815]
-light_color = Color(0, 0.16578072, 0, 1)
-light_energy = 5.323
-spot_range = 1.324
-spot_attenuation = 0.0
-spot_angle = 66.26
-
 [node name="PuzzleBridgeLong" parent="Lab/WirePuzzleLab/LabPuzzle/Connection Pieces" parent_id_path=PackedInt32Array(1572411848, 236093318) index="0" unique_id=198424580]
 transform = Transform3D(0.9999999, 0, 0, 3.5527137e-15, 0.9999999, 0, 0, 0, 0.9999999, -4.3176746, -0.1428833, 1.0440216)
 
@@ -2641,7 +2634,7 @@ transform = Transform3D(-6.119594e-09, 0, -0.14, 0, 0.14, 0, 0.14, 0, -6.119594e
 [node name="Mixer" parent="Lab" unique_id=118773802 instance=ExtResource("119_xwede")]
 transform = Transform3D(-0.003000636, 0, 0.09995497, 0, 0.1, 0, -0.09995497, 0, -0.003000636, -2.5685983, 1.0856873, 5.554019)
 
-[node name="Cirkel_005" parent="Lab/Mixer/Mixer-Lab" parent_id_path=PackedInt32Array(118773802, 551446312) index="3" unique_id=1330009360]
+[node name="Cirkel_005" parent="Lab/Mixer/Mixer-Lab" parent_id_path=PackedInt32Array(118773802, 551446312) index="3" unique_id=1983397908]
 transform = Transform3D(7.0000014, 0, 0, 0, 7, 0, 0, 0, 7.0000014, -0.0019264221, 0.052880287, 0.063840866)
 
 [node name="MixerBeaker" parent="Lab/Mixer/OutputBeaker" parent_id_path=PackedInt32Array(118773802, 173122447) index="0" unique_id=853824722]
@@ -2993,10 +2986,9 @@ lore_data = ExtResource("87_l66y6")
 transform = Transform3D(-3.496881e-08, 0.79999316, 0.0033130553, -0.8, -3.4969112e-08, -1.110223e-17, 1.4481824e-10, -0.0033130553, 0.79999316, 16.09073, 2.0523052, -0.5909004)
 visible = false
 
-[node name="MonitorScreen" parent="Engine Room/EngineFuel Poster" index="1" unique_id=1106340316 node_paths=PackedStringArray("inspect_camera", "human_language_screen", "monitor_spotlight", "player", "player_camera", "transition_camera")]
+[node name="MonitorScreen" parent="Engine Room/EngineFuel Poster" index="1" unique_id=1106340316 node_paths=PackedStringArray("inspect_camera", "human_language_screen", "player", "player_camera", "transition_camera")]
 inspect_camera = NodePath("../Camera3D")
 human_language_screen = NodePath("Screen Human Language")
-monitor_spotlight = NodePath("OmniLight3D")
 player = NodePath("../../../ProtoController")
 player_camera = NodePath("../../../ProtoController/Head/Camera3D")
 transition_camera = NodePath("../../../TransitionCamera")
@@ -3026,15 +3018,6 @@ Sodium Bicarbonate +
 Glucopyranoside"
 font_size = 1500
 
-[node name="OmniLight3D" type="OmniLight3D" parent="Engine Room/EngineFuel Poster/MonitorScreen" index="13" unique_id=989636616]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.1909516e-09, 1.5577682, -0.2716852)
-light_color = Color(0.68396026, 0.7890422, 1, 1)
-light_energy = 2.0
-light_volumetric_fog_energy = 5.0
-light_specular = 0.1
-omni_range = 1.4779292
-omni_attenuation = 0.5
-
 [node name="FloorWithHole" parent="Engine Room" unique_id=2103590163 instance=ExtResource("22_md5ph")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18, 0, 6)
 
@@ -3060,6 +3043,12 @@ mesh = SubResource("PlaneMesh_bv1ac")
 multitool_piece = NodePath("../../../eye middle lit")
 transition_camera = NodePath("../../../TransitionCameraAfterGame")
 
+[node name="PanelContainer" parent="Engine Room/UpgradeScreenEngine/Final_Power up device/MainScreen/EngineUpgradePuzzle" index="5" unique_id=838022944]
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+
 [node name="OmniLight3D" type="OmniLight3D" parent="Engine Room/UpgradeScreenEngine/Final_Power up device" index="19" unique_id=17043312]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.1909516e-09, 1.5850143, -0.2716852)
 light_color = Color(0.68396026, 0.7890422, 1, 1)
@@ -3073,12 +3062,13 @@ omni_attenuation = 0.5
 transform = Transform3D(-6.9140526e-08, -3.333333, -1.2825531e-07, 1.5817509, -1.4570462e-07, 2.9341393, -2.9341393, 0, 1.5817509, -3.7664185, -0.80300903, -6.1717453)
 visible = false
 script = ExtResource("86_2xh2h")
-multitool_part = 3
-multitool_id = "strength_upgrade"
-required_puzzle_id = "engine_upgrade"
+multitool_part = 0
+multitool_id = ""
+required_puzzle_id = ""
 player = NodePath("../../../ProtoController")
 player_camera = NodePath("../../../TransitionCamera")
 transition_camera = NodePath("../../../ProtoController/Head/Camera3D")
+item_data = null
 
 [node name="TransitionCameraAfterGame" type="Camera3D" parent="Engine Room/UpgradeScreenEngine" unique_id=1652576972]
 transform = Transform3D(-2.4360403e-07, -5.3851, 3.9300296, 5.5730104, 2.1568122, 2.9553597, -3.6586869, 3.285315, 4.5016828, -2.3298254, 2.4414139, -2.872528)
@@ -3091,14 +3081,6 @@ transition_camera = NodePath("../../TransitionCamera")
 
 [node name="DirectionalLight3D" parent="Engine Room/WiresEnginePuzzle" index="0" unique_id=650734527]
 visible = false
-
-[node name="SpotLight3D" type="SpotLight3D" parent="Engine Room/WiresEnginePuzzle/Camera3D" parent_id_path=PackedInt32Array(85002442, 847107072) index="0" unique_id=2110521414]
-transform = Transform3D(1, 0, 3.469447e-18, 0, 1.0000001, -1.5214294e-18, 0, -1.5214294e-18, 1.0000001, 0, 0, 0)
-light_color = Color(0.39607844, 0.101960786, 0.015686275, 1)
-light_energy = 4.0
-spot_range = 1.3795378
-spot_attenuation = 0.0
-spot_angle = 33.515045
 
 [node name="PuzzleBridgeBend" parent="Engine Room/WiresEnginePuzzle/Engine Puzzle/Wire space big/Bridge Pieces" parent_id_path=PackedInt32Array(85002442, 570149675) index="0" unique_id=1091126329]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.2848425, -0.4052124, 4.644699)
@@ -3116,22 +3098,15 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.0212564, -0.39234924, -2.8
 visible = true
 removal_quest_event = "engine_terminal_discovered"
 
-[node name="Door" type="Node3D" parent="Engine Room" unique_id=2000211477 node_paths=PackedStringArray("left_door", "right_door", "jammed_crate", "crate_target", "jammed_sparks", "left_handle", "right_handle", "left_button_mesh", "right_button_mesh", "handle_light_on", "handle_light_off", "object_ref", "player", "player_camera", "transition_camera")]
+[node name="Door" type="Node3D" parent="Engine Room" unique_id=2000211477 node_paths=PackedStringArray("crate_target", "jammed_sparks", "handle_light_on", "handle_light_off", "object_ref", "player", "player_camera", "transition_camera")]
 transform = Transform3D(-4.3711385e-08, 0, 0.99999994, 0, 1, 0, -0.99999994, 0, -4.3711385e-08, 16.345129, 2.4789515, -7.0013423)
 script = ExtResource("50_rream")
 locked = false
 requires_strength = true
-left_door = NodePath("Final_Door left")
-right_door = NodePath("Final_Door right")
 jammed_door = true
 jammed_open_amount = 0.135
-jammed_crate = NodePath("JammedCrate")
 crate_target = NodePath("CrateTarget")
 jammed_sparks = [NodePath("JammedEffects/SparksLeft"), null]
-left_handle = NodePath("Final_Door left/Final_Door handle2")
-right_handle = NodePath("Final_Door right/Final_Door handle")
-left_button_mesh = NodePath("Final_Door left/Final_Door handle2/Cylinder")
-right_button_mesh = NodePath("Final_Door right/Final_Door handle/Cylinder")
 handle_light_on = [NodePath("Final_Door left/Final_Door handle2/Handle Light On"), NodePath("Final_Door right/Final_Door handle/Handle Light On")]
 handle_light_off = [NodePath("Final_Door left/Final_Door handle2/Handle Light Off"), NodePath("Final_Door right/Final_Door handle/Handle Light Off")]
 object_ref = NodePath(".")
@@ -3156,7 +3131,7 @@ transform = Transform3D(3, 0, 0, 0, -1.3113416e-07, -3, 0, 3, -1.3113416e-07, 0,
 [node name="Final_Door handle2" parent="Engine Room/Door/Final_Door left" unique_id=2041671739 instance=ExtResource("54_5dthn")]
 transform = Transform3D(-1, 8.742278e-08, 0, -8.742278e-08, -1, 0, -3.3881318e-21, 0, 1, 0, -0.21, 0)
 
-[node name="Cylinder" parent="Engine Room/Door/Final_Door left/Final_Door handle2" index="0" unique_id=1135706331]
+[node name="Cylinder" parent="Engine Room/Door/Final_Door left/Final_Door handle2" index="0" unique_id=73950578]
 transform = Transform3D(0.08450177, -4.440892e-16, -3.1763736e-22, 0, 0.03360359, 0, -2.1175824e-22, -2.220446e-16, 0.08450177, 0.5418905, -0.026178345, -0.0194149)
 
 [node name="MeshInstance3D" type="StaticBody3D" parent="Engine Room/Door/Final_Door left/Final_Door handle2" unique_id=1725699534 node_paths=PackedStringArray("sliding_door")]

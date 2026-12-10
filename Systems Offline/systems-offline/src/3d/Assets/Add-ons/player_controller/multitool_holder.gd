@@ -324,12 +324,6 @@ func _setup_upgrade_materials() -> void:
 
 		upgrade_materials.append(mat)
 
-		if mat == null:
-			push_warning(
-				"[MULTITOOL] Missing shader material for: "
-				+ str(upgrade)
-			)
-
 
 # ---------------------------------
 # UPGRADE VISIBILITY

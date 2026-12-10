@@ -1,3 +1,4 @@
+@tool
 class_name RebootComponent
 extends InspectComponent
 
@@ -18,6 +19,9 @@ var _completed: bool = false
 
 
 func _ready() -> void:
+	if Engine.is_editor_hint():
+		return
+
 	monitor_entered.connect(update_availability)
 	monitor_exited.connect(update_availability)
 	_setup_audio_players()
@@ -47,6 +51,9 @@ func _ready() -> void:
 # --------------------------------------------------
 
 func _setup_viewport_texture() -> void:
+	if Engine.is_editor_hint():
+		return
+
 	if not screen_viewport or not screen_mesh:
 		push_warning("Reboot: Missing screen or viewport!")
 		return
@@ -60,25 +67,40 @@ func _setup_viewport_texture() -> void:
 	# Make the material unique to this monitor.
 	material = material.duplicate() as Material
 
-	var screen_shader := material.next_pass as ShaderMaterial
+	var viewport_texture := screen_viewport.get_texture()
 
-	if screen_shader == null:
-		push_warning("Reboot: Missing Next Pass shader!")
+	# Direct ShaderMaterial.
+	if material is ShaderMaterial:
+		material.set_shader_parameter(
+			"screen_tex",
+			viewport_texture
+		)
+
+	# ShaderMaterial assigned as Next Pass.
+	elif material.next_pass is ShaderMaterial:
+		var screen_shader := (
+			material.next_pass.duplicate() as ShaderMaterial
+		)
+
+		material.next_pass = screen_shader
+
+		screen_shader.set_shader_parameter(
+			"screen_tex",
+			viewport_texture
+		)
+
+	# StandardMaterial3D without a shader.
+	elif material is StandardMaterial3D:
+		material.albedo_texture = viewport_texture
 		return
 
-	screen_shader = screen_shader.duplicate() as ShaderMaterial
-	material.next_pass = screen_shader
-
-	screen_mesh.set_surface_override_material(0, material)
-
-
-	screen_shader.set_shader_parameter(
-		"screen_tex",
-		screen_viewport.get_texture()
-	)
+	# Apply the unique material.
+	if screen_mesh.material_override != null:
+		screen_mesh.material_override = material
+	else:
+		screen_mesh.set_surface_override_material(0, material)
 
 	print("[Reboot] Viewport texture assigned: ", name)
-
 
 # --------------------------------------------------
 # REQUIREMENTS

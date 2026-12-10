@@ -1,3 +1,4 @@
+@tool
 class_name UnlockableComponent
 extends InteractableComponent
 
@@ -464,7 +465,7 @@ func animate_handles(push: bool) -> void:
 	await tween.finished
 
 
-func animate_doors(open: bool) -> void:
+func animate_doors(isopen: bool) -> void:
 	var tween := create_tween()
 	tween.set_parallel(true)
 	tween.set_trans(Tween.TRANS_SINE)
@@ -473,7 +474,7 @@ func animate_doors(open: bool) -> void:
 	var left_target := left_closed_position
 	var right_target := right_closed_position
 
-	if open:
+	if isopen:
 		left_target += Vector3.LEFT * slide_distance
 		right_target += Vector3.RIGHT * slide_distance
 
