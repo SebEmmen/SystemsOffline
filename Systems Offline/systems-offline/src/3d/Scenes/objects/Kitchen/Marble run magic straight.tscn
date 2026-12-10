@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://b2xvhqks7kkjv"]
+
+[ext_resource type="PackedScene" uid="uid://fx0nkoblycg7" path="res://src/3d/Assets/Kitchen/Marble run straight long magic.glb" id="1_m8ydq"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_q7cop"]
+radius = 1.0
+
+[node name="MarbleRunMagicStraight" type="Node3D" unique_id=917953720]
+
+[node name="Marble run straight long magic" parent="." unique_id=2065667406 instance=ExtResource("1_m8ydq")]
+transform = Transform3D(0.665, 0, 0, 0, 0.665, 0, 0, 0, 0.665, 0, 0, 0)
+
+[node name="Cylinder_002" parent="Marble run straight long magic" index="0" unique_id=930382190]
+transform = Transform3D(1, 0, 0, 0, 10.234042, 0, 0, 0, 1, 0.024552811, 10.247304, 0)
+
+[node name="Cylinder_004" parent="Marble run straight long magic" index="1" unique_id=1867156037]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.024552811, 10.23473, 0)
+
+[node name="Cylinder_015" parent="Marble run straight long magic" index="2" unique_id=1229051541]
+transform = Transform3D(1.1957576, 0, 0, 0, 10.22285, 0, 0, 0, 1.1957576, 0.023164246, 10.230327, 0.0021691825)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=371911878]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=635790360]
+transform = Transform3D(0.79517883, 0, 0, 0, 6.7981954, 0, 0, 0, 0.79517883, 0.015404224, 6.8031673, 0.0014425064)
+shape = SubResource("CylinderShape3D_q7cop")
+
+[editable path="Marble run straight long magic"]
