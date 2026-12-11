@@ -860,6 +860,9 @@ func update_navigation_buttons() -> void:
 				next_button.tooltip_text = "Unread quest on later pages"
 	
 func _on_quest_progress_changed() -> void:
+	if updating_pages:
+		return
+
 	if current_tab != JournalTab.QUESTS:
 		return
 
@@ -870,6 +873,7 @@ func _on_quest_progress_changed() -> void:
 	)
 
 	tab_spreads[current_tab] = current_spread
+
 	update_pages()
 	
 	
@@ -949,31 +953,97 @@ func add_quest_to_page(quest_id: String, container: Control) -> void:
 	_fit_quest_page.call_deferred(scroll, vbox, title, status, description, objectives)
 
 
-func _fit_quest_page(
-	scroll: ScrollContainer,
-	vbox: VBoxContainer,
-	title: Label,
-	status: Label,
-	description: Label,
-	objectives: VBoxContainer
-) -> void:
-	# Try progressively smaller fonts; keep scrolling as a fallback.
-	for body_size in range(23, 19, -1):
-		if not is_instance_valid(scroll) or not scroll.is_inside_tree() or not scroll.is_visible_in_tree():
-			return
-		title.add_theme_font_size_override("font_size", body_size + 7)
-		status.add_theme_font_size_override("font_size", body_size - 5)
-		description.add_theme_font_size_override("font_size", body_size)
-		for objective in objectives.get_children():
-			objective.add_theme_font_size_override("normal_font_size", body_size)
+func _fit_quest_page(page_id: int) -> void:
+	if not is_instance_id_valid(page_id):
+		return
 
-		# Wait for wrapping and container minimum sizes to update.
-		await get_tree().process_frame
-		await get_tree().process_frame
-		if not is_instance_valid(scroll) or not scroll.is_inside_tree() or not scroll.is_visible_in_tree():
+	var quest_page := instance_from_id(page_id) as Control
+
+	if not _is_quest_page_valid(quest_page):
+		return
+
+	var scroll := quest_page.get_node_or_null(
+		"MarginContainer/ScrollContainer"
+	) as ScrollContainer
+
+	if not is_instance_valid(scroll):
+		return
+
+	var vbox := scroll.get_node_or_null(
+		"VBoxContainer"
+	) as VBoxContainer
+
+	if not is_instance_valid(vbox):
+		return
+
+	if vbox.get_child_count() < 5:
+		return
+
+	var title := vbox.get_child(0) as Label
+	var status := vbox.get_child(1) as Label
+	var description := vbox.get_child(3) as Label
+	var objectives := vbox.get_node_or_null(
+		"Objectives"
+	) as VBoxContainer
+
+	if not title or not status or not description or not objectives:
+		return
+
+	# Try progressively smaller fonts.
+	# Keep scrolling as a fallback.
+	for body_size in range(23, 19, -1):
+		if not _is_quest_page_valid(quest_page):
 			return
+
+		title.add_theme_font_size_override(
+			"font_size", body_size + 7
+		)
+
+		status.add_theme_font_size_override(
+			"font_size", body_size - 5
+		)
+
+		description.add_theme_font_size_override(
+			"font_size", body_size
+		)
+
+		for objective in objectives.get_children():
+			objective.add_theme_font_size_override(
+				"normal_font_size", body_size
+			)
+
+		# Wait for the container layout to update.
+		await get_tree().process_frame
+
+		if not _is_quest_page_valid(quest_page):
+			return
+
+		await get_tree().process_frame
+
+		if not _is_quest_page_valid(quest_page):
+			return
+
 		if vbox.get_combined_minimum_size().y <= scroll.size.y:
 			return
+
+
+func _is_quest_page_valid(page: Variant) -> bool:
+	if not is_instance_valid(page):
+		return false
+
+	if not page is Control:
+		return false
+
+	if page.is_queued_for_deletion():
+		return false
+
+	if not page.is_inside_tree():
+		return false
+
+	if not page.is_visible_in_tree():
+		return false
+
+	return true
 
 
 # --------------------------------------------------

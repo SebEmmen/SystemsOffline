@@ -2439,6 +2439,15 @@ transform = Transform3D(-3.059797e-08, 0, 0.7, 0, 0.7, 0, -0.7, 0, -3.059797e-08
 [node name="Platform" parent="CommsRoom" unique_id=831807862 instance=ExtResource("32_eivic")]
 transform = Transform3D(0.6, 0, 0, 0, 0.5, 0, 0, 0, 0.6, -8.25, -0.03, -72.3)
 
+[node name="StaticBody3D" parent="CommsRoom/Platform/Final_Typewriter on platform" parent_id_path=PackedInt32Array(831807862, 1583203850) index="1" unique_id=839860572]
+transform = Transform3D(0.943985, -1.4177037e-09, -0.0053268853, 1.186377e-09, 1.133, 9.120962e-10, 0.0053268853, -1.1027262e-09, 0.943985, 0, -5.4186035e-07, 0)
+
+[node name="StaticBody3D" parent="CommsRoom/Platform/Final_Side table of middle platform/Cube" parent_id_path=PackedInt32Array(831807862, 680054846, 1044202546) index="0" unique_id=1360301576]
+transform = Transform3D(0.944, 0, 0, 0, 1.133, 0, 0, 0, 0.944, 0, 0, 0)
+
+[node name="StaticBody3D" parent="CommsRoom/Platform/Final_Side table of middle platform2/Cube" parent_id_path=PackedInt32Array(831807862, 2028028120, 1044202546) index="0" unique_id=837580377]
+transform = Transform3D(0.944, 0, 0, 0, 1.133, 0, 0, 0, 0.944, 0, 0, 0)
+
 [node name="Camera3D" parent="CommsRoom/Platform/Monitor" parent_id_path=PackedInt32Array(831807862, 607349523) index="2" unique_id=1798643876]
 transform = Transform3D(-0.6378046, -1.0393207, 1.136132, 0, 1.475688, 1.3499428, -1.5397997, 0.43049985, -0.47060028, 2.248128, 3.3041801, 1.9894943)
 
@@ -3732,6 +3741,9 @@ player_camera = NodePath("../../../ProtoController/Head/Camera3D")
 transition_camera = NodePath("../../../TransitionCamera")
 quest_event_id = "elevator_discovered"
 
+[node name="Cube_003" parent="Elevator Room/Reboot/MonitorScreen" index="3" unique_id=2121613414]
+surface_material_override/0 = null
+
 [node name="RebootScreen" parent="Elevator Room/Reboot/MonitorScreen" index="9" unique_id=1604464448]
 mesh = SubResource("PlaneMesh_a7fuv")
 
@@ -4646,6 +4658,27 @@ transform = Transform3D(-0.0015487225, -0.22299181, -0.08872571, 0.23996344, -1.
 [editable path="CommsRoom/WirePuzzleTest/Wire Puzzle Comms/Wire 1/Beginning On"]
 [editable path="CommsRoom/Platform"]
 [editable path="CommsRoom/Platform/Final_Platform comms2"]
+[editable path="CommsRoom/Platform/Final_Typewriter on platform"]
+[editable path="CommsRoom/Platform/Final_Typewriter on platform/Final_Typewriter on platform"]
+[editable path="CommsRoom/Platform/Final_Typewriter on platform/Final_Keys for typewriter on plaatform"]
+[editable path="CommsRoom/Platform/Final_Typewriter on platform/Final_Keys for typewriter on plaatform2"]
+[editable path="CommsRoom/Platform/Final_Typewriter on platform/Final_Keys for typewriter on plaatform3"]
+[editable path="CommsRoom/Platform/Final_Typewriter on platform/Final_Keys for typewriter on plaatform4"]
+[editable path="CommsRoom/Platform/Final_Typewriter on platform/Final_Keys for typewriter on plaatform5"]
+[editable path="CommsRoom/Platform/Final_Typewriter on platform/Final_Keys for typewriter on plaatform6"]
+[editable path="CommsRoom/Platform/Final_Typewriter on platform/Final_Keys for typewriter on plaatform7"]
+[editable path="CommsRoom/Platform/Final_Typewriter on platform/Final_Keys for typewriter on plaatform8"]
+[editable path="CommsRoom/Platform/Final_Typewriter on platform/Final_Keys for typewriter on plaatform9"]
+[editable path="CommsRoom/Platform/Final_Typewriter on platform/Final_Keys for typewriter on plaatform10"]
+[editable path="CommsRoom/Platform/Final_Typewriter on platform/Final_Keys for typewriter on plaatform11"]
+[editable path="CommsRoom/Platform/Final_Typewriter on platform/Final_Keys for typewriter on plaatform12"]
+[editable path="CommsRoom/Platform/Final_Typewriter on platform/Final_Keys for typewriter on plaatform13"]
+[editable path="CommsRoom/Platform/Final_Typewriter on platform/Final_Keys for typewriter on plaatform14"]
+[editable path="CommsRoom/Platform/Final_Typewriter on platform/Final_Keys for typewriter on plaatform15"]
+[editable path="CommsRoom/Platform/Final_Typewriter on platform/Final_Keys for typewriter on plaatform16"]
+[editable path="CommsRoom/Platform/Final_Typewriter on platform/Final_Keys for typewriter on plaatform17"]
+[editable path="CommsRoom/Platform/Final_Typewriter on platform/Final_Keys for typewriter on plaatform18"]
+[editable path="CommsRoom/Platform/Final_Typewriter on platform/Final_Keys for typewriter on plaatform19"]
 [editable path="CommsRoom/Platform/Final_Side table of middle platform"]
 [editable path="CommsRoom/Platform/Final_Side table of middle platform2"]
 [editable path="CommsRoom/Platform/Monitor"]

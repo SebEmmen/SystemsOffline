@@ -185,6 +185,7 @@ var controls_enabled := true
 func _ready() -> void:
 	_setup_audio_players()
 	check_input_mappings()
+	debug_collision_scales.call_deferred()
 	arm.visible = arm_show
 	look_rotation.y = rotation.y
 	look_rotation.x = head.rotation.x
@@ -721,3 +722,49 @@ func _snap_up_stairs_check(delta) -> bool:
 		#_saved_camera_global_pos = %CameraSmooth.global_position
 
 #endregion
+
+
+
+
+
+
+func debug_collision_scales(node: Node = null) -> void:
+	if node == null:
+		node = get_tree().current_scene
+
+	if not is_instance_valid(node):
+		return
+
+	if node is StaticBody3D:
+		var body := node as StaticBody3D
+		var s: Vector3 = body.global_transform.basis.get_scale().abs()
+
+		if not (
+			is_equal_approx(s.x, s.y)
+			and is_equal_approx(s.y, s.z)
+		):
+			print("\n================================")
+			print("[COLLISION SCALE] ", body.get_path())
+			print("Instance ID: ", body.get_instance_id())
+			print("Global scale: ", s)
+			print("--------------------------------")
+
+			var parent: Node = body
+
+			while parent != null:
+				if parent is Node3D:
+					var parent_3d := parent as Node3D
+
+					print(
+						parent_3d.name,
+						" | Local: ", parent_3d.scale,
+						" | Global: ",
+						parent_3d.global_transform.basis.get_scale()
+					)
+
+				parent = parent.get_parent()
+
+			print("================================\n")
+
+	for child in node.get_children():
+		debug_collision_scales(child)
