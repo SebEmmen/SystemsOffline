@@ -5,10 +5,7 @@ extends Node
 
 signal inventory_update 
 
-var binoculars: ItemData = preload("res://src/3d/Resources/Binoculars.tres")
-
 func _ready() -> void:
-	add_item(binoculars)
 	tutorial = 2
 
 func add_item(item_data: ItemData) -> void:
