@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://ctn3qvntjp3ie"]
+
+[ext_resource type="PackedScene" uid="uid://bvstbhhyskehw" path="res://src/3d/Assets/Storage/Diamond.glb" id="1_bhp1w"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_tc1hi"]
+size = Vector3(0.2, 0.111248545, 0.2)
+
+[node name="Diamant" type="Node3D" unique_id=1366509757]
+
+[node name="Diamond" parent="." unique_id=1381451664 instance=ExtResource("1_bhp1w")]
+transform = Transform3D(3.415, 0, 0, 0, 3.415, 0, 0, 0, 3.415, 0, 0, 0)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=669708783]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=980322556]
+transform = Transform3D(3.415, 0, 0, 0, 3.415, 0, 0, 0, 3.415, 0, -0.057630602, 0)
+shape = SubResource("BoxShape3D_tc1hi")
+
+[editable path="Diamond"]

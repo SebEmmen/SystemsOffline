@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://cpg56mychm473"]
+
+[ext_resource type="PackedScene" uid="uid://dp10d2la0i6yo" path="res://src/3d/Assets/Storage/Toilet brush.glb" id="1_k6gjx"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_maq0m"]
+size = Vector3(7.754983, 8.451902, 7.754983)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_bky6h"]
+size = Vector3(1.6208299, 20.609371, 1.6208299)
+
+[node name="Toiletbrush" type="Node3D" unique_id=1457383168]
+
+[node name="Toilet brush" parent="." unique_id=1228045260 instance=ExtResource("1_k6gjx")]
+transform = Transform3D(0.12, 0, 0, 0, 0.12, 0, 0, 0, 0.12, 0, 0, 0)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=1729051755]
+transform = Transform3D(0.12, 0, 0, 0, 0.12, 0, 0, 0, 0.12, 0, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=929514153]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.3841858e-07, 2.426032, 0)
+shape = SubResource("BoxShape3D_maq0m")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="StaticBody3D" unique_id=2034118881]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 16.464691, 0)
+shape = SubResource("BoxShape3D_bky6h")
+
+[editable path="Toilet brush"]
