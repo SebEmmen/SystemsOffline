@@ -103,8 +103,6 @@ func _setup_connections() -> void:
 
 	# Sector launch buttons
 	$CanvasLayer/Modals/SectorSelectModal/Panel/VBox/Grid/Sector1/HBox/LaunchBtn.pressed.connect(func(): _load_level("res://src/3d/Scenes/rooms/Room1.tscn"))
-	#$CanvasLayer/Modals/SectorSelectModal/Panel/VBox/Grid/Sector2/LaunchBtn.pressed.connect(func(): _load_level("res://src/3d/Scenes/rooms/Forest.tscn"))
-	#$CanvasLayer/Modals/SectorSelectModal/Panel/VBox/Grid/Sector3/LaunchBtn.pressed.connect(func(): _load_level("res://src/3d/Scenes/rooms/Sector3.tscn"))
 
 	# Settings controls
 	master_slider.value_changed.connect(_on_master_slider_changed)
