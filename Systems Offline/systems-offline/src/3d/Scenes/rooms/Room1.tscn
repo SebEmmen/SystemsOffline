@@ -2285,13 +2285,17 @@ player_camera = NodePath("../../../ProtoController/Head/Camera3D")
 transition_camera = NodePath("../../../TransitionCamera")
 primary_se = ExtResource("24_6lvv6")
 
-[node name="Fallen Crate With Key" parent="Tutorial Room/Crates" unique_id=1071902308 instance=ExtResource("48_o48g7")]
+[node name="Fallen Crate With Key" parent="Tutorial Room/Crates" unique_id=1071902308 node_paths=PackedStringArray("tutorial_key") instance=ExtResource("48_o48g7")]
 transform = Transform3D(1.4399979, 0.0024134517, 0, -0.0024134517, 1.4399979, 0, 0, 0, 1.4400003, 9.756282, 4.1350527, -4.6955924)
+tutorial_key = NodePath("Tutorial Key")
 
 [node name="Tutorial Key" parent="Tutorial Room/Crates/Fallen Crate With Key" index="2" unique_id=1624140816 node_paths=PackedStringArray("player")]
 transform = Transform3D(0.18234873, 0.009659481, 0.67576295, 0.07599905, 0.6951958, -0.030444942, -0.6715452, 0.08129849, 0.18004853, -0.03664595, 0.3910892, 0.041513197)
 glow_energy = 6.0
 player = NodePath("../../../../ProtoController")
+
+[node name="Marker3D" type="Marker3D" parent="Tutorial Room/Crates/Fallen Crate With Key" unique_id=604666243]
+transform = Transform3D(1, 1.0477379e-09, 0, -1.0477379e-09, 1, 0, 0, 0, 1, -1.9872046, -2.695739, 0)
 
 [node name="Shelves" type="Node" parent="Tutorial Room" unique_id=763259974]
 
