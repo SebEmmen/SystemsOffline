@@ -1,10 +1,10 @@
 extends Control
 ## Screen shown when the player finishes the alpha.
-## Show it with: get_tree().change_scene_to_file("res://alpha_end_screen.tscn")
+## Show it with: get_tree().change_scene_to_file("res://src/2d/Scenes/alpha_end_screen.tscn")
 
 @export var title_text: String = "Thanks for playing the Alpha!"
 @export_multiline var message_text: String = "You've reached the end of the current build.\nYour feedback will help shape the game, and we can't wait to show you what's next."
-@export_file("*.tscn") var main_menu_scene: String = "res://main_menu.tscn"
+@export_file("*.tscn") var main_menu_scene: String = "res://src/2d/Scenes/MainMenu.tscn"
 ## Leave empty to hide the feedback button.
 @export var feedback_url: String = ""
 @export var fade_in_time: float = 1.0
