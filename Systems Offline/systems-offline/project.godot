@@ -25,6 +25,7 @@ QuestManager="*uid://b0n8ilge2qyu4"
 DevOptions="*res://src/3d/DevOptions/dev_options.tscn"
 SceneLoader="*uid://bgstx6hqiixs4"
 SceneTransition="*uid://yoc772bd146x"
+LoadingScreen="*uid://qq0cfy0e7w0m"
 
 [debug]
 
