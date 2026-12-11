@@ -708,6 +708,10 @@ func new_game() -> void:
 
 	print("[SaveManager] Opening cinematic enabled!")
 
+	# Start loading Room1 in the background.
+	SceneLoader.preload_scene(START_SCENE)
+
+	# Play the opening cutscene.
 	var success: bool = await LoadingScreen.load_scene(
 		INTRO_CUTSCENE
 	)
@@ -717,18 +721,20 @@ func new_game() -> void:
 
 
 func finish_cutscene() -> void:
-	if LoadingScreen.is_loading():
-		return
-
 	play_opening_cinematic = true
 
-	var success: bool = await LoadingScreen.load_scene(
+	var packed_scene: PackedScene = SceneLoader.get_loaded_scene(
 		START_SCENE
+	)
+
+	var success: bool = await LoadingScreen.load_scene(
+		START_SCENE,
+		packed_scene
 	)
 
 	if not success:
 		push_error(
-			"SaveManager: Could not load start scene after cutscene!"
+			"[SaveManager] Could not load Room1!"
 		)
 
 		play_opening_cinematic = false
