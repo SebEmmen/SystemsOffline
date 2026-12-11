@@ -10,7 +10,7 @@ height = 5.774658
 [node name="Eagle flamingo_shaing head" parent="." unique_id=913765770 instance=ExtResource("1_2eqjw")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.35936058, 3.5511563, 0.23637497)
 
-[node name="Skeleton3D" parent="Eagle flamingo_shaing head/Armature" parent_id_path=PackedInt32Array(913765770, 855952481) index="0" unique_id=1430702340]
+[node name="Skeleton3D" parent="Eagle flamingo_shaing head/Armature" parent_id_path=PackedInt32Array(913765770, 1294922763) index="0" unique_id=1738808544]
 bones/0/rotation = Quaternion(-0.075797096, -0.0034323616, 0.18681353, 0.97946095)
 bones/2/rotation = Quaternion(0.0339977, 0.006464095, 0.046961255, 0.9982971)
 bones/3/rotation = Quaternion(-0.20611271, 0.5324653, 0.81171685, 0.12294004)
@@ -48,7 +48,7 @@ bones/33/scale = Vector3(1.2138233, 1.2138233, 1.2138234)
 [node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=1698464738]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=1388322206]
-transform = Transform3D(2.13, 0, 0, 0, 1, 0, 0, 0, 3.87, 0.3726306, 2.85418, 0.04726219)
+transform = Transform3D(3, 0, 0, 0, 1, 0, 0, 0, 3, 0.3726306, 2.85418, 0.04726219)
 shape = SubResource("CylinderShape3D_p1jjn")
 
 [editable path="Eagle flamingo_shaing head"]

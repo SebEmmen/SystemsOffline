@@ -34,6 +34,9 @@ enum UnlockableType{
 	set(value):
 		jammed_open_amount = value
 
+		if Engine.is_editor_hint():
+			return
+
 		if is_node_ready():
 			_update_jammed_position()
 @export var force_open_duration: float = 2
@@ -129,7 +132,11 @@ var case_lid_closed_rotation: Vector3
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	if Engine.is_editor_hint():
+		return
+
 	_setup_audio_players()
+
 
 	match unlockable_type:
 		UnlockableType.COVER:

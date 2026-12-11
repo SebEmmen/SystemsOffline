@@ -64,28 +64,71 @@ func _ready() -> void:
 # --------------------------------------------------
 
 func _setup_viewport_texture() -> void:
-	if not screen_viewport or not screen_mesh:
-		push_warning("PuzzleBox: Missing screen or viewport!")
+	if not is_instance_valid(screen_viewport) \
+	or not is_instance_valid(screen_mesh):
+		push_warning("[PuzzleBox] Missing screen or viewport!")
 		return
 
 	var material := screen_mesh.get_active_material(0)
 
 	if material == null:
-		push_warning("PuzzleBox: Missing screen material!")
+		push_warning(
+			"[PuzzleBox] Missing screen material: "
+			+ lore_puzzle_id
+		)
 		return
 
+	# Create a unique material for each puzzle box.
 	material = material.duplicate() as Material
 
-	var screen_shader := material.next_pass as ShaderMaterial
+	var screen_shader: ShaderMaterial = null
+
+	# Prefer the Next Pass shader.
+	if material.next_pass is ShaderMaterial:
+		screen_shader = (
+			material.next_pass.duplicate()
+			as ShaderMaterial
+		)
+
+		material.next_pass = screen_shader
+
+	# Otherwise, check the material itself.
+	elif material is ShaderMaterial:
+		screen_shader = material as ShaderMaterial
 
 	if screen_shader == null:
-		push_warning("PuzzleBox: Missing Next Pass shader!")
+		push_warning(
+			"[PuzzleBox] No screen shader found: "
+			+ lore_puzzle_id
+		)
 		return
 
-	screen_shader = screen_shader.duplicate() as ShaderMaterial
-	material.next_pass = screen_shader
+	if screen_shader.shader == null:
+		push_warning(
+			"[PuzzleBox] Shader resource missing: "
+			+ lore_puzzle_id
+		)
+		return
 
-	screen_mesh.set_surface_override_material(0, material)
+	# Verify that this is actually the screen shader.
+	var has_screen_texture: bool = false
+
+	for uniform in screen_shader.shader.get_shader_uniform_list():
+		if uniform.get("name") == "screen_tex":
+			has_screen_texture = true
+			break
+
+	if not has_screen_texture:
+		push_warning(
+			"[PuzzleBox] Shader has no screen_tex uniform: "
+			+ lore_puzzle_id
+		)
+		return
+
+	if screen_mesh.material_override != null:
+		screen_mesh.material_override = material
+	else:
+		screen_mesh.set_surface_override_material(0, material)
 
 	screen_viewport.render_target_update_mode = (
 		SubViewport.UPDATE_ALWAYS
@@ -96,8 +139,10 @@ func _setup_viewport_texture() -> void:
 		screen_viewport.get_texture()
 	)
 
-	print("[PuzzleBox] Viewport texture assigned: ", name)
-
+	print(
+		"[PuzzleBox] Viewport texture assigned: ",
+		lore_puzzle_id
+	)
 
 func _debug_viewport() -> void:
 	if not screen_viewport or not screen_mesh:
