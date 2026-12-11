@@ -536,38 +536,76 @@ func _return_cover() -> void:
 	tween.tween_property(wire_cover, "global_transform", cover_home, 0.6)
 
 func _open_puzzle_viewport() -> void:
+	if puzzle_overlay_scene == null:
+		push_error("[PUZZLE] No puzzle overlay scene assigned.")
+		exit_puzzle()
+		return
+
+	var scene := load(puzzle_scene) as PackedScene
+
+	if scene == null:
+		push_error("[PUZZLE] Could not load: " + puzzle_scene)
+		exit_puzzle()
+		return
+
 	puzzle_layer = puzzle_overlay_scene.instantiate()
-	puzzle_viewport = puzzle_layer.get_node(
+
+	puzzle_viewport = puzzle_layer.get_node_or_null(
 		"SubViewportContainer/SubViewport"
-	)
+	) as SubViewport
 
-	puzzle_instance = (
-		load(puzzle_scene) as PackedScene
-	).instantiate()
+	if puzzle_viewport == null:
+		push_error("[PUZZLE] SubViewport not found.")
+		exit_puzzle()
+		return
 
+	puzzle_instance = scene.instantiate()
 	puzzle_viewport.add_child(puzzle_instance)
 
 	var emitter := _find_puzzle_emitter(puzzle_instance)
 
 	if emitter == null:
 		push_error(
-			"No node with puzzle_completed found in " 
+			"[PUZZLE] No node with puzzle_completed found in "
 			+ puzzle_scene
 		)
-	else:
-		print("Connecting to puzzle script on: ", emitter.get_path())
-		emitter.puzzle_completed.connect(_on_puzzle_completed)
-		emitter.puzzle_exited.connect(exit_puzzle)
+		exit_puzzle()
+		return
 
-	# Add the bridge controls to the puzzle overlay
+	# Connect signals before entering the scene tree.
+	print("[PUZZLE] Connecting to: ", emitter.name)
+
+	if not emitter.is_connected(
+		"puzzle_completed",
+		_on_puzzle_completed
+	):
+		emitter.connect(
+			"puzzle_completed",
+			_on_puzzle_completed
+		)
+
+	if emitter.has_signal("puzzle_exited"):
+		if not emitter.is_connected(
+			"puzzle_exited",
+			exit_puzzle
+		):
+			emitter.connect(
+				"puzzle_exited",
+				exit_puzzle
+			)
+
+	# Add the bridge controls.
 	if bridge_controls_scene:
-		var bridge_controls = bridge_controls_scene.instantiate()
+		var bridge_controls := bridge_controls_scene.instantiate()
 		puzzle_layer.add_child(bridge_controls)
 
 		if bridge_controls is CanvasLayer:
 			bridge_controls.layer = puzzle_layer.layer + 1
 
+	# Finally, add the overlay to the scene tree.
 	get_tree().root.add_child(puzzle_layer)
+
+	print("[PUZZLE] Opened: ", puzzle_id)
 
 func _find_puzzle_emitter(root: Node) -> Node:
 	if root.has_signal("puzzle_completed"):

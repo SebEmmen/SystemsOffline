@@ -171,6 +171,9 @@ func random_sound_selector() -> void:
 #region Door Functions
 
 func ready_door() -> void:
+	if not _validate_door_references():
+		return
+
 	left_closed_position = left_door.position
 	right_closed_position = right_door.position
 
@@ -225,8 +228,14 @@ func ready_door() -> void:
 		requires_strength = true
 		_update_jammed_position()
 
+	if not Engine.is_editor_hint():
+		start_jammed_sparks()
+
 func interact_door() -> void:
 	if permanently_open or is_moving:
+		return
+
+	if not _validate_door_references():
 		return
 
 	if jammed_door:
@@ -401,7 +410,6 @@ func open_door() -> void:
 	play_primary_se()
 	await animate_handles(true)
 	play_secondary_se()
-	start_jammed_sparks()
 	await animate_doors(true)
 
 	is_open = true
@@ -520,6 +528,9 @@ func _update_jammed_position() -> void:
 	if not jammed_door or permanently_open or is_moving:
 		return
 
+	if not _validate_door_references():
+		return
+
 	left_door.position = (
 		left_closed_position
 		+ Vector3.LEFT * slide_distance * jammed_open_amount
@@ -568,6 +579,34 @@ func _player_in_area() -> bool:
 		if body.is_in_group("player"):
 			return true
 	return false
+
+func _validate_door_references() -> bool:
+	var missing: Array[String] = []
+
+	if not is_instance_valid(left_door):
+		missing.append("left_door")
+
+	if not is_instance_valid(right_door):
+		missing.append("right_door")
+
+	if not is_instance_valid(left_handle):
+		missing.append("left_handle")
+
+	if not is_instance_valid(right_handle):
+		missing.append("right_handle")
+
+	if not missing.is_empty():
+		push_error(
+			"[DOOR] Missing references on: ",
+			get_path(),
+			" | Missing: ",
+			", ".join(missing)
+		)
+
+		can_interact = false
+		return false
+
+	return true
 
 #endregion
 

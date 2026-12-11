@@ -950,7 +950,7 @@ func add_quest_to_page(quest_id: String, container: Control) -> void:
 	vbox.add_child(objectives)
 	update_quest_checkboxes(quest_page, quest_id)
 
-	_fit_quest_page.call_deferred(scroll, vbox, title, status, description, objectives)
+	_fit_quest_page.call_deferred(quest_page.get_instance_id())
 
 
 func _fit_quest_page(page_id: int) -> void:

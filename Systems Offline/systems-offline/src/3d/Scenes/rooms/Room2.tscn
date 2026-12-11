@@ -3098,15 +3098,20 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.0212564, -0.39234924, -2.8
 visible = true
 removal_quest_event = "engine_terminal_discovered"
 
-[node name="Door" type="Node3D" parent="Engine Room" unique_id=2000211477 node_paths=PackedStringArray("crate_target", "jammed_sparks", "handle_light_on", "handle_light_off", "object_ref", "player", "player_camera", "transition_camera")]
+[node name="Door" type="Node3D" parent="Engine Room" unique_id=2000211477 node_paths=PackedStringArray("left_door", "right_door", "jammed_crate", "crate_target", "jammed_sparks", "left_handle", "right_handle", "handle_light_on", "handle_light_off", "object_ref", "player", "player_camera", "transition_camera")]
 transform = Transform3D(-4.3711385e-08, 0, 0.99999994, 0, 1, 0, -0.99999994, 0, -4.3711385e-08, 16.345129, 2.4789515, -7.0013423)
 script = ExtResource("50_rream")
 locked = false
 requires_strength = true
+left_door = NodePath("Final_Door left")
+right_door = NodePath("Final_Door right")
 jammed_door = true
 jammed_open_amount = 0.135
+jammed_crate = NodePath("JammedCrate")
 crate_target = NodePath("CrateTarget")
 jammed_sparks = [NodePath("JammedEffects/SparksLeft"), null]
+left_handle = NodePath("Final_Door left/Final_Door handle2")
+right_handle = NodePath("Final_Door right/Final_Door handle")
 handle_light_on = [NodePath("Final_Door left/Final_Door handle2/Handle Light On"), NodePath("Final_Door right/Final_Door handle/Handle Light On")]
 handle_light_off = [NodePath("Final_Door left/Final_Door handle2/Handle Light Off"), NodePath("Final_Door right/Final_Door handle/Handle Light Off")]
 object_ref = NodePath(".")
