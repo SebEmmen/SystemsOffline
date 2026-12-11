@@ -131,7 +131,7 @@ func _setup_viewport_texture() -> void:
 		screen_mesh.set_surface_override_material(0, material)
 
 	screen_viewport.render_target_update_mode = (
-		SubViewport.UPDATE_ALWAYS
+		SubViewport.UPDATE_WHEN_VISIBLE
 	)
 
 	screen_shader.set_shader_parameter(

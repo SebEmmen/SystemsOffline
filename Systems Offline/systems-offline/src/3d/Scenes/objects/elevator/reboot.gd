@@ -94,7 +94,7 @@ func set_screen_state(state: ScreenState) -> void:
 		)
 
 		reboot_viewport.render_target_update_mode = (
-			SubViewport.UPDATE_ALWAYS
+			SubViewport.UPDATE_WHEN_VISIBLE
 			if state == ScreenState.REBOOT
 			else SubViewport.UPDATE_DISABLED
 		)

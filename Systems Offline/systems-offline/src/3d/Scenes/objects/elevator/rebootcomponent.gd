@@ -166,7 +166,7 @@ func update_availability() -> void:
 		)
 
 		screen_viewport.render_target_update_mode = (
-			SubViewport.UPDATE_ALWAYS
+			SubViewport.UPDATE_WHEN_VISIBLE
 			if unlocked
 			else SubViewport.UPDATE_DISABLED
 		)

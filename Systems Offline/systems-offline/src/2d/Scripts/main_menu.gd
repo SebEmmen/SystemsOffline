@@ -2,17 +2,27 @@ extends Control
 
 ## Main Menu Controller for Systems Offline
 ## Developed by Kitefin Studios
-## Features clean minimalist layout, 3D Room1 panoramic view,
 ## and complete audio/display/controls settings.
 
 # Node References
-@onready var panorama: Node3D = $Room1Panorama
 @onready var continue_btn: Button = $CanvasLayer/MainMenuRoot/LeftLayout/Buttons/ContinueButton
 @onready var new_game_btn: Button = $CanvasLayer/MainMenuRoot/LeftLayout/Buttons/NewGameButton
 @onready var sectors_btn: Button = $CanvasLayer/MainMenuRoot/LeftLayout/Buttons/SectorsButton
 @onready var settings_btn: Button = $CanvasLayer/MainMenuRoot/LeftLayout/Buttons/SettingsButton
 @onready var quit_btn: Button = $CanvasLayer/MainMenuRoot/LeftLayout/Buttons/QuitButton
 #@onready var credits_link_btn: Button = $CanvasLayer/MainMenuRoot/BottomBar/CreditsBtn
+@export_group("Background Movement")
+@export var background: TextureRect
+@export var sway_speed: float = 0.35
+@export var sway_amount: Vector2 = Vector2(12.0, 6.0)
+@export var parallax_strength: float = 15.0
+@export var background_zoom: float = 1.08
+@export var background_smoothing: float = 4.0
+
+var sway_time: float = 0.0
+var target_parallax: Vector2 = Vector2.ZERO
+var current_parallax: Vector2 = Vector2.ZERO
+
 
 # Modals
 @onready var options_modal: Control = $CanvasLayer/Modals/OptionsModal
@@ -60,30 +70,43 @@ func _ready() -> void:
 	_play_fade_in()
 
 func _process(delta: float) -> void:
+	# Status dot animation
 	blink_timer += delta
+
 	var dot = $CanvasLayer/MainMenuRoot/LeftLayout/Header/StatusHBox/StatusDot as Label
+
 	if dot:
 		var alpha = (sin(blink_timer * 3.5) + 1.0) * 0.5
-		dot.modulate = Color(1.0, 0.4, 0.1, lerp(0.35, 1.0, alpha))
+		dot.modulate = Color(
+			1.0, 0.4, 0.1,
+			lerp(0.35, 1.0, alpha)
+		)
+
+	# Background movement
+	if not is_loading_scene:
+		_update_background(delta)
 
 func _input(event: InputEvent) -> void:
 	if is_loading_scene:
 		return
 
-	# Handle mouse motion for 3D parallax over Room1
+	# Mouse parallax
 	if event is InputEventMouseMotion:
 		var viewport_size = get_viewport_rect().size
+
 		if viewport_size.x > 0 and viewport_size.y > 0:
 			var center = viewport_size * 0.5
 			var normalized = (event.position - center) / center
-			if panorama:
-				panorama.update_mouse_position(normalized)
+
+			target_parallax = normalized.clamp(
+				Vector2(-1.0, -1.0),
+				Vector2(1.0, 1.0)
+			) * -parallax_strength
 
 	# Escape key closes any active modal
 	if event.is_action_pressed("ui_cancel"):
 		if _close_any_active_modal():
 			get_viewport().set_input_as_handled()
-
 func _setup_connections() -> void:
 	continue_btn.pressed.connect(_on_continue_pressed)
 	new_game_btn.pressed.connect(_on_new_game_pressed)
@@ -340,3 +363,29 @@ func _load_settings() -> void:
 		if parsed.has("scanline"):
 			scanline_check.button_pressed = parsed["scanline"]
 			_on_scanline_toggled(parsed["scanline"])
+
+
+func _update_background(delta: float) -> void:
+	if not background:
+		return
+
+	sway_time += delta
+
+	# Smooth automatic swaying
+	var sway := Vector2(
+		sin(sway_time * sway_speed) * sway_amount.x,
+		cos(sway_time * sway_speed * 0.7) * sway_amount.y
+	)
+
+	# Smooth mouse parallax
+	current_parallax = current_parallax.lerp(
+		target_parallax,
+		1.0 - exp(-background_smoothing * delta)
+	)
+
+	# Zoom in slightly to prevent visible image edges
+	background.pivot_offset = background.size / 2.0
+	background.scale = Vector2.ONE * background_zoom
+
+	# Combine both movements
+	background.position = sway + current_parallax

@@ -1,7 +1,6 @@
 [gd_scene format=3 uid="uid://chlvd08rs0oyp"]
 
 [ext_resource type="Script" uid="uid://dlvnqlqxbsvvl" path="res://src/2d/Scripts/main_menu.gd" id="1_script"]
-[ext_resource type="PackedScene" uid="uid://cx4m8q1wa2nbk" path="res://src/3d/Scenes/Room1Panorama.tscn" id="2_panorama"]
 [ext_resource type="FontFile" uid="uid://bb2octp1dlvtc" path="res://src/2d/Fonts/Systems-Offline (2).ttf" id="3_title_font"]
 [ext_resource type="FontFile" uid="uid://bgplak0qonsrb" path="res://src/2d/Fonts/MatixType/MatrixType-Regular.ttf" id="4_body_font"]
 [ext_resource type="FontFile" uid="uid://bu7d0fwnhl5n4" path="res://src/2d/Fonts/MatixType/MatrixType-Bold.ttf" id="5_bold_font"]
@@ -9,6 +8,7 @@
 [ext_resource type="Shader" uid="uid://dc0mvyi6enjk8" path="res://src/2d/Shaders/scanline.gdshader" id="7_scanline"]
 [ext_resource type="AudioStream" uid="uid://ct2wtx30foftn" path="res://src/3d/Sound/Menu/Hover button.wav" id="8_l4qvw"]
 [ext_resource type="AudioStream" uid="uid://dshossykbqjkf" path="res://src/3d/Sound/Menu/Menu button click.wav" id="9_v6vvg"]
+[ext_resource type="Texture2D" uid="uid://dwdg14yutddo4" path="res://src/2d/Assets/TutorialRoom background.webp" id="10_l4qvw"]
 [ext_resource type="AudioStream" uid="uid://bty5575j4ueu3" path="res://src/3d/Sound/door(open).mp3" id="10_sound_trans"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_scan"]
@@ -116,7 +116,7 @@ corner_radius_top_right = 4
 corner_radius_bottom_right = 4
 corner_radius_bottom_left = 4
 
-[node name="MainMenu" type="Control" unique_id=1683062529]
+[node name="MainMenu" type="Control" unique_id=1683062529 node_paths=PackedStringArray("background")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -124,9 +124,19 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_script")
+background = NodePath("TextureRect")
 
-[node name="Room1Panorama" parent="." unique_id=1966042613 instance=ExtResource("2_panorama")]
-sweep_speed = 0.03
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1630716018]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("10_l4qvw")
+expand_mode = 1
+stretch_mode = 6
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=314319603]
 
