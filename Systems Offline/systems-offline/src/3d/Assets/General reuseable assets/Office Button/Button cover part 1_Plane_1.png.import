@@ -2,20 +2,20 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cnxxasy5x2fne"
-path.s3tc="res://.godot/imported/Button base_Cylinder_1.png-ffb68c705da151f374d8c2be37c58ab8.s3tc.ctex"
+uid="uid://i6ivf6yho5su"
+path.s3tc="res://.godot/imported/Button cover part 1_Plane_1.png-f8bdde9b82a031385a5c909f2457702c.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
-"md5": "53d0f3710db58794f52e3f38cdb353eb"
+"md5": "3165e7a15c2709b04dcf5f3032c5b561"
 }
 
 [deps]
 
-source_file="res://src/3d/Assets/General reuseable assets/Office Button/Button base_Cylinder_1.png"
-dest_files=["res://.godot/imported/Button base_Cylinder_1.png-ffb68c705da151f374d8c2be37c58ab8.s3tc.ctex"]
+source_file="res://src/3d/Assets/General reuseable assets/Office Button/Button cover part 1_Plane_1.png"
+dest_files=["res://.godot/imported/Button cover part 1_Plane_1.png-f8bdde9b82a031385a5c909f2457702c.s3tc.ctex"]
 
 [params]
 

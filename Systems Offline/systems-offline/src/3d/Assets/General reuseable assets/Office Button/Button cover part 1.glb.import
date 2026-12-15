@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://cano708rhnyrw"
-path="res://.godot/imported/Button cover part 2.glb-4aabfef1c799636a972a90a5b2b01875.scn"
+uid="uid://bvenaker5hf55"
+path="res://.godot/imported/Button cover part 1.glb-52f3ec6c51d84a8c41d337c704f7f355.scn"
 
 [deps]
 
-source_file="res://src/3d/Assets/General reuseable assets/Office Button/Button cover part 2.glb"
-dest_files=["res://.godot/imported/Button cover part 2.glb-4aabfef1c799636a972a90a5b2b01875.scn"]
+source_file="res://src/3d/Assets/General reuseable assets/Office Button/Button cover part 1.glb"
+dest_files=["res://.godot/imported/Button cover part 1.glb-52f3ec6c51d84a8c41d337c704f7f355.scn"]
 
 [params]
 

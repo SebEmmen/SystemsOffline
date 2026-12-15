@@ -2,20 +2,20 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://w3ly66hmt00w"
-path.s3tc="res://.godot/imported/Button pupil aka the part you click_Plane.png-f2584b19617262cd78b545a563175ff3.s3tc.ctex"
+uid="uid://biaqqvjgom7pm"
+path.s3tc="res://.godot/imported/Button pupil aka the part you click_Plane_1.png-cb212089ccb9c169b05151d5530c2c5d.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
-"md5": "08985d678e92d80c5eb79da56514fa15"
+"md5": "d7f9c816dac5cf6465d1a778f7487428"
 }
 
 [deps]
 
-source_file="res://src/3d/Assets/General reuseable assets/Office Button/Button pupil aka the part you click_Plane.png"
-dest_files=["res://.godot/imported/Button pupil aka the part you click_Plane.png-f2584b19617262cd78b545a563175ff3.s3tc.ctex"]
+source_file="res://src/3d/Assets/General reuseable assets/Office Button/Button pupil aka the part you click_Plane_1.png"
+dest_files=["res://.godot/imported/Button pupil aka the part you click_Plane_1.png-cb212089ccb9c169b05151d5530c2c5d.s3tc.ctex"]
 
 [params]
 

@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://b5ddbikhonjjn"
-path="res://.godot/imported/Button pupil aka the part you click.glb-52a4f1f03038b74a93c66a644fa632ee.scn"
+uid="uid://sgskn0u4sg80"
+path="res://.godot/imported/Button base.glb-df67ba8e0b40b02d9350f7cd9687968c.scn"
 
 [deps]
 
-source_file="res://src/3d/Assets/General reuseable assets/Office Button/Button pupil aka the part you click.glb"
-dest_files=["res://.godot/imported/Button pupil aka the part you click.glb-52a4f1f03038b74a93c66a644fa632ee.scn"]
+source_file="res://src/3d/Assets/General reuseable assets/Office Button/Button base.glb"
+dest_files=["res://.godot/imported/Button base.glb-df67ba8e0b40b02d9350f7cd9687968c.scn"]
 
 [params]
 
