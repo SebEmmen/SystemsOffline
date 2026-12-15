@@ -2,14 +2,14 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b750oxplvaac4"
+uid="uid://cjxvst4fuwnpg"
 path.s3tc="res://.godot/imported/Cockpit chair_Plane_12.png-ab9db80623f3711a503a1f67e7cbd271.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
-"md5": "b6d81b360a5672d80c27430f39153e2c"
+"md5": "787a70f92f1cfa934e89cbdf8300ac78"
 }
 
 [deps]
