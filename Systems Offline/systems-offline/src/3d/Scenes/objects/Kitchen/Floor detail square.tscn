@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://ip351w6q3b6u"]
+
+[ext_resource type="PackedScene" uid="uid://pl1oytx81hr4" path="res://src/3d/Assets/Kitchen/Floor detail square.glb" id="1_y8cbe"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_0eeb6"]
+size = Vector3(2.7380972, 0.040476054, 2.0000002)
+
+[node name="FloorDetailSquare" type="Node3D" unique_id=1039798447]
+
+[node name="Floor detail square" parent="." unique_id=840028169 instance=ExtResource("1_y8cbe")]
+transform = Transform3D(0.34, 0, 0, 0, 0.34, 0, 0, 0, 0.34, 0, 0, 0)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=930818480]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=156169012]
+transform = Transform3D(3.378089, 0, 0, 0, 3.378089, 0, 0, 0, 3.378089, 0, 0.06836586, 0)
+shape = SubResource("BoxShape3D_0eeb6")
+
+[editable path="Floor detail square"]
