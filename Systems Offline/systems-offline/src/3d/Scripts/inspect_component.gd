@@ -25,11 +25,26 @@ enum InspectType{
 @export var completion_quest_event: String = ""
 
 #region Poster Variable
+#region Poster Variable
 @export_group("Poster")
 var default_font: Font = ThemeDB.fallback_font
+
 @export var alien_language_screen: MeshInstance3D
 @export var human_language_screen: MeshInstance3D
 @export var poster_text: Label3D
+
+@export_subgroup("Power Dependent Poster")
+@export var requires_engine_power: bool = false
+
+@export var required_engine_puzzles: Array[String] = [
+	"strength_upgrade",
+	"fuel_adding_puzzle"
+]
+
+@export var poster_power_off_alien: Node3D
+@export var poster_power_off_human: Node3D
+@export var poster_power_off_icon: Node3D
+#endregion
 #endregion
 
 #region Crate Variables
@@ -108,6 +123,12 @@ func _ready() -> void:
 			SaveManager.multitool_part_completed.connect(
 				_on_multitool_part_completed
 			)
+
+			if requires_engine_power:
+				SaveManager.puzzle_completed.connect(
+					_on_poster_puzzle_completed
+				)
+
 
 			translate()
 
@@ -472,22 +493,68 @@ func exit_poster() -> void:
 	
 
 func translate() -> void:
-	var has_body := SaveManager.is_multitool_part_complete(
-		"pickup_multitool"
-	)
+	var can_translate := SaveManager.can_translate()
 
-	var has_comms := SaveManager.is_multitool_part_complete(
-		"comms_upgrade"
-	)
+	# Special power-dependent poster
+	if requires_engine_power:
+		update_power_dependent_poster()
+		return
 
-	var can_translate := has_body and has_comms
-
-	if alien_language_screen:
+	# Regular poster behaviour
+	if is_instance_valid(alien_language_screen):
 		alien_language_screen.visible = not can_translate
 
-	if human_language_screen:
+	if is_instance_valid(human_language_screen):
 		human_language_screen.visible = can_translate
 
+
+func is_poster_engine_powered() -> bool:
+	if required_engine_puzzles.is_empty():
+		return false
+
+	for id in required_engine_puzzles:
+		if not SaveManager.is_puzzle_completed(id):
+			return false
+
+	return true
+
+
+func update_power_dependent_poster() -> void:
+	var translated := SaveManager.can_translate()
+	var powered := is_poster_engine_powered()
+
+	# State 1: Untranslated power off screen
+	if is_instance_valid(poster_power_off_alien):
+		poster_power_off_alien.visible = (
+			not powered and not translated
+		)
+
+	# State 2: Translated power off screen
+	if is_instance_valid(poster_power_off_human):
+		poster_power_off_human.visible = (
+			not powered and translated
+		)
+
+	# State 3: Powered human language screen
+	if is_instance_valid(human_language_screen):
+		human_language_screen.visible = (
+			powered and translated
+		)
+
+	# Red lightning bolt
+	if is_instance_valid(poster_power_off_icon):
+		poster_power_off_icon.visible = not powered
+
+	# Optional powered alien language screen
+	if is_instance_valid(alien_language_screen):
+		alien_language_screen.visible = (
+			powered and not translated
+		)
+
+
+func _on_poster_puzzle_completed(id: String) -> void:
+	if id in required_engine_puzzles:
+		translate()
 
 #endregion
 
