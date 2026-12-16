@@ -20,16 +20,19 @@ shape = SubResource("BoxShape3D_dmypf")
 [node name="Slot 1" type="Label3D" parent="." unique_id=114619334]
 transform = Transform3D(-4.371139e-08, -1, 4.371139e-08, 3.821371e-15, 4.371139e-08, 1, -1, 4.371139e-08, 1.9106855e-15, 0, 0.0063664913, 0.5610418)
 modulate = Color(0.05490196, 0.654902, 1, 1)
+text = "Slot 1"
 outline_size = 2
 
 [node name="Slot 2" type="Label3D" parent="." unique_id=684400791]
 transform = Transform3D(-4.371139e-08, -1, 4.371139e-08, 3.821371e-15, 4.371139e-08, 1, -1, 4.371139e-08, 1.9106855e-15, 0, 0.0063664913, 0.012632102)
 modulate = Color(0.05490196, 0.654902, 1, 1)
+text = "Slot 2"
 outline_size = 2
 
 [node name="Slot 3" type="Label3D" parent="." unique_id=1383603594]
 transform = Transform3D(-4.371139e-08, -1, 4.371139e-08, 3.821371e-15, 4.371139e-08, 1, -1, 4.371139e-08, 1.9106855e-15, 0, 0.0063664913, -0.5212781)
 modulate = Color(0.05490196, 0.654902, 1, 1)
+text = "Slot 3"
 outline_size = 2
 
 [editable path="Final_Big unused metalsheet"]
