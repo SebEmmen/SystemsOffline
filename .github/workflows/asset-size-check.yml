@@ -1,0 +1,29 @@
+name: Asset Size Check
+
+on: [push, pull_request]
+
+jobs:
+  check-assets:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check GLB file sizes
+        shell: pwsh
+        run: |
+          $maxSize = 2MB
+
+          $oversized = Get-ChildItem -Recurse -File -Filter "*.glb" |
+              Where-Object { $_.Length -gt $maxSize }
+
+          if ($oversized) {
+              foreach ($file in $oversized) {
+                  $size = [math]::Round($file.Length / 1MB, 2)
+                  Write-Host "::error::$($file.FullName) is $size MB (maximum 2 MB)"
+              }
+
+              exit 1
+          }
+
+          Write-Host "All GLB files meet the size limit."
