@@ -2,20 +2,20 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cbycyvw2pmesi"
-path.s3tc="res://.godot/imported/Toilet brush_Cirkel.png-e515aac603aae75ac8fee009cb428e92.s3tc.ctex"
+uid="uid://cha502s43dj34"
+path.s3tc="res://.godot/imported/Food item 3_Cirkel-Cirkel_4.png-e964afed07083d149d0a1323e86d767f.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
-"md5": "a326c6cd15adb1641948b4868e524f7d"
+"md5": "9c29db791c8ed4d35b8e754edeefd117"
 }
 
 [deps]
 
-source_file="res://src/3d/Assets/Storage/Toilet brush_Cirkel.png"
-dest_files=["res://.godot/imported/Toilet brush_Cirkel.png-e515aac603aae75ac8fee009cb428e92.s3tc.ctex"]
+source_file="res://src/3d/Assets/Kitchen/Food item 3_Cirkel-Cirkel_4.png"
+dest_files=["res://.godot/imported/Food item 3_Cirkel-Cirkel_4.png-e964afed07083d149d0a1323e86d767f.s3tc.ctex"]
 
 [params]
 
@@ -25,12 +25,12 @@ compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
-compress/normal_map=1
+compress/normal_map=0
 compress/channel_pack=0
 mipmaps/generate=true
 mipmaps/limit=-1
-roughness/mode=1
-roughness/src_normal="res://src/3d/Assets/Storage/Toilet brush_Cirkel.png"
+roughness/mode=0
+roughness/src_normal=""
 process/channel_remap/red=0
 process/channel_remap/green=1
 process/channel_remap/blue=2

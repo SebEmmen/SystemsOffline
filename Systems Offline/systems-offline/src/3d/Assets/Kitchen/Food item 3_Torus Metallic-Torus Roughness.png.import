@@ -2,20 +2,20 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cpdhur22xd7fj"
-path.s3tc="res://.godot/imported/Toilet brush_Cirkel Normal.png-50ad3dcc7951ae68409bc92368a38e20.s3tc.ctex"
+uid="uid://c1a8adgqj6l88"
+path.s3tc="res://.godot/imported/Food item 3_Torus Metallic-Torus Roughness.png-f910e69fbf5143012be49ef406b27495.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
-"md5": "a326c6cd15adb1641948b4868e524f7d"
+"md5": "abade5e249497600efbe28f26fb4a559"
 }
 
 [deps]
 
-source_file="res://src/3d/Assets/Storage/Toilet brush_Cirkel Normal.png"
-dest_files=["res://.godot/imported/Toilet brush_Cirkel Normal.png-50ad3dcc7951ae68409bc92368a38e20.s3tc.ctex"]
+source_file="res://src/3d/Assets/Kitchen/Food item 3_Torus Metallic-Torus Roughness.png"
+dest_files=["res://.godot/imported/Food item 3_Torus Metallic-Torus Roughness.png-f910e69fbf5143012be49ef406b27495.s3tc.ctex"]
 
 [params]
 
@@ -25,12 +25,12 @@ compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
-compress/normal_map=1
+compress/normal_map=0
 compress/channel_pack=0
 mipmaps/generate=true
 mipmaps/limit=-1
-roughness/mode=1
-roughness/src_normal="res://src/3d/Assets/Storage/Toilet brush_Cirkel Normal.png"
+roughness/mode=0
+roughness/src_normal=""
 process/channel_remap/red=0
 process/channel_remap/green=1
 process/channel_remap/blue=2

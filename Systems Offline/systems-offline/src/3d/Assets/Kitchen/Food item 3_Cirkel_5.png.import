@@ -2,20 +2,20 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bw3dkqodb7bi"
-path.s3tc="res://.godot/imported/Toilet brush_Cirkel-Cirkel.png-e287a85a222da8dd1d5a19750c05f504.s3tc.ctex"
+uid="uid://fc1as102ivqo"
+path.s3tc="res://.godot/imported/Food item 3_Cirkel_5.png-2dbbdf1a83943881ccf9e89eb04f33ec.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
-"md5": "9c29db791c8ed4d35b8e754edeefd117"
+"md5": "9ed4b5860211df8bc2bf67d0f28ed4ca"
 }
 
 [deps]
 
-source_file="res://src/3d/Assets/Storage/Toilet brush_Cirkel-Cirkel.png"
-dest_files=["res://.godot/imported/Toilet brush_Cirkel-Cirkel.png-e287a85a222da8dd1d5a19750c05f504.s3tc.ctex"]
+source_file="res://src/3d/Assets/Kitchen/Food item 3_Cirkel_5.png"
+dest_files=["res://.godot/imported/Food item 3_Cirkel_5.png-2dbbdf1a83943881ccf9e89eb04f33ec.s3tc.ctex"]
 
 [params]
 

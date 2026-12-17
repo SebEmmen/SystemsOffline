@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://dp10d2la0i6yo"
-path="res://.godot/imported/Toilet brush.glb-7d9c65bb63b12f83703f221b9e102198.scn"
+uid="uid://cnonmxm6akwcw"
+path="res://.godot/imported/Food item 3.glb-91520abb5a106e4f5680ff3b44709c0f.scn"
 
 [deps]
 
-source_file="res://src/3d/Assets/Storage/Toilet brush.glb"
-dest_files=["res://.godot/imported/Toilet brush.glb-7d9c65bb63b12f83703f221b9e102198.scn"]
+source_file="res://src/3d/Assets/Kitchen/Food item 3.glb"
+dest_files=["res://.godot/imported/Food item 3.glb-91520abb5a106e4f5680ff3b44709c0f.scn"]
 
 [params]
 

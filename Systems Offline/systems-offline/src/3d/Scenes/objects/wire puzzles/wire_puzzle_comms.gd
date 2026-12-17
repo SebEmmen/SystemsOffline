@@ -8,6 +8,7 @@ var socket_state_map := {}
 var completed: bool = false
 var _exiting: bool = false
 
+@export var connected_wire: AnimatedWire
 
 func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE

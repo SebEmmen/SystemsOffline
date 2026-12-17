@@ -8,6 +8,8 @@
 [node name="Wire" type="Path3D" unique_id=1206855643]
 curve = SubResource("Curve3D_8gijo")
 script = ExtResource("1_vuxky")
+minimum_bend_radius = null
+bend_segments = null
 animation_duration = 1.5
 wire_shader = ExtResource("2_5auut")
 
