@@ -10,6 +10,10 @@ signal power_state_changed(powered: bool)
 signal message_submitted(message: Array[String])
 signal message_accepted(message: Array[String])
 signal message_rejected(reason: String)
+signal message_collected(message: Array[String])
+signal collection_availability_changed(available: bool)
+
+var message_ready_for_collection: bool = false
 
 @export_group("Typewriter")
 @export var keys: Array[TypewriterKey] = []
@@ -184,6 +188,9 @@ func _on_key_pressed(key: TypewriterKey) -> void:
 
 
 func add_stamp(key: TypewriterKey) -> void:
+	if message_ready_for_collection:
+		return
+	
 	var success: bool = current_sheet.add_stamp(
 		key.abbreviation
 	)
@@ -205,7 +212,10 @@ func add_stamp(key: TypewriterKey) -> void:
 func submit_message() -> void:
 	if not is_enabled or not is_powered:
 		return
-
+	
+	if message_ready_for_collection:
+		return
+		
 	if not is_instance_valid(current_sheet):
 		reject_stamp()
 		return
@@ -259,29 +269,65 @@ func _accept_message(
 	feedback: String
 ) -> void:
 
-	current_sheet.show_feedback(feedback, true)
+	message_ready_for_collection = true
+
+	current_sheet.show_feedback(
+		"COLLECT SHEET",
+		true
+	)
 
 	if accepted_sound:
 		accepted_sound.play()
 
-	print("[Typewriter] Message accepted.")
+	print("[Typewriter] Message ready for collection.")
 
+	collection_availability_changed.emit(true)
 	message_accepted.emit(message.duplicate())
 
 
 func _reject_message(feedback: String) -> void:
+	message_ready_for_collection = false
+
+	collection_availability_changed.emit(false)
+
 	current_sheet.show_feedback(feedback, false)
 
 	if error_sound:
 		error_sound.play()
 
-	print(
-		"[Typewriter] Message rejected: ",
-		feedback
-	)
+	print("[Typewriter] Message rejected: ", feedback)
 
 	message_rejected.emit(feedback)
 
+func can_collect_message() -> bool:
+	return (
+		is_enabled
+		and is_powered
+		and message_ready_for_collection
+		and is_instance_valid(current_sheet)
+	)
+
+
+func collect_message() -> Array[String]:
+	if not can_collect_message():
+		return []
+
+	var collected_message: Array[String] = (
+		current_sheet.get_message()
+	)
+
+	reset_message()
+
+	message_collected.emit(
+		collected_message.duplicate()
+	)
+
+	print(
+		"[Typewriter] Message collected: ",
+		" ".join(collected_message)
+	)
+
+	return collected_message
 
 # --------------------------------------------------
 # RESET

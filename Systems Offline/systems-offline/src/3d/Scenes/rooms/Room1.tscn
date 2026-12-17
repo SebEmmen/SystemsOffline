@@ -1896,6 +1896,10 @@ visible = false
 [node name="eye right" parent="ProtoController/Head/Camera3D/MultitoolHolder/Multitool/Eye piece 4" parent_id_path=PackedInt32Array(1779789665, 51961434, 747606435) index="0" unique_id=1669369717]
 visible = false
 
+[node name="MessageRollHolder" parent="ProtoController" index="6" unique_id=1145462584 node_paths=PackedStringArray("hold_position")]
+hold_position = NodePath("../Head/Camera3D/FlaskHolderPostition")
+hold_scale = 0.5
+
 [node name="HUD" parent="." unique_id=1615179516 instance=ExtResource("6_1v5mr")]
 
 [node name="JournalNotification" parent="HUD" unique_id=1336883950 instance=ExtResource("8_o48g7")]
@@ -2471,11 +2475,40 @@ removal_quest_event = "comms_discovered"
 [node name="Delivery Tubes" parent="CommsRoom" unique_id=1631719345 instance=ExtResource("32_io4pa")]
 transform = Transform3D(0.71447104, 0, -0.69966507, 0, 1, 0, 0.69966507, 0, 0.71447104, 11.919254, 0.06365895, -80.75128)
 
+[node name="Node3D" parent="CommsRoom/Delivery Tubes/Final_Delivery tubes/TubeLeft/StaticBody3D" parent_id_path=PackedInt32Array(1631719345, 1376839951) index="1" unique_id=319326863 node_paths=PackedStringArray("typewriter", "player", "player_camera", "transition_camera")]
+typewriter = NodePath("../../../../../Platform/Final_Typewriter on platform")
+player = NodePath("../../../../../../ProtoController")
+player_camera = NodePath("../../../../../../ProtoController/Head/Camera3D")
+transition_camera = NodePath("../../../../../../TransitionCamera")
+
+[node name="Node3D" parent="CommsRoom/Delivery Tubes/Final_Delivery tubes/TubeMiddle/StaticBody3D" parent_id_path=PackedInt32Array(1631719345, 827063710) index="1" unique_id=900023968 node_paths=PackedStringArray("typewriter", "player", "player_camera", "transition_camera")]
+typewriter = NodePath("../../../../../Platform/Final_Typewriter on platform")
+player = NodePath("../../../../../../ProtoController")
+player_camera = NodePath("../../../../../../ProtoController/Head/Camera3D")
+transition_camera = NodePath("../../../../../../TransitionCamera")
+
+[node name="Node3D" parent="CommsRoom/Delivery Tubes/Final_Delivery tubes/TubeRight/StaticBody3D" parent_id_path=PackedInt32Array(1631719345, 1313582091) index="1" unique_id=1788663197 node_paths=PackedStringArray("typewriter", "player", "player_camera", "transition_camera")]
+typewriter = NodePath("../../../../../Platform/Final_Typewriter on platform")
+player = NodePath("../../../../../../ProtoController")
+player_camera = NodePath("../../../../../../ProtoController/Head/Camera3D")
+transition_camera = NodePath("../../../../../../TransitionCamera")
+
 [node name="TypeWriterScreen" parent="CommsRoom" unique_id=215861176 instance=ExtResource("39_io4pa")]
 transform = Transform3D(-3.059797e-08, 0, 0.7, 0, 0.7, 0, -0.7, 0, -3.059797e-08, -5.255056, 1.3483517, -80.55307)
 
 [node name="MessageSheet" parent="CommsRoom/TypeWriterScreen" unique_id=326414353 instance=ExtResource("70_xbs3w")]
 transform = Transform3D(1.529899e-07, -3.5000012, -3.0597977e-07, -3.500001, -1.5298991e-07, 0, -1.3374802e-14, 3.0597982e-07, -3.5000005, -0.38598633, 2.8011987, 4.614975)
+
+[node name="Cube" parent="CommsRoom/TypeWriterScreen/MessageSheet/Final_Big unused metalsheet" parent_id_path=PackedInt32Array(326414353, 1810672444) index="0" unique_id=200226861]
+surface_material_override/0 = null
+
+[node name="MessageSheetPickup" parent="CommsRoom/TypeWriterScreen/MessageSheet/StaticBody3D" parent_id_path=PackedInt32Array(326414353, 800808346) index="1" unique_id=2014102594 node_paths=PackedStringArray("typewriter", "highlight_mesh", "player", "player_camera", "transition_camera")]
+typewriter = NodePath("../../../../Platform/Final_Typewriter on platform")
+highlight_mesh = NodePath("../../Final_Big unused metalsheet/Cube")
+interaction_type = 4
+player = NodePath("../../../../../ProtoController")
+player_camera = NodePath("../../../../../ProtoController/Head/Camera3D")
+transition_camera = NodePath("../../../../../TransitionCamera")
 
 [node name="Platform" parent="CommsRoom" unique_id=831807862 instance=ExtResource("32_eivic")]
 transform = Transform3D(0.6, 0, 0, 0, 0.5, 0, 0, 0, 0.6, -8.25, -0.03, -72.3)
@@ -5149,6 +5182,8 @@ transform = Transform3D(1.475, 0, 0, 0, 1, 0, 0, 0, 1, -10.664, 11.987886, -8.83
 [editable path="CommsRoom/WirePuzzleTest/Wire Puzzle Comms/Wire 1/WireSocket1/wire connection part"]
 [editable path="CommsRoom/WirePuzzleTest/Wire Puzzle Comms/Wire 1/Beginning Connection"]
 [editable path="CommsRoom/WirePuzzleTest/Wire Puzzle Comms/Wire 1/Beginning On"]
+[editable path="CommsRoom/Delivery Tubes"]
+[editable path="CommsRoom/TypeWriterScreen/MessageSheet"]
 [editable path="CommsRoom/Platform"]
 [editable path="CommsRoom/Platform/Final_Platform comms2"]
 [editable path="CommsRoom/Platform/Final_Typewriter on platform"]

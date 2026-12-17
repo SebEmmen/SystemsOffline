@@ -383,7 +383,6 @@ shape = SubResource("BoxShape3D_caaq2")
 
 [node name="Guide" type="MeshInstance3D" parent="ScreenLayout1/MonitorScreen" unique_id=675658206]
 transform = Transform3D(-2.9802322e-08, 0, 0.99999994, 2.9802322e-08, 0.99999994, -8.195639e-08, -0.9999999, 2.9802322e-08, 0, -0.0026006699, 0.5295298, 0)
-visible = false
 mesh = SubResource("PlaneMesh_t1e7n")
 surface_material_override/0 = SubResource("StandardMaterial3D_7h02v")
 
@@ -394,121 +393,206 @@ font_size = 1550
 outline_size = 5
 
 [node name="Openers" type="Label3D" parent="ScreenLayout1/MonitorScreen/Guide" unique_id=1333014636]
-transform = Transform3D(0.05, 0, 0, 0, -2.1855695e-09, 0.05, 4.440892e-16, -0.05, -2.1855695e-09, 0.009454509, 0.0046377294, -2.8577201)
+transform = Transform3D(0.05, 0, 0, 0, -2.1855695e-09, 0.05, 4.440892e-16, -0.05, -2.1855695e-09, 0.009454497, 0.0046377047, -3.5107112)
 modulate = Color(1, 1, 0, 1)
 text = "Openers"
 font_size = 1749
 outline_size = 5
 
 [node name="Text2" type="Label3D" parent="ScreenLayout1/MonitorScreen/Guide" unique_id=169385004]
-transform = Transform3D(0.05, 0, 0, 0, -2.1855695e-09, 0.05, 1.110223e-15, -0.05, -2.1855695e-09, -1.8205049, 0.0046381894, -1.7858706)
+transform = Transform3D(0.05, 0, 0, 0, -2.1855695e-09, 0.05, 1.110223e-15, -0.05, -2.1855695e-09, -1.8205049, 0.004638174, -2.224095)
 text = "Go To The Observatory
-We Need Help"
+We Need Help
+Do Not Worry
+We Are In Luck
+Emergency Aboard Ship"
 font_size = 1160
 outline_size = 5
 horizontal_alignment = 0
 
 [node name="GTTO" type="Label3D" parent="ScreenLayout1/MonitorScreen/Guide" unique_id=1113940275]
-transform = Transform3D(0.05, 0, 0, 0, -2.1855695e-09, 0.05, 4.440892e-16, -0.05, -2.1855695e-09, -2.2810636, 0.0046378653, -2.0112002)
+transform = Transform3D(0.05, 0, 0, 0, -2.1855695e-09, 0.05, 4.440892e-16, -0.05, -2.1855695e-09, -2.2810636, 0.0046378295, -3.052151)
 modulate = Color(1, 1, 0, 1)
 text = "GTTO:"
 font_size = 1160
 outline_size = 5
 
 [node name="WNH" type="Label3D" parent="ScreenLayout1/MonitorScreen/Guide" unique_id=1966410976]
-transform = Transform3D(0.05, 0, 0, 0, -2.1855695e-09, 0.05, 4.440892e-16, -0.05, -2.1855695e-09, -2.267381, 0.0046378975, -1.6050221)
+transform = Transform3D(0.05, 0, 0, 0, -2.1855695e-09, 0.05, 4.440892e-16, -0.05, -2.1855695e-09, -2.267381, 0.0046378616, -2.645973)
 modulate = Color(1, 1, 0, 1)
 text = "WNH:"
 font_size = 1160
 outline_size = 5
 
+[node name="DNW" type="Label3D" parent="ScreenLayout1/MonitorScreen/Guide" unique_id=1234824939]
+transform = Transform3D(0.049999997, -9.313226e-10, 0, 0, -3.259629e-09, 0.049999997, 0, -0.049999993, -1.8626451e-09, -2.2674096, 0.0046377433, -2.2496564)
+modulate = Color(1, 1, 0, 1)
+text = "DNW:"
+font_size = 1160
+outline_size = 5
+
+[node name="WAIL" type="Label3D" parent="ScreenLayout1/MonitorScreen/Guide" unique_id=1656785491]
+transform = Transform3D(0.049999997, -9.313226e-10, 0, 0, -3.259629e-09, 0.049999997, 0, -0.049999993, -1.8626451e-09, -2.2673807, 0.004637744, -1.8434792)
+modulate = Color(1, 1, 0, 1)
+text = "WAIL:"
+font_size = 1160
+outline_size = 5
+
+[node name="EAS" type="Label3D" parent="ScreenLayout1/MonitorScreen/Guide" unique_id=773503634]
+transform = Transform3D(0.049999993, -1.8626451e-09, 0, 0, -5.122274e-09, 0.049999997, 0, -0.049999986, -1.8626451e-09, -2.168042, 0.0046377783, -1.4436514)
+modulate = Color(1, 1, 0, 1)
+text = "EAS:"
+font_size = 1160
+outline_size = 5
+
 [node name="Content" type="Label3D" parent="ScreenLayout1/MonitorScreen/Guide" unique_id=2127173950]
-transform = Transform3D(0.05, 0, 0, 0, -2.1855695e-09, 0.05, 4.440892e-16, -0.05, -2.1855695e-09, 0.009454515, 0.004637917, -0.6762747)
+transform = Transform3D(0.05, 0, 0, 0, -2.1855695e-09, 0.05, 4.440892e-16, -0.05, -2.1855695e-09, 0.009454512, 0.004637909, -0.8396147)
 modulate = Color(1, 1, 0, 1)
 text = "Content"
 font_size = 1749
 outline_size = 5
 
 [node name="Text3" type="Label3D" parent="ScreenLayout1/MonitorScreen/Guide" unique_id=1425833857]
-transform = Transform3D(0.05, 0, 0, 0, -2.1855695e-09, 0.05, 1.110223e-15, -0.05, -2.1855695e-09, -1.8205049, 0.0046383203, 0.62888265)
+transform = Transform3D(0.05, 0, 0, 0, -2.1855695e-09, 0.05, 1.110223e-15, -0.05, -2.1855695e-09, -1.8205049, 0.004638341, 0.9447371)
 text = "Send Us Your Coordingates
 I Love Coffee
 The Code Is
 The Door Is Open
-Two Kids Stole Your Ship"
+Two Kids Stole Your Ship
+We Are Lost
+Engine Is Running
+We Cannot Get Out"
 font_size = 1160
 outline_size = 5
 horizontal_alignment = 0
 
 [node name="SUYC" type="Label3D" parent="ScreenLayout1/MonitorScreen/Guide" unique_id=213067552]
-transform = Transform3D(0.05, 0, 0, 0, -2.1855695e-09, 0.05, 4.440892e-16, -0.05, -2.1855695e-09, -2.2810636, 0.004637908, -0.2161187)
+transform = Transform3D(0.05, 0, 0, 0, -2.1855695e-09, 0.05, 4.440892e-16, -0.05, -2.1855695e-09, -2.2810636, 0.004637893, -0.485402)
 modulate = Color(1, 1, 0, 1)
 text = "SUYC:"
 font_size = 1160
 outline_size = 5
 
 [node name="ILC" type="Label3D" parent="ScreenLayout1/MonitorScreen/Guide" unique_id=719240605]
-transform = Transform3D(0.05, 0, 0, 0, -2.1855695e-09, 0.05, 4.440892e-16, -0.05, -2.1855695e-09, -2.1370876, 0.0046379976, 0.20552516)
+transform = Transform3D(0.05, 0, 0, 0, -2.1855695e-09, 0.05, 4.440892e-16, -0.05, -2.1855695e-09, -2.1370876, 0.004637982, -0.06375813)
 modulate = Color(1, 1, 0, 1)
 text = "ILC:"
 font_size = 1160
 outline_size = 5
 
 [node name="TCI" type="Label3D" parent="ScreenLayout1/MonitorScreen/Guide" unique_id=1586946757]
-transform = Transform3D(0.05, 0, 0, 0, -2.1855695e-09, 0.05, 4.440892e-16, -0.05, -2.1855695e-09, -2.1365168, 0.0046379296, 0.6129249)
+transform = Transform3D(0.05, 0, 0, 0, -2.1855695e-09, 0.05, 4.440892e-16, -0.05, -2.1855695e-09, -2.1365168, 0.0046379142, 0.34364158)
 modulate = Color(1, 1, 0, 1)
 text = "TCI:"
 font_size = 1160
 outline_size = 5
 
 [node name="TDIO" type="Label3D" parent="ScreenLayout1/MonitorScreen/Guide" unique_id=1564557078]
-transform = Transform3D(0.05, 0, 0, 0, -2.1855695e-09, 0.05, 4.440892e-16, -0.05, -2.1855695e-09, -2.267381, 0.0046380246, 1.0345688)
+transform = Transform3D(0.05, 0, 0, 0, -2.1855695e-09, 0.05, 4.440892e-16, -0.05, -2.1855695e-09, -2.267381, 0.0046380092, 0.7652855)
 modulate = Color(1, 1, 0, 1)
 text = "TDIO:"
 font_size = 1160
 outline_size = 5
 
 [node name="TKSYS" type="Label3D" parent="ScreenLayout1/MonitorScreen/Guide" unique_id=804248697]
-transform = Transform3D(0.05, 0, 0, 0, -2.1855695e-09, 0.05, 4.440892e-16, -0.05, -2.1855695e-09, -2.3318574, 0.00463808, 1.4178852)
+transform = Transform3D(0.05, 0, 0, 0, -2.1855695e-09, 0.05, 4.440892e-16, -0.05, -2.1855695e-09, -2.3318574, 0.0046380647, 1.1486019)
 modulate = Color(1, 1, 0, 1)
 text = "TKSYS:"
 font_size = 1160
 outline_size = 5
 
+[node name="WAL" type="Label3D" parent="ScreenLayout1/MonitorScreen/Guide" unique_id=74055867]
+transform = Transform3D(0.049999997, -9.313226e-10, 0, 0, -3.259629e-09, 0.049999997, 0, -0.049999993, -1.8626451e-09, -2.2414942, 0.0046377988, 1.5341439)
+modulate = Color(1, 1, 0, 1)
+text = "WAL:"
+font_size = 1160
+outline_size = 5
+
+[node name="EIR" type="Label3D" parent="ScreenLayout1/MonitorScreen/Guide" unique_id=1210127159]
+transform = Transform3D(0.049999997, -9.313226e-10, 0, 0, -3.259629e-09, 0.049999997, 0, -0.049999993, -1.8626451e-09, -2.1352165, 0.0046377988, 1.9557873)
+modulate = Color(1, 1, 0, 1)
+text = "EIR:"
+font_size = 1160
+outline_size = 5
+
+[node name="WCGO" type="Label3D" parent="ScreenLayout1/MonitorScreen/Guide" unique_id=1749249834]
+transform = Transform3D(0.049999997, -9.313226e-10, 0, 0, -3.259629e-09, 0.049999997, 0, -0.049999993, -1.8626451e-09, -2.3624146, 0.0046387534, 2.3391044)
+modulate = Color(1, 1, 0, 1)
+text = "WCGO:"
+font_size = 1160
+outline_size = 5
+
 [node name="Closers" type="Label3D" parent="ScreenLayout1/MonitorScreen/Guide" unique_id=2048433763]
-transform = Transform3D(0.05, 0, 0, 0, -2.1855695e-09, 0.05, 4.440892e-16, -0.05, -2.1855695e-09, 0.009454578, 0.0046380516, 2.4622533)
+transform = Transform3D(0.05, 0, 0, 0, -2.1855695e-09, 0.05, 4.440892e-16, -0.05, -2.1855695e-09, 0.00945459, 0.0046380754, 2.7808204)
 modulate = Color(1, 1, 0, 1)
 text = "Closers"
 font_size = 1749
 outline_size = 5
 
 [node name="Text4" type="Label3D" parent="ScreenLayout1/MonitorScreen/Guide" unique_id=2124224144]
-transform = Transform3D(0.05, 0, 0, 0, -2.1855695e-09, 0.05, 1.110223e-15, -0.05, -2.1855695e-09, -1.8205049, 0.00463843, 3.339347)
+transform = Transform3D(0.05, 0, 0, 0, -2.1855695e-09, 0.05, 1.110223e-15, -0.05, -2.1855695e-09, -1.8205049, 0.004638442, 3.7459583)
 text = "Talk To You Later
 Where Are You?
-What To Do?"
+What To Do?
+Can You Help?"
 font_size = 1160
 outline_size = 5
 horizontal_alignment = 0
 
 [node name="TTYL" type="Label3D" parent="ScreenLayout1/MonitorScreen/Guide" unique_id=681663673]
-transform = Transform3D(0.05, 0, 0, 0, -2.1855695e-09, 0.05, 4.440892e-16, -0.05, -2.1855695e-09, -2.2810636, 0.0046380428, 2.9224095)
+transform = Transform3D(0.05, 0, 0, 0, -2.1855695e-09, 0.05, 4.440892e-16, -0.05, -2.1855695e-09, -2.2810636, 0.004638063, 3.149215)
 modulate = Color(1, 1, 0, 1)
 text = "TTYL:"
 font_size = 1160
 outline_size = 5
 
 [node name="WAY" type="Label3D" parent="ScreenLayout1/MonitorScreen/Guide" unique_id=614460882]
-transform = Transform3D(0.05, 0, 0, 0, -2.1855695e-09, 0.05, 4.440892e-16, -0.05, -2.1855695e-09, -2.2652228, 0.004638135, 3.3440533)
+transform = Transform3D(0.05, 0, 0, 0, -2.1855695e-09, 0.05, 4.440892e-16, -0.05, -2.1855695e-09, -2.2652228, 0.004638155, 3.5708587)
 modulate = Color(1, 1, 0, 1)
 text = "WAY:"
 font_size = 1160
 outline_size = 5
 
 [node name="WTD" type="Label3D" parent="ScreenLayout1/MonitorScreen/Guide" unique_id=1102880188]
-transform = Transform3D(0.05, 0, 0, 0, -2.1855695e-09, 0.05, 4.440892e-16, -0.05, -2.1855695e-09, -2.264652, 0.004638067, 3.751453)
+transform = Transform3D(0.05, 0, 0, 0, -2.1855695e-09, 0.05, 4.440892e-16, -0.05, -2.1855695e-09, -2.264652, 0.004638087, 3.9782584)
 modulate = Color(1, 1, 0, 1)
 text = "WTD:"
+font_size = 1160
+outline_size = 5
+
+[node name="CYH" type="Label3D" parent="ScreenLayout1/MonitorScreen/Guide" unique_id=1795828545]
+transform = Transform3D(0.049999997, -9.313226e-10, 0, 0, -3.259629e-09, 0.049999997, 0, -0.049999993, -1.8626451e-09, -2.2646513, 0.004638201, 4.342892)
+modulate = Color(1, 1, 0, 1)
+text = "WTD:"
+font_size = 1160
+outline_size = 5
+
+[node name="Other" type="Label3D" parent="ScreenLayout1/MonitorScreen/Guide" unique_id=961073161]
+transform = Transform3D(0.05, 0, 0, 0, -2.1855695e-09, 0.05, 4.440892e-16, -0.05, -2.1855695e-09, 0.009454685, 0.0046381876, 4.8007383)
+modulate = Color(1, 1, 0, 1)
+text = "Other"
+font_size = 1749
+outline_size = 5
+
+[node name="Text5" type="Label3D" parent="ScreenLayout1/MonitorScreen/Guide" unique_id=1647679303]
+transform = Transform3D(0.05, 0, 0, 0, -2.1855695e-09, 0.05, 1.110223e-15, -0.05, -2.1855695e-09, -1.8205048, 0.0046384363, 5.396268)
+text = "Reset Message
+Submit Message"
+font_size = 1160
+outline_size = 5
+horizontal_alignment = 0
+
+[node name="RST" type="Label3D" parent="ScreenLayout1/MonitorScreen/Guide" unique_id=923641690]
+transform = Transform3D(0.05, 0, 0, 0, -2.1855695e-09, 0.05, 4.440892e-16, -0.05, -2.1855695e-09, -2.218572, 0.0046381764, 5.1799526)
+modulate = Color(1, 1, 0, 1)
+text = "RST:"
+font_size = 1160
+outline_size = 5
+
+[node name="SEND" type="Label3D" parent="ScreenLayout1/MonitorScreen/Guide" unique_id=774849506]
+transform = Transform3D(0.05, 0, 0, 0, -2.1855695e-09, 0.05, 4.440892e-16, -0.05, -2.1855695e-09, -2.3381207, 0.0046381084, 5.5873523)
+modulate = Color(1, 1, 0, 1)
+text = "SEND:"
 font_size = 1160
 outline_size = 5
 
@@ -527,9 +611,11 @@ outline_size = 5
 
 [node name="Red lightning bolt" parent="ScreenLayout1/MonitorScreen" unique_id=1211662572 instance=ExtResource("11_gfkvy")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -0.66323686, 0.5019079, -2.8991003e-08)
+visible = false
 
 [node name="Power Off Screen Alien" type="MeshInstance3D" parent="ScreenLayout1/MonitorScreen" unique_id=898453205]
 transform = Transform3D(-2.9802322e-08, 0, 0.99999994, 2.9802322e-08, 0.99999994, -8.195639e-08, -0.9999999, 2.9802322e-08, 0, -0.0026006699, 0.5295298, 0)
+visible = false
 mesh = SubResource("PlaneMesh_4qqb0")
 surface_material_override/0 = SubResource("StandardMaterial3D_fl0ar")
 

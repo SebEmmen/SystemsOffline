@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://bnncg6vyt2f0t"]
+
+[ext_resource type="Script" uid="uid://dunk5oasmaysv" path="res://src/3d/Scenes/objects/Comms Stamp Puzzle/message_roll.gd" id="1_f5vol"]
+[ext_resource type="PackedScene" uid="uid://d1up44uni7au8" path="res://src/3d/Assets/General reuseable assets/Metal materials/metal roll big .glb" id="1_ooysy"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_f5vol"]
+size = Vector3(0.071617305, 0.07165273, 0.21539897)
+
+[node name="MessageScroll" type="Node3D" unique_id=221166159]
+script = ExtResource("1_f5vol")
+
+[node name="metal roll big " parent="." unique_id=323496117 instance=ExtResource("1_ooysy")]
+transform = Transform3D(21.945, 0, 0, 0, 21.945, 0, 0, 0, 21.945, 0, 0, 0)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=1429017641]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=2016090342]
+transform = Transform3D(-5.9217305, -4.791807, -0.2663176, 4.754754, -5.915278, 0.7078348, -0.65166146, 0.3837866, 7.5846753, -0.011630257, -0.020129487, 0.0014702025)
+shape = SubResource("BoxShape3D_f5vol")
+
+[editable path="metal roll big "]

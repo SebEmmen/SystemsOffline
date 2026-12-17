@@ -8,6 +8,8 @@
 [ext_resource type="Script" uid="uid://bknghyrj3cvai" path="res://src/3d/Assets/Add-ons/player_controller/multitool_holder.gd" id="3_q8aoj"]
 [ext_resource type="Shader" uid="uid://k21amkwy8bj8" path="res://src/3d/Scenes/objects/Multitool/Multitool.gdshader" id="7_rsqow"]
 [ext_resource type="Script" uid="uid://ch0f207s658m2" path="res://src/3d/Scenes/objects/Lab Room/Mixing Fluid Puzzle/FlaskHolder.gd" id="7_shqri"]
+[ext_resource type="Script" uid="uid://c7s6ya38j4vrl" path="res://src/3d/Assets/Add-ons/player_controller/message_roll_holder.gd" id="9_maxjq"]
+[ext_resource type="PackedScene" uid="uid://bnncg6vyt2f0t" path="res://src/3d/Scenes/objects/Comms Stamp Puzzle/MessageScroll.tscn" id="10_1c017"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_iof21"]
 albedo_color = Color(0.91806, 0.575202, 0.222449, 1)
@@ -107,7 +109,7 @@ surface_material_override/0 = SubResource("ShaderMaterial_blrre")
 surface_material_override/0 = SubResource("ShaderMaterial_maxjq")
 
 [node name="FlaskHolderPostition" type="Marker3D" parent="Head/Camera3D" unique_id=970114259]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3, -0.25, -0.6)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.38834918, -0.25, -0.6)
 
 [node name="HandMarker" type="Marker3D" parent="Head" unique_id=1842840635]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.1598611, -0.54117465, -1.2485939)
@@ -125,6 +127,13 @@ target_position = Vector3(0, -0.75, 0)
 script = ExtResource("7_shqri")
 hold_position = NodePath("../Head/Camera3D/FlaskHolderPostition")
 drink_angle = 45.0
+
+[node name="MessageRollHolder" type="Node3D" parent="." unique_id=1145462584 node_paths=PackedStringArray("player", "flask_holder", "hold_position")]
+script = ExtResource("9_maxjq")
+player = NodePath("..")
+flask_holder = NodePath("../FlaskHolder")
+hold_position = NodePath("")
+roll_scene = ExtResource("10_1c017")
 
 [editable path="Head/Camera3D/MultitoolHolder/Multitool"]
 [editable path="Head/Camera3D/MultitoolHolder/Multitool/MULTITOOL MAIN BODY2"]

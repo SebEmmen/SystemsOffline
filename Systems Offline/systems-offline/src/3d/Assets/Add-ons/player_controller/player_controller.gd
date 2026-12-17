@@ -28,7 +28,10 @@ const SHRUNK_FOV_OFFSET := 35.0  # was 110 - 75
 #region Held Items
 @export_group("Held Items")
 @export var hand_marker: Marker3D
-@export var input_drop: String = "drop" # Make sure "drop" is in your Project Settings Input Map
+@export var input_drop: String = "drop"
+
+@export var message_roll_holder: MessageRollHolder
+
 var current_held_item: HoldableInteractableComponent = null
 #endregion
 
@@ -256,31 +259,50 @@ func _input(event: InputEvent) -> void:
 				SaveManager.save_game()
 			print("[DEBUG] Completed fuel puzzle: ", debug_fuel_puzzle_id)
 
+
 func _unhandled_input(event: InputEvent) -> void:
 	if not controls_enabled:
 		return
 
-	# Capture mouse when clicking inside the game
+	# Capture mouse when clicking inside the game.
 	if event is InputEventMouseButton:
 		if event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
 			capture_mouse()
-	# Look around
+
+	# Look around.
 	if mouse_captured and event is InputEventMouseMotion:
 		rotate_look(event.relative)
+
 	if event.is_action_pressed(input_drop) and not event.is_echo():
+
 		# Gravity takes priority if both actions share a key.
 		if event.is_action_pressed("gravity_invert"):
 			return
+
+		# Return held flask.
 		var holder := get_node_or_null("FlaskHolder") as FlaskHolder
+
 		if holder and holder.has_flask():
 			if not holder.is_drinking:
 				holder.return_held_flask()
+
 			get_viewport().set_input_as_handled()
 			return
+
+		# Discard held message roll.
+		if is_holding_message_roll():
+			message_roll_holder.discard_roll()
+
+			get_viewport().set_input_as_handled()
+			return
+
+		# Drop regular held object.
 		if is_instance_valid(current_held_item):
 			current_held_item.drop_item()
 			current_held_item = null
+
 			get_viewport().set_input_as_handled()
+
 
 func get_held_item_id() -> String:
 	if current_held_item == null:
@@ -291,6 +313,28 @@ func delete_held_item() -> void:
 	if is_instance_valid(current_held_item):
 		current_held_item.queue_free()
 	current_held_item = null
+
+func is_holding_message_roll() -> bool:
+	return (
+		is_instance_valid(message_roll_holder)
+		and message_roll_holder.is_holding_roll()
+	)
+
+
+func is_holding_any_item() -> bool:
+	if is_instance_valid(current_held_item):
+		return true
+
+	var holder := get_node_or_null("FlaskHolder") as FlaskHolder
+
+	if is_instance_valid(holder):
+		if holder.has_flask():
+			return true
+
+	if is_holding_message_roll():
+		return true
+
+	return false
 
 func _physics_process(delta: float) -> void:
 	if is_on_floor(): _last_frame_was_on_floor = Engine.get_physics_frames()

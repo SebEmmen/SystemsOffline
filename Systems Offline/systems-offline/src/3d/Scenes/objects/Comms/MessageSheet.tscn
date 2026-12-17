@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://5il0mbyehcv5" path="res://src/3d/Scenes/objects/Comms/message_sheet.gd" id="1_iais8"]
 [ext_resource type="Texture2D" uid="uid://cj2s0a51evxpq" path="res://src/3d/Assets/Comm room/NEW MODELS GLB COMMS/Final_Big unused metalsheet_Material Color.png" id="2_qgjtr"]
 [ext_resource type="Shader" uid="uid://b6gtqax2u2h6m" path="res://src/3d/Scenes/objects/Comms/MessageSheet.gdshader" id="3_m0d7w"]
+[ext_resource type="Script" uid="uid://dntxpsltfwl63" path="res://src/3d/Scenes/objects/Comms/message_sheet_pickup.gd" id="4_m0d7w"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ebxcx"]
 resource_name = "Material"
@@ -61,7 +62,7 @@ shader_parameter/flicker_strength = 0.015
 shader_parameter/vignette_strength = 0.4
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_dmypf"]
-size = Vector3(3.174179, 0.31456023, 2.542772)
+size = Vector3(3.174, 30, 2.543)
 
 [node name="MessageScheet" type="Node3D" unique_id=326414353 node_paths=PackedStringArray("slots", "screen_mesh", "status_label")]
 transform = Transform3D(4, 0, 0, 0, 4, 0, 0, 0, 4, 0, 0, 0)
@@ -81,8 +82,12 @@ surface_material_override/0 = SubResource("ShaderMaterial_cyjpp")
 [node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=800808346]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=760725191]
-transform = Transform3D(0.45880833, 0, 0, 0, 0.0060860864, 0, 0, 0, 0.8217142, 0, 0, 0)
+transform = Transform3D(0.45880833, 0, 0, 0, 0.0060860864, 0, 0, 0, 0.8217142, 0, 0.08974266, 0)
 shape = SubResource("BoxShape3D_dmypf")
+
+[node name="MessageSheetPickup" type="Node3D" parent="StaticBody3D" unique_id=2014102594 node_paths=PackedStringArray("object_ref")]
+script = ExtResource("4_m0d7w")
+object_ref = NodePath("../..")
 
 [node name="Slot 1" type="Label3D" parent="." unique_id=114619334]
 transform = Transform3D(-4.371139e-08, -1, 4.371139e-08, 3.821371e-15, 4.371139e-08, 1, -1, 4.371139e-08, 1.9106855e-15, 0, 0.0063664913, 0.5610418)
@@ -103,7 +108,8 @@ text = "Slot 3"
 outline_size = 2
 
 [node name="StatusLabel" type="Label3D" parent="." unique_id=146793476]
-transform = Transform3D(-4.371139e-08, -1, 4.371139e-08, 3.821371e-15, 4.371139e-08, 1, -1, 4.371139e-08, 1.9106855e-15, 0.50829476, 0.0063664913, 0.023499966)
+transform = Transform3D(-4.371139e-08, -1, 4.371139e-08, 3.821371e-15, 4.371139e-08, 1, -1, 4.371139e-08, 1.9106855e-15, 0.4431523, 0.0063664913, 0.023499966)
 modulate = Color(0.05490196, 0.654902, 1, 1)
 text = "Slot 3"
+font_size = 24
 outline_size = 2
