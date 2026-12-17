@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://dtnr4rq43i0m0"
+path="res://.godot/imported/Pouring liquid.wav-3679828165af53937e97823e4476f145.sample"
+
+[deps]
+
+source_file="res://src/3d/Sound/Lab/Pouring liquid.wav"
+dest_files=["res://.godot/imported/Pouring liquid.wav-3679828165af53937e97823e4476f145.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2
