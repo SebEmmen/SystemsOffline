@@ -24,7 +24,14 @@ extends Path3D
 		bend_segments = value
 		update_wire()
 
+@export_group("Emission")
 
+@export_range(0.0, 10.0, 0.1)
+var emission_strength: float = 5:
+	set(value):
+		emission_strength = value
+		update_wire()
+		
 @export_category("Animation")
 
 @export var animation_duration: float = 2.0
@@ -174,6 +181,7 @@ func update_wire() -> void:
 		if wire_material == null or wire_material.shader != wire_shader:
 			wire_material = ShaderMaterial.new()
 			wire_material.shader = wire_shader
+			wire_material.set_shader_parameter("emission_strength", emission_strength)
 
 			wire_material.set_shader_parameter(
 				"progress",
