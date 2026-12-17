@@ -721,3 +721,63 @@ func _snap_up_stairs_check(delta) -> bool:
 		#_saved_camera_global_pos = %CameraSmooth.global_position
 
 #endregion
+
+
+
+#func debug_collision_scales(node: Node = null) -> void:
+	#if node == null:
+		#node = get_tree().current_scene
+#
+	#if not is_instance_valid(node):
+		#return
+#
+	#if node is StaticBody3D or node is CollisionShape3D:
+		#var node_3d := node as Node3D
+		#var s: Vector3 = node_3d.global_transform.basis.get_scale().abs()
+#
+		#var local_scale: Vector3 = node_3d.scale.abs()
+#
+		#var non_uniform_global: bool = not (
+			#is_equal_approx(s.x, s.y)
+			#and is_equal_approx(s.y, s.z)
+		#)
+#
+		#var non_uniform_local: bool = not (
+			#is_equal_approx(local_scale.x, local_scale.y)
+			#and is_equal_approx(local_scale.y, local_scale.z)
+		#)
+#
+		#if non_uniform_global or non_uniform_local:
+			#print("\n================================")
+			#print("[COLLISION SCALE] ", node.get_path())
+			#print("Type: ", node.get_class())
+			#print("Instance ID: ", node.get_instance_id())
+			#print("Local scale: ", local_scale)
+			#print("Global scale: ", s)
+#
+			#if node is CollisionShape3D:
+				#var collision := node as CollisionShape3D
+				#if collision.shape:
+					#print("Shape type: ", collision.shape.get_class())
+#
+			#print("--------------------------------")
+#
+			#var parent: Node = node
+#
+			#while parent != null:
+				#if parent is Node3D:
+					#var parent_3d := parent as Node3D
+#
+					#print(
+						#parent_3d.name,
+						#" | Local: ", parent_3d.scale,
+						#" | Global: ",
+						#parent_3d.global_transform.basis.get_scale()
+					#)
+#
+				#parent = parent.get_parent()
+#
+			#print("================================\n")
+#
+	#for child in node.get_children():
+		#debug_collision_scales(child)

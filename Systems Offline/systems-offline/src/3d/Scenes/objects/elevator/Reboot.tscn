@@ -207,6 +207,8 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_h4cp7")
 
+[sub_resource type="ORMMaterial3D" id="ORMMaterial3D_dqtc2"]
+
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_euv5s"]
 resource_name = "Cylinder.001"
 cull_mode = 2
@@ -265,12 +267,12 @@ albedo_texture = ExtResource("10_od0wb")
 material = SubResource("ORMMaterial3D_l42ft")
 size = Vector2(12, 9)
 
-[sub_resource type="ViewportTexture" id="ViewportTexture_p103l"]
+[sub_resource type="ViewportTexture" id="ViewportTexture_nusrq"]
 viewport_path = NodePath("MonitorScreen/SubViewport")
 
 [sub_resource type="ORMMaterial3D" id="ORMMaterial3D_63e20"]
 resource_local_to_scene = true
-albedo_texture = SubResource("ViewportTexture_p103l")
+albedo_texture = SubResource("ViewportTexture_nusrq")
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_r5iys"]
 resource_local_to_scene = true
@@ -328,8 +330,8 @@ metadata/extras = {
 
 [node name="Cube_003" type="MeshInstance3D" parent="MonitorScreen" unique_id=2121613414]
 transform = Transform3D(1.01264, 0, 0, 0, 0.60081935, 0, 0, 0, 0.99609715, 0, 0.48167214, 0)
-visible = false
 mesh = SubResource("ArrayMesh_b3tmd")
+surface_material_override/0 = SubResource("ORMMaterial3D_dqtc2")
 metadata/extras = {
 "yp_decal": {}
 }

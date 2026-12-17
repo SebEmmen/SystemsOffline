@@ -2,14 +2,14 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://fmpo8lc1ghfp"
+uid="uid://bfe8i376kycbb"
 path.s3tc="res://.godot/imported/Table living room_Cube.png-414b34305b9a5080d699904c53972864.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
-"md5": "b6d81b360a5672d80c27430f39153e2c"
+"md5": "ae418435833d62f06ad7deb058c130fd"
 }
 
 [deps]

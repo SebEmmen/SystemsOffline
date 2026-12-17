@@ -1,3 +1,4 @@
+@tool
 class_name UnlockableComponent
 extends InteractableComponent
 
@@ -32,6 +33,9 @@ enum UnlockableType{
 @export_range(0.0, 1.0, 0.001) var jammed_open_amount: float = 0.5:
 	set(value):
 		jammed_open_amount = value
+
+		if Engine.is_editor_hint():
+			return
 
 		if is_node_ready():
 			_update_jammed_position()
@@ -128,7 +132,11 @@ var case_lid_closed_rotation: Vector3
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	if Engine.is_editor_hint():
+		return
+
 	_setup_audio_players()
+
 
 	match unlockable_type:
 		UnlockableType.COVER:
@@ -170,6 +178,9 @@ func random_sound_selector() -> void:
 #region Door Functions
 
 func ready_door() -> void:
+	if not _validate_door_references():
+		return
+
 	left_closed_position = left_door.position
 	right_closed_position = right_door.position
 
@@ -224,8 +235,14 @@ func ready_door() -> void:
 		requires_strength = true
 		_update_jammed_position()
 
+	if not Engine.is_editor_hint():
+		start_jammed_sparks()
+
 func interact_door() -> void:
 	if permanently_open or is_moving:
+		return
+
+	if not _validate_door_references():
 		return
 
 	if jammed_door:
@@ -400,7 +417,6 @@ func open_door() -> void:
 	play_primary_se()
 	await animate_handles(true)
 	play_secondary_se()
-	start_jammed_sparks()
 	await animate_doors(true)
 
 	is_open = true
@@ -464,7 +480,7 @@ func animate_handles(push: bool) -> void:
 	await tween.finished
 
 
-func animate_doors(open: bool) -> void:
+func animate_doors(isopen: bool) -> void:
 	var tween := create_tween()
 	tween.set_parallel(true)
 	tween.set_trans(Tween.TRANS_SINE)
@@ -473,7 +489,7 @@ func animate_doors(open: bool) -> void:
 	var left_target := left_closed_position
 	var right_target := right_closed_position
 
-	if open:
+	if isopen:
 		left_target += Vector3.LEFT * slide_distance
 		right_target += Vector3.RIGHT * slide_distance
 
@@ -517,6 +533,9 @@ func unlock_door() -> void:
 
 func _update_jammed_position() -> void:
 	if not jammed_door or permanently_open or is_moving:
+		return
+
+	if not _validate_door_references():
 		return
 
 	left_door.position = (
@@ -567,6 +586,34 @@ func _player_in_area() -> bool:
 		if body.is_in_group("player"):
 			return true
 	return false
+
+func _validate_door_references() -> bool:
+	var missing: Array[String] = []
+
+	if not is_instance_valid(left_door):
+		missing.append("left_door")
+
+	if not is_instance_valid(right_door):
+		missing.append("right_door")
+
+	if not is_instance_valid(left_handle):
+		missing.append("left_handle")
+
+	if not is_instance_valid(right_handle):
+		missing.append("right_handle")
+
+	if not missing.is_empty():
+		push_error(
+			"[DOOR] Missing references on: ",
+			get_path(),
+			" | Missing: ",
+			", ".join(missing)
+		)
+
+		can_interact = false
+		return false
+
+	return true
 
 #endregion
 

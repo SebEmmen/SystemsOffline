@@ -2,7 +2,6 @@ class_name EnginePuzzle
 extends Control
 
 signal puzzle_completed
-signal puzzle_exited
 
 
 @export_group("Starting Configuration")

@@ -1,3 +1,4 @@
+@tool
 extends InteractableComponent
 
 enum ButtonType {
@@ -408,7 +409,7 @@ func _go_to_lab() -> void:
 
 	var wait_start := Time.get_ticks_msec()
 	var last_debug_print := wait_start
-
+	var now := Time.get_ticks_msec()
 	print("[Elevator] Checking destination loading status...")
 
 	while not SceneLoader.is_scene_loaded(path):
@@ -420,7 +421,7 @@ func _go_to_lab() -> void:
 			_cancel_elevator_travel()
 			return
 
-		var now := Time.get_ticks_msec()
+		now = Time.get_ticks_msec()
 
 		# Print loading progress once per second.
 		if now - last_debug_print >= 1000:
@@ -443,7 +444,7 @@ func _go_to_lab() -> void:
 	if not is_inside_tree():
 		return
 
-	var now := Time.get_ticks_msec()
+	now = Time.get_ticks_msec()
 
 	print("----------------------------------------")
 	print("[Elevator] Destination scene ready.")

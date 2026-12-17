@@ -157,6 +157,9 @@ func save_game() -> void:
 # --------------------------------------------------
 
 func load_game() -> void:
+	if is_changing_room or LoadingScreen.is_loading():
+		return
+
 	if not has_save():
 		print("[LOAD] No save file found at: ", SAVE_PATH)
 		return
@@ -193,17 +196,6 @@ func load_game() -> void:
 	var dialogue_data = save_data.get("played_dialogues", {})
 	played_dialogues = dialogue_data if dialogue_data is Dictionary else {}
 
-	dial_puzzle_completed = save_data.get(
-		"dial_puzzle_completed", false
-	)
-
-	_puzzles_from_json(
-		save_data.get("puzzles", {})
-	)
-
-	_multitool_from_json(
-		save_data.get("multitool", {})
-	)
 
 	# ----------------------------------------------
 	# QUEST MANAGER: Restore quest progress.
@@ -222,24 +214,29 @@ func load_game() -> void:
 	# LOAD SCENE
 	# ----------------------------------------------
 
-	var error = get_tree().change_scene_to_file(
-		save_data["scene"]
+	var success: bool = await LoadingScreen.load_scene(
+		str(save_data["scene"]),
+		null,
+		true
 	)
 
-	if error != OK:
+	if not success:
 		push_error("SaveManager: Could not load saved scene!")
 		return
-
-	await get_tree().scene_changed
 
 	var player = get_player()
 
 	if player == null:
 		push_error("SaveManager: Player not found after loading!")
+		await LoadingScreen.finish_loading()
 		return
 
 	player.load_save_data(save_data["player"])
+
 	QuestManager.synchronize_saved_progress()
+
+	await LoadingScreen.finish_loading()
+
 	print("Game loaded!")
 	print(
 		"Loaded tutorial flag: ",
@@ -340,6 +337,9 @@ func enter_subscene(
 	puzzle_id: String,
 	cover: RigidBody3D = null
 ) -> void:
+	if is_changing_room or LoadingScreen.is_loading():
+		return
+
 	var player = get_player()
 
 	if player == null:
@@ -360,21 +360,27 @@ func enter_subscene(
 	in_subscene = true
 	store_opening_crate_state()
 
-	get_tree().change_scene_to_file(scene_path)
+	var success: bool = await LoadingScreen.load_scene(scene_path)
+	if not success:
+		in_subscene = false
+		push_error("SaveManager: Could not enter subscene!")
 
 
 func return_from_subscene() -> void:
+	if is_changing_room or LoadingScreen.is_loading():
+		return
+
 	if return_scene == "":
 		push_error("SaveManager: No scene to return to!")
 		return
 
-	var error = get_tree().change_scene_to_file(return_scene)
+	var success: bool = await LoadingScreen.load_scene(
+		return_scene, null, true
+	)
 
-	if error != OK:
+	if not success:
 		push_error("SaveManager: Could not return to scene!")
 		return
-
-	await get_tree().scene_changed
 
 	var player = get_player()
 
@@ -382,13 +388,16 @@ func return_from_subscene() -> void:
 		push_error(
 			"SaveManager: Player not found after returning!"
 		)
+		await LoadingScreen.finish_loading()
 		return
 
 	player.load_save_data(return_player_state)
+	in_subscene = false
 
 	# Persist everything after returning to the main room.
 	# This now includes QuestManager progress.
 	save_game()
+	await LoadingScreen.finish_loading()
 
 
 # --------------------------------------------------
@@ -396,14 +405,7 @@ func return_from_subscene() -> void:
 # --------------------------------------------------
 
 func reset_progress() -> void:
-	push_warning("[SaveManager] RESET PROGRESS CALLED!")
-
-	print("======= RESET PROGRESS =======")
-	print("Changing room: ", is_changing_room)
-	print("Multitool before reset: ", multitool)
-	print("Puzzles before reset: ", puzzles)
-
-	print_stack()
+	print("[SaveManager] Resetting game progress...")
 
 	# Never reset progression during a room transition.
 	if is_changing_room:
@@ -436,7 +438,7 @@ func change_room(
 	elevator_arrival: bool = false
 ) -> void:
 
-	if is_changing_room:
+	if is_changing_room or LoadingScreen.is_loading():
 		return
 
 	if not SPAWNS.has(spawn):
@@ -488,43 +490,25 @@ func change_room(
 	# ==========================================
 
 	var packed_scene := SceneLoader.get_loaded_scene(path)
-	var error: Error
-
 	var start_time := Time.get_ticks_msec()
 
 	if elevator_arrival:
 		await SceneTransition.capture_frame()
 
-	if packed_scene != null:
-		print("[SaveManager] Using preloaded scene: ", path)
+	var success: bool = await LoadingScreen.load_scene(
+		path, packed_scene, true
+	)
 
-		error = get_tree().change_scene_to_packed(
-			packed_scene
-		)
-	else:
-		print("[SaveManager] Loading scene normally: ", path)
-
-		error = get_tree().change_scene_to_file(path)
-
-	if error != OK:
-		push_error(
-			"[SaveManager] Could not load room: " + path
-		)
-
+	if not success:
+		push_error("[SaveManager] Could not load room: " + path)
 		SceneLoader.release_scene(path)
-
 		var current_player := get_player()
-
 		if is_instance_valid(current_player):
 			current_player.enable_controls()
-
 		if elevator_arrival:
 			await SceneTransition.release_frame()
-
 		is_changing_room = false
 		return
-
-	await get_tree().scene_changed
 
 	SceneLoader.release_scene(path)
 
@@ -571,6 +555,7 @@ func change_room(
 		if elevator_arrival:
 			await SceneTransition.release_frame()
 
+		await LoadingScreen.finish_loading()
 		is_changing_room = false
 		return
 
@@ -580,9 +565,10 @@ func change_room(
 
 	var spawn_position: Vector3 = data["position"]
 
+	# Keep controls disabled until the loading screen is removed.
+	player.disable_controls()
 	# Prepare the elevator before spawning the player.
 	if elevator_arrival and is_instance_valid(elevator):
-		player.disable_controls()
 		elevator.call("prepare_arrival")
 
 	# Position the player inside the elevator.
@@ -621,11 +607,13 @@ func change_room(
 			puzzle_completed.emit(id)
 
 	# ==========================================
-# FINISH ELEVATOR ARRIVAL
-# ==========================================
+	# FINISH ELEVATOR ARRIVAL
+	# ==========================================
 
 	if elevator_arrival:
 		await SceneTransition.release_frame()
+
+	await LoadingScreen.finish_loading()
 
 	print(
 		"[SaveManager] Scene transition completed in ",
@@ -633,11 +621,11 @@ func change_room(
 		" seconds"
 	)
 
-# Only play the elevator arrival animation once.
+	# Only play the elevator arrival animation once.
 	if elevator_arrival and is_instance_valid(elevator):
 		await elevator.call("play_arrival")
 
-# Restore controls for both elevator and forcefield travel.
+	# Restore controls for both elevator and forcefield travel.
 	if is_instance_valid(player):
 		player.velocity = Vector3.ZERO
 		player.enable_controls()
@@ -696,40 +684,60 @@ func _reset_fov_setting() -> void:
 # NEW GAME
 # --------------------------------------------------
 
-func initialize_new_game() -> void:
+func initialize_new_game() -> bool:
 	if is_changing_room:
 		push_error(
 			"[SaveManager] Cannot initialize a new game during room transition!"
 		)
-		print_stack()
-		return
+		return false
 
 	reset_progress()
 	_reset_fov_setting()
 
+	return true
+
 
 func new_game() -> void:
-	initialize_new_game()
+	if LoadingScreen.is_loading():
+		return
+
+	if not initialize_new_game():
+		return
 
 	play_opening_cinematic = true
-	print("SaveManager: Opening cinematic enabled!")
 
-	get_tree().change_scene_to_file(INTRO_CUTSCENE)
+	print("[SaveManager] Opening cinematic enabled!")
+
+	# Start loading Room1 in the background.
+	SceneLoader.preload_scene(START_SCENE)
+
+	# Play the opening cutscene.
+	var success: bool = await LoadingScreen.load_scene(
+		INTRO_CUTSCENE
+	)
+
+	if not success:
+		play_opening_cinematic = false
 
 
 func finish_cutscene() -> void:
 	play_opening_cinematic = true
 
-	var error = get_tree().change_scene_to_file(START_SCENE)
+	var packed_scene: PackedScene = SceneLoader.get_loaded_scene(
+		START_SCENE
+	)
 
-	if error != OK:
-		push_error("SaveManager: Could not load start scene after cutscene!")
+	var success: bool = await LoadingScreen.load_scene(
+		START_SCENE,
+		packed_scene
+	)
+
+	if not success:
+		push_error(
+			"[SaveManager] Could not load Room1!"
+		)
+
 		play_opening_cinematic = false
-		return
-
-	await get_tree().scene_changed
-	await get_tree().process_frame
-	
 	
 
 

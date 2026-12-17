@@ -2,14 +2,14 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://1gffv31cnpe0"
+uid="uid://cdgitbi22r8ei"
 path.s3tc="res://.godot/imported/Egg chair_Plane.png-05629d16ad84a939473fae0b2003c4a4.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
-"md5": "059217a28cf5bfe4b12ffedef2482085"
+"md5": "59ce32a9ba2f8f915ea0736b3e092211"
 }
 
 [deps]

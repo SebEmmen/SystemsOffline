@@ -1,11 +1,7 @@
 [gd_scene format=3 uid="uid://bc7c5x5egoq0x"]
 
-[ext_resource type="Script" uid="uid://bxnaijtt63euh" path="res://src/3d/Scripts/inspect_component.gd" id="1_eadxo"]
-
 [node name="PuzzleOverlay" type="CanvasLayer" unique_id=91494180]
 layer = 50
-script = ExtResource("1_eadxo")
-inspect_type = 2
 
 [node name="SubViewportContainer" type="SubViewportContainer" parent="." unique_id=1564125262]
 anchors_preset = 15
