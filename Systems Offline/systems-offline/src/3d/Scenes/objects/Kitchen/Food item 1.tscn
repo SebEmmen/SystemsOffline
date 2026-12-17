@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://dumkag1icjrfl"]
+
+[ext_resource type="PackedScene" uid="uid://beg6awoj0thi1" path="res://src/3d/Assets/Kitchen/Food item 1.glb" id="1_eryra"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_vffm3"]
+height = 0.5529785
+radius = 0.5498047
+
+[node name="FoodItem1" type="Node3D" unique_id=1613173564]
+
+[node name="Food item 1" parent="." unique_id=539384632 instance=ExtResource("1_eryra")]
+transform = Transform3D(0.125, 0, 0, 0, 0.125, 0, 0, 0, 0.125, 0, 0, 0)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=432936625]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=1638501015]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.17346191, 0)
+shape = SubResource("CylinderShape3D_vffm3")
+
+[editable path="Food item 1"]
