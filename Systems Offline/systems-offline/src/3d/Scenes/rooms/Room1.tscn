@@ -2482,6 +2482,7 @@ transform = Transform3D(0.6, 0, 0, 0, 0.5, 0, 0, 0, 0.6, -8.25, -0.03, -72.3)
 
 [node name="Final_Typewriter on platform" parent="CommsRoom/Platform" index="1" unique_id=1583203850 node_paths=PackedStringArray("current_sheet")]
 current_sheet = NodePath("../../TypeWriterScreen/MessageSheet")
+requires_engine_power = false
 
 [node name="StaticBody3D" parent="CommsRoom/Platform/Final_Typewriter on platform" index="0" unique_id=839860572]
 transform = Transform3D(0.943985, -1.4177037e-09, -0.0053268853, 1.186377e-09, 1.133, 9.120962e-10, 0.0053268853, -1.1027262e-09, 0.943985, 0, -5.4186035e-07, 0)

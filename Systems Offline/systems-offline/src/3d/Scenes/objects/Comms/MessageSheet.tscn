@@ -1,18 +1,82 @@
-[gd_scene format=3 uid="uid://cgaej20cc4lwa"]
+[gd_scene format=4 uid="uid://cgaej20cc4lwa"]
 
 [ext_resource type="Script" uid="uid://5il0mbyehcv5" path="res://src/3d/Scenes/objects/Comms/message_sheet.gd" id="1_iais8"]
-[ext_resource type="PackedScene" uid="uid://rhnssx74g4b0" path="res://src/3d/Assets/Comm room/NEW MODELS GLB COMMS/Final_Big unused metalsheet.glb" id="1_o1m8s"]
+[ext_resource type="Texture2D" uid="uid://cj2s0a51evxpq" path="res://src/3d/Assets/Comm room/NEW MODELS GLB COMMS/Final_Big unused metalsheet_Material Color.png" id="2_qgjtr"]
+[ext_resource type="Shader" uid="uid://b6gtqax2u2h6m" path="res://src/3d/Scenes/objects/Comms/MessageSheet.gdshader" id="3_m0d7w"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ebxcx"]
+resource_name = "Material"
+cull_mode = 2
+albedo_texture = ExtResource("2_qgjtr")
+metallic = 1.0
+roughness = 0.332
+metadata/_gltf_primary_texture_coord = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_7p7v7"]
+_surfaces = [{
+"aabb": AABB(-1.5870895, -0.15728012, -1.271386, 3.174179, 0.31456023, 2.542772),
+"format": 34896613377,
+"index_count": 36,
+"index_data": PackedByteArray("AAABAAIAAwACAAEAAAAEAAEAAwAFAAIABQAAAAIABgAEAAAABQAGAAAABwABAAQABwADAAEABgAHAAQABQADAAcABQAHAAYA"),
+"name": "Material",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 8,
+"vertex_data": PackedByteArray("/////wAAAAAAAP////8AAAAA//8AAAAAAAAAAP//AAD///////8AAAAAAAAAAAAA//8AAAAAAAD//wAA//8AAA==")
+}]
+blend_shape_mode = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_hh8rd"]
+resource_name = "Final_Big unused metalsheet_Cube"
+_surfaces = [{
+"aabb": AABB(-1.5870895, -0.15728012, -1.271386, 3.174179, 0.31456023, 2.542772),
+"attribute_data": PackedByteArray("/5//f//f/z//3/9//5//P/9f/z//nwAA/5//P/9fAAD/X////5//v/+f////X/+//x//f/9f/z//X/9//x//P/9f/3//n/8//5//f/9f/z//X/+//5//f/+f/7//X/9/"),
+"format": 34896613399,
+"index_count": 36,
+"index_data": PackedByteArray("AAABAAIAAAADAAEABAAFAAYABAAHAAUACAAJAAoACAALAAkADAANAA4ADAAPAA0AEAARABIAEAATABEAFAAVABYAFAAXABUA"),
+"material": SubResource("StandardMaterial3D_ebxcx"),
+"name": "Material",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 24,
+"vertex_data": PackedByteArray("/////wAA//8AAP///////wAA//8AAP///////////////wAA////vwAA//////+//////////78AAAAA////vwAAAAD//1TVAAD//wAAVNUAAP////9U1QAAAAAAAFTVAAAAAAAA/7///wAA////v///AAAAAP+/AAAAAP///7///wAAAABU1f///////1TV/////wAAVNX//wAA//9U1QAAAAAAAP///////wAA//8AAP//AAD/////AAAAAP///3//v/9//7//f/+//3//v/////////////////////9U1VTVVNVU1VTVVNVU1VTVAAD/fwAA/38AAP9/AAD/f6oqqiqqKqoqqiqqKqoqqir/v/+//7//v/+//7//v/+/")
+}]
+blend_shape_mode = 0
+shadow_mesh = SubResource("ArrayMesh_7p7v7")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_cyjpp"]
+render_priority = 0
+shader = ExtResource("3_m0d7w")
+shader_parameter/power = 0.0
+shader_parameter/off_color = Color(0.045, 0.065, 0.075, 1)
+shader_parameter/screen_color = Color(0.025, 0.16, 0.18, 1)
+shader_parameter/glow_color = Color(0.1, 0.85, 0.9, 1)
+shader_parameter/glow_strength = 0.65
+shader_parameter/scanline_count = 100.0
+shader_parameter/scanline_strength = 0.12
+shader_parameter/scan_speed = 0.25
+shader_parameter/scan_band_width = 0.025
+shader_parameter/scan_band_strength = 0.15
+shader_parameter/flicker_strength = 0.015
+shader_parameter/vignette_strength = 0.4
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_dmypf"]
 size = Vector3(3.174179, 0.31456023, 2.542772)
 
-[node name="MessageScheet" type="Node3D" unique_id=326414353 node_paths=PackedStringArray("slots")]
+[node name="MessageScheet" type="Node3D" unique_id=326414353 node_paths=PackedStringArray("slots", "screen_mesh", "status_label")]
 transform = Transform3D(4, 0, 0, 0, 4, 0, 0, 0, 4, 0, 0, 0)
 script = ExtResource("1_iais8")
 slots = [NodePath("Slot 1"), NodePath("Slot 2"), NodePath("Slot 3")]
+screen_mesh = NodePath("Final_Big unused metalsheet/Cube")
+status_label = NodePath("StatusLabel")
 
-[node name="Final_Big unused metalsheet" parent="." unique_id=1810672444 instance=ExtResource("1_o1m8s")]
+[node name="Final_Big unused metalsheet" type="Node3D" parent="." unique_id=1810672444]
 transform = Transform3D(0.13, 0, 0, 0, 0.13, 0, 0, 0, 0.13, 0, 0, 0)
+
+[node name="Cube" type="MeshInstance3D" parent="Final_Big unused metalsheet" unique_id=200226861]
+transform = Transform3D(3.529295, 0, 0, 0, 0.04681605, 0, 0, 0, 6.320879, 0, 0, 0)
+mesh = SubResource("ArrayMesh_hh8rd")
+surface_material_override/0 = SubResource("ShaderMaterial_cyjpp")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=800808346]
 
@@ -38,4 +102,8 @@ modulate = Color(0.05490196, 0.654902, 1, 1)
 text = "Slot 3"
 outline_size = 2
 
-[editable path="Final_Big unused metalsheet"]
+[node name="StatusLabel" type="Label3D" parent="." unique_id=146793476]
+transform = Transform3D(-4.371139e-08, -1, 4.371139e-08, 3.821371e-15, 4.371139e-08, 1, -1, 4.371139e-08, 1.9106855e-15, 0.50829476, 0.0063664913, 0.023499966)
+modulate = Color(0.05490196, 0.654902, 1, 1)
+text = "Slot 3"
+outline_size = 2

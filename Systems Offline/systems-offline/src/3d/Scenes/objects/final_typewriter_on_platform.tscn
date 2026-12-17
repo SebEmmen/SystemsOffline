@@ -16,7 +16,8 @@ data = PackedVector3Array(-0.1197, -5.4424, -5.2552, -0.4064, -4.0779, -3.8918, 
 [node name="Final_Typewriter on platform" type="Node3D" unique_id=1583203850 node_paths=PackedStringArray("keys")]
 transform = Transform3D(-0.10444938, 0, 0.19362426, 0, 0.22000003, 0, -0.19362426, 0, -0.10444938, 0, 0, 0)
 script = ExtResource("1_8a6up")
-keys = [NodePath("Key 1"), NodePath("Key 2"), NodePath("Key 3"), NodePath("Key 4"), NodePath("Key 5"), NodePath("Key 6"), NodePath("Key 7"), NodePath("Key 8"), NodePath("Key 9"), NodePath("Key 10"), NodePath("Key 11"), NodePath("Key 12"), NodePath("Key 13"), NodePath("Key 14"), NodePath("Key 15"), NodePath("Key 16"), NodePath("Key 17"), NodePath("Reset")]
+keys = [NodePath("Key 1"), NodePath("Key 2"), NodePath("Key 3"), NodePath("Key 4"), NodePath("Key 5"), NodePath("Key 6"), NodePath("Key 7"), NodePath("Key 8"), NodePath("Key 9"), NodePath("Key 10"), NodePath("Key 11"), NodePath("Key 12"), NodePath("Key 13"), NodePath("Key 14"), NodePath("Key 15"), NodePath("Key 16"), NodePath("Key 17"), NodePath("Reset"), NodePath("Submit")]
+required_puzzle_ids = Array[String](["fuel_fill_puzzle", "fuel_adding_puzzle", "Pipes"])
 
 [node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=839860572]
 transform = Transform3D(0.9999849, -7.541261e-10, -0.0056429505, 1.2567561e-09, 1, -6.614506e-11, 0.005642861, -9.704744e-10, 0.9999846, 0, -5.4186035e-07, 0)
@@ -37,87 +38,87 @@ shape = SubResource("ConcavePolygonShape3D_t5fcc")
 transform = Transform3D(0.99998486, -7.541261e-10, -0.0056429505, 1.2567561e-09, 1, -6.614506e-11, 0.005642891, -9.704744e-10, 0.9999846, 0, -5.4186035e-07, 0)
 
 [node name="Key 1" parent="." unique_id=1628522558 instance=ExtResource("3_8a6up")]
-transform = Transform3D(-0.94644225, 0, -0.32287475, 0, 1, 0, 0.32287475, 0, -0.94644225, 46.552498, 3.0358691, -8.65057)
+transform = Transform3D(-0.94644225, 0, -0.32287475, 0, 1, 0, 0.32287475, 0, -0.94644225, 46.552498, 3.470738, -8.65057)
 abbreviation = "GTTO"
 meaning = "Go To The Observatory"
 key_type = 0
 is_demand = true
 
 [node name="Key 2" parent="." unique_id=2101179532 instance=ExtResource("3_8a6up")]
-transform = Transform3D(-0.97022486, 0, -0.2422089, 0, 1, 0, 0.2422089, 0, -0.97022486, 47.94603, 6.785435, -4.874773)
+transform = Transform3D(-0.9701157, -0.014553922, -0.2422089, -0.015000587, 0.99988747, 0, 0.24218163, 0.0036332705, -0.9702248, 47.94603, 5.093983, -4.874773)
 abbreviation = "WNH"
 meaning = "We Need Help"
 key_type = 0
 
 [node name="Key 3" parent="." unique_id=706241510 instance=ExtResource("3_8a6up")]
-transform = Transform3D(-0.9832833, 0, -0.1820867, 0, 1, 0, 0.1820867, 0, -0.9832833, 48.060844, 3.0358691, -1.5120735)
+transform = Transform3D(-0.9832833, 0, -0.1820867, 0, 1, 0, 0.1820867, 0, -0.9832833, 48.060844, 3.470738, -1.5120735)
 abbreviation = "DNW"
 meaning = "Do Not Worry"
 key_type = 0
 is_demand = true
 
 [node name="Key 4" parent="." unique_id=1987041807 instance=ExtResource("3_8a6up")]
-transform = Transform3D(-0.9951055, 0, -0.09882295, 0, 1, 0, 0.09882295, 0, -0.9951055, 48.849236, 6.785435, 2.3652325)
+transform = Transform3D(-0.9949935, -0.01492715, -0.09882295, -0.015000584, 0.99988747, 0, 0.098811835, 0.0014824006, -0.9951055, 48.849236, 5.093983, 2.3652325)
 abbreviation = "WAIL"
 meaning = "We Are In Luck"
 key_type = 0
 
 [node name="Key 5" parent="." unique_id=493226869 instance=ExtResource("3_8a6up")]
-transform = Transform3D(-0.99893147, 0, 0.04624358, 0, 1, 0, -0.04624358, 0, -0.99893147, 48.207108, 3.0358691, 6.1729984)
+transform = Transform3D(-0.99893147, 0, 0.04624358, 0, 1, 0, -0.04624358, 0, -0.99893147, 48.207108, 3.470738, 6.1729984)
 abbreviation = "EAS"
 meaning = "Emergency Aboard Ship"
 key_type = 0
 
 [node name="Key 6" parent="." unique_id=822131541 instance=ExtResource("3_8a6up")]
-transform = Transform3D(-0.9764381, 0, 0.21579939, 0, 1, 0, -0.21579939, 0, -0.9764381, 47.682323, 3.0358691, 14.303571)
+transform = Transform3D(-0.9764381, 0, 0.21579939, 0, 1, 0, -0.21579939, 0, -0.9764381, 47.682323, 3.470738, 14.303571)
 abbreviation = "SUYC"
 meaning = "Send Us Your Coordinates"
 is_demand = true
 asks_for_location = true
 
 [node name="Key 7" parent="." unique_id=2038381205 instance=ExtResource("3_8a6up")]
-transform = Transform3D(-0.95485264, 0, 0.29708117, 0, 1, 0, -0.29708117, 0, -0.95485264, 47.14316, 6.785435, 18.093147)
+transform = Transform3D(-0.95474523, -0.014323335, 0.29708117, -0.015000583, 0.99988747, 0, -0.29704773, -0.0044563874, -0.95485264, 47.14316, 5.093983, 18.093147)
 abbreviation = "ILC"
 meaning = "I Love Coffee"
 
 [node name="Key 8" parent="." unique_id=4071924 instance=ExtResource("3_8a6up")]
-transform = Transform3D(-0.9347773, 0, 0.35523748, 0, 1, 0, -0.35523748, 0, -0.9347773, 45.26268, 3.0358691, 21.186806)
+transform = Transform3D(-0.9347773, 0, 0.35523748, 0, 1, 0, -0.35523748, 0, -0.9347773, 45.26268, 3.470738, 21.186806)
 abbreviation = "TCI"
 meaning = "The Code Is"
 
 [node name="Key 9" parent="." unique_id=926544749 instance=ExtResource("3_8a6up")]
-transform = Transform3D(-0.90162265, 0, 0.4325252, 0, 1, 0, -0.4325252, 0, -0.90162265, 44.153687, 6.785435, 24.748713)
+transform = Transform3D(-0.9015212, -0.01352485, 0.4325252, -0.015000587, 0.99988747, -4.656613e-10, -0.43247652, -0.006488123, -0.90162265, 44.153687, 5.093983, 24.748713)
 abbreviation = "TDIO"
 meaning = "The Door Is Open"
 
 [node name="Key 10" parent="." unique_id=1402975948 instance=ExtResource("3_8a6up")]
-transform = Transform3D(-0.82952845, 0, 0.55846757, 0, 1, 0, -0.55846757, 0, -0.82952845, 41.3952, 3.0358691, 27.829391)
+transform = Transform3D(-0.82952845, 0, 0.55846757, 0, 1, 0, -0.55846757, 0, -0.82952845, 41.3952, 3.470738, 27.829391)
 abbreviation = "TKSYS"
 meaning = "Two Kids Stole Your Ship"
 
 [node name="Key 11" parent="." unique_id=1110759165 instance=ExtResource("3_8a6up")]
-transform = Transform3D(-0.7796696, 0, 0.6261929, 0, 1, 0, -0.6261929, 0, -0.7796696, 39.74176, 6.785435, 31.042858)
+transform = Transform3D(-0.77958184, -0.011695481, 0.6261929, -0.015000595, 0.99988747, 0, -0.6261225, -0.009393245, -0.7796696, 39.74176, 5.093983, 31.042858)
 abbreviation = "WAL"
 meaning = "We Are Lost"
 
 [node name="Key 12" parent="." unique_id=2032299772 instance=ExtResource("3_8a6up")]
-transform = Transform3D(-0.74996614, 0, 0.66147774, 0, 1, 0, -0.66147774, 0, -0.74996614, 36.42595, 3.0358691, 34.022476)
+transform = Transform3D(-0.74996614, 0, 0.66147774, 0, 1, 0, -0.66147774, 0, -0.74996614, 36.42595, 3.470738, 34.022476)
 abbreviation = "EIR"
 meaning = "Engine Is Running"
 
 [node name="Key 13" parent="." unique_id=1014238993 instance=ExtResource("3_8a6up")]
-transform = Transform3D(-0.98952705, 0, 0.14435163, 0, 1, 0, -0.14435163, 0, -0.98952705, 48.486168, 6.785435, 11.501426)
+transform = Transform3D(-0.99427205, -0.014916327, 0.10583766, -0.015000586, 0.99988747, 1.1641532e-10, -0.105825745, -0.0015876251, -0.994384, 48.618515, 5.093983, 10.532049)
 abbreviation = "WCGE"
 meaning = "We Cannot Get Out"
 
 [node name="Key 14" parent="." unique_id=449144125 instance=ExtResource("3_8a6up")]
-transform = Transform3D(-0.5795933, 0, 0.81490695, 0, 1, 0, -0.81490695, 0, -0.5795933, 28.432209, 6.785435, 41.17332)
+transform = Transform3D(-0.5795281, -0.008694228, 0.81490695, -0.015000591, 0.9998875, -4.656613e-10, -0.8148153, -0.012224065, -0.5795933, 28.432209, 5.655968, 41.17332)
 abbreviation = "TTYL"
 meaning = "Talk To You Later"
 key_type = 2
 
 [node name="Key 15" parent="." unique_id=2121960085 instance=ExtResource("3_8a6up")]
-transform = Transform3D(-0.45554596, 0, 0.89021426, 0, 1, 0, -0.89021426, 0, -0.45554596, 24.377285, 3.0358691, 42.81482)
+transform = Transform3D(-0.45554596, 0, 0.89021426, 0, 1, 0, -0.89021426, 0, -0.45554596, 24.377285, 3.470738, 42.81482)
 abbreviation = "WAY"
 meaning = "Where Are You?"
 key_type = 2
@@ -125,23 +126,29 @@ is_question = true
 asks_for_location = true
 
 [node name="Key 16" parent="." unique_id=1546129987 instance=ExtResource("3_8a6up")]
-transform = Transform3D(-0.6774132, 0, 0.7356045, 0, 1, 0, -0.7356045, 0, -0.6774132, 34.028778, 6.785435, 36.59695)
+transform = Transform3D(-0.677337, -0.010161576, 0.7356045, -0.0150005985, 0.99988747, -4.656613e-10, -0.73552173, -0.011034478, -0.6774132, 34.028778, 5.093983, 36.59695)
 abbreviation = "WTD"
 meaning = "What To Do?"
 key_type = 2
 is_question = true
 
 [node name="Key 17" parent="." unique_id=688609228 instance=ExtResource("3_8a6up")]
-transform = Transform3D(-0.6016307, 0, 0.79877675, 0, 1, 0, -0.79877675, 0, -0.6016307, 31.23087, 3.1649034, 38.760727)
+transform = Transform3D(-0.6016307, 0, 0.79877675, 0, 1, 0, -0.79877675, 0, -0.6016307, 31.23087, 3.599772, 38.760727)
 abbreviation = "CYH"
 meaning = "Can You Help?"
 key_type = 2
 is_question = true
 
 [node name="Reset" parent="." unique_id=1217620711 instance=ExtResource("3_8a6up")]
-transform = Transform3D(-0.3387818, 0, 0.94086695, 0, 1, 0, -0.94086695, 0, -0.3387818, 18.937107, 3.0358691, 45.292805)
+transform = Transform3D(-0.3387818, 0, 0.94086695, 0, 1, 0, -0.94086695, 0, -0.3387818, 18.937107, 3.470738, 45.292805)
 abbreviation = "RST"
 meaning = "Reset Message"
 key_type = 3
+
+[node name="Submit" parent="." unique_id=1252035318 instance=ExtResource("3_8a6up")]
+transform = Transform3D(-0.36989114, -0.008694228, 0.92903537, -0.014573245, 0.9998876, 0.0035550313, -0.92896175, -0.012224065, -0.36997616, 22.259745, 5.653567, 45.367004)
+abbreviation = "SEND"
+meaning = "Submit Message"
+key_type = 4
 
 [editable path="Final_Typewriter on platform"]

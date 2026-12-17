@@ -9,7 +9,8 @@ enum KeyType {
 	OPENER,
 	CONTENT,
 	CLOSER,
-	RESET
+	RESET,
+	SUBMIT
 }
 
 @export_group("Key Information")

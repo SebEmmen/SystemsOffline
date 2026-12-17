@@ -14,6 +14,7 @@ height = 0.1
 [node name="Final_Keys for typewriter on plaatform" unique_id=2101179532 node_paths=PackedStringArray("abbreviation_label", "object_ref") instance=ExtResource("1_046mm")]
 script = ExtResource("2_txj3q")
 abbreviation_label = NodePath("Face/Label3D")
+press_distance = 0.5
 object_ref = NodePath(".")
 interaction_type = 4
 
