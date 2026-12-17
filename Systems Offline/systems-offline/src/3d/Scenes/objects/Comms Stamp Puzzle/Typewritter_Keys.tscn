@@ -1,0 +1,34 @@
+[gd_scene format=3 uid="uid://blxlryxa6aib3"]
+
+[ext_resource type="PackedScene" uid="uid://tyscvwxhvgbg" path="res://src/3d/Assets/Comm room/NEW MODELS GLB COMMS/Final_Keys for typewriter on plaatform.glb" id="1_046mm"]
+[ext_resource type="Script" uid="uid://b8dla3ee0caro" path="res://src/3d/Scenes/objects/Comms Stamp Puzzle/typewritter_keys.gd" id="2_txj3q"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_046mm"]
+size = Vector3(2, 0.4081142, 2)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_r5iys"]
+top_radius = 0.9
+bottom_radius = 0.9
+height = 0.1
+
+[node name="Final_Keys for typewriter on plaatform" unique_id=2101179532 node_paths=PackedStringArray("abbreviation_label", "object_ref") instance=ExtResource("1_046mm")]
+script = ExtResource("2_txj3q")
+abbreviation_label = NodePath("Face/Label3D")
+object_ref = NodePath(".")
+interaction_type = 4
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." index="0" unique_id=853000341]
+transform = Transform3D(1.4778742, 0, 0, 0, 1.4778742, 0, 0, 0, 1.4778742, 3.5257246, 3.8665287, -0.3182665)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" index="0" unique_id=1457455136]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.17593217, 0)
+shape = SubResource("BoxShape3D_046mm")
+
+[node name="Face" type="MeshInstance3D" parent="." index="4" unique_id=740135382]
+transform = Transform3D(1.4778742, 0, 0, 0, 1.4778742, 0, 0, 0, 1.4778742, 3.5257246, 4.280017, -0.3182665)
+mesh = SubResource("CylinderMesh_r5iys")
+
+[node name="Label3D" type="Label3D" parent="Face" index="0" unique_id=1578442486]
+transform = Transform3D(1.3113416e-07, -1, 4.371139e-08, -3.821371e-15, 4.371139e-08, 1, -1, -1.3113416e-07, 1.9106855e-15, 0, 0.12527084, 0)
+font_size = 100
+outline_size = 3

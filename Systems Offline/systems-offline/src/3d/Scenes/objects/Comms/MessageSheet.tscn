@@ -1,12 +1,15 @@
 [gd_scene format=3 uid="uid://cgaej20cc4lwa"]
 
+[ext_resource type="Script" uid="uid://5il0mbyehcv5" path="res://src/3d/Scenes/objects/Comms/message_sheet.gd" id="1_iais8"]
 [ext_resource type="PackedScene" uid="uid://rhnssx74g4b0" path="res://src/3d/Assets/Comm room/NEW MODELS GLB COMMS/Final_Big unused metalsheet.glb" id="1_o1m8s"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_dmypf"]
 size = Vector3(3.174179, 0.31456023, 2.542772)
 
-[node name="MessageScheet" type="Node3D" unique_id=326414353]
+[node name="MessageScheet" type="Node3D" unique_id=326414353 node_paths=PackedStringArray("slots")]
 transform = Transform3D(4, 0, 0, 0, 4, 0, 0, 0, 4, 0, 0, 0)
+script = ExtResource("1_iais8")
+slots = [NodePath("Slot 1"), NodePath("Slot 2"), NodePath("Slot 3")]
 
 [node name="Final_Big unused metalsheet" parent="." unique_id=1810672444 instance=ExtResource("1_o1m8s")]
 transform = Transform3D(0.13, 0, 0, 0, 0.13, 0, 0, 0, 0.13, 0, 0, 0)

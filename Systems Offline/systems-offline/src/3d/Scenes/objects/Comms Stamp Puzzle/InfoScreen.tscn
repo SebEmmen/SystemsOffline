@@ -88,10 +88,10 @@ monitor_power_off_screen = NodePath("Power Off Screen")
 object_ref = NodePath(".")
 interaction_type = 1
 
-[node name="Cube_001" parent="MonitorScreen" index="1" unique_id=813682531]
+[node name="Cube_001" parent="MonitorScreen" index="1" unique_id=947879294]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.011656, 0.31008077, 0)
 
-[node name="Cube_003" parent="MonitorScreen" index="3" unique_id=1898152691]
+[node name="Cube_003" parent="MonitorScreen" index="3" unique_id=594865083]
 transform = Transform3D(1.01264, 0, 0, 0, 0.60081935, 0, 0, 0, 0.99609715, 0, 0.46628773, 0)
 mesh = SubResource("ArrayMesh_077nf")
 
