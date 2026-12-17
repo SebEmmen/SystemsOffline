@@ -2,9 +2,18 @@
 
 [ext_resource type="Texture2D" uid="uid://b4m28mf6xgqwn" path="res://src/3d/Assets/2D images/HIbernation_door_n_window.png" id="1_8ibnw"]
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_vffm3"]
+size = Vector3(17.45501, 6.6381836, 0.043518066)
+
 [node name="Node3D" type="Node3D" unique_id=1005766260]
 
 [node name="Sprite3D" type="Sprite3D" parent="." unique_id=320028960]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.3284078, 0)
 render_priority = 2
 texture = ExtResource("1_8ibnw")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=1928794743]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=1653988397]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.00774765, 3.3075092, -0.0011291504)
+shape = SubResource("BoxShape3D_vffm3")
