@@ -189,7 +189,6 @@
 [ext_resource type="PackedScene" uid="uid://bp5cmlhtnkhia" path="res://src/3d/Scenes/objects/Kitchen/Round basket chair.scn" id="187_8p2up"]
 [ext_resource type="PackedScene" uid="uid://dtwj1qb6psuqb" path="res://src/3d/Scenes/objects/Astronomy/Couch.tscn" id="187_uq8mn"]
 [ext_resource type="PackedScene" uid="uid://cfp4vqmvoqv1p" path="res://src/3d/Scenes/objects/Kitchen/Egg chair.scn" id="188_8p2up"]
-[ext_resource type="PackedScene" uid="uid://cpg56mychm473" path="res://src/3d/Scenes/objects/Storage/Toiletplunger.tscn" id="189_8p2up"]
 [ext_resource type="PackedScene" uid="uid://d3jlaenaenjv5" path="res://src/3d/Scenes/objects/Pipes/Pipe 2 no end.tscn" id="190_i8q2q"]
 [ext_resource type="PackedScene" uid="uid://c1c318suh451t" path="res://src/3d/Scenes/objects/Kitchen/Floor detail round.tscn" id="191_n8gd8"]
 [ext_resource type="PackedScene" uid="uid://eh3w45qfoc6f" path="res://src/3d/Scenes/objects/Kitchen/Roof detail kitchen.tscn" id="192_8p2up"]
@@ -12424,9 +12423,6 @@ transform = Transform3D(-9.572794e-09, 0, 0.219, 0, 0.219, 0, -0.219, 0, -9.5727
 
 [node name="Roof detail kitchen2" parent="Details" unique_id=288390436 instance=ExtResource("192_8p2up")]
 transform = Transform3D(-0.219, 0, -1.9145588e-08, 0, 0.219, 0, 1.9145588e-08, 0, -0.219, -8.183588, 0.09774053, -26.874332)
-
-[node name="Toiletbrush" parent="Details" unique_id=1457383168 instance=ExtResource("189_8p2up")]
-transform = Transform3D(-0.05292869, -0.44387317, -0.051721714, 0.44683447, -0.053281803, 0, -0.0061240583, -0.05135788, 0.44701773, 8.727119, 1.7905021, -8.985725)
 
 [node name="EggChair3" parent="Details" unique_id=804022264 instance=ExtResource("188_8p2up")]
 transform = Transform3D(0.54043025, 0, 0.8413888, 0, 1, 0, -0.8413888, 0, 0.54043025, -18.381247, 1.4415307, -34.756035)
