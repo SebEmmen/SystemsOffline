@@ -1033,6 +1033,7 @@ func open_lid() -> void:
 		case_key_turn.global_transform,
 		0.5
 	)
+	play_secondary_se()
 	await turn_tween.finished
 
 	# Open Cylinder_006 using its hinge.
@@ -1048,6 +1049,7 @@ func open_lid() -> void:
 		target_rotation,
 		lid_open_duration
 	)
+	play_tertiary_se()
 	await lid_tween.finished
 	SaveManager.complete_multitool_part("open_multitool")
 	# Remove the temporary key animation.
