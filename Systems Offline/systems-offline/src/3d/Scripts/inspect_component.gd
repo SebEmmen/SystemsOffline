@@ -60,6 +60,7 @@ var lid_animating: bool = false
 @export var cover: MeshInstance3D
 @export var bridge_controls_scene: PackedScene
 @export var electrical_sparks: Node3D
+@export var connected_wire: AnimatedWire
 
 var cover_home: Transform3D
 var fixed: bool = false
@@ -498,6 +499,11 @@ func ready_puzzle() -> void:
 
 	fixed = SaveManager.is_puzzle_completed(puzzle_id)
 	cover_removed = SaveManager.is_cover_removed(puzzle_id)
+	if is_instance_valid(connected_wire):
+		if fixed:
+			connected_wire.set_unlocked(true)
+		else:
+			connected_wire.set_locked()
 
 	if wire_cover:
 		cover_home = wire_cover.global_transform   # original spot on the panel
@@ -675,6 +681,10 @@ func _on_puzzle_completed() -> void:
 	record_specific_quest_event(completion_quest_event)
 
 	fixed = true
+
+	# Progressively animate the wire from red to green.
+	if is_instance_valid(connected_wire):
+		connected_wire.set_unlocked()
 
 	if is_instance_valid(electrical_sparks):
 		electrical_sparks.visible = false
