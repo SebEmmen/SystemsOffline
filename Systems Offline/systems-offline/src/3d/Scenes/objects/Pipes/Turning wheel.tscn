@@ -23,5 +23,6 @@ volume_db = -31.698
 unit_size = 20.0
 max_db = -17.237
 autoplay = true
+bus = &"SFX"
 
 [editable path="Turning wheel"]

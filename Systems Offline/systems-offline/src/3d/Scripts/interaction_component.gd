@@ -57,14 +57,17 @@ func _setup_audio_players() -> void:
 	if primary_se and not is_instance_valid(primary_audio_player):
 		primary_audio_player = AudioStreamPlayer3D.new()
 		primary_audio_player.stream = primary_se
+		primary_audio_player.bus = "SFX"
 		add_child(primary_audio_player)
 	if secondary_se and not is_instance_valid(secondary_audio_player):
 		secondary_audio_player = AudioStreamPlayer3D.new()
 		secondary_audio_player.stream = secondary_se
+		secondary_audio_player.bus = "SFX"
 		add_child(secondary_audio_player)
 	if tertiary_se and not is_instance_valid(tertiary_audio_player):
 		tertiary_audio_player = AudioStreamPlayer3D.new()
 		tertiary_audio_player.stream = tertiary_se
+		tertiary_audio_player.bus = "SFX"
 		add_child(tertiary_audio_player)
 	if not array_sounds.is_empty() and not is_instance_valid(array_audio_player):
 		array_audio_player = AudioStreamPlayer3D.new()
