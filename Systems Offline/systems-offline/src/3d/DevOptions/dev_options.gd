@@ -8,7 +8,6 @@ extends CanvasLayer
 			_close_menu()
 @export var dev_menu_key: Key = KEY_QUOTELEFT
 
-const SECTOR_3 := "res://src/3d/Scenes/rooms/Sector3.tscn"
 const KEY_RESOURCES := [
 	"res://src/3d/Resources/Tutorial_Key.tres",
 	"res://src/3d/Resources/Multitool Key.tres",

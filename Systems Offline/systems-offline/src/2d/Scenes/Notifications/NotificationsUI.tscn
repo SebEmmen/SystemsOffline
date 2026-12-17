@@ -46,10 +46,12 @@ offset_top = 50.0
 offset_right = 225.0
 offset_bottom = 102.0
 grow_horizontal = 2
+mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_15rn8")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="TopNotification" unique_id=1734310738]
 layout_mode = 2
+mouse_filter = 2
 
 [node name="NotificationType" type="Label" parent="TopNotification/VBoxContainer" unique_id=1855122707]
 layout_mode = 2
@@ -70,10 +72,12 @@ offset_right = 325.0
 offset_bottom = -80.0
 grow_horizontal = 2
 grow_vertical = 0
+mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_10ch3")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="SubtitlePanel" unique_id=1332635175]
 layout_mode = 2
+mouse_filter = 2
 
 [node name="SpeakerLabel" type="Label" parent="SubtitlePanel/VBoxContainer" unique_id=431489469]
 layout_mode = 2
