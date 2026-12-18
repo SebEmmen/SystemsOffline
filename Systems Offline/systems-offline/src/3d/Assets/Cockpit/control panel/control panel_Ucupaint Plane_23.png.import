@@ -2,11 +2,14 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://upegffmupffe"
+uid="uid://dpltwjoygfcnd"
 path.s3tc="res://.godot/imported/control panel_Ucupaint Plane_23.png-79ef1b318db948cb9c8191cbf23c2b23.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
+}
+generator_parameters={
+"md5": "96cadac095e527e7e3ff5c2a01e9fe7f"
 }
 
 [deps]
