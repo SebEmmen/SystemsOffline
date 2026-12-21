@@ -235,6 +235,7 @@ func _setup_audio_players() -> void:
 	if primary_se:
 		primary_audio_player = AudioStreamPlayer3D.new()
 		primary_audio_player.stream = primary_se
+		primary_audio_player.bus = "SFX"
 		add_child(primary_audio_player)
 
 #region Audio Helper Functions

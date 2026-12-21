@@ -962,16 +962,20 @@ color = Color(0, 0, 0, 1)
 [node name="SoundHover" type="AudioStreamPlayer" parent="Audio" unique_id=962058912]
 stream = ExtResource("8_l4qvw")
 volume_db = -12.0
+bus = &"SFX"
 
 [node name="SoundClick" type="AudioStreamPlayer" parent="Audio" unique_id=426742377]
 stream = ExtResource("9_v6vvg")
 volume_db = -6.0
 pitch_scale = 1.2
+bus = &"SFX"
 
 [node name="SoundConfirm" type="AudioStreamPlayer" parent="Audio" unique_id=1136751033]
 stream = ExtResource("9_v6vvg")
 volume_db = -8.0
+bus = &"SFX"
 
 [node name="SoundTransition" type="AudioStreamPlayer" parent="Audio" unique_id=683955570]
 stream = ExtResource("10_sound_trans")
 volume_db = -10.0
+bus = &"SFX"

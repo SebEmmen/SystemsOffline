@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://r5lwlu3b6jwb"
+path="res://.godot/imported/Gravity pad off.wav-2782ce8a14a7b45aa2fe73b7d609ddcf.sample"
+
+[deps]
+
+source_file="res://src/3d/Sound/Multitool/Gravity pad off.wav"
+dest_files=["res://.godot/imported/Gravity pad off.wav-2782ce8a14a7b45aa2fe73b7d609ddcf.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

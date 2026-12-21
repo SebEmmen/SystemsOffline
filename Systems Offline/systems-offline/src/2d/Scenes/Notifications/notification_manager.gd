@@ -25,6 +25,7 @@ var _first_dialogue_pending := false
 
 
 func _ready() -> void:
+	dialogue_audio_player.bus = "Voices"
 	dialogue_audio_player.process_mode = Node.PROCESS_MODE_PAUSABLE
 
 	add_child(dialogue_audio_player)

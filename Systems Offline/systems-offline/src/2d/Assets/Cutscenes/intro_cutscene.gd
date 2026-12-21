@@ -4,6 +4,7 @@ extends Control
 var can_skip: bool = false
 
 func _ready() -> void:
+	video_player.bus = "Music"
 	video_player.finished.connect(_on_video_finished)
 	video_player.play()
 	

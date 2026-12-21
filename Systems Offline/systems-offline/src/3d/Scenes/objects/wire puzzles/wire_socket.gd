@@ -44,16 +44,19 @@ func _setup_audio_players() -> void:
 	if primary_se:
 		primary_audio_player = AudioStreamPlayer.new()
 		primary_audio_player.stream = primary_se
+		primary_audio_player.bus = "SFX"
 		add_child(primary_audio_player)
 
 	if secondary_se:
 		secondary_audio_player = AudioStreamPlayer.new()
 		secondary_audio_player.stream = secondary_se
+		secondary_audio_player.bus = "SFX"
 		add_child(secondary_audio_player)
 
 	if tertiary_se:
 		tertiary_audio_player = AudioStreamPlayer.new()
 		tertiary_audio_player.stream = tertiary_se
+		tertiary_audio_player.bus = "SFX"
 		add_child(tertiary_audio_player)
 
 #region Audio Helper Functions
