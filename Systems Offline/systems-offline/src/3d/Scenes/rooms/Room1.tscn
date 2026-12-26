@@ -2478,8 +2478,6 @@ removal_quest_event = "comms_discovered"
 transform = Transform3D(0.71447104, 0, -0.69966507, 0, 1, 0, 0.69966507, 0, 0.71447104, 11.919254, 0.06365895, -80.75128)
 
 [node name="Node3D" parent="CommsRoom/Delivery Tubes/Final_Delivery tubes/TubeLeft/StaticBody3D" parent_id_path=PackedInt32Array(1631719345, 1376839951) index="0" unique_id=319326863 node_paths=PackedStringArray("typewriter", "player", "player_camera", "transition_camera")]
-scroll_rotation_degrees = null
-scroll_scale = null
 receive_duration = 1.5
 glass_surface_index = 0
 glass_emission_off = 0.0
@@ -2489,8 +2487,7 @@ player_camera = NodePath("../../../../../../ProtoController/Head/Camera3D")
 transition_camera = NodePath("../../../../../../TransitionCamera")
 
 [node name="Node3D" parent="CommsRoom/Delivery Tubes/Final_Delivery tubes/TubeMiddle/StaticBody3D" parent_id_path=PackedInt32Array(1631719345, 827063710) index="0" unique_id=900023968 node_paths=PackedStringArray("typewriter", "player", "player_camera", "transition_camera")]
-scroll_rotation_degrees = null
-scroll_scale = null
+scroll_rotation_degrees = Vector3(90, 0, 0)
 receive_duration = 1.5
 glass_surface_index = 0
 glass_emission_off = 0.0
@@ -2500,7 +2497,7 @@ player_camera = NodePath("../../../../../../ProtoController/Head/Camera3D")
 transition_camera = NodePath("../../../../../../TransitionCamera")
 
 [node name="Node3D" parent="CommsRoom/Delivery Tubes/Final_Delivery tubes/TubeRight/StaticBody3D" parent_id_path=PackedInt32Array(1631719345, 1313582091) index="1" unique_id=1788663197 node_paths=PackedStringArray("green_light_on", "typewriter", "player", "player_camera", "transition_camera")]
-scroll_rotation_degrees = Vector3(90, 0, 0)
+scroll_rotation_degrees = Vector3(0, 90, 0)
 scroll_scale = 0.5
 receive_duration = 1.5
 green_light_on = NodePath("../../../RightTubeGreenLightOn")
@@ -2714,6 +2711,9 @@ typewriter = NodePath("../../../Platform/Final_Typewriter on platform")
 roll_scene = ExtResource("70_6aado")
 output_rotation_degrees = Vector3(0, 90, 0)
 output_scale = 0.25
+show_standby_light = null
+standby_color = null
+standby_emission = null
 player = NodePath("../../../../ProtoController")
 player_camera = NodePath("../../../../ProtoController/Head/Camera3D")
 transition_camera = NodePath("../../../../TransitionCamera")

@@ -15,9 +15,16 @@ signal response_collected(message: Array[String])
 @export var send_delay: float = 0.3
 
 @export_group("Scroll Transform")
-@export var scroll_rotation_degrees: Vector3 = Vector3.ZERO
+@export var scroll_rotation_degrees: Vector3 = Vector3.ZERO:
+	set(value):
+		scroll_rotation_degrees = value
+		_update_scroll_transform()
+
 # Absolute local scale relative to InsertPosition, not the held scroll scale.
-@export_range(0.001, 10.0, 0.001, "or_greater") var scroll_scale: float = 1.0
+@export_range(0.001, 10.0, 0.001, "or_greater") var scroll_scale: float = 1.0:
+	set(value):
+		scroll_scale = maxf(value, 0.001)
+		_update_scroll_transform()
 
 @export_group("Tube Door")
 @export var door_open_mesh: Node3D
@@ -82,6 +89,26 @@ func _ready() -> void:
 		)
 
 	_refresh_availability(false)
+
+
+# --------------------------------------------------
+# SCROLL TRANSFORM
+# --------------------------------------------------
+
+func _update_scroll_transform() -> void:
+	# The incoming response can be adjusted while travelling or waiting.
+	if not is_instance_valid(incoming_roll):
+		return
+
+	_apply_scroll_transform(incoming_roll)
+
+
+func _apply_scroll_transform(roll: MessageRoll) -> void:
+	if not is_instance_valid(roll):
+		return
+
+	roll.rotation_degrees = scroll_rotation_degrees
+	roll.scale = Vector3.ONE * scroll_scale
 
 
 # --------------------------------------------------
@@ -267,6 +294,12 @@ func send_roll(roll: MessageRoll) -> void:
 		_refresh_availability()
 		return
 
+	# Reapply current Inspector values in case they changed during insertion.
+	_apply_scroll_transform(roll)
+
+	print("[DeliveryTube] Scroll transform | Rotation: ",
+		roll.rotation_degrees, " | Scale: ", roll.scale)
+
 	# Close the door once the roll is inside.
 	set_door_open(false)
 
@@ -368,8 +401,8 @@ func receive_message(message: Array[String]) -> bool:
 	insert_position.add_child(roll)
 
 	roll.global_position = exit_position.global_position
-	roll.rotation_degrees = scroll_rotation_degrees
-	roll.scale = Vector3.ONE * scroll_scale
+	incoming_roll = roll
+	_apply_scroll_transform(roll)
 
 	roll.set_message(message)
 	roll.set_collision_enabled(false)
@@ -398,14 +431,18 @@ func receive_message(message: Array[String]) -> bool:
 	await receive_tween.finished
 
 	if not is_instance_valid(roll):
+		incoming_roll = null
 		is_receiving = false
 		_refresh_availability()
 		return false
 
 	# The response is already parented to InsertPosition.
 	roll.position = Vector3.ZERO
+	_apply_scroll_transform(roll)
 
-	incoming_roll = roll
+	print("[DeliveryTube] Response transform | Rotation: ",
+		roll.rotation_degrees, " | Scale: ", roll.scale)
+
 	is_receiving = false
 
 	_refresh_availability()
@@ -429,6 +466,9 @@ func receive_message(message: Array[String]) -> bool:
 func collect_response(
 	holder: MessageRollHolder
 ) -> void:
+
+	if is_receiving:
+		return
 
 	if not is_instance_valid(incoming_roll):
 		return
