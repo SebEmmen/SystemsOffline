@@ -266,20 +266,20 @@ func submit_message() -> void:
 
 func _accept_message(
 	message: Array[String],
-	feedback: String
+	_feedback: String
 ) -> void:
 
 	message_ready_for_collection = true
 
 	current_sheet.show_feedback(
-		"COLLECT SHEET",
+		"READY TO PRINT",
 		true
 	)
 
 	if accepted_sound:
 		accepted_sound.play()
 
-	print("[Typewriter] Message ready for collection.")
+	print("[Typewriter] Message ready for printing.")
 
 	collection_availability_changed.emit(true)
 	message_accepted.emit(message.duplicate())

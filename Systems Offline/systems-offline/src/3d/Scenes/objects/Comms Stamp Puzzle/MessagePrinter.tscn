@@ -1,0 +1,635 @@
+[gd_scene load_steps=70 format=3]
+
+[ext_resource type="Script" path="MessagePrinter.gd" id="1_printer"]
+
+[sub_resource type="StandardMaterial3D" id="Housing"]
+albedo_color = Color(0.19, 0.25, 0.25, 1)
+metallic = 0.64
+roughness = 0.49
+
+[sub_resource type="StandardMaterial3D" id="Edges"]
+albedo_color = Color(0.33, 0.39, 0.39, 1)
+metallic = 0.7
+roughness = 0.4
+
+[sub_resource type="StandardMaterial3D" id="Inset"]
+albedo_color = Color(0.045, 0.065, 0.067, 1)
+metallic = 0.3
+roughness = 0.68
+
+[sub_resource type="StandardMaterial3D" id="Dark"]
+albedo_color = Color(0.075, 0.105, 0.11, 1)
+metallic = 0.45
+roughness = 0.42
+
+[sub_resource type="StandardMaterial3D" id="Brass"]
+albedo_color = Color(0.38, 0.275, 0.13, 1)
+metallic = 0.72
+roughness = 0.44
+
+[sub_resource type="StandardMaterial3D" id="Rubber"]
+albedo_color = Color(0.035, 0.045, 0.045, 1)
+metallic = 0
+roughness = 0.87
+
+[sub_resource type="StandardMaterial3D" id="Screen"]
+albedo_color = Color(0.025, 0.075, 0.09, 1)
+metallic = 0.1
+roughness = 0.42
+emission_enabled = true
+emission = Color(0.015, 0.065, 0.08, 1)
+emission_energy_multiplier = 0.6
+
+[sub_resource type="StandardMaterial3D" id="Button"]
+albedo_color = Color(0.12, 0.23, 0.2, 1)
+metallic = 0.43
+roughness = 0.37
+
+[sub_resource type="StandardMaterial3D" id="LED"]
+albedo_color = Color(0.16, 0.55, 0.37, 1)
+metallic = 0.15
+roughness = 0.22
+emission_enabled = true
+emission = Color(0.18, 0.85, 0.42, 1)
+emission_energy_multiplier = 1.25
+
+[sub_resource type="StandardMaterial3D" id="Steel"]
+albedo_color = Color(0.5, 0.57, 0.57, 1)
+metallic = 0.82
+roughness = 0.33
+
+[sub_resource type="StandardMaterial3D" id="Hover"]
+albedo_color = Color(0.2, 0.8, 0.67, 0.23)
+metallic = 0
+roughness = 0.5
+emission_enabled = true
+emission = Color(0.12, 0.6, 0.48, 1)
+emission_energy_multiplier = 0.55
+transparency = 1
+shading_mode = 0
+
+[sub_resource type="BoxMesh" id="Mesh_MainHousing"]
+size = Vector3(0.64, 0.43, 0.36)
+material = SubResource("Housing")
+
+[sub_resource type="BoxMesh" id="Mesh_BasePlate"]
+size = Vector3(0.68, 0.045, 0.4)
+material = SubResource("Dark")
+
+[sub_resource type="BoxMesh" id="Mesh_TopCap"]
+size = Vector3(0.67, 0.043, 0.384)
+material = SubResource("Edges")
+
+[sub_resource type="BoxMesh" id="Mesh_FrontFace"]
+size = Vector3(0.59, 0.392, 0.03)
+material = SubResource("Dark")
+
+[sub_resource type="BoxMesh" id="Mesh_LeftFrame"]
+size = Vector3(0.025, 0.392, 0.045)
+material = SubResource("Edges")
+
+[sub_resource type="BoxMesh" id="Mesh_RightFrame"]
+size = Vector3(0.025, 0.392, 0.045)
+material = SubResource("Edges")
+
+[sub_resource type="BoxMesh" id="Mesh_UpperTrim"]
+size = Vector3(0.59, 0.018, 0.036)
+material = SubResource("Brass")
+
+[sub_resource type="BoxMesh" id="Mesh_BottomTrim"]
+size = Vector3(0.59, 0.016, 0.036)
+material = SubResource("Brass")
+
+[sub_resource type="BoxMesh" id="Mesh_ScreenSurround"]
+size = Vector3(0.47, 0.095, 0.028)
+material = SubResource("Edges")
+
+[sub_resource type="BoxMesh" id="Mesh_ScreenGasket"]
+size = Vector3(0.444, 0.074, 0.032)
+material = SubResource("Rubber")
+
+[sub_resource type="BoxMesh" id="Mesh_ScreenGlass"]
+size = Vector3(0.423, 0.056, 0.017)
+material = SubResource("Screen")
+
+[sub_resource type="BoxMesh" id="Mesh_PrintButtonBase"]
+size = Vector3(0.155, 0.066, 0.028)
+material = SubResource("Inset")
+
+[sub_resource type="BoxMesh" id="Mesh_PrintButton"]
+size = Vector3(0.131, 0.048, 0.022)
+material = SubResource("Button")
+
+[sub_resource type="BoxMesh" id="Mesh_ButtonLine"]
+size = Vector3(0.11, 0.005, 0.004)
+material = SubResource("Brass")
+
+[sub_resource type="CylinderMesh" id="Mesh_LightBezel"]
+top_radius = 0.027
+bottom_radius = 0.027
+height = 0.023
+radial_segments = 24
+material = SubResource("Edges")
+
+[sub_resource type="CylinderMesh" id="Mesh_StatusLight"]
+top_radius = 0.017
+bottom_radius = 0.017
+height = 0.017
+radial_segments = 24
+material = SubResource("LED")
+
+[sub_resource type="BoxMesh" id="Mesh_SlotFrame"]
+size = Vector3(0.51, 0.103, 0.025)
+material = SubResource("Edges")
+
+[sub_resource type="BoxMesh" id="Mesh_SlotInset"]
+size = Vector3(0.482, 0.078, 0.028)
+material = SubResource("Inset")
+
+[sub_resource type="CylinderMesh" id="Mesh_RollerTop"]
+top_radius = 0.009
+bottom_radius = 0.009
+height = 0.465
+radial_segments = 24
+material = SubResource("Steel")
+
+[sub_resource type="CylinderMesh" id="Mesh_RollerBottom"]
+top_radius = 0.009
+bottom_radius = 0.009
+height = 0.465
+radial_segments = 24
+material = SubResource("Steel")
+
+[sub_resource type="BoxMesh" id="Mesh_OutputTray"]
+size = Vector3(0.56, 0.022, 0.206)
+material = SubResource("Housing")
+
+[sub_resource type="BoxMesh" id="Mesh_TrayInset"]
+size = Vector3(0.488, 0.007, 0.176)
+material = SubResource("Inset")
+
+[sub_resource type="BoxMesh" id="Mesh_TrayRail0"]
+size = Vector3(0.029, 0.044, 0.214)
+material = SubResource("Edges")
+
+[sub_resource type="BoxMesh" id="Mesh_TrayRail1"]
+size = Vector3(0.029, 0.044, 0.214)
+material = SubResource("Edges")
+
+[sub_resource type="BoxMesh" id="Mesh_TrayFrontLip"]
+size = Vector3(0.56, 0.018, 0.018)
+material = SubResource("Edges")
+
+[sub_resource type="BoxMesh" id="Mesh_TrayRib0"]
+size = Vector3(0.011, 0.005, 0.155)
+material = SubResource("Steel")
+
+[sub_resource type="BoxMesh" id="Mesh_TrayRib1"]
+size = Vector3(0.011, 0.005, 0.155)
+material = SubResource("Steel")
+
+[sub_resource type="BoxMesh" id="Mesh_TrayRib2"]
+size = Vector3(0.011, 0.005, 0.155)
+material = SubResource("Steel")
+
+[sub_resource type="BoxMesh" id="Mesh_TrayRib3"]
+size = Vector3(0.011, 0.005, 0.155)
+material = SubResource("Steel")
+
+[sub_resource type="BoxMesh" id="Mesh_TrayRib4"]
+size = Vector3(0.011, 0.005, 0.155)
+material = SubResource("Steel")
+
+[sub_resource type="BoxMesh" id="Mesh_TrayRib5"]
+size = Vector3(0.011, 0.005, 0.155)
+material = SubResource("Steel")
+
+[sub_resource type="BoxMesh" id="Mesh_TrayRib6"]
+size = Vector3(0.011, 0.005, 0.155)
+material = SubResource("Steel")
+
+[sub_resource type="CylinderMesh" id="Mesh_Screw0"]
+top_radius = 0.009
+bottom_radius = 0.009
+height = 0.008
+radial_segments = 24
+material = SubResource("Steel")
+
+[sub_resource type="BoxMesh" id="Mesh_ScrewSlot0"]
+size = Vector3(0.011, 0.002, 0.0015)
+material = SubResource("Inset")
+
+[sub_resource type="CylinderMesh" id="Mesh_Screw1"]
+top_radius = 0.009
+bottom_radius = 0.009
+height = 0.008
+radial_segments = 24
+material = SubResource("Steel")
+
+[sub_resource type="BoxMesh" id="Mesh_ScrewSlot1"]
+size = Vector3(0.011, 0.002, 0.0015)
+material = SubResource("Inset")
+
+[sub_resource type="CylinderMesh" id="Mesh_Screw2"]
+top_radius = 0.009
+bottom_radius = 0.009
+height = 0.008
+radial_segments = 24
+material = SubResource("Steel")
+
+[sub_resource type="BoxMesh" id="Mesh_ScrewSlot2"]
+size = Vector3(0.011, 0.002, 0.0015)
+material = SubResource("Inset")
+
+[sub_resource type="CylinderMesh" id="Mesh_Screw3"]
+top_radius = 0.009
+bottom_radius = 0.009
+height = 0.008
+radial_segments = 24
+material = SubResource("Steel")
+
+[sub_resource type="BoxMesh" id="Mesh_ScrewSlot3"]
+size = Vector3(0.011, 0.002, 0.0015)
+material = SubResource("Inset")
+
+[sub_resource type="BoxMesh" id="Mesh_LeftVent0"]
+size = Vector3(0.004, 0.012, 0.135)
+material = SubResource("Inset")
+
+[sub_resource type="BoxMesh" id="Mesh_LeftVent1"]
+size = Vector3(0.004, 0.012, 0.135)
+material = SubResource("Inset")
+
+[sub_resource type="BoxMesh" id="Mesh_LeftVent2"]
+size = Vector3(0.004, 0.012, 0.135)
+material = SubResource("Inset")
+
+[sub_resource type="BoxMesh" id="Mesh_LeftVent3"]
+size = Vector3(0.004, 0.012, 0.135)
+material = SubResource("Inset")
+
+[sub_resource type="BoxMesh" id="Mesh_LeftVent4"]
+size = Vector3(0.004, 0.012, 0.135)
+material = SubResource("Inset")
+
+[sub_resource type="BoxMesh" id="Mesh_LeftVent5"]
+size = Vector3(0.004, 0.012, 0.135)
+material = SubResource("Inset")
+
+[sub_resource type="BoxMesh" id="Mesh_LeftFootFront"]
+size = Vector3(0.085, 0.028, 0.078)
+material = SubResource("Rubber")
+
+[sub_resource type="BoxMesh" id="Mesh_LeftFootBack"]
+size = Vector3(0.085, 0.028, 0.078)
+material = SubResource("Rubber")
+
+[sub_resource type="BoxMesh" id="Mesh_RightVent0"]
+size = Vector3(0.004, 0.012, 0.135)
+material = SubResource("Inset")
+
+[sub_resource type="BoxMesh" id="Mesh_RightVent1"]
+size = Vector3(0.004, 0.012, 0.135)
+material = SubResource("Inset")
+
+[sub_resource type="BoxMesh" id="Mesh_RightVent2"]
+size = Vector3(0.004, 0.012, 0.135)
+material = SubResource("Inset")
+
+[sub_resource type="BoxMesh" id="Mesh_RightVent3"]
+size = Vector3(0.004, 0.012, 0.135)
+material = SubResource("Inset")
+
+[sub_resource type="BoxMesh" id="Mesh_RightVent4"]
+size = Vector3(0.004, 0.012, 0.135)
+material = SubResource("Inset")
+
+[sub_resource type="BoxMesh" id="Mesh_RightVent5"]
+size = Vector3(0.004, 0.012, 0.135)
+material = SubResource("Inset")
+
+[sub_resource type="BoxMesh" id="Mesh_RightFootFront"]
+size = Vector3(0.085, 0.028, 0.078)
+material = SubResource("Rubber")
+
+[sub_resource type="BoxMesh" id="Mesh_RightFootBack"]
+size = Vector3(0.085, 0.028, 0.078)
+material = SubResource("Rubber")
+
+[sub_resource type="BoxShape3D" id="InteractShape"]
+size = Vector3(0.68, 0.49, 0.59)
+
+[node name="MessagePrinter" type="Node3D"]
+
+
+[node name="PrinterModel" type="Node3D" parent="."]
+
+
+[node name="MainHousing" type="MeshInstance3D" parent="PrinterModel"]
+position = Vector3(0, 0.238, -0.018)
+mesh = SubResource("Mesh_MainHousing")
+
+[node name="BasePlate" type="MeshInstance3D" parent="PrinterModel"]
+position = Vector3(0, 0.038, -0.012)
+mesh = SubResource("Mesh_BasePlate")
+
+[node name="TopCap" type="MeshInstance3D" parent="PrinterModel"]
+position = Vector3(0, 0.463, -0.018)
+mesh = SubResource("Mesh_TopCap")
+
+[node name="FrontFace" type="MeshInstance3D" parent="PrinterModel"]
+position = Vector3(0, 0.238, 0.172)
+mesh = SubResource("Mesh_FrontFace")
+
+[node name="LeftFrame" type="MeshInstance3D" parent="PrinterModel"]
+position = Vector3(-0.307, 0.238, 0.181)
+mesh = SubResource("Mesh_LeftFrame")
+
+[node name="RightFrame" type="MeshInstance3D" parent="PrinterModel"]
+position = Vector3(0.307, 0.238, 0.181)
+mesh = SubResource("Mesh_RightFrame")
+
+[node name="UpperTrim" type="MeshInstance3D" parent="PrinterModel"]
+position = Vector3(0, 0.427, 0.192)
+mesh = SubResource("Mesh_UpperTrim")
+
+[node name="BottomTrim" type="MeshInstance3D" parent="PrinterModel"]
+position = Vector3(0, 0.048, 0.193)
+mesh = SubResource("Mesh_BottomTrim")
+
+[node name="ScreenSurround" type="MeshInstance3D" parent="PrinterModel"]
+position = Vector3(-0.025, 0.357, 0.199)
+mesh = SubResource("Mesh_ScreenSurround")
+
+[node name="ScreenGasket" type="MeshInstance3D" parent="PrinterModel"]
+position = Vector3(-0.025, 0.357, 0.209)
+mesh = SubResource("Mesh_ScreenGasket")
+
+[node name="ScreenGlass" type="MeshInstance3D" parent="PrinterModel"]
+position = Vector3(-0.025, 0.357, 0.23)
+mesh = SubResource("Mesh_ScreenGlass")
+
+[node name="PrintButtonBase" type="MeshInstance3D" parent="PrinterModel"]
+position = Vector3(-0.16, 0.272, 0.199)
+mesh = SubResource("Mesh_PrintButtonBase")
+
+[node name="PrintButton" type="MeshInstance3D" parent="PrinterModel"]
+position = Vector3(-0.16, 0.272, 0.222)
+mesh = SubResource("Mesh_PrintButton")
+
+[node name="ButtonLine" type="MeshInstance3D" parent="PrinterModel"]
+position = Vector3(-0.16, 0.255, 0.235)
+mesh = SubResource("Mesh_ButtonLine")
+
+[node name="LightBezel" type="MeshInstance3D" parent="PrinterModel"]
+position = Vector3(0.242, 0.356, 0.209)
+mesh = SubResource("Mesh_LightBezel")
+rotation_degrees = Vector3(90, 0, 0)
+
+[node name="StatusLight" type="MeshInstance3D" parent="PrinterModel"]
+position = Vector3(0.242, 0.356, 0.226)
+mesh = SubResource("Mesh_StatusLight")
+rotation_degrees = Vector3(90, 0, 0)
+
+[node name="SlotFrame" type="MeshInstance3D" parent="PrinterModel"]
+position = Vector3(0, 0.153, 0.202)
+mesh = SubResource("Mesh_SlotFrame")
+
+[node name="SlotInset" type="MeshInstance3D" parent="PrinterModel"]
+position = Vector3(0, 0.153, 0.217)
+mesh = SubResource("Mesh_SlotInset")
+
+[node name="RollerTop" type="MeshInstance3D" parent="PrinterModel"]
+position = Vector3(0, 0.19, 0.236)
+mesh = SubResource("Mesh_RollerTop")
+rotation_degrees = Vector3(0, 0, 90)
+
+[node name="RollerBottom" type="MeshInstance3D" parent="PrinterModel"]
+position = Vector3(0, 0.117, 0.236)
+mesh = SubResource("Mesh_RollerBottom")
+rotation_degrees = Vector3(0, 0, 90)
+
+[node name="OutputTray" type="MeshInstance3D" parent="PrinterModel"]
+position = Vector3(0, 0.087, 0.292)
+mesh = SubResource("Mesh_OutputTray")
+
+[node name="TrayInset" type="MeshInstance3D" parent="PrinterModel"]
+position = Vector3(0, 0.102, 0.292)
+mesh = SubResource("Mesh_TrayInset")
+
+[node name="TrayRail0" type="MeshInstance3D" parent="PrinterModel"]
+position = Vector3(-0.263, 0.103, 0.292)
+mesh = SubResource("Mesh_TrayRail0")
+
+[node name="TrayRail1" type="MeshInstance3D" parent="PrinterModel"]
+position = Vector3(0.263, 0.103, 0.292)
+mesh = SubResource("Mesh_TrayRail1")
+
+[node name="TrayFrontLip" type="MeshInstance3D" parent="PrinterModel"]
+position = Vector3(0, 0.108, 0.397)
+mesh = SubResource("Mesh_TrayFrontLip")
+
+[node name="TrayRib0" type="MeshInstance3D" parent="PrinterModel"]
+position = Vector3(-0.21, 0.106, 0.29)
+mesh = SubResource("Mesh_TrayRib0")
+
+[node name="TrayRib1" type="MeshInstance3D" parent="PrinterModel"]
+position = Vector3(-0.13999999999999999, 0.106, 0.29)
+mesh = SubResource("Mesh_TrayRib1")
+
+[node name="TrayRib2" type="MeshInstance3D" parent="PrinterModel"]
+position = Vector3(-0.06999999999999998, 0.106, 0.29)
+mesh = SubResource("Mesh_TrayRib2")
+
+[node name="TrayRib3" type="MeshInstance3D" parent="PrinterModel"]
+position = Vector3(2.7755575615628914e-17, 0.106, 0.29)
+mesh = SubResource("Mesh_TrayRib3")
+
+[node name="TrayRib4" type="MeshInstance3D" parent="PrinterModel"]
+position = Vector3(0.07000000000000003, 0.106, 0.29)
+mesh = SubResource("Mesh_TrayRib4")
+
+[node name="TrayRib5" type="MeshInstance3D" parent="PrinterModel"]
+position = Vector3(0.14000000000000004, 0.106, 0.29)
+mesh = SubResource("Mesh_TrayRib5")
+
+[node name="TrayRib6" type="MeshInstance3D" parent="PrinterModel"]
+position = Vector3(0.21000000000000005, 0.106, 0.29)
+mesh = SubResource("Mesh_TrayRib6")
+
+[node name="Screw0" type="MeshInstance3D" parent="PrinterModel"]
+position = Vector3(-0.284, 0.404, 0.199)
+mesh = SubResource("Mesh_Screw0")
+rotation_degrees = Vector3(90, 0, 0)
+
+[node name="ScrewSlot0" type="MeshInstance3D" parent="PrinterModel"]
+position = Vector3(-0.284, 0.404, 0.204)
+mesh = SubResource("Mesh_ScrewSlot0")
+rotation_degrees = Vector3(0, 0, 45)
+
+[node name="Screw1" type="MeshInstance3D" parent="PrinterModel"]
+position = Vector3(0.284, 0.404, 0.199)
+mesh = SubResource("Mesh_Screw1")
+rotation_degrees = Vector3(90, 0, 0)
+
+[node name="ScrewSlot1" type="MeshInstance3D" parent="PrinterModel"]
+position = Vector3(0.284, 0.404, 0.204)
+mesh = SubResource("Mesh_ScrewSlot1")
+rotation_degrees = Vector3(0, 0, 45)
+
+[node name="Screw2" type="MeshInstance3D" parent="PrinterModel"]
+position = Vector3(-0.284, 0.066, 0.199)
+mesh = SubResource("Mesh_Screw2")
+rotation_degrees = Vector3(90, 0, 0)
+
+[node name="ScrewSlot2" type="MeshInstance3D" parent="PrinterModel"]
+position = Vector3(-0.284, 0.066, 0.204)
+mesh = SubResource("Mesh_ScrewSlot2")
+rotation_degrees = Vector3(0, 0, 45)
+
+[node name="Screw3" type="MeshInstance3D" parent="PrinterModel"]
+position = Vector3(0.284, 0.066, 0.199)
+mesh = SubResource("Mesh_Screw3")
+rotation_degrees = Vector3(90, 0, 0)
+
+[node name="ScrewSlot3" type="MeshInstance3D" parent="PrinterModel"]
+position = Vector3(0.284, 0.066, 0.204)
+mesh = SubResource("Mesh_ScrewSlot3")
+rotation_degrees = Vector3(0, 0, 45)
+
+[node name="LeftVent0" type="MeshInstance3D" parent="PrinterModel"]
+position = Vector3(-0.321, 0.315, -0.045)
+mesh = SubResource("Mesh_LeftVent0")
+
+[node name="LeftVent1" type="MeshInstance3D" parent="PrinterModel"]
+position = Vector3(-0.321, 0.291, -0.045)
+mesh = SubResource("Mesh_LeftVent1")
+
+[node name="LeftVent2" type="MeshInstance3D" parent="PrinterModel"]
+position = Vector3(-0.321, 0.267, -0.045)
+mesh = SubResource("Mesh_LeftVent2")
+
+[node name="LeftVent3" type="MeshInstance3D" parent="PrinterModel"]
+position = Vector3(-0.321, 0.243, -0.045)
+mesh = SubResource("Mesh_LeftVent3")
+
+[node name="LeftVent4" type="MeshInstance3D" parent="PrinterModel"]
+position = Vector3(-0.321, 0.219, -0.045)
+mesh = SubResource("Mesh_LeftVent4")
+
+[node name="LeftVent5" type="MeshInstance3D" parent="PrinterModel"]
+position = Vector3(-0.321, 0.195, -0.045)
+mesh = SubResource("Mesh_LeftVent5")
+
+[node name="LeftFootFront" type="MeshInstance3D" parent="PrinterModel"]
+position = Vector3(-0.23, 0.014, 0.12)
+mesh = SubResource("Mesh_LeftFootFront")
+
+[node name="LeftFootBack" type="MeshInstance3D" parent="PrinterModel"]
+position = Vector3(-0.23, 0.014, -0.14)
+mesh = SubResource("Mesh_LeftFootBack")
+
+[node name="RightVent0" type="MeshInstance3D" parent="PrinterModel"]
+position = Vector3(0.321, 0.315, -0.045)
+mesh = SubResource("Mesh_RightVent0")
+
+[node name="RightVent1" type="MeshInstance3D" parent="PrinterModel"]
+position = Vector3(0.321, 0.291, -0.045)
+mesh = SubResource("Mesh_RightVent1")
+
+[node name="RightVent2" type="MeshInstance3D" parent="PrinterModel"]
+position = Vector3(0.321, 0.267, -0.045)
+mesh = SubResource("Mesh_RightVent2")
+
+[node name="RightVent3" type="MeshInstance3D" parent="PrinterModel"]
+position = Vector3(0.321, 0.243, -0.045)
+mesh = SubResource("Mesh_RightVent3")
+
+[node name="RightVent4" type="MeshInstance3D" parent="PrinterModel"]
+position = Vector3(0.321, 0.219, -0.045)
+mesh = SubResource("Mesh_RightVent4")
+
+[node name="RightVent5" type="MeshInstance3D" parent="PrinterModel"]
+position = Vector3(0.321, 0.195, -0.045)
+mesh = SubResource("Mesh_RightVent5")
+
+[node name="RightFootFront" type="MeshInstance3D" parent="PrinterModel"]
+position = Vector3(0.23, 0.014, 0.12)
+mesh = SubResource("Mesh_RightFootFront")
+
+[node name="RightFootBack" type="MeshInstance3D" parent="PrinterModel"]
+position = Vector3(0.23, 0.014, -0.14)
+mesh = SubResource("Mesh_RightFootBack")
+
+[node name="StatusLabel" type="Label3D" parent="."]
+position = Vector3(-0.025, 0.357, 0.241)
+pixel_size = 0.00086
+font_size = 35
+outline_size = 0
+modulate = Color(0.3, 0.8, 0.9, 1)
+text = "AWAITING MESSAGE"
+shaded = false
+double_sided = false
+
+[node name="PrintText" type="Label3D" parent="."]
+position = Vector3(-0.16, 0.276, 0.235)
+pixel_size = 0.001
+font_size = 32
+outline_size = 0
+modulate = Color(0.68, 0.87, 0.7, 1)
+text = "PRINT"
+shaded = false
+double_sided = false
+
+[node name="SerialLabel" type="Label3D" parent="."]
+position = Vector3(0.13, 0.272, 0.198)
+pixel_size = 0.00069
+font_size = 28
+outline_size = 0
+modulate = Color(0.65, 0.73, 0.68, 1)
+text = "M-03   /   COMMS"
+shaded = false
+double_sided = false
+
+[node name="OutputLabel" type="Label3D" parent="."]
+position = Vector3(0, 0.055, 0.2)
+pixel_size = 0.00065
+font_size = 26
+outline_size = 0
+modulate = Color(0.63, 0.69, 0.65, 1)
+text = "OUTPUT"
+shaded = false
+double_sided = false
+
+[node name="PrintStart" type="Marker3D" parent="."]
+position = Vector3(0, 0.157, 0.15)
+
+[node name="PrintOutput" type="Marker3D" parent="."]
+position = Vector3(0, 0.15, 0.317)
+
+[node name="PrintSound" type="AudioStreamPlayer3D" parent="."]
+position = Vector3(0, 0.2, 0.17)
+
+[node name="FinishedSound" type="AudioStreamPlayer3D" parent="."]
+position = Vector3(0, 0.2, 0.17)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="."]
+collision_layer = 1
+collision_mask = 1
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D"]
+position = Vector3(0, 0.245, 0.102)
+shape = SubResource("InteractShape")
+
+[node name="MessagePrinterComponent" type="Node" parent="StaticBody3D" node_paths=PackedStringArray("object_ref", "print_start", "print_output", "status_label", "status_light", "highlight_mesh", "print_sound", "finished_sound")]
+script = ExtResource("1_printer")
+object_ref = NodePath("../..")
+interaction_type = 4
+print_start = NodePath("../../PrintStart")
+print_output = NodePath("../../PrintOutput")
+status_label = NodePath("../../StatusLabel")
+status_light = NodePath("../../PrinterModel/StatusLight")
+highlight_mesh = NodePath("../../PrinterModel/PrintButton")
+hover_material = SubResource("Hover")
+print_sound = NodePath("../../PrintSound")
+finished_sound = NodePath("../../FinishedSound")

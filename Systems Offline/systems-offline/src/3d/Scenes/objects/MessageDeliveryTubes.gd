@@ -1,4 +1,3 @@
-
 @tool
 extends InteractableComponent
 class_name MessageDeliveryTube
@@ -14,6 +13,11 @@ signal response_collected(message: Array[String])
 @export var insertion_duration: float = 0.4
 @export var travel_duration: float = 1.2
 @export var send_delay: float = 0.3
+
+@export_group("Scroll Transform")
+@export var scroll_rotation_degrees: Vector3 = Vector3.ZERO
+# Absolute local scale relative to InsertPosition, not the held scroll scale.
+@export_range(0.001, 10.0, 0.001, "or_greater") var scroll_scale: float = 1.0
 
 @export_group("Tube Door")
 @export var door_open_mesh: Node3D
@@ -214,7 +218,6 @@ func send_roll(roll: MessageRoll) -> void:
 	set_door_open(true)
 
 	var message: Array[String] = roll.get_message()
-	var original_scale: Vector3 = roll.scale
 
 	print(
 		"[DeliveryTube] Sending through ",
@@ -245,15 +248,15 @@ func send_roll(roll: MessageRoll) -> void:
 
 	insertion_tween.tween_property(
 		roll,
-		"rotation",
-		Vector3.ZERO,
+		"rotation_degrees",
+		scroll_rotation_degrees,
 		insertion_duration
 	)
 
 	insertion_tween.tween_property(
 		roll,
 		"scale",
-		original_scale,
+		Vector3.ONE * scroll_scale,
 		insertion_duration
 	)
 
@@ -359,11 +362,14 @@ func receive_message(message: Array[String]) -> bool:
 
 	_refresh_availability()
 
-	# Spawn the response at the top of the tube.
-	exit_position.add_child(roll)
+	# Use InsertPosition as the transform reference throughout the journey.
+	# Spawn at the exit in world space, keeping the same orientation and size
+	# as the outgoing scroll inside the tube.
+	insert_position.add_child(roll)
 
-	roll.position = Vector3.ZERO
-	roll.rotation = Vector3.ZERO
+	roll.global_position = exit_position.global_position
+	roll.rotation_degrees = scroll_rotation_degrees
+	roll.scale = Vector3.ONE * scroll_scale
 
 	roll.set_message(message)
 	roll.set_collision_enabled(false)
@@ -396,10 +402,8 @@ func receive_message(message: Array[String]) -> bool:
 		_refresh_availability()
 		return false
 
-	# Place the response at the collection position.
-	roll.reparent(insert_position, true)
+	# The response is already parented to InsertPosition.
 	roll.position = Vector3.ZERO
-	roll.rotation = Vector3.ZERO
 
 	incoming_roll = roll
 	is_receiving = false

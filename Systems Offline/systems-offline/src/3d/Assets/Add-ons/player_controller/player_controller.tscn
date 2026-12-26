@@ -128,12 +128,13 @@ script = ExtResource("7_shqri")
 hold_position = NodePath("../Head/Camera3D/FlaskHolderPostition")
 drink_angle = 45.0
 
-[node name="MessageRollHolder" type="Node3D" parent="." unique_id=1145462584 node_paths=PackedStringArray("player", "flask_holder", "hold_position")]
+[node name="MessageRollHolder" type="Node3D" parent="." unique_id=1145462584 node_paths=PackedStringArray("player", "flask_holder")]
 script = ExtResource("9_maxjq")
 player = NodePath("..")
 flask_holder = NodePath("../FlaskHolder")
-hold_position = NodePath("")
 roll_scene = ExtResource("10_1c017")
+hold_rotation = Vector3(90, 90, 0)
+hold_scale = 0.5
 
 [editable path="Head/Camera3D/MultitoolHolder/Multitool"]
 [editable path="Head/Camera3D/MultitoolHolder/Multitool/MULTITOOL MAIN BODY2"]
